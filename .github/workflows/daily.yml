@@ -1,6 +1,8 @@
 name: AI Song Studio
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: "0 16 * * *"
