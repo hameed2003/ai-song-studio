@@ -10,12 +10,12 @@ DEST = ROOT / "songs" / "human"
 MANIFEST = DEST / "license_manifest.json"
 API = "https://commons.wikimedia.org/w/api.php"
 USER_AGENT = "GlobalSongStudio/1.0 (automated licensed-audio downloader)"
-MAX_TRACKS = 8
-MAX_BYTES = 35 * 1024 * 1024
+MAX_TRACKS = 5
+MAX_BYTES = 12 * 1024 * 1024
 SEARCHES = ["song filetype:audio", "vocal song filetype:audio", "singer singing filetype:audio"]
 
 def plain(value):
-    return re.sub(r"\\s+", " ", unescape(re.sub(r"<[^>]+>", "", value or ""))).strip()
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", value or ""))).strip()
 
 def api(params):
     query = urllib.parse.urlencode({"format":"json", "formatversion":2, **params})
