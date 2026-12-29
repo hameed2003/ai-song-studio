@@ -1,7 +1,11 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 from unittest.mock import patch
 
-from fetch_ccmixter import (
+from fetch_ccmixter import (, load_manifest, save_manifest
     allowed_commercial_license,
     best_audio_file,
     entries,
@@ -108,6 +112,25 @@ class CcMixterDiscoveryTests(unittest.TestCase):
         self.assertEqual(entries({"results": rows}), rows)
         self.assertEqual(entries({"response": rows}), rows)
         self.assertEqual(entries({"unexpected": rows}), [])
+
+
+    def test_candidate_manifest_is_written_atomically(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "candidate_manifest.json"
+            payload = {"track.mp3": {"discovery_source": "ccMixter"}}
+            with patch("fetch_ccmixter.MANIFEST", path):
+                save_manifest(payload)
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8")), payload)
+            self.assertFalse(path.with_suffix(".json.tmp").exists())
+
+    def test_corrupt_shared_manifest_fails_closed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "candidate_manifest.json"
+            path.write_text("{bad-json", encoding="utf-8")
+            with patch("fetch_ccmixter.MANIFEST", path):
+                with self.assertRaisesRegex(RuntimeError, "refusing to overwrite"):
+                    load_manifest()
+            self.assertEqual(path.read_text(encoding="utf-8"), "{bad-json")
 
 
 if __name__ == "__main__":
