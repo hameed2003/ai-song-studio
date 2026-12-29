@@ -48,7 +48,7 @@ class MediaPipelineTests(unittest.TestCase):
                 self.assertEqual(validation["resolution"], "1920x1080")
                 self.assertGreaterEqual(validation["duration_seconds"], 3)
                 self.assertEqual(validation["technical_validation"], "passed")
-                self.assertIn("human listening review", validation["content_validation"])
+                self.assertIn("Requires listening review", validation["content_validation"])
 
     def test_timestamp_format(self):
         self.assertEqual(main.format_timestamp(0), "00:00:00")
