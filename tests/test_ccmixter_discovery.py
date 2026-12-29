@@ -3,15 +3,16 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from unittest.mock import patch
 
-from fetch_ccmixter import (, load_manifest, save_manifest
+from fetch_ccmixter import (
     allowed_commercial_license,
     best_audio_file,
     entries,
     fetch_page_tags,
     is_obvious_non_song,
     search_uploads,
+    load_manifest,
+    save_manifest,
 )
 
 
