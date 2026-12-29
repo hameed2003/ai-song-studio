@@ -114,9 +114,9 @@ class DiscoveryHistory:
             if isinstance(existing, dict):
                 status = str(existing.get("status", ""))
                 old_version = int(existing.get("policy_version", 0) or 0)
-                if status in {"retryable", "seen", "processing"}:
-                    # A runner may be interrupted after writing "seen" but before
-                    # it can record a terminal result. Revisit that incomplete item.
+                if status in {"retryable", "processing"}:
+                    # A runner may be interrupted while a record is "processing".
+                    # Revisit only these incomplete records; ordinary "seen" stays terminal.
                     rechecking_key = exact_key
                 elif (
                     policy_version > old_version
