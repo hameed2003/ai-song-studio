@@ -87,7 +87,7 @@ def request_bytes(url: str, timeout: int = REQUEST_TIMEOUT, referer: str | None 
 def request_json(params: dict) -> object:
     query = urllib.parse.urlencode(params, doseq=True)
     url = API + "?" + query
-    return json.loads(request_bytes(url).decode("utf-8"))
+    return json.loads(request_bytes(url).decode("utf-8", "replace"))
 
 
 def entries(payload: object) -> list[dict]:
@@ -102,7 +102,7 @@ def entries(payload: object) -> list[dict]:
 
 
 def allowed_commercial_license(url: str, name: str) -> bool:
-    """Allow only plain CC BY 3.0/4.0 here; exclude NC, SA, ND and Sampling."""
+    """Allow plain CC BY 2.0-4.0; exclude NC, SA, ND and Sampling."""
     value = (url or "").strip().lower().rstrip("/")
     label = (name or "").strip().lower()
     if any(term in value or term in label for term in (
@@ -111,8 +111,12 @@ def allowed_commercial_license(url: str, name: str) -> bool:
     )):
         return False
     return (
-        value.endswith("/licenses/by/3.0")
+        value.endswith("/licenses/by/2.0")
+        or value.endswith("/licenses/by/2.5")
+        or value.endswith("/licenses/by/3.0")
         or value.endswith("/licenses/by/4.0")
+        or value.endswith("/licenses/by/2.0/")
+        or value.endswith("/licenses/by/2.5/")
         or value.endswith("/licenses/by/3.0/")
         or value.endswith("/licenses/by/4.0/")
     )
