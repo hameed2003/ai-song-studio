@@ -42,7 +42,7 @@ MAX_PAGES = 4
 MAX_BYTES = 50 * 1024 * 1024
 MIN_DURATION_SECONDS = 60
 MAX_DURATION_SECONDS = 900
-DISCOVERY_POLICY_VERSION = 2
+DISCOVERY_POLICY_VERSION = 3
 AUDIO_EXTENSIONS = {".ogg", ".oga", ".mp3", ".wav", ".flac", ".m4a", ".aac"}
 
 CATEGORIES = [
@@ -539,7 +539,11 @@ def main() -> None:
                     remember(page_id, title, creator, page_url, media_url, category,
                              "rejected", "Missing or non-HTTPS Wikimedia upload URL")
                     continue
-                if not mime.startswith("audio/") or mime == "audio/midi":
+                accepted_audio_mimes = mime.startswith("audio/") or (
+                    mime in {"application/ogg", "application/x-ogg"}
+                    and suffix in {".ogg", ".oga"}
+                )
+                if not accepted_audio_mimes or mime == "audio/midi":
                     remember(page_id, title, creator, page_url, media_url, category,
                              "rejected", f"Unsupported media MIME type: {mime or 'missing'}")
                     continue
