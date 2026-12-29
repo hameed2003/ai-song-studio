@@ -11,13 +11,13 @@ from fetch_ccmixter import (
 
 
 class CcMixterDiscoveryTests(unittest.TestCase):
-    def test_plain_cc_by_3_and_4_are_allowed(self):
-        self.assertTrue(allowed_commercial_license(
-            "https://creativecommons.org/licenses/by/3.0/", "Attribution (3.0)"
-        ))
-        self.assertTrue(allowed_commercial_license(
-            "https://creativecommons.org/licenses/by/4.0/", "Attribution (4.0)"
-        ))
+    def test_plain_cc_by_2_0_2_5_3_and_4_are_allowed(self):
+        for version in ("2.0", "2.5", "3.0", "4.0"):
+            with self.subTest(version=version):
+                self.assertTrue(allowed_commercial_license(
+                    f"https://creativecommons.org/licenses/by/{version}/",
+                    f"Attribution ({version})",
+                ))
 
     def test_noncommercial_sharealike_and_no_derivatives_are_rejected(self):
         for url, name in [
