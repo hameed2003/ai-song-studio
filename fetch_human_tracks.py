@@ -28,7 +28,6 @@ REVIEW_TEMPLATE = ROOT / "review_template.html"
 REVIEW_PAGE = DEST / "review.html"
 APPROVED_INPUT = ROOT / "approved.json"
 HUMAN_DIR = ROOT / "songs" / "human"
-AI_DIR = ROOT / "songs" / "ai"
 APPROVED_OUTPUT = ROOT / "songs" / "approved_tracks.json"
 
 API = "https://commons.wikimedia.org/w/api.php"
@@ -287,19 +286,6 @@ def fetch_approved() -> list[dict]:
     if skipped_examples:
         print(f"Reference-only examples excluded from production: {skipped_examples}")
     HUMAN_DIR.mkdir(parents=True, exist_ok=True)
-    AI_DIR.mkdir(parents=True, exist_ok=True)
-
-    # Retain explicitly declared AI records, if an owner has added them separately.
-    ai_records = []
-    if APPROVED_OUTPUT.exists():
-        try:
-            old_manifest = json.loads(APPROVED_OUTPUT.read_text(encoding="utf-8"))
-            ai_records = [
-                record for record in old_manifest.get("tracks", [])
-                if str(record.get("path", "")).startswith("songs/ai/")
-            ]
-        except (OSError, json.JSONDecodeError, AttributeError):
-            ai_records = []
 
     human_records = []
     seen_hashes = set()
@@ -359,14 +345,12 @@ def fetch_approved() -> list[dict]:
         })
         time.sleep(1)
 
-    combined = ai_records + human_records
     APPROVED_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     APPROVED_OUTPUT.write_text(
-        json.dumps({"schema_version": 1, "tracks": combined}, ensure_ascii=False, indent=2) + "\n",
+        json.dumps({"schema_version": 1, "tracks": human_records}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Approved human recordings imported: {len(human_records)}")
-    print(f"Approved AI recordings retained: {len(ai_records)}")
+    print(f"Approved existing recordings imported for production: {len(human_records)}")
     return human_records
 
 
