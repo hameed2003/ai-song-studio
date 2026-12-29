@@ -20,6 +20,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from audio_screening import screen_audio
+from discovery_history import DiscoveryHistory
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -28,6 +29,7 @@ API = "https://api.openverse.org/v1/audio/"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
 MAX_NEW_CANDIDATES = 6
 MAX_SEARCHES = 8
+MAX_PAGES_PER_QUERY = 2
 MAX_BYTES = 50 * 1024 * 1024
 MIN_SECONDS = 60
 MAX_SECONDS = 900
@@ -202,7 +204,7 @@ def load_manifest() -> dict:
     return value if isinstance(value, dict) else {}
 
 
-def search_results(query: str) -> tuple[int, list[dict]]:
+def search_results(query: str, page: int = 1) -> tuple[int, int, list[dict]]:
     # Search broadly, then enforce music category, extension and license locally.
     # Combining every filter with multi-word queries returned no records on the
     # anonymous API in the first live test.
@@ -211,19 +213,24 @@ def search_results(query: str) -> tuple[int, list[dict]]:
         "filter_dead": "true",
         "mature": "false",
         "page_size": "20",
-        "page": "1",
+        "page": str(max(1, int(page))),
     })
     results = payload.get("results", [])
     items = [item for item in results if isinstance(item, dict)]
-    return int(payload.get("result_count") or len(items)), items
+    return (\n        int(payload.get("result_count") or len(items)),\n        max(1, int(payload.get("page_count") or 1)),\n        items,\n    )
 
 
 def main() -> None:
     DEST.mkdir(parents=True, exist_ok=True)
+    history = DiscoveryHistory(ROOT / "discovery_history.json")
+    seeded = history.seed_approved_manifest(ROOT / "approved.json")
+    if seeded:
+        print(f"Seeded {seeded} already-approved recordings into the permanent discovery ledger.", flush=True)
+    history.save()
+
     manifest = load_manifest()
-    seen_ids = set()
     seen_hashes = {
-        str(value.get("sha256", ""))
+        str(value.get("sha256", "")).lower()
         for value in manifest.values() if isinstance(value, dict)
     }
     added = 0
@@ -233,7 +240,8 @@ def main() -> None:
 
     print(
         "Openverse discovery started. Required content: clear singing with "
-        "instrumental accompaniment; no genre/style matching.",
+        "instrumental accompaniment; no genre/style matching. Previously-seen "
+        "results are skipped using the persistent discovery ledger.",
         flush=True,
     )
 
@@ -241,137 +249,211 @@ def main() -> None:
         if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline:
             break
         try:
-            total_count, results = search_results(query)
+            total_count, page_count, first_page = search_results(query, page=1)
             print(
-                f"Openverse search '{query}' returned {len(results)} of "
-                f"{total_count} indexed results.",
+                f"Openverse search '{query}' returned {len(first_page)} of "
+                f"{total_count} indexed results across {page_count} pages.",
                 flush=True,
             )
         except Exception as exc:
             print(f"Openverse search '{query}' failed: {type(exc).__name__}: {exc}", flush=True)
             continue
 
-        for item in results:
+        pages_to_scan = min(page_count, MAX_PAGES_PER_QUERY)
+        for page in range(1, pages_to_scan + 1):
             if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline:
                 break
-            identifier = clean(item.get("id"))
-            if not identifier or identifier in seen_ids:
-                continue
-            seen_ids.add(identifier)
-            checks += 1
+            if page == 1:
+                results = first_page
+            else:
+                try:
+                    _, _, results = search_results(query, page=page)
+                    print(f"Openverse search '{query}' page {page} returned {len(results)} records.", flush=True)
+                except Exception as exc:
+                    print(f"Openverse search '{query}' page {page} failed: {type(exc).__name__}: {exc}", flush=True)
+                    continue
 
-            license_code = clean(item.get("license")).lower()
-            license_url = clean(item.get("license_url"))
-            if not allowed_license(item):
-                continue
-            landing_url = clean(item.get("foreign_landing_url"))
-            direct_url = clean(item.get("url"))
-            if (
-                urlparse(landing_url).scheme != "https"
-                or urlparse(direct_url).scheme != "https"
-            ):
-                print(f"Skipped Openverse {identifier}: missing HTTPS source or media URL.", flush=True)
-                continue
+            for item in results:
+                if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline:
+                    break
+                identifier = clean(item.get("id"))
+                if not identifier:
+                    continue
 
-            if clean(item.get("category")).lower() != "music":
-                continue
-            filetype = clean(item.get("filetype")).lower().lstrip(".")
-            if filetype not in SUPPORTED_FORMATS:
-                continue
-            try:
-                duration_ms = int(item.get("duration") or 0)
-            except (TypeError, ValueError):
-                duration_ms = 0
-            seconds = duration_ms / 1000.0
-            if not MIN_SECONDS <= seconds <= MAX_SECONDS:
-                continue
-            try:
-                size = int(item.get("filesize") or 0)
-            except (TypeError, ValueError):
-                size = 0
-            if size > MAX_BYTES:
-                continue
+                title = clean(item.get("title")) or f"Openverse {identifier[:8]}"
+                creator = clean(item.get("creator")) or "Creator not listed"
+                landing_url = clean(item.get("foreign_landing_url"))
+                direct_url = clean(item.get("url"))
+                match = history.find_match(
+                    "openverse", identifier, title=title, creator=creator,
+                    page_url=landing_url, media_url=direct_url,
+                )
+                if match:
+                    history.remember(
+                        "openverse", identifier, title=title, creator=creator,
+                        page_url=landing_url, media_url=direct_url,
+                        query=query, status="duplicate",
+                        reason="Previously searched or matched to a known recording",
+                        duplicate_of=match,
+                    )
+                    history.save()
+                    print(f"Skipped previously-seen Openverse result {identifier} (matched {match}).", flush=True)
+                    continue
 
-            tags = tag_names(item.get("tags"))
-            has_vocal, has_instrument = has_vocal_and_instrument_tags(tags)
-            if not has_vocal or not has_instrument:
-                continue
+                history.remember(
+                    "openverse", identifier, title=title, creator=creator,
+                    page_url=landing_url, media_url=direct_url,
+                    query=query, status="seen",
+                    reason="Search result recorded before metadata/audio screening",
+                )
+                history.save()
+                checks += 1
 
-            title = clean(item.get("title")) or f"Openverse {identifier[:8]}"
-            creator = clean(item.get("creator")) or "Creator not listed"
-            filename = safe_filename(title, filetype)
-            target = DEST / f"openverse_{identifier[:12]}_{filename}"
-            if target.exists():
-                continue
+                license_code = clean(item.get("license")).lower()
+                license_url = clean(item.get("license_url"))
+                if not allowed_license(item):
+                    continue
 
-            try:
-                data = request_bytes(direct_url, DOWNLOAD_TIMEOUT, referer=landing_url)
-                if not data or len(data) > MAX_BYTES:
-                    raise ValueError("Audio download empty or exceeds size limit")
-                target.write_bytes(data)
-                actual_duration = duration_seconds(target)
-                if not MIN_SECONDS <= actual_duration <= MAX_SECONDS:
-                    raise ValueError(f"Downloaded duration outside limits: {actual_duration:.1f}s")
-                digest = sha256_file(target)
-                if digest in seen_hashes:
-                    target.unlink(missing_ok=True)
+                if (
+                    urlparse(landing_url).scheme != "https"
+                    or urlparse(direct_url).scheme != "https"
+                ):
+                    print(f"Skipped Openverse {identifier}: missing HTTPS source or media URL.", flush=True)
+                    continue
+
+                if clean(item.get("category")).lower() != "music":
+                    continue
+                filetype = clean(item.get("filetype")).lower().lstrip(".")
+                if filetype not in SUPPORTED_FORMATS:
+                    continue
+                try:
+                    duration_ms = int(item.get("duration") or 0)
+                except (TypeError, ValueError):
+                    duration_ms = 0
+                seconds = duration_ms / 1000.0
+                if not MIN_SECONDS <= seconds <= MAX_SECONDS:
+                    continue
+                try:
+                    size = int(item.get("filesize") or 0)
+                except (TypeError, ValueError):
+                    size = 0
+                if size > MAX_BYTES:
+                    continue
+
+                tags = tag_names(item.get("tags"))
+                has_vocal, has_instrument = has_vocal_and_instrument_tags(tags)
+                if not has_vocal or not has_instrument:
+                    continue
+
+                filename = safe_filename(title, filetype)
+                target = DEST / f"openverse_{identifier[:12]}_{filename}"
+                if target.exists():
                     continue
 
                 try:
-                    screening = screen_with_timeout(target)
-                except Exception as exc:
-                    screening = {
-                        "model": "Google YAMNet / AudioSet",
-                        "status": "screening_error",
-                        "error": f"{type(exc).__name__}: {exc}",
-                        "human_review_still_required": True,
-                    }
+                    data = request_bytes(direct_url, DOWNLOAD_TIMEOUT, referer=landing_url)
+                    if not data or len(data) > MAX_BYTES:
+                        raise ValueError("Audio download empty or exceeds size limit")
+                    target.write_bytes(data)
+                    actual_duration = duration_seconds(target)
+                    if not MIN_SECONDS <= actual_duration <= MAX_SECONDS:
+                        raise ValueError(f"Downloaded duration outside limits: {actual_duration:.1f}s")
+                    digest = sha256_file(target)
+                    digest_match = history.find_match(sha256=digest)
+                    if digest_match:
+                        target.unlink(missing_ok=True)
+                        history.remember(
+                            "openverse", identifier, title=title, creator=creator,
+                            page_url=landing_url, media_url=direct_url, sha256=digest,
+                            query=query, status="duplicate",
+                            reason="Audio bytes match a recording already discovered from another source or run",
+                            duplicate_of=digest_match,
+                        )
+                        history.save()
+                        print(f"Skipped Openverse {identifier}: audio hash already exists as {digest_match}.", flush=True)
+                        continue
+                    if digest in seen_hashes:
+                        target.unlink(missing_ok=True)
+                        history.remember(
+                            "openverse", identifier, title=title, creator=creator,
+                            page_url=landing_url, media_url=direct_url, sha256=digest,
+                            query=query, status="duplicate",
+                            reason="Duplicate SHA-256 in the current candidate manifest",
+                        )
+                        history.save()
+                        continue
 
-                manifest[target.name] = {
-                    "title": title,
-                    "artist": creator,
-                    "performer_verified": False,
-                    "attributed_creator": creator,
-                    "discovery_source": "Openverse",
-                    "discovery_query": query,
-                    "discovery_tags": tags,
-                    "page_url": landing_url,
-                    "direct_url": direct_url,
-                    "license": f"{license_code} {clean(item.get('license_version'))}".strip(),
-                    "license_url": license_url,
-                    "duration_seconds": round(actual_duration, 2),
-                    "sha256": digest,
-                    "openverse_id": identifier,
-                    "openverse_provider": clean(item.get("provider")),
-                    "openverse_attribution": clean(item.get("attribution")),
-                    "genres": item.get("genres", []),
-                    "audio_screening": screening,
-                    "screening_role": "triage_only_not_an_approval_decision",
-                    "human_listening_required": True,
-                    "reference_matching": "content_type_only; no genre, tempo, rhythm, language, singer or arrangement matching",
-                    "approval_status": "UNREVIEWED - DO NOT PUBLISH",
-                }
-                seen_hashes.add(digest)
-                added += 1
-                print(
-                    f"Quarantined Openverse {added}/{MAX_NEW_CANDIDATES}: {title} "
-                    f"({actual_duration / 60:.2f} min; license={license_code}; "
-                    f"YAMNet={screening.get('status')}).",
-                    flush=True,
-                )
-            except Exception as exc:
-                target.unlink(missing_ok=True)
-                print(f"Skipped Openverse {identifier}: {type(exc).__name__}: {exc}", flush=True)
+                    try:
+                        screening = screen_with_timeout(target)
+                    except Exception as exc:
+                        screening = {
+                            "model": "Google YAMNet / AudioSet",
+                            "status": "screening_error",
+                            "error": f"{type(exc).__name__}: {exc}",
+                            "human_review_still_required": True,
+                        }
+
+                    manifest[target.name] = {
+                        "title": title,
+                        "artist": creator,
+                        "performer_verified": False,
+                        "attributed_creator": creator,
+                        "discovery_source": "Openverse",
+                        "discovery_query": query,
+                        "discovery_tags": tags,
+                        "page_url": landing_url,
+                        "direct_url": direct_url,
+                        "license": f"{license_code} {clean(item.get('license_version'))}".strip(),
+                        "license_url": license_url,
+                        "duration_seconds": round(actual_duration, 2),
+                        "sha256": digest,
+                        "openverse_id": identifier,
+                        "openverse_provider": clean(item.get("provider")),
+                        "openverse_attribution": clean(item.get("attribution")),
+                        "genres": item.get("genres", []),
+                        "audio_screening": screening,
+                        "screening_role": "triage_only_not_an_approval_decision",
+                        "human_listening_required": True,
+                        "reference_matching": "content_type_only; no genre, tempo, rhythm, language, singer or arrangement matching",
+                        "approval_status": "UNREVIEWED - DO NOT PUBLISH",
+                    }
+                    seen_hashes.add(digest)
+                    history.remember(
+                        "openverse", identifier, title=title, creator=creator,
+                        page_url=landing_url, media_url=direct_url, sha256=digest,
+                        query=query, status="candidate",
+                        reason="Downloaded and quarantined for owner listening review",
+                    )
+                    history.save()
+                    added += 1
+                    print(
+                        f"Quarantined Openverse {added}/{MAX_NEW_CANDIDATES}: {title} "
+                        f"({actual_duration / 60:.2f} min; license={license_code}; "
+                        f"YAMNet={screening.get('status')}).",
+                        flush=True,
+                    )
+                except Exception as exc:
+                    target.unlink(missing_ok=True)
+                    history.remember(
+                        "openverse", identifier, title=title, creator=creator,
+                        page_url=landing_url, media_url=direct_url, query=query,
+                        status="seen",
+                        reason=f"Checked once; processing failed: {type(exc).__name__}: {exc}",
+                    )
+                    history.save()
+                    print(f"Skipped Openverse {identifier}: {type(exc).__name__}: {exc}", flush=True)
 
     MANIFEST.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    history.save()
     elapsed = time.monotonic() - started
     print(
         f"Openverse discovery finished in {elapsed:.1f}s: {added} new candidates "
-        f"from {checks} API results. All remain unapproved; verify original source "
-        "license and the exact recording before publication.",
+        f"from {checks} previously-unseen API results. Persistent history now stores "
+        f"{len(history.records)} unique source records. All candidates remain unapproved; "
+        "verify original source license and the exact recording before publication.",
         flush=True,
     )
 
