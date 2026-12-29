@@ -402,7 +402,7 @@ def main() -> None:
                 history.remember(
                     "openverse", identifier, title=title, creator=creator,
                     page_url=landing_url, media_url=direct_url,
-                    query=query_label, status="seen",
+                    query=query_label, status="processing",
                     reason="Search result recorded before metadata/audio screening",
                     policy_version=DISCOVERY_POLICY_VERSION,
                 )
