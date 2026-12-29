@@ -317,13 +317,15 @@ def main() -> None:
             title=fallback_title, creator=fallback_user, page_url=page_url,
         )
         if match:
-            history.remember(
-                "ccmixter", upload_id, title=fallback_title, creator=fallback_user,
-                page_url=page_url, query=term, status="duplicate",
-                reason="Previously searched or matched to a known recording",
-                duplicate_of=match,
-            )
-            history.save()
+            current_key = history.key("ccmixter", upload_id)
+            if match != current_key:
+                history.remember(
+                    "ccmixter", upload_id, title=fallback_title, creator=fallback_user,
+                    page_url=page_url, query=term, status="duplicate",
+                    reason="Previously searched or matched to a known recording",
+                    duplicate_of=match,
+                )
+                history.save()
             print(f"Skipped previously-seen ccMixter upload {upload_id} (matched {match}).", flush=True)
             continue
 
