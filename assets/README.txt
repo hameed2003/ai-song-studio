@@ -1,1 +1,1 @@
-Generated cover artwork is saved here.\n
+Generated cover artwork is saved here.
