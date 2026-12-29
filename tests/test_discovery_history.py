@@ -58,6 +58,18 @@ class DiscoveryHistoryTests(unittest.TestCase):
             "openverse:uuid-1",
         )
 
+    def test_stable_query_identifiers_are_not_discarded(self):
+        self.history.remember(
+            "openverse", "one",
+            media_url="https://cdn.example.org/audio?item_id=123&token=old",
+        )
+        self.assertIsNone(
+            self.history.find_match(
+                "openverse", "two",
+                media_url="https://cdn.example.org/audio?item_id=456&token=new",
+            )
+        )
+
     def test_normalized_title_and_creator_identify_same_song(self):
         self.history.remember(
             "ccmixter", "123", title="The Midnight-Train!",
