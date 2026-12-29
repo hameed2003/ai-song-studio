@@ -15,13 +15,15 @@ ROOT = Path(__file__).parent
 DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
 API = "https://commons.wikimedia.org/w/api.php"
-USER_AGENT = "AI-Song-Studio/1.2 (open-source candidate discovery)"
+USER_AGENT = "AI-Song-Studio/1.3 (https://github.com/hameed2003/ai-song-studio; open-source music research)"
 MAX_TRACKS = 20
 MAX_BYTES = 50 * 1024 * 1024
 MIN_DURATION_SECONDS = 45
 MAX_DURATION_SECONDS = 900
 CATEGORIES = [
     "Audio files of songs",
+    "Audio files of songs in English",
+    "Audio files of vocal music",
     "Audio files of male singing",
     "Audio files of female singing",
 ]
@@ -37,16 +39,42 @@ def plain(value):
     return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", value or ""))).strip()
 
 def api(params):
-    query = urllib.parse.urlencode({"format": "json", "formatversion": 2, **params})
-    request = urllib.request.Request(
-        API + "?" + query,
-        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
-    )
-    with urllib.request.urlopen(request, timeout=35) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    if "error" in payload:
-        raise RuntimeError(payload["error"].get("info", "Wikimedia API error"))
-    return payload
+    last_error = None
+    for attempt in range(5):
+        query = urllib.parse.urlencode({
+            "format": "json", "formatversion": 2, "maxlag": 5, **params
+        })
+        request = urllib.request.Request(
+            API + "?" + query,
+            headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            if "error" in payload:
+                info = payload["error"].get("info", "Wikimedia API error")
+                code = payload["error"].get("code", "")
+                if code not in ("maxlag", "ratelimited"):
+                    raise RuntimeError(info)
+                last_error = RuntimeError(info)
+            else:
+                return payload
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code not in (429, 500, 502, 503, 504):
+                raise
+            retry_after = exc.headers.get("Retry-After")
+            try:
+                wait = min(180, max(15, int(retry_after))) if retry_after else 15 * (2 ** attempt)
+            except (TypeError, ValueError):
+                wait = 15 * (2 ** attempt)
+        except Exception as exc:
+            last_error = exc
+            wait = 10 * (2 ** attempt)
+        if attempt < 4:
+            print(f"Wikimedia rate/lag response; retrying in {wait}s")
+            time.sleep(wait)
+    raise last_error or RuntimeError("Wikimedia API failed after retries")
 
 def allowed_license(metadata):
     short = plain(metadata.get("LicenseShortName", {}).get("value", "")).lower()
@@ -206,7 +234,7 @@ def main():
                 "approval_status": "UNREVIEWED - DO NOT PUBLISH",
             }
             print(f"Candidate quarantined for listening review: {target.name} ({seconds:.0f}s)")
-            time.sleep(2)
+            time.sleep(3)
 
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Unreviewed music candidates found: {len(manifest)}")
