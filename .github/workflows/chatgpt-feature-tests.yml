@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: chatgpt-feature-kit-tests
+  cancel-in-progress: true
+
 jobs:
   playlist-intelligence-tests:
     runs-on: ubuntu-latest
