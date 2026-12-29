@@ -283,7 +283,7 @@ def main() -> None:
                     "jamendo", track_id, title=title, creator=artist,
                     page_url=page_url, media_url=direct_url,
                     query=f"{term}:offset={offset}",
-                    status="seen", reason="Track indexed; license and audio access checked next",
+                    status="processing", reason="Track indexed; license and audio access checked next",
                     policy_version=POLICY_VERSION,
                 )
 
