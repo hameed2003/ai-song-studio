@@ -13,7 +13,7 @@ OUT_DIR = ROOT / "output"
 ASSET_DIR = ROOT / "assets"
 TEMP_DIR = OUT_DIR / "normalized_audio"
 DURATION_SECONDS = 30 * 60
-SUPPORTED = {".mp3", ".wav", ".m4a", ".ogg"}
+SUPPORTED = {".mp3", ".wav", ".m4a", ".ogg", ".flac"}
 
 
 def run(cmd):
