@@ -5,20 +5,30 @@ on:
   schedule:
     - cron: "0 16 * * *"
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - name: Get project files
+      - name: Checkout
         uses: actions/checkout@v4
-
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
-      - name: Install libraries
+      - name: Install dependencies
         run: pip install -r requirements.txt
-
-      - name: Run AI Song Studio
+      - name: Build compilation
         run: python main.py
+      - name: Upload video artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: song-compilation
+          path: output/
+          retention-days: 3
