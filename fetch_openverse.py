@@ -111,6 +111,10 @@ OPENVERSE_MAX_RETRIES = 4
 _LAST_SEARCH_REQUEST_AT = 0.0
 
 
+class OpenverseRateLimited(RuntimeError):
+    """Raised when Openverse asks the client to wait too long before retrying."""
+
+
 def request_json(params: dict) -> dict:
     """Request Openverse JSON with pacing and Retry-After-aware 429 handling."""
     global _LAST_SEARCH_REQUEST_AT
@@ -139,9 +143,18 @@ def request_json(params: dict) -> dict:
             if headers:
                 retry_after = headers.get("Retry-After")
             try:
-                delay = max(1.0, float(retry_after)) if retry_after else min(45.0, 5.0 * (2 ** attempt))
+                requested_delay = float(retry_after) if retry_after else 0.0
             except (TypeError, ValueError):
-                delay = min(45.0, 5.0 * (2 ** attempt))
+                requested_delay = 0.0
+            if exc.code == 429 and requested_delay > 60:
+                raise OpenverseRateLimited(
+                    f"Openverse requested Retry-After={requested_delay:.0f}s; "
+                    "deferring this source instead of sleeping through the workflow."
+                ) from exc
+            delay = min(
+                30.0,
+                max(1.0, requested_delay) if requested_delay else min(20.0, 5.0 * (2 ** attempt)),
+            )
             print(
                 f"Openverse returned HTTP {exc.code}; retry {attempt + 1}/"
                 f"{OPENVERSE_MAX_RETRIES - 1} after {delay:.1f}s.",
@@ -303,6 +316,9 @@ def main() -> None:
             )
         except Exception as exc:
             print(f"Openverse search '{query}' failed: {type(exc).__name__}: {exc}", flush=True)
+            if isinstance(exc, OpenverseRateLimited):
+                print("Openverse is deferring requests; stopping this source and preserving the ledger.", flush=True)
+                break
             continue
 
         pages_to_scan = min(page_count, MAX_PAGES_PER_QUERY)
@@ -321,6 +337,9 @@ def main() -> None:
                     print(f"Openverse search '{query}' page {page} returned {len(results)} records.", flush=True)
                 except Exception as exc:
                     print(f"Openverse search '{query}' page {page} failed: {type(exc).__name__}: {exc}", flush=True)
+                    if isinstance(exc, OpenverseRateLimited):
+                        stop_query = True
+                        break
                     continue
 
             page_ids = tuple(sorted(
@@ -519,6 +538,9 @@ def main() -> None:
                     print(f"Skipped Openverse {identifier}: {type(exc).__name__}: {exc}", flush=True)
 
             if stop_query:
+                if isinstance(locals().get("exc"), OpenverseRateLimited):
+                    print("Openverse rate limit reached; ending this source and continuing to the fallback source.", flush=True)
+                    break
                 break
 
         if new_in_query == 0:
