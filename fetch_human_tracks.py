@@ -122,12 +122,27 @@ def duration_seconds(path: Path) -> float:
     result = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
          "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
-        capture_output=True, text=True, check=True,
+        capture_output=True, text=True, check=True, timeout=20,
     )
     duration = float(result.stdout.strip())
     if duration <= 0:
         raise ValueError(f"Invalid audio duration: {path.name}")
     return duration
+
+
+def screen_with_timeout(path: Path) -> dict:
+    import signal
+
+    def expired(_signum, _frame):
+        raise TimeoutError("YAMNet screening exceeded 55 seconds")
+
+    previous = signal.signal(signal.SIGALRM, expired)
+    signal.alarm(55)
+    try:
+        return screen_audio(path)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previous)
 
 
 def download(url: str, target: Path, referer: str | None = None) -> None:
@@ -147,6 +162,9 @@ def download(url: str, target: Path, referer: str | None = None) -> None:
         try:
             total = 0
             with urllib.request.urlopen(request, timeout=120) as response, target.open("wb") as output:
+                final_url = urlparse(response.geturl())
+                if final_url.scheme != "https" or final_url.hostname != "upload.wikimedia.org":
+                    raise ValueError("Unexpected Wikimedia audio redirect host")
                 while True:
                     chunk = response.read(256 * 1024)
                     if not chunk:
@@ -543,7 +561,7 @@ def main() -> None:
                         continue
 
                     try:
-                        screening = screen_audio(target)
+                        screening = screen_with_timeout(target)
                     except Exception as exc:
                         screening = {
                             "model": "Google YAMNet / AudioSet",
