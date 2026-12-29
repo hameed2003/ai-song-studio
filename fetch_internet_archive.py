@@ -326,7 +326,7 @@ def main() -> None:
                 history.remember(
                     "internet_archive", identifier,
                     query=f"route={query_index}:page={page}",
-                    status="seen",
+                    status="processing",
                     reason="Archive item indexed; metadata and eligible audio files not yet reviewed",
                     policy_version=POLICY_VERSION,
                 )
