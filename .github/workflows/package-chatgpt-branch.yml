@@ -1,0 +1,31 @@
+name: Package ChatGPT Branch
+
+on:
+  push:
+    branches: [chatgpt/feature-kit]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-chatgpt-feature-kit
+  cancel-in-progress: true
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: chatgpt/feature-kit
+          fetch-depth: 1
+      - name: Create source archive
+        run: git archive --format=zip --output=ai-song-studio-chatgpt.zip HEAD
+      - name: Upload complete branch snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-song-studio-chatgpt
+          path: ai-song-studio-chatgpt.zip
+          retention-days: 7
