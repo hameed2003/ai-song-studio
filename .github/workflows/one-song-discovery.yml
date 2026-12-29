@@ -37,6 +37,8 @@ jobs:
         run: pip install -r requirements.txt
       - name: Install audio screening model
         run: pip install -r requirements-audio-screening.txt
+      - name: Validate discovery scripts
+        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py discovery_history.py
       # Openverse is attempted first with strict duplicate/empty-result stops.
       # Even if its API is unavailable, continue to the independent ccMixter source.
       - name: Discover Openverse vocal music candidates
