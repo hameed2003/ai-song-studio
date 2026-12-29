@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Song Studio — Candidate Review</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { max-width: 920px; margin: 0 auto; padding: 24px; background: #0b1020; color: #e8eef8; }
+    h1 { margin-bottom: 8px; }
+    .notice { padding: 14px; border: 1px solid #c58b36; border-radius: 12px; background: #241d12; line-height: 1.5; }
+    .track { margin: 18px 0; padding: 18px; border: 1px solid #33415f; border-radius: 12px; background: #121a2d; }
+    .meta { color: #aebbd0; line-height: 1.5; }
+    audio { width: 100%; margin: 12px 0; }
+    label { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; line-height: 1.45; }
+    input { margin-top: 4px; }
+    a { color: #8dc8ff; }
+    button { margin: 16px 0; padding: 12px 18px; border: 0; border-radius: 9px; background: #2476bc; color: white; font-size: 16px; cursor: pointer; }
+    small { color: #aebbd0; }
+  </style>
+</head>
+<body>
+  <h1>AI Song Studio — مراجعة الأغاني</h1>
+  <p>اسمع كل مقطع، وخصوصاً بدايته ووسطه ونهايته، قبل الموافقة عليه.</p>
+  <div class="notice">
+    <strong>لا توافق على الملف</strong> إذا كان أكابيلا (صوت بشري بدون مرافقة موسيقية)، أو موسيقى فقط،
+    أو كلاماً/بودكاست، أو تسجيلاً ناقصاً. المطلوب غناء واضح مع آلات/إيقاع/لحن مسموع.
+    وافق فقط عندما تتحقق أيضاً من حقوق الاستخدام التجاري وإعادة النشر ضمن تجميعة.
+  </div>
+  <p id="summary"></p>
+  <main id="list"></main>
+  <button id="save" type="button">تنزيل approved.json للأغاني المستوفية</button>
+  <p><small>لن يتم اعتماد الملف إلا إذا علّمت جميع خانات التأكيد الأربع. التأشير إقرار منك بعد الاستماع والتحقق، وليس فحصاً آلياً.</small></p>
+<script>
+const data = __DATA__;
+const list = document.getElementById("list");
+const count = Object.keys(data).length;
+document.getElementById("summary").textContent = "عدد الملفات المرشحة: " + count;
+const controls = new Map();
+
+function addCheck(parent, key, text) {
+  const label = document.createElement("label");
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  label.append(input, document.createTextNode(text));
+  parent.append(label);
+  controls.get(parent.dataset.file)[key] = input;
+}
+
+for (const [name, track] of Object.entries(data)) {
+  const card = document.createElement("section");
+  card.className = "track";
+  card.dataset.file = name;
+  controls.set(name, {});
+
+  const title = document.createElement("h3");
+  title.textContent = track.title || name;
+  card.append(title);
+
+  const meta = document.createElement("p");
+  meta.className = "meta";
+  meta.textContent =
+    (track.artist || "Artist not listed") + " · " +
+    (track.license || "License unknown") + " · " +
+    Math.round(track.duration_seconds || 0) + " seconds";
+  card.append(meta);
+
+  const source = document.createElement("a");
+  source.href = track.page_url;
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  source.textContent = "فتح صفحة المصدر والترخيص";
+  card.append(source);
+
+  const audio = document.createElement("audio");
+  audio.controls = true;
+  audio.preload = "none";
+  audio.src = encodeURIComponent(name);
+  card.append(audio);
+
+  addCheck(card, "human_reviewed", "استمعت للتسجيل وتأكدت أنه تسجيل كامل وليس عينة أو كلاماً.");
+  addCheck(card, "vocal_with_instrumental", "يوجد غناء بشري مع مرافقة موسيقية واضحة (ليس أكابيلا وليس موسيقى فقط).");
+  addCheck(card, "commercial_use_allowed", "تحققت أن الترخيص يسمح بالاستخدام التجاري.");
+  addCheck(card, "compilation_redistribution_allowed", "تحققت أن الترخيص يسمح بإعادة النشر ضمن تجميعة موسيقية.");
+  list.append(card);
+}
+
+document.getElementById("save").addEventListener("click", () => {
+  const approved = {};
+  for (const [name, item] of Object.entries(data)) {
+    const checks = controls.get(name);
+    if (Object.values(checks).every(input => input.checked)) {
+      approved[name] = {
+        ...item,
+        approval_status: "APPROVED BY OWNER",
+        approved: true,
+        human_reviewed: true,
+        rights_verified: true,
+        commercial_use_allowed: true,
+        compilation_redistribution_allowed: true,
+        content_type: "vocal_with_instrumental"
+      };
+    }
+  }
+  if (!Object.keys(approved).length) {
+    alert("لم توافق على أي ملف. لم يتم تنزيل ملف اعتماد.");
+    return;
+  }
+  const blob = new Blob([JSON.stringify(approved, null, 2)], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "approved.json";
+  link.click();
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
