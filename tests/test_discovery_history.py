@@ -156,6 +156,12 @@ class DiscoveryHistoryTests(unittest.TestCase):
             self.history.find_match("internet_archive", "item:file.mp3", policy_version=2)
         )
 
+    def test_interrupted_seen_items_can_be_retried_without_policy_change(self):
+        self.history.remember("wikimedia_commons", "page-123", status="seen", policy_version=2)
+        self.assertIsNone(
+            self.history.find_match("wikimedia_commons", "page-123", policy_version=2)
+        )
+
     def test_malformed_history_fails_closed_instead_of_resetting(self):
         self.path.write_text("{not-json", encoding="utf-8")
         with self.assertRaisesRegex(RuntimeError, "refusing to reset"):
