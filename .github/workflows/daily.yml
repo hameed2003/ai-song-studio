@@ -2,7 +2,7 @@ name: AI Song Studio
 
 on:
   push:
-    branches: [main, chatgpt/feature-kit]
+    branches: [main]
     paths:
       - "main.py"
       - "playlist_intelligence.py"
@@ -24,6 +24,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
