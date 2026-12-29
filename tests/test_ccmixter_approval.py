@@ -1,4 +1,6 @@
+import json
 import unittest
+from pathlib import Path
 
 from fetch_human_tracks import validate_approval
 
@@ -30,6 +32,35 @@ class CcMixterApprovalTests(unittest.TestCase):
             "ccmixter_64191_zep_hurme_-_Traveling_Lights.mp3",
             self.approved_record(),
         )
+
+
+    def test_cc_by_2_5_is_accepted_for_commercial_use_entries(self):
+        record = self.approved_record()
+        record["license"] = "CC BY 2.5"
+        record["license_url"] = "https://creativecommons.org/licenses/by/2.5/"
+        validate_approval("traveling_lights.mp3", record)
+
+    def test_all_seven_user_reviewed_songs_are_approved_with_rights_metadata(self):
+        root = Path(__file__).resolve().parents[1]
+        payload = json.loads((root / "approved.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(payload), 8)  # original reference song + seven reviewed songs
+
+        reviewed = [
+            (name, item) for name, item in payload.items()
+            if name != "ccmixter_64191_zep_hurme_-_Traveling_Lights.mp3"
+        ]
+        self.assertEqual(len(reviewed), 7)
+        for name, item in reviewed:
+            with self.subTest(name=name):
+                validate_approval(name, item)
+                self.assertTrue(item.get("user_confirmed_content_type"))
+                self.assertEqual(item.get("reference_scope"), "content_type_only")
+                self.assertIs(item.get("style_matching"), False)
+                self.assertEqual(
+                    item.get("audio_screening_override", {}).get("status"),
+                    "accepted_by_direct_user_review",
+                )
+                self.assertEqual(item.get("audio_screening", {}).get("status"), "rejected")
 
     def test_untrusted_ccmixter_download_host_is_rejected(self):
         record = self.approved_record()
