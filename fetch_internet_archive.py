@@ -61,12 +61,41 @@ LICENSE_QUERY = "(" + " OR ".join(
     for url in sorted(LICENSE_URLS)
 ) + ")"
 
+# IA hosts many user-uploaded playlists, speeches and third-party music mirrors.
+# Exclude obvious non-song classes at query level, then validate title/creator/file locally.
+ARCHIVE_QUERY_EXCLUSIONS = (
+    'NOT title:discourse NOT title:lecture NOT title:sermon '
+    'NOT title:pravachan NOT title:osho NOT title:rajneesh '
+    'NOT creator:rajneesh NOT title:mashup NOT title:karaoke '
+    'NOT title:playlist NOT title:audiobook'
+)
+
 SEARCHES = [
-    f'mediatype:audio AND {LICENSE_QUERY} AND (title:song OR subject:song)',
-    f'mediatype:audio AND {LICENSE_QUERY} AND (title:singing OR subject:singing OR subject:vocals)',
-    f'mediatype:audio AND {LICENSE_QUERY} AND (title:music OR subject:"music")',
-    f'mediatype:audio AND {LICENSE_QUERY} AND (title:band OR subject:"vocal music")',
+    f'mediatype:audio AND {LICENSE_QUERY} AND (title:song OR subject:song) AND {ARCHIVE_QUERY_EXCLUSIONS}',
+    f'mediatype:audio AND {LICENSE_QUERY} AND (title:singing OR subject:singing OR subject:vocals) AND {ARCHIVE_QUERY_EXCLUSIONS}',
+    f'mediatype:audio AND {LICENSE_QUERY} AND (title:music OR subject:"music") AND {ARCHIVE_QUERY_EXCLUSIONS}',
+    f'mediatype:audio AND {LICENSE_QUERY} AND (title:band OR subject:"vocal music") AND {ARCHIVE_QUERY_EXCLUSIONS}',
 ]
+
+ARCHIVE_BLOCKED_TERMS = {
+    "discourse", "discourses", "lecture", "lectures", "sermon", "sermons",
+    "pravachan", "audiobook", "audio book", "podcast", "talk show",
+    "mashup", "cover", "karaoke", "lyrics", "lyric video", "playlist",
+    "rocknmob", "youtube", "official topic", "topic channel",
+}
+ARCHIVE_BLOCKED_CREATORS = {"osho", "rajneesh", "bhagwan rajneesh"}
+
+
+def has_blocked_archive_metadata(*values) -> bool:
+    text = " ".join(clean(value) for value in values if value is not None).casefold()
+    if not text:
+        return False
+    if any(term in ARCHIVE_BLOCKED_CREATORS for term in (clean(v).casefold() for v in values if v is not None)):
+        return True
+    for term in ARCHIVE_BLOCKED_TERMS:
+        if re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", text):
+            return True
+    return False
 
 
 def clean(value) -> str:
@@ -384,6 +413,18 @@ def main() -> None:
                         )
                         continue
 
+                    subjects = meta.get("subject") or []
+                    if has_blocked_archive_metadata(
+                        meta.get("title"), meta.get("creator"), subjects,
+                    ):
+                        counts["rejected_metadata"] += 1
+                        history.remember(
+                            "internet_archive", identifier, status="rejected",
+                            reason="Item title/creator/subjects identify speech, covers, lyrics or a known third-party mirror",
+                            policy_version=POLICY_VERSION,
+                        )
+                        continue
+
                     audio_files = eligible_audio_files(metadata_payload.get("files") or [])
                     if not audio_files:
                         counts["no_audio"] += 1
@@ -402,6 +443,17 @@ def main() -> None:
                         if added >= MAX_NEW_CANDIDATES or file_checks >= MAX_ATTEMPTS or time.monotonic() >= deadline:
                             break
                         filename = audio["name"]
+                        if has_blocked_archive_metadata(
+                            item_title, creator, audio.get("title"), filename,
+                        ):
+                            history.remember(
+                                "internet_archive", identifier + "::" + filename,
+                                title=clean(audio.get("title")) or Path(filename).stem,
+                                creator=creator, status="rejected",
+                                reason="Audio filename/title identifies a cover, mashup, lyrics video or non-song recording",
+                                policy_version=POLICY_VERSION,
+                            )
+                            continue
                         source_id = identifier + "::" + filename
                         known = history.find_match(
                             "internet_archive", source_id,
