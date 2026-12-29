@@ -62,7 +62,7 @@ def request_json(url: str, timeout: int) -> dict:
 def clean(value) -> str:
     if isinstance(value, list):
         value = "; ".join(str(x) for x in value)
-    return re.sub(r"\\s+", " ", unescape(re.sub(r"<[^>]+>", "", str(value or "")))).strip()
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", str(value or "")))).strip()
 
 
 def allowed_license(url: str) -> bool:
@@ -255,7 +255,7 @@ def main() -> None:
                     target.unlink(missing_ok=True)
                 print(f"Skipped {identifier}: {type(exc).__name__}: {exc}", flush=True)
 
-    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     elapsed = time.monotonic() - started
     print(
         f"Internet Archive discovery finished in {elapsed:.1f}s. "
