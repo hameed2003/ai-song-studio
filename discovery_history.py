@@ -14,6 +14,14 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 SCHEMA_VERSION = 1
+
+LEGACY_INCOMPLETE_SEEN_REASONS = {
+    "Search result recorded before metadata/audio screening",
+    "Source metadata inspected",
+    "Archive item indexed; metadata and eligible audio files not yet reviewed",
+    "Track indexed; license and audio access checked next",
+    "Commons file indexed; metadata, license and audio checked next",
+}
 UNKNOWN_CREATORS = {
     "", "unknown", "creator not listed", "performer not verified",
     "artist not listed", "not available", "none",
@@ -114,9 +122,15 @@ class DiscoveryHistory:
             if isinstance(existing, dict):
                 status = str(existing.get("status", ""))
                 old_version = int(existing.get("policy_version", 0) or 0)
-                if status in {"retryable", "processing"}:
-                    # A runner may be interrupted while a record is "processing".
-                    # Revisit only these incomplete records; ordinary "seen" stays terminal.
+                if (
+                    status in {"retryable", "processing"}
+                    or (
+                        status == "seen"
+                        and str(existing.get("reason", "")) in LEGACY_INCOMPLETE_SEEN_REASONS
+                    )
+                ):
+                    # A runner may have stopped in a legacy pre-screen state.
+                    # Revisit only known incomplete legacy records; normal "seen" stays terminal.
                     rechecking_key = exact_key
                 elif (
                     policy_version > old_version
@@ -204,7 +218,7 @@ class DiscoveryHistory:
 
         # Never downgrade previously approved/candidate records to a plain "seen".
         existing_status = record.get("status", "")
-        if status and (existing_status not in {"approved", "candidate"} or status in {"approved", "candidate"}):
+        if status and (existing_status not in {"approved", "candidate", "duplicate"} or status in {"approved", "candidate", "duplicate"}):
             record["status"] = status
         if reason:
             record["reason"] = reason
