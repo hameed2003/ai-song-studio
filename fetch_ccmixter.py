@@ -27,8 +27,8 @@ DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
 API = "https://ccmixter.org/api/query"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
-MAX_NEW_CANDIDATES = 6
-MAX_TRACK_CHECKS = 18
+MAX_NEW_CANDIDATES = 8
+MAX_TRACK_CHECKS = 24
 MAX_BYTES = 40 * 1024 * 1024
 MIN_SECONDS = 60
 MAX_SECONDS = 900
@@ -39,20 +39,30 @@ SCREEN_TIMEOUT_SECONDS = 45
 AUDIO_EXTENSIONS = {".mp3", ".ogg", ".oga", ".flac", ".wav", ".m4a", ".aac"}
 
 # Broad discovery vocabulary. These are search routes, not musical-style filters.
-SEARCH_TERMS = [
-    "song", "vocal", "vocals", "singer", "singing", "band",
-    "rock", "pop", "folk", "soul", "jazz", "country",
-    "reggae", "hip hop", "electronic", "indie", "acoustic",
-    "punk", "metal", "gospel", "world music",
+SEARCH_QUERIES = [
+    ("tags", "female_vocals"),
+    ("tags", "male_vocals"),
+    ("tags", "vocals rock"),
+    ("tags", "vocals pop"),
+    ("tags", "vocals electronic"),
+    ("tags", "vocals folk"),
+    ("tags", "vocals soul"),
+    ("tags", "vocals jazz"),
+    ("tags", "vocals reggae"),
+    ("tags", "vocals hip_hop"),
+    ("search", "singing"),
+    ("search", "singer songwriter"),
+    ("search", "vocal band"),
+    ("search", "song vocals"),
 ]
 
 BLOCK_TERMS = (
-    "acapella", "a cappella", "acappella", "without accompaniment",
+    "acapella", "a cappella", "a capella", "acappella", "without accompaniment",
     "vocal stem", "lead vox", "back vox", "isolated vocal", "isolated vocals",
-    "instrumental only", "instrumental version", "backing track", "karaoke",
+    "instrumental", "backing track", "karaoke", "stem", "stems",
     "drum loop", "bass loop", "guitar loop", "one shot", "sound effect",
     "podcast", "interview", "speech", "spoken word", "audiobook",
-    "lecture", "radio show", "voice sample", "sample pack", "stems",
+    "lecture", "radio show", "voice sample", "sample pack",
 )
 
 
@@ -142,17 +152,33 @@ def screen_with_timeout(path: Path) -> dict:
         signal.signal(signal.SIGALRM, previous)
 
 
-def search_uploads(term: str) -> list[dict]:
-    payload = request_json({
+def search_uploads(kind: str, term: str) -> list[dict]:
+    params = {
         "f": "json",
-        "search": term,
-        "search_type": "any",
         "lic": "by",
         "limit": 30,
         "sort": "num_scores",
         "ord": "desc",
+    }
+    if kind == "tags":
+        params.update({"tags": term, "type": "all"})
+    else:
+        params.update({"search": term, "search_type": "any"})
+    return entries(request_json(params))
+
+
+def fetch_page_tags(page_url: str) -> list[str]:
+    """Read ccMixter's visible tag links; API metadata omits tags on some uploads."""
+    html = request_bytes(page_url, timeout=15).decode("utf-8", "replace")
+    values = re.findall(
+        r'href=["\\\'](?:https?://ccmixter\\.org)?/tags/([^"\\\'/?#]+)',
+        html,
+        flags=re.IGNORECASE,
+    )
+    return sorted({
+        urllib.parse.unquote(value).replace("_", " ").strip().lower()
+        for value in values if value.strip()
     })
-    return entries(payload)
 
 
 def fetch_upload_details(upload_id: str, fallback: dict) -> tuple[dict, list[dict]]:
@@ -234,39 +260,48 @@ def main() -> None:
         flush=True,
     )
 
-    for term in SEARCH_TERMS:
-        if added >= MAX_NEW_CANDIDATES or checks >= MAX_TRACK_CHECKS or time.monotonic() >= deadline:
+    # Search several vocal and genre tags, then interleave the result sets. This
+    # prevents the first generic query from filling the whole batch with one style.
+    result_groups: list[tuple[str, list[dict]]] = []
+    for kind, term in SEARCH_QUERIES:
+        if time.monotonic() >= deadline:
             break
         try:
-            results = search_uploads(term)
-            print(f"Search '{term}' returned {len(results)} records.", flush=True)
+            results = search_uploads(kind, term)
+            print(f"Search {kind}='{term}' returned {len(results)} records.", flush=True)
+            result_groups.append((f"{kind}:{term}", results))
         except Exception as exc:
-            print(f"Search '{term}' failed: {type(exc).__name__}: {exc}", flush=True)
+            print(f"Search {kind}='{term}' failed: {type(exc).__name__}: {exc}", flush=True)
+
+    ordered_rows: list[tuple[str, dict]] = []
+    for index in range(max((len(rows) for _, rows in result_groups), default=0)):
+        for label, rows in result_groups:
+            if index < len(rows):
+                ordered_rows.append((label, rows[index]))
+
+    for term, row in ordered_rows:
+        if added >= MAX_NEW_CANDIDATES or checks >= MAX_TRACK_CHECKS or time.monotonic() >= deadline:
+            break
+        upload_id = clean(row.get("upload_id") or row.get("id"))
+        if not upload_id.isdigit() or upload_id in seen_ids:
+            continue
+        seen_ids.add(upload_id)
+        fallback_title = clean(row.get("upload_name") or row.get("title"))
+        fallback_user = clean(row.get("user_name"))
+        page_url = f"https://ccmixter.org/files/{urllib.parse.quote(fallback_user)}/{upload_id}" if fallback_user else ""
+        title_tags = " ".join([
+            fallback_title,
+            clean(row.get("usertags")),
+            clean(row.get("tags")),
+        ])
+        if is_obvious_non_song(title_tags, "", ""):
             continue
 
-        for row in results:
-            if added >= MAX_NEW_CANDIDATES or checks >= MAX_TRACK_CHECKS or time.monotonic() >= deadline:
-                break
-            upload_id = clean(row.get("upload_id") or row.get("id"))
-            if not upload_id.isdigit() or upload_id in seen_ids:
-                continue
-            seen_ids.add(upload_id)
-            fallback_title = clean(row.get("upload_name") or row.get("title"))
-            fallback_user = clean(row.get("user_name"))
-            page_url = f"https://ccmixter.org/files/{urllib.parse.quote(fallback_user)}/{upload_id}" if fallback_user else ""
-            title_tags = " ".join([
-                fallback_title,
-                clean(row.get("usertags")),
-                clean(row.get("tags")),
-            ])
-            if is_obvious_non_song(title_tags, "", ""):
-                continue
-
-            checks += 1
-            print(f"Checking ccMixter upload {upload_id}: {fallback_title}", flush=True)
-            target: Path | None = None
-            try:
-                info, files = fetch_upload_details(upload_id, row)
+        checks += 1
+        print(f"Checking ccMixter upload {upload_id}: {fallback_title} (route={term})", flush=True)
+        target: Path | None = None
+        try:
+            info, files = fetch_upload_details(upload_id, row)
                 title = clean(info.get("upload_name") or info.get("title") or fallback_title)
                 user = clean(info.get("user_name") or fallback_user)
                 artist = clean(info.get("user_real_name") or user) or "Performer not verified"
@@ -288,9 +323,11 @@ def main() -> None:
                     continue
                 filename, direct_url = chosen
 
-                tags = clean(info.get("usertags") or info.get("tags") or row.get("usertags") or row.get("tags"))
+                api_tags = clean(info.get("usertags") or info.get("tags") or row.get("usertags") or row.get("tags"))
+                page_tags = fetch_page_tags(page_url)
+                tags = " ".join(filter(None, [api_tags, " ".join(page_tags)]))
                 if is_obvious_non_song(title, tags, filename):
-                    print(f"Skipped {upload_id}: looks like a stem, loop, a cappella or non-song.", flush=True)
+                    print(f"Skipped {upload_id}: source page identifies a stem, loop, a cappella, instrumental or non-song.", flush=True)
                     continue
 
                 safe = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(filename).name).strip("._")[:90]
@@ -332,6 +369,7 @@ def main() -> None:
                     "discovery_source": "ccMixter",
                     "discovery_query": term,
                     "discovery_tags": tags,
+                    "source_page_tags": page_tags,
                     "page_url": page_url,
                     "direct_url": direct_url,
                     "license": license_name,
