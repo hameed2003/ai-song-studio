@@ -38,4 +38,4 @@ jobs:
             echo "An empty approval manifest must never pass preflight."
             exit 1
           fi
-          test ! -f output/song_compilation_30min.mp4
+          test ! -f output/song_compilation_20min.mp4
