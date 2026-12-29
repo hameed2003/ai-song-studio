@@ -214,17 +214,10 @@ def validate_approval(name: str, item: dict) -> None:
         raise ValueError("Unsafe candidate filename")
     if Path(name).suffix.lower() not in AUDIO_EXTENSIONS:
         raise ValueError("Unsupported approved audio extension")
-    owner_approved = item.get("approval_status") == "APPROVED BY OWNER"
-    curated_approved = (
-        item.get("approval_status") == "APPROVED FROM CURATED WIKIMEDIA SONG CATEGORY"
-        and item.get("source_curated_song_category") is True
-        and item.get("source_category") == "Audio files Pieśni Ludu Polskiego w Górnym Szląsku"
-        and item.get("source_category_url") == "https://commons.wikimedia.org/wiki/Category:Audio_files_Pie%C5%9Bni_Ludu_Polskiego_w_G%C3%B3rnym_Szl%C4%85sku"
-    )
-    if not (owner_approved or curated_approved):
-        raise ValueError("Owner approval or a supported curated song category is required")
+    if item.get("approval_status") != "APPROVED BY OWNER":
+        raise ValueError("Owner approval status is missing")
     for field in (
-        "approved", "rights_verified",
+        "approved", "human_reviewed", "rights_verified",
         "commercial_use_allowed", "compilation_redistribution_allowed",
     ):
         if item.get(field) is not True:
@@ -297,7 +290,8 @@ def fetch_approved() -> list[dict]:
             "id": expected_hash[:16],
             "path": f"songs/human/{name}",
             "title": item["title"],
-            "artist": item["artist"],
+            "artist": item.get("performer_confirmed", "") or "Performer not verified",
+            "attributed_creator": item.get("artist", ""),
             "source_url": item["page_url"],
             "license": item["license"],
             "license_url": item["license_url"],
