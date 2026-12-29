@@ -65,6 +65,24 @@ class CcMixterDiscoveryTests(unittest.TestCase):
 
 
     @patch("fetch_ccmixter.request_bytes")
+    def test_generic_words_in_unrelated_tags_do_not_trigger_false_rejection(self):
+        self.assertFalse(is_obvious_non_song(
+            "A Song About Growth", "stem education; instrumental creativity", "full_mix.mp3"
+        ))
+        self.assertFalse(is_obvious_non_song(
+            "Live Band Performance", "music; vocals; instrumental", "complete_song.mp3"
+        ))
+
+    def test_explicit_non_song_phrases_are_still_rejected(self):
+        for title, tags, filename in [
+            ("Lead Vocal Stem", "vocals", "lead_vox.mp3"),
+            ("Piano Version", "instrumental only", "track.mp3"),
+            ("Singer", "karaoke backing track", "mix.mp3"),
+            ("Podcast Episode", "conversation", "episode.mp3"),
+        ]:
+            with self.subTest(title=title):
+                self.assertTrue(is_obvious_non_song(title, tags, filename))
+
     def test_page_tag_parser_reads_single_and_double_quoted_tags(self, request):
         request.return_value = (
             b'<a href="/tags/acappella">acappella</a>'
