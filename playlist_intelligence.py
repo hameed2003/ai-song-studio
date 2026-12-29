@@ -100,9 +100,8 @@ def _validate_one(root: Path, record: dict, probe) -> Track:
         raise ValueError("Missing relative path")
     path = (root / relative).resolve()
     human_dir = (root / "songs" / "human").resolve()
-    ai_dir = (root / "songs" / "ai").resolve()
-    if not (_inside(path, human_dir) or _inside(path, ai_dir)):
-        raise ValueError("Track path must be inside songs/human or songs/ai")
+    if not _inside(path, human_dir):
+        raise ValueError("Track path must be inside songs/human")
     if path.suffix.lower() not in SUPPORTED_AUDIO_EXTENSIONS:
         raise ValueError(f"Unsupported audio extension: {path.suffix or '(none)'}")
     if not path.is_file() or path.stat().st_size == 0:
