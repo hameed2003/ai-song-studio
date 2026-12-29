@@ -23,7 +23,7 @@ The first discovery version made a serious classification mistake: it treated me
 The repository contains discovery adapters for Wikimedia Commons, Internet Archive, ccMixter and Openverse. The current manual discovery workflow invokes ccMixter and Openverse:
 - keeps search results quarantined and records the source page, license, tags, exact media URL and SHA-256;
 - ccMixter searches multiple vocal/genre routes with offset pagination; Openverse searches openly licensed audio with page pagination and local license, category, duration, filetype and vocal/instrument-tag checks;
-- every result ID is recorded before filtering, including rejected results, so the same source item is not repeatedly rechecked on later runs;
+- every result ID is recorded before filtering, including rejected results, so the same source item is not repeatedly rechecked on later runs; source APIs still return result pages, but known records are skipped locally before metadata lookup, download, or audio screening;
 - the persistent ledger is seeded from the existing approved library and then enriched with candidate IDs, source-page/media URLs, audio SHA-256 values, and normalized title/creator identities;
 - cross-source exact audio duplicates are skipped by SHA-256, and stable URL or title/creator matches are also skipped when reliable metadata exists;
 - malformed history fails closed rather than silently resetting and rediscovering old tracks;
