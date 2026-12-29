@@ -40,12 +40,40 @@ def duration_seconds(path):
     return float(result.stdout.strip())
 
 def download(url, target):
-    req = urllib.request.Request(url, headers={"User-Agent":USER_AGENT})
-    with urllib.request.urlopen(req, timeout=90) as response, target.open("wb") as out:
-        while True:
-            chunk = response.read(262144)
-            if not chunk: break
-            out.write(chunk)
+    """Download with conservative retries for Wikimedia's temporary rate limits."""
+    last_error = None
+    for attempt in range(4):
+        req = urllib.request.Request(url, headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "audio/*,*/*;q=0.8",
+            "Referer": "https://commons.wikimedia.org/",
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=120) as response, target.open("wb") as out:
+                while True:
+                    chunk = response.read(262144)
+                    if not chunk:
+                        break
+                    out.write(chunk)
+            return
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            target.unlink(missing_ok=True)
+            if exc.code != 429 and exc.code < 500:
+                raise
+            retry_after = exc.headers.get("Retry-After")
+            try:
+                wait = min(180, max(15, int(retry_after))) if retry_after else 20 * (2 ** attempt)
+            except (TypeError, ValueError):
+                wait = 20 * (2 ** attempt)
+            if attempt == 3:
+                break
+            print(f"Rate limited while downloading; retry {attempt + 1}/3 after {wait}s")
+            time.sleep(wait)
+        except Exception:
+            target.unlink(missing_ok=True)
+            raise
+    raise last_error or RuntimeError("Download failed after retries")
 
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
@@ -99,8 +127,8 @@ def main():
                 "license_url":license_url,"duration_seconds":round(seconds,2)}
             existing.add(filename); added += 1
             print(f"Downloaded candidate: {filename} | {artist or 'artist not listed'} | {license_name}")
-            time.sleep(2)
-        time.sleep(3)
+            time.sleep(8)
+        time.sleep(5)
     MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
     print(f"New human-vocal candidates downloaded: {added}")
     print("Review source pages before publishing; automated metadata checks are not legal guarantees.")
