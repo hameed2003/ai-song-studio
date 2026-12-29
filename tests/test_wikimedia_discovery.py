@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from fetch_human_tracks import (
     allowed_license,
+    allowed_download_redirect,
     load_candidate_manifest,
     validate_approval,
 )
@@ -65,6 +66,32 @@ class WikimediaDiscoveryTests(unittest.TestCase):
             "title": "Test Song",
             "artist": "Test Artist",
         }
+
+    def test_download_redirects_stay_within_the_validated_source_domain(self):
+        self.assertTrue(allowed_download_redirect(
+            "https://ccmixter.org/content/u/song.mp3",
+            "https://ccmixter.org/content/u/song.mp3",
+        ))
+        self.assertTrue(allowed_download_redirect(
+            "https://upload.wikimedia.org/audio/song.ogg",
+            "https://upload.wikimedia.org/audio/song.ogg",
+        ))
+        self.assertTrue(allowed_download_redirect(
+            "https://prod-1.storage.jamendo.com/download/track/12345",
+            "https://prod-1.storage.jamendo.com/download/track/12345",
+        ))
+        self.assertFalse(allowed_download_redirect(
+            "https://ccmixter.org/content/u/song.mp3",
+            "https://evil.example/song.mp3",
+        ))
+        self.assertFalse(allowed_download_redirect(
+            "https://upload.wikimedia.org/audio/song.ogg",
+            "https://cdn.example/audio/song.ogg",
+        ))
+        self.assertFalse(allowed_download_redirect(
+            "http://ccmixter.org/content/u/song.mp3",
+            "https://ccmixter.org/content/u/song.mp3",
+        ))
 
     def test_owner_approved_jamendo_track_uses_strict_official_urls(self):
         validate_approval("jamendo_song.mp3", self.valid_jamendo_approval())
