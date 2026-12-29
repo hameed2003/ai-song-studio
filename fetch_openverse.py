@@ -294,6 +294,7 @@ def main() -> None:
     }
     added = 0
     checks = 0
+    seen_this_run: set[str] = set()
     started = time.monotonic()
     deadline = started + RUN_BUDGET_SECONDS
 
@@ -361,8 +362,9 @@ def main() -> None:
                 if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline or stop_query:
                     break
                 identifier = clean(item.get("id"))
-                if not identifier:
+                if not identifier or identifier in seen_this_run:
                     continue
+                seen_this_run.add(identifier)
 
                 title = clean(item.get("title")) or f"Openverse {identifier[:8]}"
                 creator = clean(item.get("creator")) or "Creator not listed"
