@@ -2,7 +2,7 @@ name: AI Song Studio
 
 on:
   push:
-    branches: [main]
+    branches: [main, chatgpt/feature-kit]
   workflow_dispatch:
   schedule:
     - cron: "0 16 * * *"
