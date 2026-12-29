@@ -119,6 +119,43 @@ class DiscoveryHistoryTests(unittest.TestCase):
         self.assertEqual(queries[0], "query-3")
         self.assertEqual(queries[-1], "query-14")
 
+    def test_old_seen_records_can_be_rechecked_once_after_policy_upgrade(self):
+        self.history.remember(
+            "openverse", "old-id", title="Maybe a Song", creator="Artist",
+            status="seen", policy_version=1,
+        )
+        # Version 2 is allowed to reconsider an old non-terminal result.
+        self.assertIsNone(
+            self.history.find_match("openverse", "old-id", policy_version=2)
+        )
+        self.history.remember(
+            "openverse", "old-id", title="Maybe a Song", creator="Artist",
+            status="rejected", reason="Rechecked with better filters", policy_version=2,
+        )
+        # Once rechecked under version 2, it is not downloaded/reprocessed again.
+        self.assertEqual(
+            self.history.find_match("openverse", "old-id", policy_version=2),
+            "openverse:old-id",
+        )
+
+    def test_candidate_and_approved_records_are_never_reopened_by_policy_change(self):
+        self.history.remember("openverse", "candidate-id", status="candidate", policy_version=1)
+        self.history.remember("openverse", "approved-id", status="approved", policy_version=1)
+        self.assertEqual(
+            self.history.find_match("openverse", "candidate-id", policy_version=99),
+            "openverse:candidate-id",
+        )
+        self.assertEqual(
+            self.history.find_match("openverse", "approved-id", policy_version=99),
+            "openverse:approved-id",
+        )
+
+    def test_retryable_items_can_be_retried_without_policy_change(self):
+        self.history.remember("internet_archive", "item:file.mp3", status="retryable", policy_version=2)
+        self.assertIsNone(
+            self.history.find_match("internet_archive", "item:file.mp3", policy_version=2)
+        )
+
     def test_malformed_history_fails_closed_instead_of_resetting(self):
         self.path.write_text("{not-json", encoding="utf-8")
         with self.assertRaisesRegex(RuntimeError, "refusing to reset"):
