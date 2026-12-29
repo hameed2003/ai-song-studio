@@ -20,6 +20,7 @@ import urllib.request
 from urllib.parse import urlparse
 
 from audio_screening import screen_audio
+from discovery_history import DiscoveryHistory
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -35,12 +36,13 @@ USER_AGENT = (
     "AI-Song-Studio/1.4 "
     "(https://github.com/hameed2003/ai-song-studio; open-source music research)"
 )
-MAX_TRACKS = 60
-MAX_PER_CATEGORY = 20
-MAX_PAGES = 5
+MAX_TRACKS = 12
+MAX_PER_CATEGORY = 6
+MAX_PAGES = 4
 MAX_BYTES = 50 * 1024 * 1024
-MIN_DURATION_SECONDS = 45
+MIN_DURATION_SECONDS = 60
 MAX_DURATION_SECONDS = 900
+DISCOVERY_POLICY_VERSION = 2
 AUDIO_EXTENSIONS = {".ogg", ".oga", ".mp3", ".wav", ".flac", ".m4a", ".aac"}
 
 CATEGORIES = [
@@ -360,6 +362,19 @@ def write_review_page(manifest: dict) -> None:
     data = json.dumps(manifest, ensure_ascii=False).replace("<", "\\u003c")
     page = REVIEW_TEMPLATE.read_text(encoding="utf-8")
     REVIEW_PAGE.write_text(page.replace("__DATA__", data), encoding="utf-8")
+
+
+def load_candidate_manifest() -> dict:
+    """Load the shared candidate queue without removing entries from other sources."""
+    if not MANIFEST.exists():
+        return {}
+    try:
+        value = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Candidate manifest is unreadable; refusing to overwrite it: {exc}") from exc
+    if not isinstance(value, dict):
+        raise RuntimeError("Candidate manifest must be an object; refusing to overwrite it")
+    return value
 
 
 def main() -> None:
