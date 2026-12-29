@@ -1,4 +1,4 @@
-name: ccMixter Discovery Test
+name: Free Music Discovery Test
 
 on:
   push:
@@ -9,13 +9,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: ccmixter-discovery-${{ github.ref }}
+  group: free-music-discovery-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,11 +32,14 @@ jobs:
       - name: Discover varied CC BY vocal songs
         timeout-minutes: 10
         run: python -u fetch_ccmixter.py
-      - name: Upload all quarantined ccMixter candidates
+      - name: Discover Openverse vocal music candidates
+        timeout-minutes: 9
+        run: python -u fetch_openverse.py
+      - name: Upload all quarantined music candidates
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ccmixter-song-candidates
+          name: open-music-discovery-candidates
           path: songs/candidates/
           if-no-files-found: ignore
           retention-days: 7
