@@ -188,8 +188,8 @@ def validate_video(path: Path, minimum_seconds: int) -> dict[str, Any]:
         "ffmpeg", "-hide_banner", "-i", str(path), "-vn",
         "-af", "volumedetect", "-f", "null", "-",
     ], capture=True).stderr
-    max_match = re.search(r"max_volume: (-?[\\d.]+) dB", volume)
-    mean_match = re.search(r"mean_volume: (-?[\\d.]+) dB", volume)
+    max_match = re.search(r"max_volume: (-?[0-9.]+) dB", volume)
+    mean_match = re.search(r"mean_volume: (-?[0-9.]+) dB", volume)
     if not max_match or not mean_match:
         raise RuntimeError("Could not verify peak and average audio levels; refusing validation.")
     max_volume = float(max_match.group(1))
