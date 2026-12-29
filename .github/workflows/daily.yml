@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -42,6 +42,10 @@ jobs:
         timeout-minutes: 12
         continue-on-error: true
         run: python -u fetch_ccmixter.py
+      - name: Discover additional openly licensed vocal music with Openverse (quarantine only)
+        timeout-minutes: 9
+        continue-on-error: true
+        run: python -u fetch_openverse.py
       - name: Build from reviewed songs only
         run: python main.py
       - name: Upload unreviewed music candidates for manual listening
