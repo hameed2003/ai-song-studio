@@ -13,16 +13,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  playlist-intelligence-tests:
+  playlist-and-video-tests:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
       - name: Compile Python modules
-        run: python -m compileall -q playlist_intelligence.py tests
-      - name: Run unit tests
+        run: python -m compileall -q main.py playlist_intelligence.py tests
+      - name: Run unit and media pipeline tests
         run: python -m unittest discover -s tests -v
+      - name: Verify empty approvals fail closed
+        shell: bash
+        run: |
+          cp songs/approved_tracks.example.json songs/approved_tracks.json
+          if python main.py --preflight-only; then
+            echo "An empty approval manifest must never pass preflight."
+            exit 1
+          fi
+          test ! -f output/song_compilation_30min.mp4
