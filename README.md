@@ -19,7 +19,7 @@ Production builds and discovery are separate workflows: a normal code push can r
 
 The first discovery version made a serious classification mistake: it treated membership in a broad Commons category such as "Audio files of songs", a supported audio extension, a duration range, and a CC license as enough to call a file a song. That does not prove the recording has instrumental backing. It also copied the Commons `Artist` field as the performer, although it may identify the uploader/metadata creator.
 
-The current discovery pipeline uses Wikimedia Commons, Internet Archive, ccMixter and Openverse:
+The repository contains discovery adapters for Wikimedia Commons, Internet Archive, ccMixter and Openverse. The current manual discovery workflow invokes ccMixter and Openverse:
 - keeps search results quarantined and records the source page, license, tags, exact media URL and SHA-256;
 - ccMixter searches multiple vocal/genre routes; Openverse searches openly licensed audio with local license, category, duration, filetype and vocal/instrument-tag checks;
 - accepts varied genres, tempos, rhythms, languages, singers and arrangements; the approved reference song defines only “singing with instrumental accompaniment”, not a style to imitate;
@@ -59,7 +59,7 @@ Before adding a track, verify the exact recording and composition rights, commer
 
 ## Run
 
-Open GitHub Actions → AI Song Studio → Run workflow. The workflow searches for candidates and then builds from approved songs only. If 20 minutes or less of reviewed music are available, the build correctly fails and no MP4 artifact is published.
+Open GitHub Actions → AI Song Studio → Run workflow to build from already approved songs. Run Free Music Discovery Test separately to search for candidates; discovery never adds candidates to production automatically. If 20 minutes or less of reviewed music are available, the build correctly fails and no MP4 artifact is published.
 
 The schedule is 16:00 UTC (19:00 Iraq time); GitHub may delay scheduled runs. Actions has usage limits and is not guaranteed to support unlimited daily rendering.
 
