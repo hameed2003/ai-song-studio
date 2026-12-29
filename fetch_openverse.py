@@ -27,7 +27,7 @@ DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
 API = "https://api.openverse.org/v1/audio/"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
-MAX_NEW_CANDIDATES = 6
+MAX_NEW_CANDIDATES = 8
 MAX_SEARCHES = 12
 MAX_PAGES_PER_QUERY = 3
 MAX_DUPLICATE_STREAK = 10
@@ -39,6 +39,7 @@ RUN_BUDGET_SECONDS = 7 * 60
 REQUEST_TIMEOUT = 25
 DOWNLOAD_TIMEOUT = 40
 SCREEN_TIMEOUT_SECONDS = 45
+DISCOVERY_POLICY_VERSION = 2
 SUPPORTED_FORMATS = {"mp3", "ogg", "oga", "flac", "wav", "m4a", "aac"}
 
 # One-word queries avoid requiring every word to be present in the indexed title/tags.
@@ -371,6 +372,7 @@ def main() -> None:
                 match = history.find_match(
                     "openverse", identifier, title=title, creator=creator,
                     page_url=landing_url, media_url=direct_url,
+                    policy_version=DISCOVERY_POLICY_VERSION,
                 )
                 if match:
                     current_key = history.key("openverse", identifier)
@@ -381,6 +383,7 @@ def main() -> None:
                             query=query_label, status="duplicate",
                             reason="Previously searched or matched to a known recording",
                             duplicate_of=match,
+                            policy_version=DISCOVERY_POLICY_VERSION,
                         )
                         history.save()
                     duplicate_streak += 1
@@ -401,6 +404,7 @@ def main() -> None:
                     page_url=landing_url, media_url=direct_url,
                     query=query_label, status="seen",
                     reason="Search result recorded before metadata/audio screening",
+                    policy_version=DISCOVERY_POLICY_VERSION,
                 )
                 history.save()
                 checks += 1
@@ -408,6 +412,13 @@ def main() -> None:
                 license_code = clean(item.get("license")).lower()
                 license_url = clean(item.get("license_url"))
                 if not allowed_license(item):
+                    history.remember(
+                        "openverse", identifier, title=title, creator=creator,
+                        page_url=landing_url, media_url=direct_url, query=query_label,
+                        status="rejected", reason="License is not an approved CC BY/CC0/PDM variant",
+                        policy_version=DISCOVERY_POLICY_VERSION,
+                    )
+                    history.save()
                     continue
 
                 if (
@@ -415,12 +426,30 @@ def main() -> None:
                     or urlparse(direct_url).scheme != "https"
                 ):
                     print(f"Skipped Openverse {identifier}: missing HTTPS source or media URL.", flush=True)
+                    history.remember(
+                        "openverse", identifier, status="rejected",
+                        reason="Source page or media URL is not HTTPS",
+                        policy_version=DISCOVERY_POLICY_VERSION,
+                    )
+                    history.save()
                     continue
 
                 if clean(item.get("category")).lower() != "music":
+                    history.remember(
+                        "openverse", identifier, status="rejected",
+                        reason="Indexed category is not music",
+                        policy_version=DISCOVERY_POLICY_VERSION,
+                    )
+                    history.save()
                     continue
                 filetype = clean(item.get("filetype")).lower().lstrip(".")
                 if filetype not in SUPPORTED_FORMATS:
+                    history.remember(
+                        "openverse", identifier, status="rejected",
+                        reason=f"Unsupported audio filetype: {filetype or 'missing'}",
+                        policy_version=DISCOVERY_POLICY_VERSION,
+                    )
+                    history.save()
                     continue
                 try:
                     duration_ms = int(item.get("duration") or 0)
@@ -428,18 +457,42 @@ def main() -> None:
                     duration_ms = 0
                 seconds = duration_ms / 1000.0
                 if not MIN_SECONDS <= seconds <= MAX_SECONDS:
+                    history.remember(
+                        "openverse", identifier, status="rejected",
+                        reason=f"Indexed duration outside {MIN_SECONDS}-{MAX_SECONDS}s: {seconds:.1f}s",
+                        policy_version=DISCOVERY_POLICY_VERSION,
+                    )
+                    history.save()
                     continue
                 try:
                     size = int(item.get("filesize") or 0)
                 except (TypeError, ValueError):
                     size = 0
                 if size > MAX_BYTES:
+                    history.remember(
+                        "openverse", identifier, status="rejected",
+                        reason=f"Indexed file size exceeds {MAX_BYTES} bytes",
+                        policy_version=DISCOVERY_POLICY_VERSION,
+                    )
+                    history.save()
                     continue
 
                 tags = tag_names(item.get("tags"))
                 has_vocal, has_instrument = has_vocal_and_instrument_tags(tags)
-                if not has_vocal or not has_instrument:
+                if not has_vocal:
+                    history.remember(
+                        "openverse", identifier, status="rejected",
+                        reason="No vocal/singing metadata signal; not downloaded as a song candidate",
+                        policy_version=DISCOVERY_POLICY_VERSION,
+                    )
+                    history.save()
                     continue
+                if not has_instrument:
+                    print(
+                        f"Openverse {identifier}: vocal metadata found but no instrument tags; "
+                        "retaining for audio triage and human listening instead of a false-negative hard reject.",
+                        flush=True,
+                    )
 
                 filename = safe_filename(title, filetype)
                 target = DEST / f"openverse_{identifier[:12]}_{filename}"
@@ -464,6 +517,7 @@ def main() -> None:
                             query=query, status="duplicate",
                             reason="Audio bytes match a recording already discovered from another source or run",
                             duplicate_of=digest_match,
+                            policy_version=DISCOVERY_POLICY_VERSION,
                         )
                         history.save()
                         print(f"Skipped Openverse {identifier}: audio hash already exists as {digest_match}.", flush=True)
@@ -475,6 +529,7 @@ def main() -> None:
                             page_url=landing_url, media_url=direct_url, sha256=digest,
                             query=query, status="duplicate",
                             reason="Duplicate SHA-256 in the current candidate manifest",
+                            policy_version=DISCOVERY_POLICY_VERSION,
                         )
                         history.save()
                         continue
@@ -519,6 +574,7 @@ def main() -> None:
                         page_url=landing_url, media_url=direct_url, sha256=digest,
                         query=query_label, status="candidate",
                         reason="Downloaded and quarantined for owner listening review",
+                        policy_version=DISCOVERY_POLICY_VERSION,
                     )
                     history.save()
                     added += 1
@@ -533,8 +589,9 @@ def main() -> None:
                     history.remember(
                         "openverse", identifier, title=title, creator=creator,
                         page_url=landing_url, media_url=direct_url, query=query,
-                        status="seen",
-                        reason=f"Checked once; processing failed: {type(exc).__name__}: {exc}",
+                        status="retryable" if isinstance(exc, (urllib.error.URLError, TimeoutError, OSError, subprocess.TimeoutExpired)) else "rejected",
+                        reason=f"Download/processing failure: {type(exc).__name__}: {exc}",
+                        policy_version=DISCOVERY_POLICY_VERSION,
                     )
                     history.save()
                     print(f"Skipped Openverse {identifier}: {type(exc).__name__}: {exc}", flush=True)
