@@ -340,7 +340,7 @@ def main() -> None:
 
         history.remember(
             "ccmixter", upload_id, title=fallback_title, creator=fallback_user,
-            page_url=page_url, query=term, status="seen",
+            page_url=page_url, query=term, status="processing",
             reason="Search result recorded before metadata/audio screening",
             policy_version=DISCOVERY_POLICY_VERSION,
         )
@@ -396,7 +396,7 @@ def main() -> None:
 
             history.remember(
                 "ccmixter", upload_id, title=title, creator=artist,
-                page_url=page_url, query=term, status="seen",
+                page_url=page_url, query=term, status="processing",
                 reason="Source metadata inspected",
                 policy_version=DISCOVERY_POLICY_VERSION,
             )
