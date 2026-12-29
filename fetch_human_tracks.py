@@ -65,6 +65,18 @@ def plain(value: str) -> str:
     return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", value or ""))).strip()
 
 
+def supported_audio_mime(mime: str, suffix: str) -> bool:
+    normalized = plain(mime).lower()
+    extension = str(suffix or "").lower()
+    return normalized != "audio/midi" and (
+        normalized.startswith("audio/")
+        or (
+            normalized in {"application/ogg", "application/x-ogg"}
+            and extension in {".ogg", ".oga"}
+        )
+    )
+
+
 def allowed_license(short_name: str, license_url: str) -> bool:
     short = plain(short_name).lower()
     url = plain(license_url).lower()
@@ -539,11 +551,7 @@ def main() -> None:
                     remember(page_id, title, creator, page_url, media_url, category,
                              "rejected", "Missing or non-HTTPS Wikimedia upload URL")
                     continue
-                accepted_audio_mimes = mime.startswith("audio/") or (
-                    mime in {"application/ogg", "application/x-ogg"}
-                    and suffix in {".ogg", ".oga"}
-                )
-                if not accepted_audio_mimes or mime == "audio/midi":
+                if not supported_audio_mime(mime, suffix):
                     remember(page_id, title, creator, page_url, media_url, category,
                              "rejected", f"Unsupported media MIME type: {mime or 'missing'}")
                     continue
