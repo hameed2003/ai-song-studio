@@ -27,7 +27,7 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
       - name: Compile Python modules
-        run: python -m compileall -q main.py playlist_intelligence.py tests
+        run: python -m compileall -q main.py playlist_intelligence.py audio_screening.py tests
       - name: Run unit and media pipeline tests
         run: python -m unittest discover -s tests -v
       - name: Verify empty approvals fail closed
