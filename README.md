@@ -7,13 +7,14 @@ A free-first workflow for discovering existing music, reviewing candidates, and 
 - `.github/workflows/`: production builds, automated tests, source discovery, and source snapshots.
 - `fetch_*.py`: source-specific discovery and owner-approved import adapters.
 - `audio_screening.py`: optional YAMNet pre-screen; never a replacement for listening.
-- `playlist_intelligence.py`: manifest validation, duplicate prevention, and playlist selection.
+- `playlist_intelligence.py`: approved-manifest validation, in-playlist duplicate prevention, and playlist selection.
+- `discovery_history.py`: permanent source-ID, URL, title/creator, and SHA-256 history shared by discovery sources.
 - `main.py`: normalization, video rendering, track credits, and final MP4 validation.
 - `songs/human/`: the only production music library; discovered candidates remain quarantined until reviewed.
 - `tests/`: offline regression tests, including a synthetic media-render smoke test.
 - `docs/`: architecture and operational notes.
 
-Production builds and discovery are separate workflows: a normal code push can run tests and a production build, while discovery is started manually to avoid unnecessary searches on every commit.
+Production builds and discovery are separate workflows: a normal code push can run tests and a production build, while discovery is started manually. Discovery runs are serialized and commit `discovery_history.json` back to `chatgpt/feature-kit`, so Actions runners do not forget earlier searches.
 
 ## Safety: search results are not approved songs
 
@@ -21,7 +22,11 @@ The first discovery version made a serious classification mistake: it treated me
 
 The repository contains discovery adapters for Wikimedia Commons, Internet Archive, ccMixter and Openverse. The current manual discovery workflow invokes ccMixter and Openverse:
 - keeps search results quarantined and records the source page, license, tags, exact media URL and SHA-256;
-- ccMixter searches multiple vocal/genre routes; Openverse searches openly licensed audio with local license, category, duration, filetype and vocal/instrument-tag checks;
+- ccMixter searches multiple vocal/genre routes with offset pagination; Openverse searches openly licensed audio with page pagination and local license, category, duration, filetype and vocal/instrument-tag checks;
+- every result ID is recorded before filtering, including rejected results, so the same source item is not repeatedly rechecked on later runs;
+- the persistent ledger is seeded from the existing approved library and then enriched with candidate IDs, source-page/media URLs, audio SHA-256 values, and normalized title/creator identities;
+- cross-source exact audio duplicates are skipped by SHA-256, and stable URL or title/creator matches are also skipped when reliable metadata exists;
+- malformed history fails closed rather than silently resetting and rediscovering old tracks;
 - accepts varied genres, tempos, rhythms, languages, singers and arrangements; the approved reference song defines only “singing with instrumental accompaniment”, not a style to imitate;
 - uses YAMNet (AudioSet) as a triage signal to look for singing and identifiable instruments occurring together in the recording;
 - rejects likely a cappella, instrumental-only, speech-heavy, or ambiguous files before presenting candidates;
@@ -59,7 +64,7 @@ Before adding a track, verify the exact recording and composition rights, commer
 
 ## Run
 
-Open GitHub Actions → AI Song Studio → Run workflow to build from already approved songs. Run Free Music Discovery Test separately to search for candidates; discovery never adds candidates to production automatically. If 20 minutes or less of reviewed music are available, the build correctly fails and no MP4 artifact is published.
+Open GitHub Actions → AI Song Studio → Run workflow to build from already approved songs. Run Free Music Discovery Test separately to search for candidates; it checks `discovery_history.json`, searches later result pages when needed, and persists the updated ledger. Discovery never adds candidates to production automatically. If 20 minutes or less of reviewed music are available, the build correctly fails and no MP4 artifact is published.
 
 The schedule is 16:00 UTC (19:00 Iraq time); GitHub may delay scheduled runs. Actions has usage limits and is not guaranteed to support unlimited daily rendering.
 
