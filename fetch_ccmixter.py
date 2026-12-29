@@ -21,6 +21,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 from audio_screening import screen_audio
+from discovery_history import DiscoveryHistory
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -29,6 +30,7 @@ API = "https://ccmixter.org/api/query"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
 MAX_NEW_CANDIDATES = 8
 MAX_TRACK_CHECKS = 24
+SEARCH_PAGES_PER_ROUTE = 2
 MAX_BYTES = 40 * 1024 * 1024
 MIN_SECONDS = 60
 MAX_SECONDS = 900
@@ -156,11 +158,12 @@ def screen_with_timeout(path: Path) -> dict:
         signal.signal(signal.SIGALRM, previous)
 
 
-def search_uploads(kind: str, term: str) -> list[dict]:
+def search_uploads(kind: str, term: str, offset: int = 0) -> list[dict]:
     params = {
         "f": "json",
         "lic": "by",
         "limit": 30,
+        "offset": max(0, int(offset)),
         "sort": "num_scores",
         "ord": "desc",
     }
@@ -246,12 +249,17 @@ def load_manifest() -> dict:
 
 def main() -> None:
     DEST.mkdir(parents=True, exist_ok=True)
+    history = DiscoveryHistory(ROOT / "discovery_history.json")
+    seeded = history.seed_approved_manifest(ROOT / "approved.json")
+    if seeded:
+        print(f"Seeded {seeded} already-approved recordings into the permanent discovery ledger.", flush=True)
+    history.save()
+
     manifest = load_manifest()
     seen_hashes = {
-        str(value.get("sha256", ""))
+        str(value.get("sha256", "")).lower()
         for value in manifest.values() if isinstance(value, dict)
     }
-    seen_ids: set[str] = set()
     started = time.monotonic()
     deadline = started + RUN_BUDGET_SECONDS
     checks = 0
@@ -259,22 +267,31 @@ def main() -> None:
 
     print(
         "ccMixter diverse song discovery started. Required content: clear singing "
-        "with instrumental accompaniment; no style matching.",
+        "with instrumental accompaniment; no style matching. Previously searched IDs "
+        "and known recordings are skipped using the persistent ledger.",
         flush=True,
     )
 
-    # Search several vocal and genre tags, then interleave the result sets. This
-    # prevents the first generic query from filling the whole batch with one style.
+    # Page through each route so old, already-seen top results do not block newer
+    # records. Interleave routes to keep discovery diversified.
     result_groups: list[tuple[str, list[dict]]] = []
     for kind, term in SEARCH_QUERIES:
-        if time.monotonic() >= deadline:
-            break
-        try:
-            results = search_uploads(kind, term)
-            print(f"Search {kind}='{term}' returned {len(results)} records.", flush=True)
-            result_groups.append((f"{kind}:{term}", results))
-        except Exception as exc:
-            print(f"Search {kind}='{term}' failed: {type(exc).__name__}: {exc}", flush=True)
+        for page_index in range(SEARCH_PAGES_PER_ROUTE):
+            if time.monotonic() >= deadline:
+                break
+            offset = page_index * 30
+            try:
+                results = search_uploads(kind, term, offset=offset)
+                print(
+                    f"Search {kind}='{term}' offset={offset} returned {len(results)} records.",
+                    flush=True,
+                )
+                if not results:
+                    break
+                result_groups.append((f"{kind}:{term}:offset={offset}", results))
+            except Exception as exc:
+                print(f"Search {kind}='{term}' offset={offset} failed: {type(exc).__name__}: {exc}", flush=True)
+                break
 
     ordered_rows: list[tuple[str, dict]] = []
     for index in range(max((len(rows) for _, rows in result_groups), default=0)):
@@ -286,18 +303,44 @@ def main() -> None:
         if added >= MAX_NEW_CANDIDATES or checks >= MAX_TRACK_CHECKS or time.monotonic() >= deadline:
             break
         upload_id = clean(row.get("upload_id") or row.get("id"))
-        if not upload_id.isdigit() or upload_id in seen_ids:
+        if not upload_id.isdigit():
             continue
-        seen_ids.add(upload_id)
+
         fallback_title = clean(row.get("upload_name") or row.get("title"))
         fallback_user = clean(row.get("user_name"))
-        page_url = f"https://ccmixter.org/files/{urllib.parse.quote(fallback_user)}/{upload_id}" if fallback_user else ""
+        page_url = (
+            f"https://ccmixter.org/files/{urllib.parse.quote(fallback_user)}/{upload_id}"
+            if fallback_user else ""
+        )
+        match = history.find_match(
+            "ccmixter", upload_id,
+            title=fallback_title, creator=fallback_user, page_url=page_url,
+        )
+        if match:
+            history.remember(
+                "ccmixter", upload_id, title=fallback_title, creator=fallback_user,
+                page_url=page_url, query=term, status="duplicate",
+                reason="Previously searched or matched to a known recording",
+                duplicate_of=match,
+            )
+            history.save()
+            print(f"Skipped previously-seen ccMixter upload {upload_id} (matched {match}).", flush=True)
+            continue
+
+        history.remember(
+            "ccmixter", upload_id, title=fallback_title, creator=fallback_user,
+            page_url=page_url, query=term, status="seen",
+            reason="Search result recorded before metadata/audio screening",
+        )
+        history.save()
+
         title_tags = " ".join([
             fallback_title,
             clean(row.get("usertags")),
             clean(row.get("tags")),
         ])
         if is_obvious_non_song(title_tags, "", ""):
+            print(f"Skipped ccMixter upload {upload_id}: obvious non-song metadata.", flush=True)
             continue
 
         checks += 1
@@ -320,6 +363,13 @@ def main() -> None:
                 print(f"Skipped {upload_id}: no attributable source page.", flush=True)
                 continue
 
+            history.remember(
+                "ccmixter", upload_id, title=title, creator=artist,
+                page_url=page_url, query=term, status="seen",
+                reason="Source metadata inspected",
+            )
+            history.save()
+
             chosen = best_audio_file(files)
             if not chosen:
                 print(f"Skipped {upload_id}: no complete supported audio file.", flush=True)
@@ -333,9 +383,14 @@ def main() -> None:
                 print(f"Skipped {upload_id}: source page identifies a stem, loop, a cappella, instrumental or non-song.", flush=True)
                 continue
 
-            safe = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(filename).name).strip("._")[:90]
-            target = DEST / f"ccmixter_{upload_id}_{safe or 'track.mp3'}"
+            target = DEST / f"ccmixter_{upload_id}_{re.sub(r'[^A-Za-z0-9._-]+', '_', Path(filename).name).strip('._')[:90] or 'track.mp3'}"
             if target.exists():
+                history.remember(
+                    "ccmixter", upload_id, title=title, creator=artist,
+                    page_url=page_url, media_url=direct_url, query=term,
+                    status="candidate", reason="Candidate file already exists in this discovery run",
+                )
+                history.save()
                 continue
 
             data = request_bytes(direct_url, timeout=DOWNLOAD_TIMEOUT, referer=page_url)
@@ -347,8 +402,27 @@ def main() -> None:
             if not MIN_SECONDS <= seconds <= MAX_SECONDS:
                 raise ValueError(f"Duration outside {MIN_SECONDS}-{MAX_SECONDS} seconds: {seconds:.1f}")
             digest = sha256_file(target)
+            digest_match = history.find_match(sha256=digest)
+            if digest_match:
+                target.unlink(missing_ok=True)
+                history.remember(
+                    "ccmixter", upload_id, title=title, creator=artist,
+                    page_url=page_url, media_url=direct_url, sha256=digest,
+                    query=term, status="duplicate",
+                    reason="Audio bytes match a recording already discovered from another source or run",
+                    duplicate_of=digest_match,
+                )
+                history.save()
+                print(f"Skipped ccMixter upload {upload_id}: audio hash already exists as {digest_match}.", flush=True)
+                continue
             if digest in seen_hashes:
                 target.unlink(missing_ok=True)
+                history.remember(
+                    "ccmixter", upload_id, title=title, creator=artist,
+                    page_url=page_url, media_url=direct_url, sha256=digest,
+                    query=term, status="duplicate", reason="Duplicate SHA-256 in the current candidate manifest",
+                )
+                history.save()
                 continue
 
             try:
@@ -361,8 +435,6 @@ def main() -> None:
                     "human_review_still_required": True,
                 }
 
-            # The model is only triage. Do not delete a licensed song because
-            # a classifier misses a quiet, layered, or sparse vocal performance.
             safe_title = title or Path(filename).stem
             manifest[target.name] = {
                 "title": safe_title,
@@ -386,6 +458,13 @@ def main() -> None:
                 "approval_status": "UNREVIEWED - DO NOT PUBLISH",
             }
             seen_hashes.add(digest)
+            history.remember(
+                "ccmixter", upload_id, title=safe_title, creator=artist,
+                page_url=page_url, media_url=direct_url, sha256=digest,
+                query=term, status="candidate",
+                reason="Downloaded and quarantined for owner listening review",
+            )
+            history.save()
             added += 1
             print(
                 f"Quarantined {added}/{MAX_NEW_CANDIDATES}: {safe_title} "
@@ -395,16 +474,24 @@ def main() -> None:
         except Exception as exc:
             if target is not None:
                 target.unlink(missing_ok=True)
+            history.remember(
+                "ccmixter", upload_id, title=fallback_title, creator=fallback_user,
+                page_url=page_url, query=term, status="seen",
+                reason=f"Checked once; processing failed: {type(exc).__name__}: {exc}",
+            )
+            history.save()
             print(f"Skipped ccMixter upload {upload_id}: {type(exc).__name__}: {exc}", flush=True)
 
     MANIFEST.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    history.save()
     elapsed = time.monotonic() - started
     print(
         f"ccMixter discovery finished in {elapsed:.1f}s: {added} new candidates "
-        f"from {checks} upload checks. All remain unapproved.",
+        f"from {checks} previously-unseen upload checks. Persistent history now stores "
+        f"{len(history.records)} unique source records. All candidates remain unapproved.",
         flush=True,
     )
 
