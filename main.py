@@ -1,4 +1,4 @@
-"""Build a 30+ minute compilation from explicitly approved vocal songs with backing.
+"""Build a 20+ minute compilation from explicitly approved vocal songs with backing.
 
 This module never treats discovered files as approved. Every selected track must
 be listed in songs/approved_tracks.json and pass playlist_intelligence checks.
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent
 OUT_DIR = ROOT / "output"
 ASSET_DIR = ROOT / "assets"
 TEMP_DIR = OUT_DIR / "normalized_audio"
-DEFAULT_TARGET_SECONDS = 30 * 60
+DEFAULT_TARGET_SECONDS = 20 * 60 + 1
 WIDTH, HEIGHT, FPS = 1920, 1080, 25
 
 
@@ -183,7 +183,7 @@ def validate_video(path: Path, minimum_seconds: int) -> dict[str, Any]:
 
 def render_video(tracks: list[dict[str, Any]], target_seconds: int) -> Path:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    output = OUT_DIR / "song_compilation_30min.mp4"
+    output = OUT_DIR / "song_compilation_20min.mp4"
     output.unlink(missing_ok=True)
 
     normalized = normalize_tracks(tracks)
