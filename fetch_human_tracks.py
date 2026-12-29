@@ -328,8 +328,14 @@ def fetch_approved() -> list[dict]:
             "compilation_redistribution_allowed": True,
             "content_type": "vocal_with_instrumental",
             "user_approved_example": item.get("user_approved_example") is True,
+            "user_confirmed_content_type": item.get("user_confirmed_content_type") is True,
             "human_feedback": item.get("human_feedback", ""),
+            "reference_scope": item.get("reference_scope", "content_type_only"),
+            "style_matching": item.get("style_matching") is True,
+            "rights_reviewed": item.get("rights_reviewed") is True,
+            "rights_review_basis": item.get("rights_review_basis", ""),
             "audio_screening": item.get("audio_screening", {}),
+            "audio_screening_override": item.get("audio_screening_override", {}),
             "attribution_text": item.get("attribution_text", ""),
         })
         time.sleep(1)
