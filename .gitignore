@@ -1,4 +1,1 @@
-output/*
-!output/.gitkeep
-__pycache__/
-*.pyc
+output/*\n!output/.gitkeep\n__pycache__/\n*.pyc\n
