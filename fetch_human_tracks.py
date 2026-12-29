@@ -422,7 +422,7 @@ def main() -> None:
             continue
 
     MANIFEST.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     write_review_page(manifest)
     print(f"Unreviewed music candidates found: {len(manifest)}")
