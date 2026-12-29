@@ -171,7 +171,7 @@ def fetch_page_tags(page_url: str) -> list[str]:
     """Read ccMixter's visible tag links; API metadata omits tags on some uploads."""
     html = request_bytes(page_url, timeout=15).decode("utf-8", "replace")
     values = re.findall(
-        r"href=['\\\"](?:https?://ccmixter\\.org)?/tags/([^'\\\"/?#]+)",
+        r"""href=["'](?:https?://ccmixter\.org)?/tags/([^"'/?#]+)""",
         html,
         flags=re.IGNORECASE,
     )
