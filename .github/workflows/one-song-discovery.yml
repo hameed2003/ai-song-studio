@@ -32,7 +32,7 @@ jobs:
       - name: Discover varied CC BY vocal songs
         timeout-minutes: 10
         run: python -u fetch_ccmixter.py
-      - name: Upload the single quarantined song candidate
+      - name: Upload all quarantined ccMixter candidates
         if: always()
         uses: actions/upload-artifact@v4
         with:
