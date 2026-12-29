@@ -1,0 +1,41 @@
+name: One Song Discovery Test
+
+on:
+  push:
+    branches: [chatgpt/feature-kit]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: one-song-discovery-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Install audio screening model
+        run: pip install -r requirements-audio-screening.txt
+      - name: Discover and screen one CC BY vocal song
+        run: python -u fetch_ccmixter.py
+      - name: Upload the single quarantined song candidate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: one-ccmixter-song-candidate
+          path: songs/candidates/
+          if-no-files-found: ignore
+          retention-days: 7
