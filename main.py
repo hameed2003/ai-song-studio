@@ -14,7 +14,6 @@ ASSET_DIR = ROOT / "assets"
 TEMP_DIR = OUT_DIR / "normalized_audio"
 DURATION_SECONDS = 30 * 60
 SUPPORTED = {".mp3", ".wav", ".m4a", ".ogg", ".flac"}
-MAX_PLAYS_PER_TRACK = 2
 
 def run(cmd):
     subprocess.run(cmd, check=True)
@@ -70,17 +69,7 @@ def build_video(tracks):
             f"Not enough unique music: {unique_duration/60:.1f} minutes found; "
             f"30.0 minutes required. Add more reviewed songs. Tracks will not be looped to fake duration."
         )
-    playlist=[]
-    for path,duration in normalized:
-        playlist.append(path)
-    # A second play is allowed only when needed, and never more than twice per track.
-    total=unique_duration
-    if total < DURATION_SECONDS:
-        for path,duration in normalized:
-            if total >= DURATION_SECONDS: break
-            playlist.append(path); total += duration
-    if total < DURATION_SECONDS:
-        raise RuntimeError("Could not reach 30 minutes without excessive repetition.")
+    playlist=[path for path,duration in normalized]
     list_file=OUT_DIR/"concat.txt"
     with list_file.open("w",encoding="utf-8") as file:
         for path in playlist:
