@@ -128,7 +128,7 @@ def write_concat_file(tracks: list[dict[str, Any]]) -> Path:
     with concat_path.open("w", encoding="utf-8") as handle:
         for track in tracks:
             safe_path = str(Path(track["normalized_path"]).resolve()).replace("'", "'\\''")
-            handle.write(f"file '{safe_path}'\\n")
+            handle.write(f"file '{safe_path}'\n")
     return concat_path
 
 
@@ -157,7 +157,7 @@ def validate_video(path: Path, minimum_seconds: int) -> dict[str, Any]:
         "ffmpeg", "-hide_banner", "-i", str(path), "-vn",
         "-af", "volumedetect", "-f", "null", "-",
     ], capture=True).stderr
-    match = re.search(r"max_volume: (-?[\\d.]+) dB", volume)
+    match = re.search(r"max_volume: (-?[\d.]+) dB", volume)
     if not match:
         raise RuntimeError("Could not verify output audio level; refusing validation.")
     max_volume = float(match.group(1))
@@ -227,7 +227,7 @@ def write_tracklist(tracks: list[dict[str, Any]]) -> None:
             f"— {track.get('artist', 'Artist not listed')}"
         )
         cursor += duration
-    (OUT_DIR / "tracklist.txt").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    (OUT_DIR / "tracklist.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def write_description(tracks: list[dict[str, Any]], validation: dict[str, Any]) -> None:
@@ -252,7 +252,7 @@ def write_description(tracks: list[dict[str, Any]], validation: dict[str, Any]) 
         "Verify the exact recording and composition rights and Content ID status before publishing.",
         f"Technical output duration: {validation['duration_seconds']:.1f} seconds.",
     ]
-    (OUT_DIR / "description.txt").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    (OUT_DIR / "description.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> int:
