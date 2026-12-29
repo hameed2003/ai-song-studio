@@ -60,10 +60,21 @@ for (const [name, track] of Object.entries(data)) {
   const meta = document.createElement("p");
   meta.className = "meta";
   meta.textContent =
-    (track.artist || "Artist not listed") + " · " +
+    (track.artist || "Performer not verified") + " · " +
+    (track.attributed_creator ? "Metadata creator: " + track.attributed_creator + " · " : "") +
     (track.license || "License unknown") + " · " +
     Math.round(track.duration_seconds || 0) + " seconds";
   card.append(meta);
+
+  if (track.audio_screening) {
+    const screen = document.createElement("p");
+    screen.className = "meta";
+    screen.textContent = "Audio pre-screen: " + track.audio_screening.status +
+      " · singing " + track.audio_screening.singing_coverage +
+      " · instruments " + track.audio_screening.instrument_coverage +
+      " · overlap " + track.audio_screening.cooccurrence_coverage;
+    card.append(screen);
+  }
 
   const source = document.createElement("a");
   source.href = track.page_url;
