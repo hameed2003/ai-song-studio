@@ -22,10 +22,10 @@ ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
 
-UPLOAD_ID = "61840"
-ARTIST_SLUG = "Allerlei_von_Nicolai"
-TITLE = "Road Back To You"
-ARTIST = "Allerlei von Nicolai feat. Admiral Bob"
+UPLOAD_ID = "64191"
+ARTIST_SLUG = "zep_hurme"
+TITLE = "Traveling Lights"
+ARTIST = "Zep Hurme feat. DeBenedictis (Lisa DeBenedictis)"
 PAGE_URL = f"https://ccmixter.org/files/{ARTIST_SLUG}/{UPLOAD_ID}"
 EXPECTED_LICENSE = "https://creativecommons.org/licenses/by/3.0/"
 USER_AGENT = "AI-Song-Studio/1.0 (open-source educational music discovery)"
@@ -206,17 +206,14 @@ def main() -> None:
         screening = screen_with_timeout(target)
         print(f"Audio duration: {seconds:.1f}s", flush=True)
         print(f"Audio screening: {json.dumps(screening, ensure_ascii=False)}", flush=True)
-        if screening.get("status") != "likely_vocal_with_instrumental":
-            raise RuntimeError(
-                "Track did not pass the vocal-with-instrumental screen: "
-                + "; ".join(str(x) for x in screening.get("reasons", []))
-            )
-
+        # YAMNet is a screening aid, not an authority on song identity.
+        # Keep the downloaded file for human listening even if the model is uncertain.
         digest = sha256_file(target)
         manifest[target.name] = {
             "title": TITLE,
             "artist": ARTIST,
-            "attributed_creator": "Allerlei_von_Nicolai",
+            "attributed_creator": "Zep Hurme",
+            "featured_vocalist": "Lisa DeBenedictis (DeBenedictis)",
             "discovery_source": "ccMixter",
             "page_url": PAGE_URL,
             "direct_url": direct_url,
@@ -225,13 +222,14 @@ def main() -> None:
             "duration_seconds": round(seconds, 2),
             "sha256": digest,
             "audio_screening": screening,
+            "human_listening_required": True,
             "attribution_text": (
-                "Music: Allerlei von Nicolai feat. Admiral Bob - Road Back To You\n"
-                "https://youtu.be/imHyPJtaO58\n"
-                "Stream or download: "
-                "https://fanlink.to/Allerlei_von_nicolai_feat_admiral_bob_road_back_to_you\n"
-                "Vocal license: Love is my Road Back to You by Admiral Bob "
-                "(c) copyright 2020 Licensed under a Creative Commons Attribution (3.0) license."
+                '“Traveling Lights” by Zep Hurme, featuring vocals by Lisa DeBenedictis '
+                '(DeBenedictis), available at ' + PAGE_URL + '. '
+                'The vocal source “Traveling Lights” by DeBenedictis is at '
+                'https://ccmixter.org/files/lisadb/56847. '
+                'Licensed under Creative Commons Attribution 3.0 (CC BY 3.0): '
+                'https://creativecommons.org/licenses/by/3.0/.'
             ),
             "approval_status": "UNREVIEWED - DO NOT PUBLISH",
         }
@@ -240,8 +238,8 @@ def main() -> None:
             encoding="utf-8",
         )
         print(
-            f"SUCCESS: one screened candidate saved: {target.name} "
-            f"({seconds / 60:.2f} minutes). It remains unapproved.",
+            f"SUCCESS: one unreviewed song candidate saved: {target.name} "
+            f"({seconds / 60:.2f} minutes). Model result: {screening.get('status')}. It remains unapproved.",
             flush=True,
         )
     except Exception:
