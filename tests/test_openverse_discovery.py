@@ -8,6 +8,10 @@ class OpenverseDiscoveryTests(unittest.TestCase):
         cases = [
             ({"license": "by", "license_version": "4.0",
               "license_url": "https://creativecommons.org/licenses/by/4.0/"}, True),
+            ({"license": "by", "license_version": "2.0",
+              "license_url": "https://creativecommons.org/licenses/by/2.0/"}, True),
+            ({"license": "by", "license_version": "2.5",
+              "license_url": "https://creativecommons.org/licenses/by/2.5/"}, True),
             ({"license": "by", "license_version": "3.0",
               "license_url": "https://creativecommons.org/licenses/by/3.0/"}, True),
             ({"license": "cc0", "license_version": "1.0",
@@ -48,6 +52,12 @@ class OpenverseDiscoveryTests(unittest.TestCase):
                 vocal, instrument = has_vocal_and_instrument_tags(tags)
                 self.assertFalse(vocal)
                 self.assertFalse(instrument)
+
+
+    def test_generic_voice_or_band_tags_do_not_prove_singing_with_instruments(self):
+        vocal, instrument = has_vocal_and_instrument_tags(["voice", "band", "music"])
+        self.assertFalse(vocal)
+        self.assertFalse(instrument)
 
     def test_tag_parser_supports_openverse_objects_and_strings(self):
         self.assertEqual(
