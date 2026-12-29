@@ -4,19 +4,25 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
+# Discovery is serialized so two manual runs cannot overwrite each other's ledger.
 concurrency:
-  group: free-music-discovery-${{ github.ref }}
-  cancel-in-progress: true
+  group: free-music-discovery-chatgpt-feature-kit
+  cancel-in-progress: false
 
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
-      - name: Checkout
+      - name: Checkout ChatGPT feature branch
+        id: checkout
         uses: actions/checkout@v4
+        with:
+          ref: chatgpt/feature-kit
+          fetch-depth: 1
+          persist-credentials: true
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Set up Python
@@ -28,12 +34,12 @@ jobs:
       - name: Install audio screening model
         run: pip install -r requirements-audio-screening.txt
       - name: Discover varied CC BY vocal songs
-        timeout-minutes: 10
+        timeout-minutes: 12
         run: python -u fetch_ccmixter.py
       - name: Discover Openverse vocal music candidates
-        timeout-minutes: 9
+        timeout-minutes: 12
         run: python -u fetch_openverse.py
-      - name: Upload all quarantined music candidates
+      - name: Upload quarantined music candidates for review
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -41,3 +47,30 @@ jobs:
           path: songs/candidates/
           if-no-files-found: ignore
           retention-days: 7
+      - name: Persist discovery history to the feature branch
+        if: always() && steps.checkout.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if [ ! -f discovery_history.json ]; then
+            echo "No discovery history was created."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discovery_history.json
+          if git diff --cached --quiet; then
+            echo "Discovery history is unchanged; no commit is needed."
+            exit 0
+          fi
+          git commit -m "Persist music discovery history [skip ci]"
+          git push origin HEAD:chatgpt/feature-kit
+      - name: Upload discovery history backup
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: discovery-history-backup
+          path: discovery_history.json
+          if-no-files-found: ignore
+          retention-days: 30
