@@ -14,7 +14,7 @@ A free-first workflow for discovering existing music, reviewing candidates, and 
 - `tests/`: offline regression tests, including a synthetic media-render smoke test.
 - `docs/`: architecture and operational notes.
 
-Production builds and discovery are separate workflows: a normal code push can run tests and a production build, while discovery is started manually. Discovery runs are serialized and commit `discovery_history.json` back to `chatgpt/feature-kit`, so Actions runners do not forget earlier searches.
+Production builds and discovery are separate workflows. Discovery only starts when `.discovery-request` changes on `chatgpt/feature-kit`; this keeps searches out of ordinary code pushes. Runs are serialized and commit `discovery_history.json` back to the same branch, so Actions runners do not forget earlier searches.
 
 ## Safety: search results are not approved songs
 
@@ -64,7 +64,7 @@ Before adding a track, verify the exact recording and composition rights, commer
 
 ## Run
 
-Open GitHub Actions → AI Song Studio → Run workflow to build from already approved songs. Run Free Music Discovery Test separately to search for candidates; it checks `discovery_history.json`, searches later result pages when needed, and persists the updated ledger. Discovery never adds candidates to production automatically. If 20 minutes or less of reviewed music are available, the build correctly fails and no MP4 artifact is published.
+Open GitHub Actions → AI Song Studio → Run workflow to build from already approved songs. To request music discovery, edit `.discovery-request` on `chatgpt/feature-kit` and commit the change. The discovery workflow then checks `discovery_history.json`, pages past known results, and persists the updated ledger. Discovery never adds candidates to production automatically. If 20 minutes or less of reviewed music are available, the build correctly fails and no MP4 artifact is published.
 
 The schedule is 16:00 UTC (19:00 Iraq time); GitHub may delay scheduled runs. Actions has usage limits and is not guaranteed to support unlimited daily rendering.
 
