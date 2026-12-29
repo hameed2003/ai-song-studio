@@ -39,9 +39,13 @@ Before adding a track, verify the exact recording and composition rights, commer
 5. **Retti-inspired AI Retention & Growth Engine:** connect the channel's YouTube Analytics data (with user authorization), identify retention dips and strong segments, review titles/thumbnails/hooks, and generate actionable editing recommendations. It must not invent retention data when Analytics is not connected.
 6. **Free/open-source integrations only:** no paid APIs, trials, card-required tools, or subscription dependencies.
 
-## Run
+## طريقة التشغيل
 
-Open GitHub Actions → AI Song Studio → Run workflow. The workflow searches for candidates and then builds from approved songs only. If fewer than 30 minutes of reviewed music are available, the build correctly fails and no MP4 artifact is published.
+1. في GitHub افتح **Actions → AI Song Studio → Run workflow**.
+2. أول تشغيل سيظهر **فاشلاً**، وهذا متوقع لأنك لم تعتمد أي أغنية بعد. نزّل الملف `music-candidates-unreviewed` من صفحة التشغيل.
+3. فك الضغط وافتح `review.html` في المتصفح. استمع لكل مقطع واختر قبول أو رفض.
+4. انسخ النتيجة والصقها مكان محتوى `songs/approved.json` ثم احفظ (Commit).
+5. شغّل مرة ثانية. إذا بلغ مجموع المقبول 30 دقيقة ستجد الفيديو في `song-compilation`. وإلا كرر الخطوات، فالمقاطع التي قررت بشأنها لا تظهر مجدداً.
 
 The schedule is 16:00 UTC (19:00 Iraq time); GitHub may delay scheduled runs. Actions has usage limits and is not guaranteed to support unlimited daily rendering.
 
