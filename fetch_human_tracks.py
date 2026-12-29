@@ -145,10 +145,42 @@ def screen_with_timeout(path: Path) -> dict:
         signal.signal(signal.SIGALRM, previous)
 
 
+def allowed_download_redirect(source_url: str, redirected_url: str) -> bool:
+    """Allow only HTTPS redirects within the already-validated source domain."""
+    source = urlparse(source_url)
+    redirected = urlparse(redirected_url)
+    if source.scheme != "https" or redirected.scheme != "https":
+        return False
+    source_host = (source.hostname or "").lower()
+    target_host = (redirected.hostname or "").lower()
+
+    def is_ccmixter(host: str) -> bool:
+        return host == "ccmixter.org" or host.endswith(".ccmixter.org")
+
+    def is_jamendo(host: str) -> bool:
+        return host == "jamendo.com" or host.endswith(".jamendo.com")
+
+    if source_host == "upload.wikimedia.org":
+        return target_host == "upload.wikimedia.org"
+    if is_ccmixter(source_host):
+        return is_ccmixter(target_host)
+    if is_jamendo(source_host):
+        return is_jamendo(target_host)
+    return False
+
+
 def download(url: str, target: Path, referer: str | None = None) -> None:
     parsed = urlparse(url)
     if parsed.scheme != "https":
         raise ValueError("Audio download URL must use HTTPS")
+    if not (
+        parsed.hostname == "upload.wikimedia.org"
+        or parsed.hostname == "ccmixter.org"
+        or (parsed.hostname and parsed.hostname.endswith(".ccmixter.org"))
+        or parsed.hostname == "jamendo.com"
+        or (parsed.hostname and parsed.hostname.endswith(".jamendo.com"))
+    ):
+        raise ValueError("Audio download URL host is not an approved source")
     last_error = None
     for attempt in range(4):
         request = urllib.request.Request(
@@ -162,9 +194,9 @@ def download(url: str, target: Path, referer: str | None = None) -> None:
         try:
             total = 0
             with urllib.request.urlopen(request, timeout=120) as response, target.open("wb") as output:
-                final_url = urlparse(response.geturl())
-                if final_url.scheme != "https" or final_url.hostname != "upload.wikimedia.org":
-                    raise ValueError("Unexpected Wikimedia audio redirect host")
+                final_url = response.geturl()
+                if not allowed_download_redirect(url, final_url):
+                    raise ValueError("Audio redirect left the approved source domain")
                 while True:
                     chunk = response.read(256 * 1024)
                     if not chunk:
