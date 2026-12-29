@@ -38,13 +38,16 @@ jobs:
       - name: Install audio screening model
         run: pip install -r requirements-audio-screening.txt
       - name: Validate discovery scripts
-        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py discovery_history.py
+        run: python -m py_compile fetch_openverse.py fetch_internet_archive.py fetch_ccmixter.py discovery_history.py
       # Openverse is attempted first with strict duplicate/empty-result stops.
       # Even if its API is unavailable, continue to the independent ccMixter source.
       - name: Discover Openverse vocal music candidates
         timeout-minutes: 9
         continue-on-error: true
         run: python -u fetch_openverse.py
+      - name: Discover varied licensed songs from Internet Archive
+        timeout-minutes: 9
+        run: python -u fetch_internet_archive.py
       - name: Discover varied CC BY vocal songs (fallback source)
         timeout-minutes: 12
         run: python -u fetch_ccmixter.py
