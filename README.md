@@ -1,35 +1,50 @@
 # AI Song Studio
 
-This project assembles a 30-minute video from audio files you provide.
+A free-first workflow for researching licensed music candidates and assembling reviewed tracks into a 30-minute video.
 
-## Important: music sources and rights
+## Safety: search results are not approved songs
 
-The workflow does **not** download songs from Free Music Archive, RaoMusic, Tunolo, or any other website. It does not scrape websites, bypass limits, or assume that a free AI plan grants commercial rights.
+The Wikimedia Commons search step is improved to:
+- search several song/music-specific phrases rather than broad voice terms;
+- inspect file categories and metadata;
+- reject obvious podcast, speech, interview, voice-intro, and audiobook candidates;
+- accept only CC BY or CC0 metadata at the discovery stage;
+- place downloads in `songs/candidates/` with an explicit **UNREVIEWED - DO NOT PUBLISH** status.
 
-Before adding a track:
-1. Confirm the exact license/terms for that specific track and your account tier.
-2. Confirm commercial use and YouTube monetization are allowed.
-3. Confirm that placing the track inside a 30-minute music compilation is allowed. Some licenses prohibit redistribution or standalone music collections.
-4. Save the track's artist, source URL, and license details so you can complete `output/description.txt`.
-5. Do not add tracks with `NC` (NonCommercial) licenses to a monetized channel.
+These filters improve discovery but cannot reliably determine whether a recording is actually a song. A person must listen to every candidate. Move only confirmed songs into `songs/human/` and keep the source/license information. The known false-positive `VIP-Teresa-Drozda.wav` is explicitly excluded.
 
-## Add songs
+## Build safeguards
 
-- Real artists: put permitted vocal songs in `songs/human/`.
-- AI-generated songs: put permitted vocal songs in `songs/ai/`.
+- The builder uses only approved files in `songs/human/` and `songs/ai/`.
+- Candidate files are never used automatically.
+- The builder requires at least 30 minutes of unique audio. It will fail instead of repeating one short clip to fake a 30-minute compilation.
+- Each track can be played at most twice if a future playlist policy needs a small top-up; the current 30-minute unique-audio requirement normally makes that unnecessary.
+- The old Actions cache for `songs/human` has been removed so the previously cached false-positive cannot silently return.
 
-Supported formats: MP3, WAV, M4A, OGG.
+## Add approved tracks
+
+- Real songs: `songs/human/`
+- AI-generated songs: `songs/ai/`
+
+Supported formats: MP3, WAV, M4A, OGG, FLAC.
+
+Before adding a track, verify the exact recording and composition rights, commercial use, YouTube monetization, and permission to redistribute it inside a compilation. CC BY/CC0 metadata alone is not a legal guarantee. Content ID claims can still occur.
+
+## Feature kit / roadmap (free-only)
+
+1. **Better source discovery:** multi-query search, category-aware filtering, license metadata, deduplication, and a quarantine/review queue. Future sources must be genuinely free, require no card/subscription, and explicitly permit commercial use and compilation redistribution.
+2. **Song quality gate:** add a tested open-source audio classifier only after validating it against real songs and speech samples. Until then, listening review is mandatory; no fake AI verification.
+3. **Playlist intelligence:** artist/source diversity, duplicate detection, duration planning, loudness consistency, transitions, and no excessive repetition.
+4. **Video packaging:** reusable visual templates, tracklist/timestamps, complete credits, and quality checks for final MP4/audio duration.
+5. **Retti-inspired AI Retention & Growth Engine:** connect the channel's YouTube Analytics data (with user authorization), identify retention dips and strong segments, review titles/thumbnails/hooks, and generate actionable editing recommendations. It must not invent retention data when Analytics is not connected.
+6. **Free/open-source integrations only:** no paid APIs, trials, card-required tools, or subscription dependencies.
 
 ## Run
 
-Open GitHub Actions -> AI Song Studio -> Run workflow. On success, download the `song-compilation` artifact from that run. The scheduled workflow is set for 16:00 UTC (19:00 Iraq time), but GitHub may delay scheduled runs.
+Open GitHub Actions → AI Song Studio → Run workflow. The workflow searches for candidates and then builds from approved songs only. If fewer than 30 minutes of reviewed music are available, the build correctly fails and no MP4 artifact is published.
 
-The workflow creates an MP4 artifact. It does not upload or schedule videos to YouTube. GitHub Actions has usage limits and is not guaranteed to support unlimited daily 30-minute renders.
+The schedule is 16:00 UTC (19:00 Iraq time); GitHub may delay scheduled runs. Actions has usage limits and is not guaranteed to support unlimited daily rendering.
 
-## Monetization warning
+## YouTube monetization
 
-A compilation of third-party tracks may be considered reused or repetitive content by YouTube, even if the tracks are licensed. Add meaningful original value and review YouTube's monetization policies. No monetization outcome is guaranteed.
-
-## Automation limitations
-
-This version only assembles tracks already present in the repository. It does not automatically generate songs, download from libraries, obtain licenses, or publish to YouTube.
+A compilation can still be considered reused or repetitive content even when every track is licensed. Add meaningful original value and check YouTube's current monetization policies. No monetization outcome is guaranteed.
