@@ -9,6 +9,7 @@ from fetch_human_tracks import (
     allowed_download_redirect,
     load_candidate_manifest,
     validate_approval,
+    supported_audio_mime,
 )
 
 
@@ -26,6 +27,13 @@ class WikimediaDiscoveryTests(unittest.TestCase):
         self.assertFalse(allowed_license(
             "CC BY-NC 4.0", "https://creativecommons.org/licenses/by-nc/4.0/"
         ))
+
+    def test_ogg_application_mime_is_accepted_only_for_ogg_extensions(self):
+        self.assertTrue(supported_audio_mime("application/ogg", ".ogg"))
+        self.assertTrue(supported_audio_mime("application/x-ogg", ".oga"))
+        self.assertTrue(supported_audio_mime("audio/ogg", ".ogg"))
+        self.assertFalse(supported_audio_mime("application/ogg", ".mp3"))
+        self.assertFalse(supported_audio_mime("audio/midi", ".mid"))
 
     def test_shared_candidate_manifest_is_loaded_without_clearing_other_sources(self):
         with tempfile.TemporaryDirectory() as folder:
