@@ -1,0 +1,72 @@
+import unittest
+
+from fetch_ccmixter import (
+    allowed_commercial_license,
+    best_audio_file,
+    entries,
+    is_obvious_non_song,
+)
+
+
+class CcMixterDiscoveryTests(unittest.TestCase):
+    def test_plain_cc_by_3_and_4_are_allowed(self):
+        self.assertTrue(allowed_commercial_license(
+            "https://creativecommons.org/licenses/by/3.0/", "Attribution (3.0)"
+        ))
+        self.assertTrue(allowed_commercial_license(
+            "https://creativecommons.org/licenses/by/4.0/", "Attribution (4.0)"
+        ))
+
+    def test_noncommercial_sharealike_and_no_derivatives_are_rejected(self):
+        for url, name in [
+            ("https://creativecommons.org/licenses/by-nc/3.0/", "Attribution-NonCommercial"),
+            ("https://creativecommons.org/licenses/by-sa/4.0/", "Attribution-ShareAlike"),
+            ("https://creativecommons.org/licenses/by-nd/4.0/", "Attribution-NoDerivatives"),
+        ]:
+            with self.subTest(url=url):
+                self.assertFalse(allowed_commercial_license(url, name))
+
+    def test_sampling_license_is_not_accepted_for_this_workflow(self):
+        self.assertFalse(allowed_commercial_license(
+            "https://creativecommons.org/licenses/sampling+/1.0/", "Sampling Plus"
+        ))
+
+    def test_vocal_song_title_not_blocked_by_genre_or_style(self):
+        self.assertFalse(is_obvious_non_song(
+            "Midnight Train feat. Singer", "rock pop vocals", "complete_mix.mp3"
+        ))
+        self.assertFalse(is_obvious_non_song(
+            "Quiet Song", "folk singer songwriter", "full_song.mp3"
+        ))
+
+    def test_a_cappella_stems_and_spoken_word_are_filtered(self):
+        for title, tags, filename in [
+            ("A Cappella Lead", "vocal", "full_mix.mp3"),
+            ("Band Track", "lead vox", "complete.mp3"),
+            ("Conversation", "spoken word", "recording.mp3"),
+            ("Instrumental Only", "rock", "song.mp3"),
+            ("Drum Loop", "electronic", "loop.mp3"),
+        ]:
+            with self.subTest(title=title):
+                self.assertTrue(is_obvious_non_song(title, tags, filename))
+
+    def test_complete_mix_is_preferred_over_other_audio_files(self):
+        files = [
+            {"download_url": "https://ccmixter.org/content/u/track.wav", "file_name": "track.wav"},
+            {"download_url": "https://ccmixter.org/content/u/track.mp3", "file_name": "track.mp3"},
+            {"download_url": "https://ccmixter.org/content/u/track.ogg", "file_name": "track.ogg"},
+        ]
+        self.assertEqual(best_audio_file(files), (
+            "track.mp3", "https://ccmixter.org/content/u/track.mp3"
+        ))
+
+    def test_api_search_payload_shapes_are_supported(self):
+        rows = [{"upload_id": "123", "upload_name": "A Song"}]
+        self.assertEqual(entries(rows), rows)
+        self.assertEqual(entries({"results": rows}), rows)
+        self.assertEqual(entries({"response": rows}), rows)
+        self.assertEqual(entries({"unexpected": rows}), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
