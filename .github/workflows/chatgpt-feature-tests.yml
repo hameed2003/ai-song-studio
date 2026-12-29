@@ -1,0 +1,24 @@
+name: ChatGPT Feature Kit Tests
+
+on:
+  push:
+    branches: [chatgpt/feature-kit]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  playlist-intelligence-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python modules
+        run: python -m compileall -q playlist_intelligence.py tests
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
