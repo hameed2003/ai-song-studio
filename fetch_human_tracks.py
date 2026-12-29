@@ -231,8 +231,7 @@ def validate_approval(name: str, item: dict) -> None:
     direct_url = urlparse(str(item.get("direct_url", "")))
     page_url = urlparse(str(item.get("page_url", "")))
 
-    # Keep source-specific URL allowlists strict while supporting reviewed ccMixter
-    # recordings as well as Wikimedia Commons.
+    # Keep source-specific URL allowlists strict for every supported adapter.
     valid_wikimedia_download = (
         direct_url.scheme == "https"
         and direct_url.hostname == "upload.wikimedia.org"
@@ -241,6 +240,12 @@ def validate_approval(name: str, item: dict) -> None:
         direct_url.scheme == "https"
         and direct_url.hostname == "ccmixter.org"
         and direct_url.path.startswith("/content/")
+    )
+    valid_jamendo_download = (
+        direct_url.scheme == "https"
+        and direct_url.hostname is not None
+        and (direct_url.hostname == "jamendo.com" or direct_url.hostname.endswith(".jamendo.com"))
+        and direct_url.path.startswith("/download/track/")
     )
     valid_wikimedia_page = (
         page_url.scheme == "https"
@@ -251,10 +256,15 @@ def validate_approval(name: str, item: dict) -> None:
         and page_url.hostname == "ccmixter.org"
         and page_url.path.startswith("/files/")
     )
-    if not (valid_wikimedia_download or valid_ccmixter_download):
-        raise ValueError("Direct audio URL is not an approved Wikimedia or ccMixter audio URL")
-    if not (valid_wikimedia_page or valid_ccmixter_page):
-        raise ValueError("Source page is not an approved Wikimedia Commons or ccMixter page")
+    valid_jamendo_page = (
+        page_url.scheme == "https"
+        and page_url.hostname == "www.jamendo.com"
+        and page_url.path.startswith("/track/")
+    )
+    if not (valid_wikimedia_download or valid_ccmixter_download or valid_jamendo_download):
+        raise ValueError("Direct audio URL is not an approved Wikimedia, ccMixter or Jamendo audio URL")
+    if not (valid_wikimedia_page or valid_ccmixter_page or valid_jamendo_page):
+        raise ValueError("Source page is not an approved Wikimedia Commons, ccMixter or Jamendo page")
 
     expected_hash = str(item.get("sha256", "")).lower()
     if not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
