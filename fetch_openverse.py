@@ -1,0 +1,382 @@
+"""Discover openly licensed vocal-plus-instrumental music via the Openverse API.
+
+Openverse is an index, not a rights certifier. Only CC BY, CC0 and Public
+Domain Mark records are considered. Every file is quarantined; metadata tags
+and YAMNet are triage signals, never proof that a song is safe to publish.
+The positive reference means vocal + instrumental content only, not style match.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import signal
+import subprocess
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from urllib.parse import urlparse
+
+from audio_screening import screen_audio
+
+ROOT = Path(__file__).resolve().parent
+DEST = ROOT / "songs" / "candidates"
+MANIFEST = DEST / "candidate_manifest.json"
+API = "https://api.openverse.org/v1/audio/"
+USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
+MAX_NEW_CANDIDATES = 6
+MAX_SEARCHES = 8
+MAX_BYTES = 50 * 1024 * 1024
+MIN_SECONDS = 60
+MAX_SECONDS = 900
+RUN_BUDGET_SECONDS = 7 * 60
+REQUEST_TIMEOUT = 25
+DOWNLOAD_TIMEOUT = 40
+SCREEN_TIMEOUT_SECONDS = 45
+SUPPORTED_FORMATS = {"mp3", "ogg", "oga", "flac", "wav", "m4a", "aac"}
+
+SEARCH_QUERIES = [
+    "female vocals guitar song",
+    "male vocals band song",
+    "vocal rock song",
+    "vocal pop song",
+    "vocal folk song",
+    "soul singing music",
+    "jazz vocals song",
+    "reggae vocals song",
+]
+
+VOCAL_TAGS = {
+    "vocal", "vocals", "singing", "singer", "female", "male", "voice",
+    "female vocal", "male vocal", "female vocals", "male vocals",
+    "choir", "chorus", "lyrics", "songwriter",
+}
+INSTRUMENT_TAGS = {
+    "guitar", "electric guitar", "acoustic guitar", "bass", "bass guitar",
+    "drums", "drum", "piano", "keyboard", "synth", "synthesizer",
+    "strings", "violin", "cello", "percussion", "trumpet", "saxophone",
+    "harmonica", "banjo", "accordion", "ukulele", "flute", "organ",
+    "orchestra", "music", "band", "instrumental",
+}
+BLOCK_TAGS = {
+    "a cappella", "acapella", "acappella", "solo voice", "solo vocals",
+    "isolated vocals", "vocal stem", "stems", "instrumental only",
+    "instrumental-only", "backing track", "karaoke", "podcast",
+    "interview", "spoken word", "speech", "audiobook", "sound effect",
+    "sample pack", "loop",
+}
+
+
+def clean(value) -> str:
+    if isinstance(value, list):
+        value = " ".join(str(x) for x in value)
+    return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def tag_names(value) -> list[str]:
+    found = []
+    if isinstance(value, list):
+        for item in value:
+            if isinstance(item, dict):
+                name = clean(item.get("name"))
+            else:
+                name = clean(item)
+            if name:
+                found.append(name.lower())
+    elif isinstance(value, str):
+        found = [x.strip().lower() for x in re.split(r"[,;|]", value) if x.strip()]
+    return sorted(set(found))
+
+
+def request_bytes(url: str, timeout: int, referer: str | None = None) -> bytes:
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json,audio/*,*/*;q=0.8",
+    }
+    if referer:
+        headers["Referer"] = referer
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as response:
+        final_url = response.geturl()
+        if urlparse(final_url).scheme != "https":
+            raise ValueError("Refusing non-HTTPS Openverse result or redirect")
+        return response.read()
+
+
+def request_json(params: dict) -> dict:
+    query = urllib.parse.urlencode(params)
+    url = API + "?" + query
+    payload = json.loads(request_bytes(url, REQUEST_TIMEOUT).decode("utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError("Unexpected Openverse API response")
+    return payload
+
+
+def allowed_license(item: dict) -> bool:
+    code = clean(item.get("license")).lower()
+    version = clean(item.get("license_version")).lower()
+    url = clean(item.get("license_url")).lower().rstrip("/")
+    if code in {"cc0", "pdm"}:
+        return (
+            "creativecommons.org/publicdomain/zero/1.0" in url
+            or "creativecommons.org/publicdomain/mark/1.0" in url
+            or code == "pdm"
+        )
+    if code == "by":
+        return (
+            url.endswith("/licenses/by/2.0")
+            or url.endswith("/licenses/by/2.5")
+            or url.endswith("/licenses/by/3.0")
+            or url.endswith("/licenses/by/4.0")
+        )
+    return False
+
+
+def has_vocal_and_instrument_tags(tags: list[str]) -> tuple[bool, bool]:
+    vocal = any(
+        tag in VOCAL_TAGS
+        or "vocal" in tag
+        or "sing" in tag
+        or tag.endswith("singer")
+        for tag in tags
+    )
+    instrument = any(
+        tag in INSTRUMENT_TAGS
+        or any(token in tag for token in (
+            "guitar", "piano", "drum", "bass", "violin", "strings",
+            "keyboard", "synth", "percussion", "trumpet", "saxophone",
+        ))
+        for tag in tags
+    )
+    blocked = any(
+        tag in BLOCK_TAGS
+        or any(term in tag for term in (
+            "a cappella", "acapella", "acappella", "isolated vocal",
+            "vocal stem", "instrumental only", "spoken word", "podcast",
+            "interview", "audiobook", "karaoke", "sample pack",
+        ))
+        for tag in tags
+    )
+    return vocal and not blocked, instrument and not blocked
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def duration_seconds(path: Path) -> float:
+    result = subprocess.run(
+        [
+            "ffprobe", "-v", "error", "-show_entries", "format=duration",
+            "-of", "default=noprint_wrappers=1:nokey=1", str(path),
+        ],
+        capture_output=True, text=True, check=True, timeout=20,
+    )
+    seconds = float(result.stdout.strip())
+    if seconds <= 0:
+        raise ValueError("Invalid audio duration")
+    return seconds
+
+
+def screen_with_timeout(path: Path) -> dict:
+    def expired(_signum, _frame):
+        raise TimeoutError(f"YAMNet triage exceeded {SCREEN_TIMEOUT_SECONDS}s")
+    previous = signal.signal(signal.SIGALRM, expired)
+    signal.alarm(SCREEN_TIMEOUT_SECONDS)
+    try:
+        return screen_audio(path)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def safe_filename(title: str, extension: str) -> str:
+    stem = re.sub(r"[^A-Za-z0-9._-]+", "_", title).strip("._")[:70]
+    return f"{stem or 'openverse_song'}.{extension}"
+
+
+def load_manifest() -> dict:
+    try:
+        value = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        value = {}
+    return value if isinstance(value, dict) else {}
+
+
+def search_results(query: str) -> list[dict]:
+    payload = request_json({
+        "q": query,
+        "category": "music",
+        "license": "by,cc0,pdm",
+        "extension": "mp3,ogg,oga,flac,wav,m4a,aac",
+        "filter_dead": "true",
+        "mature": "false",
+        "page_size": "20",
+        "page": "1",
+    })
+    results = payload.get("results", [])
+    return [item for item in results if isinstance(item, dict)]
+
+
+def main() -> None:
+    DEST.mkdir(parents=True, exist_ok=True)
+    manifest = load_manifest()
+    seen_ids = set()
+    seen_hashes = {
+        str(value.get("sha256", ""))
+        for value in manifest.values() if isinstance(value, dict)
+    }
+    added = 0
+    checks = 0
+    started = time.monotonic()
+    deadline = started + RUN_BUDGET_SECONDS
+
+    print(
+        "Openverse discovery started. Required content: clear singing with "
+        "instrumental accompaniment; no genre/style matching.",
+        flush=True,
+    )
+
+    for query in SEARCH_QUERIES[:MAX_SEARCHES]:
+        if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline:
+            break
+        try:
+            results = search_results(query)
+            print(f"Openverse search '{query}' returned {len(results)} records.", flush=True)
+        except Exception as exc:
+            print(f"Openverse search '{query}' failed: {type(exc).__name__}: {exc}", flush=True)
+            continue
+
+        for item in results:
+            if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline:
+                break
+            identifier = clean(item.get("id"))
+            if not identifier or identifier in seen_ids:
+                continue
+            seen_ids.add(identifier)
+            checks += 1
+
+            license_code = clean(item.get("license")).lower()
+            license_url = clean(item.get("license_url"))
+            if not allowed_license(item):
+                continue
+            landing_url = clean(item.get("foreign_landing_url"))
+            direct_url = clean(item.get("url"))
+            if (
+                urlparse(landing_url).scheme != "https"
+                or urlparse(direct_url).scheme != "https"
+            ):
+                print(f"Skipped Openverse {identifier}: missing HTTPS source or media URL.", flush=True)
+                continue
+
+            if clean(item.get("category")).lower() != "music":
+                continue
+            filetype = clean(item.get("filetype")).lower().lstrip(".")
+            if filetype not in SUPPORTED_FORMATS:
+                continue
+            try:
+                duration_ms = int(item.get("duration") or 0)
+            except (TypeError, ValueError):
+                duration_ms = 0
+            seconds = duration_ms / 1000.0
+            if not MIN_SECONDS <= seconds <= MAX_SECONDS:
+                continue
+            try:
+                size = int(item.get("filesize") or 0)
+            except (TypeError, ValueError):
+                size = 0
+            if size > MAX_BYTES:
+                continue
+
+            tags = tag_names(item.get("tags"))
+            has_vocal, has_instrument = has_vocal_and_instrument_tags(tags)
+            if not has_vocal or not has_instrument:
+                continue
+
+            title = clean(item.get("title")) or f"Openverse {identifier[:8]}"
+            creator = clean(item.get("creator")) or "Creator not listed"
+            filename = safe_filename(title, filetype)
+            target = DEST / f"openverse_{identifier[:12]}_{filename}"
+            if target.exists():
+                continue
+
+            try:
+                data = request_bytes(direct_url, DOWNLOAD_TIMEOUT, referer=landing_url)
+                if not data or len(data) > MAX_BYTES:
+                    raise ValueError("Audio download empty or exceeds size limit")
+                target.write_bytes(data)
+                actual_duration = duration_seconds(target)
+                if not MIN_SECONDS <= actual_duration <= MAX_SECONDS:
+                    raise ValueError(f"Downloaded duration outside limits: {actual_duration:.1f}s")
+                digest = sha256_file(target)
+                if digest in seen_hashes:
+                    target.unlink(missing_ok=True)
+                    continue
+
+                try:
+                    screening = screen_with_timeout(target)
+                except Exception as exc:
+                    screening = {
+                        "model": "Google YAMNet / AudioSet",
+                        "status": "screening_error",
+                        "error": f"{type(exc).__name__}: {exc}",
+                        "human_review_still_required": True,
+                    }
+
+                manifest[target.name] = {
+                    "title": title,
+                    "artist": creator,
+                    "performer_verified": False,
+                    "attributed_creator": creator,
+                    "discovery_source": "Openverse",
+                    "discovery_query": query,
+                    "discovery_tags": tags,
+                    "page_url": landing_url,
+                    "direct_url": direct_url,
+                    "license": f"{license_code} {clean(item.get('license_version'))}".strip(),
+                    "license_url": license_url,
+                    "duration_seconds": round(actual_duration, 2),
+                    "sha256": digest,
+                    "openverse_id": identifier,
+                    "openverse_provider": clean(item.get("provider")),
+                    "openverse_attribution": clean(item.get("attribution")),
+                    "genres": item.get("genres", []),
+                    "audio_screening": screening,
+                    "screening_role": "triage_only_not_an_approval_decision",
+                    "human_listening_required": True,
+                    "reference_matching": "content_type_only; no genre, tempo, rhythm, language, singer or arrangement matching",
+                    "approval_status": "UNREVIEWED - DO NOT PUBLISH",
+                }
+                seen_hashes.add(digest)
+                added += 1
+                print(
+                    f"Quarantined Openverse {added}/{MAX_NEW_CANDIDATES}: {title} "
+                    f"({actual_duration / 60:.2f} min; license={license_code}; "
+                    f"YAMNet={screening.get('status')}).",
+                    flush=True,
+                )
+            except Exception as exc:
+                target.unlink(missing_ok=True)
+                print(f"Skipped Openverse {identifier}: {type(exc).__name__}: {exc}", flush=True)
+
+    MANIFEST.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    elapsed = time.monotonic() - started
+    print(
+        f"Openverse discovery finished in {elapsed:.1f}s: {added} new candidates "
+        f"from {checks} API results. All remain unapproved; verify original source "
+        "license and the exact recording before publication.",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    main()
