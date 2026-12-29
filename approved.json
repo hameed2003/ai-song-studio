@@ -8,7 +8,7 @@
     "compilation_redistribution_allowed": true,
     "content_type": "vocal_with_instrumental",
     "user_approved_example": true,
-    "human_feedback": "User listened and confirmed clear singing with instrumental accompaniment; use this as the positive reference example for the desired music type.",
+    "human_feedback": "User confirms this is the desired CONTENT TYPE only: clear singing together with instrumental accompaniment. Do NOT match or require the same rhythm, tempo, genre, melody, singer voice/timbre, vocal style, language, or arrangement. Discover a broad variety of songs; this track is a positive example only for the presence of vocals plus instruments.",
     "title": "Traveling Lights",
     "artist": "Zep Hurme feat. DeBenedictis (Lisa DeBenedictis)",
     "performer_confirmed": "Zep Hurme feat. Lisa DeBenedictis",
@@ -67,6 +67,25 @@
         "singing and instruments rarely overlap"
       ],
       "human_review_still_required": true
+    },
+    "reference_scope": "content_type_only",
+    "style_matching": false,
+    "discovery_guidance": {
+      "required": [
+        "audible singing",
+        "instrumental accompaniment present during the singing"
+      ],
+      "do_not_require": [
+        "same rhythm",
+        "same tempo",
+        "same genre",
+        "same melody",
+        "same singer voice",
+        "same vocal style",
+        "same language",
+        "same arrangement"
+      ],
+      "diversity": "Accept varied genres, rhythms, tempos, voices, languages and arrangements when the vocal-with-instrumental condition is clearly met."
     }
   }
 }
