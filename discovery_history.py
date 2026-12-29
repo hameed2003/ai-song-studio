@@ -99,12 +99,30 @@ class DiscoveryHistory:
         page_url: str = "",
         media_url: str = "",
         sha256: str = "",
+        policy_version: int = 0,
     ) -> str | None:
-        """Return the existing ledger key matching this result, if any."""
+        """Return an existing match, or allow one controlled recheck after a policy change.
+
+        Approved, quarantined candidate and duplicate records remain immutable.
+        Older non-terminal records may be inspected once under a newer policy.
+        Transient failures are always eligible for a later retry.
+        """
+        rechecking_key = ""
         if source and source_id:
-            key = self.key(source, source_id)
-            if key in self.records:
-                return key
+            exact_key = self.key(source, source_id)
+            existing = self.records.get(exact_key)
+            if isinstance(existing, dict):
+                status = str(existing.get("status", ""))
+                old_version = int(existing.get("policy_version", 0) or 0)
+                if status == "retryable":
+                    rechecking_key = exact_key
+                elif (
+                    policy_version > old_version
+                    and status not in {"approved", "candidate", "duplicate"}
+                ):
+                    rechecking_key = exact_key
+                else:
+                    return exact_key
 
         normalized_page = _normal_url(page_url)
         normalized_media = _normal_url(media_url)
@@ -112,6 +130,10 @@ class DiscoveryHistory:
         digest = str(sha256 or "").strip().lower()
 
         for key, record in self.records.items():
+            if key == rechecking_key:
+                # Do not match the same old record by its URL/title while it is
+                # intentionally being reconsidered under a newer policy.
+                continue
             if not isinstance(record, dict):
                 continue
             if digest and record.get("sha256") == digest:
@@ -138,6 +160,7 @@ class DiscoveryHistory:
         status: str = "seen",
         reason: str = "",
         duplicate_of: str = "",
+        policy_version: int | None = None,
     ) -> str:
         """Record a discovered item and enrich its metadata as it is checked."""
         key = self.key(source, source_id)
@@ -183,6 +206,11 @@ class DiscoveryHistory:
             record["status"] = status
         if reason:
             record["reason"] = reason
+        if policy_version is not None:
+            record["policy_version"] = max(
+                int(record.get("policy_version", 0) or 0),
+                int(policy_version),
+            )
         return key
 
     def seed_approved_manifest(self, manifest_path: Path) -> int:
