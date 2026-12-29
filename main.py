@@ -1,118 +1,324 @@
-"""Assemble a 30-minute video from reviewed, licensed tracks only."""
-from pathlib import Path
+"""Build a 30+ minute compilation from explicitly approved vocal songs with backing.
+
+This module never treats discovered files as approved. Every selected track must
+be listed in songs/approved_tracks.json and pass playlist_intelligence checks.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
 import subprocess
 import sys
-import shutil
-from PIL import Image, ImageDraw, ImageFont
-import json
+from pathlib import Path
+from typing import Any
 
-ROOT = Path(__file__).parent
-HUMAN_DIR = ROOT / "songs" / "human"
-AI_DIR = ROOT / "songs" / "ai"
+from PIL import Image, ImageDraw, ImageFont
+
+from playlist_intelligence import build_playlist_report
+
+ROOT = Path(__file__).resolve().parent
 OUT_DIR = ROOT / "output"
 ASSET_DIR = ROOT / "assets"
 TEMP_DIR = OUT_DIR / "normalized_audio"
-DURATION_SECONDS = 30 * 60
-SUPPORTED = {".mp3", ".wav", ".m4a", ".ogg", ".flac"}
+DEFAULT_TARGET_SECONDS = 30 * 60
+WIDTH, HEIGHT, FPS = 1920, 1080, 25
 
-def run(cmd):
-    subprocess.run(cmd, check=True)
 
-def audio_files(folder):
-    return sorted(p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in SUPPORTED
-                  and p.name.lower() != "vip-teresa-drozda.wav")
+def run(command: list[str], *, capture: bool = False) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        command, check=True, text=True,
+        capture_output=capture,
+    )
 
-def make_cover():
+
+def probe_media(path: Path) -> dict[str, Any]:
+    result = run([
+        "ffprobe", "-v", "error", "-show_entries",
+        "format=duration:stream=codec_type,codec_name,width,height,sample_rate,channels",
+        "-of", "json", str(path),
+    ], capture=True)
+    payload = json.loads(result.stdout)
+    streams = payload.get("streams", [])
+    duration = float(payload.get("format", {}).get("duration", 0) or 0)
+    return {"duration_seconds": duration, "streams": streams}
+
+
+def format_timestamp(seconds: float) -> str:
+    total = max(0, int(seconds))
+    hours, remainder = divmod(total, 3600)
+    minutes, secs = divmod(remainder, 60)
+    return f"{hours:02d}:{minutes:02d}:{secs:02d}"
+
+
+def make_cover(tracks: list[dict[str, Any]], duration_seconds: float) -> Path:
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
-    img = Image.new("RGB", (1920, 1080), (12, 18, 35))
-    draw = ImageDraw.Draw(img)
-    heights = [170,260,390,520,330,220,430,300,180,360,490,250]
-    for i,height in enumerate(heights):
-        x=220+i*125
-        draw.rounded_rectangle((x,780-height,x+58,780),radius=22,fill=(80,150+(i%3)*20,220))
+    image = Image.new("RGB", (WIDTH, HEIGHT), (8, 13, 29))
+    draw = ImageDraw.Draw(image)
+
+    # Decorative audio bars; the live waveform is rendered by FFmpeg.
+    bars = [90, 150, 220, 310, 420, 520, 390, 280, 470, 560, 430, 300,
+            180, 360, 490, 570, 410, 260, 350, 500, 390, 210, 130, 290]
+    base_y = 790
+    for index, height in enumerate(bars):
+        x = 145 + index * 68
+        draw.rounded_rectangle(
+            (x, base_y - height, x + 30, base_y),
+            radius=12,
+            fill=(65, 170 + (index % 3) * 15, 235),
+        )
+
     try:
-        font=ImageFont.truetype("DejaVuSans-Bold.ttf",100)
-        small=ImageFont.truetype("DejaVuSans.ttf",38)
+        title_font = ImageFont.truetype("DejaVuSans-Bold.ttf", 100)
+        subtitle_font = ImageFont.truetype("DejaVuSans.ttf", 40)
+        detail_font = ImageFont.truetype("DejaVuSans.ttf", 30)
     except OSError:
-        font=small=ImageFont.load_default()
-    draw.text((130,170),"AI SONG STUDIO",font=font,fill="white")
-    draw.text((138,300),"30 MINUTES | VOCAL SONGS | MIXED ARTISTS",font=small,fill=(190,205,230))
-    path=ASSET_DIR/"cover.png"
-    img.save(path)
+        title_font = subtitle_font = detail_font = ImageFont.load_default()
+
+    draw.text((135, 170), "AI SONG STUDIO", font=title_font, fill=(245, 249, 255))
+    draw.text(
+        (145, 310),
+        "VOCAL SONGS  •  INSTRUMENTAL BACKING  •  MIXED ARTISTS",
+        font=subtitle_font,
+        fill=(160, 205, 235),
+    )
+    minutes = int(duration_seconds // 60)
+    draw.text(
+        (145, 900),
+        f"{len(tracks)} APPROVED TRACKS   |   {minutes}+ MINUTES",
+        font=detail_font,
+        fill=(210, 222, 238),
+    )
+    path = ASSET_DIR / "compilation_cover.png"
+    image.save(path)
     return path
 
-def probe_duration(path):
-    result=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration",
-        "-of","default=noprint_wrappers=1:nokey=1",str(path)],capture_output=True,text=True,check=True)
-    try: duration=float(result.stdout.strip())
-    except ValueError as exc: raise RuntimeError(f"Could not read audio duration: {path.name}") from exc
-    if duration<=0: raise RuntimeError(f"Invalid audio duration: {path.name}")
-    return duration
 
-def normalize_tracks(tracks):
-    TEMP_DIR.mkdir(parents=True,exist_ok=True)
-    normalized=[]
-    for index,track in enumerate(tracks,start=1):
-        target=TEMP_DIR/f"track_{index:03d}.mp3"
-        run(["ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(track),"-vn",
-             "-ar","44100","-ac","2","-c:a","libmp3lame","-b:a","192k",str(target)])
-        normalized.append((target,probe_duration(target)))
+def normalize_tracks(tracks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    shutil.rmtree(TEMP_DIR, ignore_errors=True)
+    TEMP_DIR.mkdir(parents=True, exist_ok=True)
+    normalized: list[dict[str, Any]] = []
+
+    for index, track in enumerate(tracks, start=1):
+        source = ROOT / track["path"]
+        target = TEMP_DIR / f"track_{index:03d}.mp3"
+        run([
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            "-i", str(source), "-vn",
+            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+            "-ar", "44100", "-ac", "2", "-c:a", "libmp3lame",
+            "-b:a", "192k", str(target),
+        ])
+        facts = probe_media(target)
+        if not any(s.get("codec_type") == "audio" for s in facts["streams"]):
+            raise RuntimeError(f"Normalized track has no audio stream: {source.name}")
+        if facts["duration_seconds"] <= 0:
+            raise RuntimeError(f"Invalid normalized duration: {source.name}")
+        normalized.append({
+            **track,
+            "normalized_path": target,
+            "duration_seconds": facts["duration_seconds"],
+        })
     return normalized
 
-def build_video(tracks):
-    OUT_DIR.mkdir(parents=True,exist_ok=True)
-    if not tracks: raise RuntimeError("No reviewed songs found. Add real, approved tracks to songs/human or songs/ai.")
-    normalized=normalize_tracks(tracks)
-    unique_duration=sum(duration for _,duration in normalized)
-    if unique_duration < DURATION_SECONDS:
+
+def write_concat_file(tracks: list[dict[str, Any]]) -> Path:
+    concat_path = OUT_DIR / "concat.txt"
+    with concat_path.open("w", encoding="utf-8") as handle:
+        for track in tracks:
+            safe_path = str(Path(track["normalized_path"]).resolve()).replace("'", "'\\''")
+            handle.write(f"file '{safe_path}'\\n")
+    return concat_path
+
+
+def validate_video(path: Path, minimum_seconds: int) -> dict[str, Any]:
+    if not path.is_file() or path.stat().st_size < 100_000:
+        raise RuntimeError("Output MP4 is missing or unexpectedly small.")
+
+    facts = probe_media(path)
+    video_streams = [s for s in facts["streams"] if s.get("codec_type") == "video"]
+    audio_streams = [s for s in facts["streams"] if s.get("codec_type") == "audio"]
+    if not video_streams or not audio_streams:
+        raise RuntimeError("MP4 must contain both video and audio streams.")
+
+    video = video_streams[0]
+    if video.get("width") != WIDTH or video.get("height") != HEIGHT:
         raise RuntimeError(
-            f"Not enough unique music: {unique_duration/60:.1f} minutes found; "
-            f"30.0 minutes required. Add more reviewed songs. Tracks will not be looped to fake duration."
+            f"Unexpected video resolution: {video.get('width')}x{video.get('height')}"
         )
-    playlist=[path for path,duration in normalized]
-    list_file=OUT_DIR/"concat.txt"
-    with list_file.open("w",encoding="utf-8") as file:
-        for path in playlist:
-            safe_path=str(path.resolve()).replace("'","'\\''")
-            file.write(f"file '{safe_path}'\n")
-    cover=make_cover()
-    output=OUT_DIR/"song_compilation_30min.mp4"
-    run(["ffmpeg","-hide_banner","-y","-loop","1","-framerate","25","-i",str(cover),
-         "-f","concat","-safe","0","-i",str(list_file),"-t",str(DURATION_SECONDS),
-         "-c:v","libx264","-preset","veryfast","-tune","stillimage","-pix_fmt","yuv420p",
-         "-c:a","aac","-b:a","192k","-ar","44100","-ac","2","-movflags","+faststart",str(output)])
+    if facts["duration_seconds"] + 1.0 < minimum_seconds:
+        raise RuntimeError(
+            f"MP4 duration is {facts['duration_seconds']:.1f}s; "
+            f"at least {minimum_seconds}s is required."
+        )
+
+    volume = run([
+        "ffmpeg", "-hide_banner", "-i", str(path), "-vn",
+        "-af", "volumedetect", "-f", "null", "-",
+    ], capture=True).stderr
+    match = re.search(r"max_volume: (-?[\\d.]+) dB", volume)
+    if not match:
+        raise RuntimeError("Could not verify output audio level; refusing validation.")
+    max_volume = float(match.group(1))
+    if max_volume <= -55:
+        raise RuntimeError(f"Output audio is silent or nearly silent ({max_volume} dB).")
+
+    return {
+        "file": str(path.relative_to(ROOT)),
+        "size_bytes": path.stat().st_size,
+        "duration_seconds": facts["duration_seconds"],
+        "resolution": f"{video.get('width')}x{video.get('height')}",
+        "video_codec": video.get("codec_name"),
+        "audio_codec": audio_streams[0].get("codec_name"),
+        "audio_streams": len(audio_streams),
+        "max_volume_db": max_volume,
+        "technical_validation": "passed",
+        "content_validation": (
+            "Requires listening review; FFprobe and volume checks cannot prove "
+            "that recordings are genuine songs or have instrumental backing."
+        ),
+    }
+
+
+def render_video(tracks: list[dict[str, Any]], target_seconds: int) -> Path:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    output = OUT_DIR / "song_compilation_30min.mp4"
+    output.unlink(missing_ok=True)
+
+    normalized = normalize_tracks(tracks)
+    total_seconds = sum(float(item["duration_seconds"]) for item in normalized)
+    if total_seconds < target_seconds:
+        raise RuntimeError(
+            f"Only {total_seconds / 60:.2f} minutes remain after normalization; "
+            f"{target_seconds / 60:.2f} minutes are required. No looping is allowed."
+        )
+
+    cover = make_cover(normalized, total_seconds)
+    concat_path = write_concat_file(normalized)
+    filter_graph = (
+        "[1:a]showwaves=s=1500x190:mode=cline:rate=25:colors=0x65c7f7,"
+        "format=rgba,colorkey=0x000000:0.01:0.0[wave];"
+        "[0:v][wave]overlay=(W-w)/2:650:shortest=1[v]"
+    )
+    run([
+        "ffmpeg", "-hide_banner", "-y",
+        "-loop", "1", "-framerate", str(FPS), "-i", str(cover),
+        "-f", "concat", "-safe", "0", "-i", str(concat_path),
+        "-filter_complex", filter_graph,
+        "-map", "[v]", "-map", "1:a",
+        "-t", f"{total_seconds:.3f}",
+        "-r", str(FPS),
+        "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage",
+        "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+        "-movflags", "+faststart", str(output),
+    ])
     return output
 
-def write_description(tracks):
-    manifest_path=HUMAN_DIR/"license_manifest.json"
-    try: manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
-    except (OSError,json.JSONDecodeError): manifest={}
-    lines=["Enjoy this 30-minute song compilation.","","Track credits and licenses:"]
+
+def write_tracklist(tracks: list[dict[str, Any]]) -> None:
+    lines = ["AI SONG STUDIO — TRACKLIST", ""]
+    cursor = 0.0
+    for index, track in enumerate(tracks, start=1):
+        duration = float(track["duration_seconds"])
+        lines.append(
+            f"{format_timestamp(cursor)}  {track.get('title', 'Untitled')} "
+            f"— {track.get('artist', 'Artist not listed')}"
+        )
+        cursor += duration
+    (OUT_DIR / "tracklist.txt").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+
+
+def write_description(tracks: list[dict[str, Any]], validation: dict[str, Any]) -> None:
+    lines = [
+        "Enjoy this AI Song Studio compilation.",
+        "",
+        "Track credits and licenses:",
+    ]
+    cursor = 0.0
     for track in tracks:
-        if track.parent==HUMAN_DIR and track.name in manifest:
-            item=manifest[track.name]
-            lines.append(f"- {item.get('title',track.stem)} — {item.get('artist','Artist not listed')} | Source: {item.get('page_url','')} | License: {item.get('license','')} | License URL: {item.get('license_url','')}")
-        else:
-            kind="Human artist" if track.parent==HUMAN_DIR else "AI-generated"
-            lines.append(f"- {track.name} | Type: {kind} | Artist/Creator: [ADD NAME] | Source URL: [ADD URL] | Exact license/terms: [ADD DETAILS]")
-    lines += ["","Only reviewed tracks belong in songs/human or songs/ai.",
-              "Verify commercial use, compilation/redistribution rights, and YouTube Content ID risk before publishing."]
-    (OUT_DIR/"description.txt").write_text("\n".join(lines),encoding="utf-8")
+        lines.append(
+            f"- {format_timestamp(cursor)} {track.get('title', 'Untitled')} "
+            f"— {track.get('artist', 'Artist not listed')} | "
+            f"Source: {track.get('source_url', '')} | "
+            f"License: {track.get('license', '')} | "
+            f"License URL: {track.get('license_url', '')}"
+        )
+        cursor += float(track["duration_seconds"])
+    lines += [
+        "",
+        "Tracks were selected from a human-reviewed approval manifest.",
+        "Verify the exact recording and composition rights and Content ID status before publishing.",
+        f"Technical output duration: {validation['duration_seconds']:.1f} seconds.",
+    ]
+    (OUT_DIR / "description.txt").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
 
-def main():
-    OUT_DIR.mkdir(parents=True,exist_ok=True)
-    HUMAN_DIR.mkdir(parents=True,exist_ok=True)
-    AI_DIR.mkdir(parents=True,exist_ok=True)
-    tracks=audio_files(HUMAN_DIR)+audio_files(AI_DIR)
-    if not tracks:
-        print("No approved songs found. Search results are quarantined in songs/candidates and are never auto-published.")
-        sys.exit(1)
-    video=build_video(tracks)
-    write_description(tracks)
-    shutil.rmtree(TEMP_DIR,ignore_errors=True)
-    (OUT_DIR/"concat.txt").unlink(missing_ok=True)
-    print(f"Created: {video}")
-    print("Build succeeded technically; listen to the finished video and verify every track before publishing.")
 
-if __name__=="__main__":
-    main()
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Build a reviewed music compilation.")
+    parser.add_argument("--target-seconds", type=int, default=DEFAULT_TARGET_SECONDS)
+    parser.add_argument("--preflight-only", action="store_true")
+    args = parser.parse_args(argv)
+    if args.target_seconds <= 0:
+        parser.error("--target-seconds must be greater than zero")
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    report = build_playlist_report(ROOT, target_seconds=args.target_seconds)
+    report_data = {
+        "status": report.status,
+        "target_seconds": report.target_seconds,
+        "selected_duration_seconds": report.selected_duration_seconds,
+        "selected": report.selected,
+        "rejected": report.rejected,
+        "notes": report.notes,
+    }
+    (OUT_DIR / "playlist_preflight.json").write_text(
+        json.dumps(report_data, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(
+        f"Playlist preflight: {report.status}; "
+        f"{report.selected_duration_seconds / 60:.2f} minutes available."
+    )
+
+    if report.status != "ready":
+        for issue in report.rejected[:15]:
+            print(f"- {issue.get('track_id', '*')}: {issue.get('reason', 'Rejected')}")
+        print("No MP4 was produced. Review and approve enough real songs first.")
+        return 1
+    if args.preflight_only:
+        print("Preflight passed. Rendering was not requested.")
+        return 0
+
+    tracks = report.selected
+    try:
+        video = render_video(tracks, args.target_seconds)
+        normalized_for_credits = []
+        for index, item in enumerate(tracks, start=1):
+            target = TEMP_DIR / f"track_{index:03d}.mp3"
+            duration = probe_media(target)["duration_seconds"]
+            normalized_for_credits.append({**item, "duration_seconds": duration})
+        validation = validate_video(video, args.target_seconds)
+        write_tracklist(normalized_for_credits)
+        write_description(normalized_for_credits, validation)
+        (OUT_DIR / "validation.json").write_text(
+            json.dumps(validation, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print(f"Created and technically validated: {video}")
+        print(f"Duration: {validation['duration_seconds']:.2f} seconds")
+        print("Content still requires human listening review before publication.")
+        return 0
+    except (OSError, RuntimeError, subprocess.CalledProcessError, ValueError) as exc:
+        print(f"Build failed: {exc}", file=sys.stderr)
+        (OUT_DIR / "validation.json").write_text(
+            json.dumps({"technical_validation": "failed", "error": str(exc)}, indent=2),
+            encoding="utf-8",
+        )
+        return 1
+    finally:
+        shutil.rmtree(TEMP_DIR, ignore_errors=True)
+        (OUT_DIR / "concat.txt").unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
