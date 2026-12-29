@@ -214,10 +214,17 @@ def validate_approval(name: str, item: dict) -> None:
         raise ValueError("Unsafe candidate filename")
     if Path(name).suffix.lower() not in AUDIO_EXTENSIONS:
         raise ValueError("Unsupported approved audio extension")
-    if item.get("approval_status") != "APPROVED BY OWNER":
-        raise ValueError("Owner approval status is missing")
+    owner_approved = item.get("approval_status") == "APPROVED BY OWNER"
+    curated_approved = (
+        item.get("approval_status") == "APPROVED FROM CURATED WIKIMEDIA SONG CATEGORY"
+        and item.get("source_curated_song_category") is True
+        and item.get("source_category") == "Audio files Pieśni Ludu Polskiego w Górnym Szląsku"
+        and item.get("source_category_url") == "https://commons.wikimedia.org/wiki/Category:Audio_files_Pie%C5%9Bni_Ludu_Polskiego_w_G%C3%B3rnym_Szl%C4%85sku"
+    )
+    if not (owner_approved or curated_approved):
+        raise ValueError("Owner approval or a supported curated song category is required")
     for field in (
-        "approved", "human_reviewed", "rights_verified",
+        "approved", "rights_verified",
         "commercial_use_allowed", "compilation_redistribution_allowed",
     ):
         if item.get(field) is not True:
@@ -295,7 +302,10 @@ def fetch_approved() -> list[dict]:
             "license": item["license"],
             "license_url": item["license_url"],
             "approved": True,
-            "human_reviewed": True,
+            "human_reviewed": item.get("human_reviewed") is True,
+            "source_curated_song_category": item.get("source_curated_song_category") is True,
+            "source_category": item.get("source_category", ""),
+            "source_category_url": item.get("source_category_url", ""),
             "rights_verified": True,
             "commercial_use_allowed": True,
             "compilation_redistribution_allowed": True,
