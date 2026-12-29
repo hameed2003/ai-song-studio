@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,7 +34,9 @@ jobs:
       - name: Search and acoustically screen music candidates (quarantine only)
         run: python fetch_human_tracks.py
       - name: Discover additional CC-licensed songs from Internet Archive (quarantine only)
-        run: python fetch_internet_archive.py
+        timeout-minutes: 12
+        continue-on-error: true
+        run: python -u fetch_internet_archive.py
       - name: Build from reviewed songs only
         run: python main.py
       - name: Upload unreviewed music candidates for manual listening
