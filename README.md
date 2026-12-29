@@ -6,15 +6,17 @@ A free-first workflow for researching licensed music candidates and assembling r
 
 The first discovery version made a serious classification mistake: it treated membership in a broad Commons category such as "Audio files of songs", a supported audio extension, a duration range, and a CC license as enough to call a file a song. That does not prove the recording has instrumental backing. It also copied the Commons `Artist` field as the performer, although it may identify the uploader/metadata creator.
 
-The current discovery step:
-- keeps search results quarantined and records the exact source category;
-- uses YAMNet (AudioSet) to look for singing and identifiable instruments occurring together in the recording;
+The current discovery pipeline uses Wikimedia Commons, Internet Archive, ccMixter and Openverse:
+- keeps search results quarantined and records the source page, license, tags, exact media URL and SHA-256;
+- ccMixter searches multiple vocal/genre routes; Openverse searches openly licensed audio with local license, category, duration, filetype and vocal/instrument-tag checks;
+- accepts varied genres, tempos, rhythms, languages, singers and arrangements; the approved reference song defines only “singing with instrumental accompaniment”, not a style to imitate;
+- uses YAMNet (AudioSet) as a triage signal to look for singing and identifiable instruments occurring together in the recording;
 - rejects likely a cappella, instrumental-only, speech-heavy, or ambiguous files before presenting candidates;
 - records the model's singing, instrument, overlap, and speech evidence;
 - labels the Commons creator separately from the unverified performer;
 - keeps every candidate marked **UNREVIEWED - DO NOT PUBLISH** until listening and rights checks are completed.
 
-YAMNet is a 521-class sound-event model, not a perfect music-production judge. The acoustic filter reduces obvious false positives; it does not certify the presence of accompaniment or prove copyright ownership. Manual content and rights review remains required before a track can enter the publishing playlist.
+YAMNet is a 521-class sound-event model, not a perfect music-production judge. It can miss audible vocals, so ccMixter/Openverse candidates are retained in quarantine even when YAMNet rejects or cannot screen them. The user's approved example is a positive reference for the content type only; it does not retrain YAMNet. Metadata and tags do not certify the presence of accompaniment or prove copyright ownership. Manual content and rights review remains required before a new track can enter the publishing playlist. Openverse is an index and its license metadata must be checked on the original source page.
 
 ## Build safeguards
 
