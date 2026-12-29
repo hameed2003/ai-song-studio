@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from fetch_human_tracks import validate_approval
+from fetch_human_tracks import production_approval_entries, validate_approval
 
 
 class CcMixterApprovalTests(unittest.TestCase):
@@ -40,17 +40,18 @@ class CcMixterApprovalTests(unittest.TestCase):
         record["license_url"] = "https://creativecommons.org/licenses/by/2.5/"
         validate_approval("traveling_lights.mp3", record)
 
-    def test_all_seven_user_reviewed_songs_are_approved_with_rights_metadata(self):
+    def test_only_seven_user_reviewed_songs_enter_production(self):
         root = Path(__file__).resolve().parents[1]
         payload = json.loads((root / "approved.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(payload), 8)  # original reference song + seven reviewed songs
+        self.assertEqual(len(payload), 8)  # reference example + seven production songs
 
-        reviewed = [
-            (name, item) for name, item in payload.items()
-            if name != "ccmixter_64191_zep_hurme_-_Traveling_Lights.mp3"
-        ]
-        self.assertEqual(len(reviewed), 7)
-        for name, item in reviewed:
+        production = production_approval_entries(payload)
+        self.assertEqual(len(production), 7)
+        self.assertNotIn(
+            "ccmixter_64191_zep_hurme_-_Traveling_Lights.mp3",
+            production,
+        )
+        for name, item in production.items():
             with self.subTest(name=name):
                 validate_approval(name, item)
                 self.assertTrue(item.get("user_confirmed_content_type"))
