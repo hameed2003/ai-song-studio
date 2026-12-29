@@ -269,7 +269,7 @@ def save_manifest(manifest: dict) -> None:
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     temporary = MANIFEST.with_suffix(MANIFEST.suffix + ".tmp")
     temporary.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\\n",
+        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
     temporary.replace(MANIFEST)
