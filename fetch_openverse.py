@@ -217,7 +217,11 @@ def search_results(query: str, page: int = 1) -> tuple[int, int, list[dict]]:
     })
     results = payload.get("results", [])
     items = [item for item in results if isinstance(item, dict)]
-    return (\n        int(payload.get("result_count") or len(items)),\n        max(1, int(payload.get("page_count") or 1)),\n        items,\n    )
+    return (
+        int(payload.get("result_count") or len(items)),
+        max(1, int(payload.get("page_count") or 1)),
+        items,
+    )
 
 
 def main() -> None:
@@ -289,14 +293,16 @@ def main() -> None:
                     page_url=landing_url, media_url=direct_url,
                 )
                 if match:
-                    history.remember(
-                        "openverse", identifier, title=title, creator=creator,
-                        page_url=landing_url, media_url=direct_url,
-                        query=query, status="duplicate",
-                        reason="Previously searched or matched to a known recording",
-                        duplicate_of=match,
-                    )
-                    history.save()
+                    current_key = history.key("openverse", identifier)
+                    if match != current_key:
+                        history.remember(
+                            "openverse", identifier, title=title, creator=creator,
+                            page_url=landing_url, media_url=direct_url,
+                            query=query, status="duplicate",
+                            reason="Previously searched or matched to a known recording",
+                            duplicate_of=match,
+                        )
+                        history.save()
                     print(f"Skipped previously-seen Openverse result {identifier} (matched {match}).", flush=True)
                     continue
 
