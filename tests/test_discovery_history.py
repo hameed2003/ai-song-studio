@@ -162,6 +162,34 @@ class DiscoveryHistoryTests(unittest.TestCase):
             self.history.find_match("wikimedia_commons", "page-123", policy_version=2)
         )
 
+    def test_legacy_incomplete_seen_reason_can_be_rechecked(self):
+        self.history.remember(
+            "openverse", "legacy-openverse-id",
+            status="seen",
+            reason="Search result recorded before metadata/audio screening",
+            policy_version=2,
+        )
+        self.assertIsNone(
+            self.history.find_match("openverse", "legacy-openverse-id", policy_version=2)
+        )
+
+    def test_ordinary_seen_status_remains_terminal(self):
+        self.history.remember(
+            "openverse", "completed-seen-id",
+            status="seen", reason="Metadata fully checked and no further action required",
+            policy_version=2,
+        )
+        self.assertEqual(
+            self.history.find_match("openverse", "completed-seen-id", policy_version=2),
+            "openverse:completed-seen-id",
+        )
+
+    def test_duplicate_status_is_not_downgraded(self):
+        self.history.remember("ccmixter", "duplicate-id", status="duplicate")
+        self.history.remember("ccmixter", "duplicate-id", status="seen")
+        self.history.remember("ccmixter", "duplicate-id", status="processing")
+        self.assertEqual(self.history.records["ccmixter:duplicate-id"]["status"], "duplicate")
+
     def test_malformed_history_fails_closed_instead_of_resetting(self):
         self.path.write_text("{not-json", encoding="utf-8")
         with self.assertRaisesRegex(RuntimeError, "refusing to reset"):
