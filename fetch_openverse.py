@@ -118,12 +118,10 @@ def allowed_license(item: dict) -> bool:
     code = clean(item.get("license")).lower()
     version = clean(item.get("license_version")).lower()
     url = clean(item.get("license_url")).lower().rstrip("/")
-    if code in {"cc0", "pdm"}:
-        return (
-            "creativecommons.org/publicdomain/zero/1.0" in url
-            or "creativecommons.org/publicdomain/mark/1.0" in url
-            or code == "pdm"
-        )
+    if code == "cc0":
+        return "creativecommons.org/publicdomain/zero/1.0" in url
+    if code == "pdm":
+        return "creativecommons.org/publicdomain/mark/1.0" in url
     if code == "by":
         return (
             url.endswith("/licenses/by/2.0")
