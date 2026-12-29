@@ -38,7 +38,7 @@ jobs:
       - name: Install audio screening model
         run: pip install -r requirements-audio-screening.txt
       - name: Validate discovery scripts
-        run: python -m py_compile fetch_openverse.py fetch_internet_archive.py fetch_ccmixter.py fetch_jamendo.py fetch_human_tracks.py discovery_history.py
+        run: python -m py_compile fetch_openverse.py fetch_internet_archive.py fetch_ccmixter.py fetch_jamendo.py fetch_human_tracks.py calibrate_audio_screening.py discovery_history.py
       # Openverse is attempted first with strict duplicate/empty-result stops.
       # Even if its API is unavailable, continue to the independent ccMixter source.
       - name: Discover Openverse vocal music candidates
@@ -47,21 +47,28 @@ jobs:
         run: python -u fetch_openverse.py
       - name: Discover varied licensed songs from Internet Archive
         timeout-minutes: 9
+        continue-on-error: true
         run: python -u fetch_internet_archive.py
       # Jamendo stays disabled unless the owner has separate commercial API permission.
       - name: Optional Jamendo discovery (commercial API authorization required)
         timeout-minutes: 8
+        continue-on-error: true
         env:
           JAMENDO_CLIENT_ID: ${{ secrets.JAMENDO_CLIENT_ID }}
           JAMENDO_COMMERCIAL_API_AUTHORIZED: ${{ vars.JAMENDO_COMMERCIAL_API_AUTHORIZED }}
         run: python -u fetch_jamendo.py
       - name: Discover varied CC BY vocal songs (fallback source)
         timeout-minutes: 12
+        continue-on-error: true
         run: python -u fetch_ccmixter.py
       - name: Discover licensed Wikimedia Commons music candidates
         timeout-minutes: 10
         continue-on-error: true
         run: python -u fetch_human_tracks.py
+      - name: Calibrate YAMNet against owner-approved positive controls
+        timeout-minutes: 10
+        continue-on-error: true
+        run: python -u calibrate_audio_screening.py
       - name: Upload quarantined music candidates for review
         if: always()
         uses: actions/upload-artifact@v4
@@ -69,7 +76,7 @@ jobs:
           name: open-music-discovery-candidates
           path: songs/candidates/
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 30
       - name: Persist discovery history to the feature branch
         if: always() && steps.checkout.outcome == 'success'
         env:
