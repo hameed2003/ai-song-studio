@@ -59,7 +59,7 @@ BLOCK_TERMS = (
 
 
 def plain(value: str) -> str:
-    return re.sub(r"\\s+", " ", unescape(re.sub(r"<[^>]+>", "", value or ""))).strip()
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", value or ""))).strip()
 
 
 def allowed_license(short_name: str, license_url: str) -> bool:
@@ -198,7 +198,7 @@ def candidate_pages(category: str):
 
 def load_approved_input() -> dict:
     if not APPROVED_INPUT.exists():
-        APPROVED_INPUT.write_text("{}\\n", encoding="utf-8")
+        APPROVED_INPUT.write_text("{}\n", encoding="utf-8")
         return {}
     try:
         payload = json.loads(APPROVED_INPUT.read_text(encoding="utf-8"))
@@ -306,7 +306,7 @@ def fetch_approved() -> list[dict]:
     combined = ai_records + human_records
     APPROVED_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     APPROVED_OUTPUT.write_text(
-        json.dumps({"schema_version": 1, "tracks": combined}, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps({"schema_version": 1, "tracks": combined}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(f"Approved human recordings imported: {len(human_records)}")
