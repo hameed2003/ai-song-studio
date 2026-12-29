@@ -28,8 +28,8 @@ DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
 API = "https://ccmixter.org/api/query"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
-MAX_NEW_CANDIDATES = 8
-MAX_TRACK_CHECKS = 24
+MAX_NEW_CANDIDATES = 12
+MAX_TRACK_CHECKS = 40
 SEARCH_PAGES_PER_ROUTE = 2
 MAX_BYTES = 40 * 1024 * 1024
 MIN_SECONDS = 60
@@ -38,6 +38,7 @@ RUN_BUDGET_SECONDS = 8 * 60
 REQUEST_TIMEOUT = 25
 DOWNLOAD_TIMEOUT = 35
 SCREEN_TIMEOUT_SECONDS = 45
+DISCOVERY_POLICY_VERSION = 2
 AUDIO_EXTENSIONS = {".mp3", ".ogg", ".oga", ".flac", ".wav", ".m4a", ".aac"}
 
 # Broad discovery vocabulary. These are search routes, not musical-style filters.
@@ -59,11 +60,12 @@ SEARCH_QUERIES = [
 ]
 
 BLOCK_TERMS = (
-    "acapella", "a cappella", "a capella", "acappella", "without accompaniment",
-    "vocal stem", "lead vox", "back vox", "isolated vocal", "isolated vocals",
-    "instrumental", "backing track", "karaoke", "stem", "stems",
+    "a cappella", "a capella", "acapella", "acappella", "accap",
+    "without accompaniment", "vocal stem", "lead vox", "back vox",
+    "isolated vocal", "isolated vocals", "instrumental only",
+    "instrumental version", "instrumental mix", "backing track", "karaoke",
     "drum loop", "bass loop", "guitar loop", "one shot", "sound effect",
-    "podcast", "interview", "speech", "spoken word", "audiobook",
+    "podcast", "interview", "spoken word", "audiobook",
     "lecture", "radio show", "voice sample", "sample pack",
 )
 
@@ -207,8 +209,13 @@ def fetch_upload_details(upload_id: str, fallback: dict) -> tuple[dict, list[dic
 
 
 def is_obvious_non_song(title: str, tags: str, filenames: str) -> bool:
-    text = " ".join((title, tags, filenames)).lower()
-    return any(term in text for term in BLOCK_TERMS)
+    text = " ".join((title, tags, filenames)).casefold()
+    # Phrase/token matching avoids false positives from generic words such as
+    # "stem" or "instrumental" appearing in an unrelated descriptive tag.
+    return any(
+        re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", text)
+        for term in BLOCK_TERMS
+    )
 
 
 def best_audio_file(files: list[dict]) -> tuple[str, str] | None:
@@ -315,6 +322,7 @@ def main() -> None:
         match = history.find_match(
             "ccmixter", upload_id,
             title=fallback_title, creator=fallback_user, page_url=page_url,
+            policy_version=DISCOVERY_POLICY_VERSION,
         )
         if match:
             current_key = history.key("ccmixter", upload_id)
@@ -324,6 +332,7 @@ def main() -> None:
                     page_url=page_url, query=term, status="duplicate",
                     reason="Previously searched or matched to a known recording",
                     duplicate_of=match,
+                    policy_version=DISCOVERY_POLICY_VERSION,
                 )
                 history.save()
             print(f"Skipped previously-seen ccMixter upload {upload_id} (matched {match}).", flush=True)
@@ -333,6 +342,7 @@ def main() -> None:
             "ccmixter", upload_id, title=fallback_title, creator=fallback_user,
             page_url=page_url, query=term, status="seen",
             reason="Search result recorded before metadata/audio screening",
+            policy_version=DISCOVERY_POLICY_VERSION,
         )
         history.save()
 
@@ -342,6 +352,12 @@ def main() -> None:
             clean(row.get("tags")),
         ])
         if is_obvious_non_song(title_tags, "", ""):
+            history.remember(
+                "ccmixter", upload_id, status="rejected",
+                reason="Title or API search metadata identifies a stem, a cappella or non-song result",
+                policy_version=DISCOVERY_POLICY_VERSION,
+            )
+            history.save()
             print(f"Skipped ccMixter upload {upload_id}: obvious non-song metadata.", flush=True)
             continue
 
@@ -356,12 +372,25 @@ def main() -> None:
             license_url = clean(info.get("license_url") or row.get("license_url"))
             license_name = clean(info.get("license_name") or row.get("license_name") or "CC BY")
             if not allowed_commercial_license(license_url, license_name):
+                history.remember(
+                    "ccmixter", upload_id, title=title, creator=artist,
+                    page_url=page_url, status="rejected",
+                    reason=f"Incompatible or unverified license: {license_url or 'missing'}",
+                    policy_version=DISCOVERY_POLICY_VERSION,
+                )
+                history.save()
                 print(f"Skipped {upload_id}: incompatible license {license_url}", flush=True)
                 continue
 
             if user:
                 page_url = f"https://ccmixter.org/files/{urllib.parse.quote(user)}/{upload_id}"
             if not page_url:
+                history.remember(
+                    "ccmixter", upload_id, status="rejected",
+                    reason="No attributable source page was available",
+                    policy_version=DISCOVERY_POLICY_VERSION,
+                )
+                history.save()
                 print(f"Skipped {upload_id}: no attributable source page.", flush=True)
                 continue
 
@@ -369,20 +398,37 @@ def main() -> None:
                 "ccmixter", upload_id, title=title, creator=artist,
                 page_url=page_url, query=term, status="seen",
                 reason="Source metadata inspected",
+                policy_version=DISCOVERY_POLICY_VERSION,
             )
             history.save()
 
             chosen = best_audio_file(files)
             if not chosen:
+                history.remember(
+                    "ccmixter", upload_id, status="rejected",
+                    reason="No complete supported audio file was available",
+                    policy_version=DISCOVERY_POLICY_VERSION,
+                )
+                history.save()
                 print(f"Skipped {upload_id}: no complete supported audio file.", flush=True)
                 continue
             filename, direct_url = chosen
 
             api_tags = clean(info.get("usertags") or info.get("tags") or row.get("usertags") or row.get("tags"))
+            # Page-level tags are shown to the owner but not used as a hard
+            # rejection signal: unrelated upload-page tags caused false negatives.
             page_tags = fetch_page_tags(page_url)
             tags = " ".join(filter(None, [api_tags, " ".join(page_tags)]))
-            if is_obvious_non_song(title, tags, filename):
-                print(f"Skipped {upload_id}: source page identifies a stem, loop, a cappella, instrumental or non-song.", flush=True)
+            if is_obvious_non_song(title, api_tags, filename):
+                history.remember(
+                    "ccmixter", upload_id, title=title, creator=artist,
+                    page_url=page_url, media_url=direct_url, query=term,
+                    status="rejected",
+                    reason="Title, API tags or filename explicitly identifies a stem, a cappella or non-song file",
+                    policy_version=DISCOVERY_POLICY_VERSION,
+                )
+                history.save()
+                print(f"Skipped {upload_id}: explicit title/API/file metadata identifies a non-song.", flush=True)
                 continue
 
             target = DEST / f"ccmixter_{upload_id}_{re.sub(r'[^A-Za-z0-9._-]+', '_', Path(filename).name).strip('._')[:90] or 'track.mp3'}"
@@ -391,6 +437,7 @@ def main() -> None:
                     "ccmixter", upload_id, title=title, creator=artist,
                     page_url=page_url, media_url=direct_url, query=term,
                     status="candidate", reason="Candidate file already exists in this discovery run",
+                    policy_version=DISCOVERY_POLICY_VERSION,
                 )
                 history.save()
                 continue
@@ -413,6 +460,7 @@ def main() -> None:
                     query=term, status="duplicate",
                     reason="Audio bytes match a recording already discovered from another source or run",
                     duplicate_of=digest_match,
+                    policy_version=DISCOVERY_POLICY_VERSION,
                 )
                 history.save()
                 print(f"Skipped ccMixter upload {upload_id}: audio hash already exists as {digest_match}.", flush=True)
@@ -423,6 +471,7 @@ def main() -> None:
                     "ccmixter", upload_id, title=title, creator=artist,
                     page_url=page_url, media_url=direct_url, sha256=digest,
                     query=term, status="duplicate", reason="Duplicate SHA-256 in the current candidate manifest",
+                    policy_version=DISCOVERY_POLICY_VERSION,
                 )
                 history.save()
                 continue
@@ -465,6 +514,7 @@ def main() -> None:
                 page_url=page_url, media_url=direct_url, sha256=digest,
                 query=term, status="candidate",
                 reason="Downloaded and quarantined for owner listening review",
+                policy_version=DISCOVERY_POLICY_VERSION,
             )
             history.save()
             added += 1
@@ -478,8 +528,10 @@ def main() -> None:
                 target.unlink(missing_ok=True)
             history.remember(
                 "ccmixter", upload_id, title=fallback_title, creator=fallback_user,
-                page_url=page_url, query=term, status="seen",
-                reason=f"Checked once; processing failed: {type(exc).__name__}: {exc}",
+                page_url=page_url, query=term,
+                status="retryable" if isinstance(exc, (urllib.error.URLError, TimeoutError, OSError, subprocess.TimeoutExpired)) else "rejected",
+                reason=f"Download/processing failure: {type(exc).__name__}: {exc}",
+                policy_version=DISCOVERY_POLICY_VERSION,
             )
             history.save()
             print(f"Skipped ccMixter upload {upload_id}: {type(exc).__name__}: {exc}", flush=True)
