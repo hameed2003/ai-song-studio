@@ -4,6 +4,7 @@ import subprocess
 import sys
 import shutil
 from PIL import Image, ImageDraw, ImageFont
+import json
 
 ROOT = Path(__file__).parent
 HUMAN_DIR = ROOT / "songs" / "human"
@@ -114,19 +115,35 @@ def build_video(tracks):
 
 
 def write_description(tracks):
+    manifest_path = HUMAN_DIR / "license_manifest.json"
+    manifest = {}
+    if manifest_path.exists():
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            manifest = {}
     lines = [
         "Enjoy this 30-minute vocal song compilation.", "",
-        "Track credits and licenses (complete before publishing):"
+        "Track credits and licenses:"
     ]
     for track in tracks:
-        source_type = "Human artist" if track.parent == HUMAN_DIR else "AI-generated"
-        lines.append(
-            f"- {track.name} | Type: {source_type} | Artist/Creator: [ADD NAME] "
-            "| Source URL: [ADD URL] | Exact license/terms: [ADD DETAILS]"
-        )
+        if track.parent == HUMAN_DIR and track.name in manifest:
+            item = manifest[track.name]
+            lines.append(
+                f"- {item.get('title', track.stem)} — {item.get('artist', 'Artist not listed')} "
+                f"| Source: {item.get('page_url', '')} | License: {item.get('license', '')} "
+                f"| License URL: {item.get('license_url', '')}"
+            )
+        else:
+            source_type = "Human artist" if track.parent == HUMAN_DIR else "AI-generated"
+            lines.append(
+                f"- {track.name} | Type: {source_type} | Artist/Creator: [ADD NAME] "
+                "| Source URL: [ADD URL] | Exact license/terms: [ADD DETAILS]"
+            )
     lines += [
-        "", "Verify commercial use AND permission for music compilations for every track.",
-        "Do not publish while any credit/license placeholder is incomplete."
+        "", "Automatic candidates are filtered to CC BY or CC0 metadata.",
+        "Review each source page before publishing; metadata filters cannot guarantee ownership or prevent mistaken uploads/Content ID claims.",
+        "Do not publish tracks with missing credits or uncertain recording rights."
     ]
     (OUT_DIR / "description.txt").write_text("\n".join(lines), encoding="utf-8")
 
