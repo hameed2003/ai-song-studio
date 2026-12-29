@@ -252,11 +252,28 @@ def safe_filename(title: str, extension: str) -> str:
 
 
 def load_manifest() -> dict:
+    if not MANIFEST.exists():
+        return {}
     try:
-        value = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
-    except (OSError, json.JSONDecodeError):
-        value = {}
-    return value if isinstance(value, dict) else {}
+        value = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Candidate manifest is unreadable; refusing to overwrite it: {exc}") from exc
+    if not isinstance(value, dict):
+        raise RuntimeError("Candidate manifest must be an object; refusing to overwrite it")
+    return value
+
+
+def save_manifest(manifest: dict) -> None:
+    """Atomically persist this source's candidates in the shared review manifest."""
+    if not isinstance(manifest, dict):
+        raise ValueError("Candidate manifest must be a JSON object")
+    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+    temporary = MANIFEST.with_suffix(MANIFEST.suffix + ".tmp")
+    temporary.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    temporary.replace(MANIFEST)
 
 
 def search_results(query: str, page: int = 1) -> tuple[int, int, list[dict]]:
@@ -632,10 +649,7 @@ def main() -> None:
                 flush=True,
             )
 
-    MANIFEST.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    save_manifest(manifest)
     history.save()
     elapsed = time.monotonic() - started
     print(
