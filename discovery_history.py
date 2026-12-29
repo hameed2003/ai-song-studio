@@ -245,6 +245,9 @@ class DiscoveryHistory:
             elif "wikimedia.org" in host:
                 source = "wikimedia_commons"
                 source_id = path_parts[-1] if path_parts else Path(filename).stem
+            elif "jamendo.com" in host or "jamen.do" in host:
+                source = "jamendo"
+                source_id = str(item.get("jamendo_id") or (path_parts[-1] if path_parts else Path(filename).stem))
             else:
                 source = host
                 source_id = Path(filename).stem
