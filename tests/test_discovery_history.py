@@ -1,0 +1,118 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from discovery_history import DiscoveryHistory
+
+
+class DiscoveryHistoryTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.path = self.root / "discovery_history.json"
+        self.history = DiscoveryHistory(self.path)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_source_id_is_remembered_between_instances(self):
+        self.history.remember(
+            "ccMixter", "12345", title="Night Drive", creator="Singer",
+            query="tags:female_vocals", status="seen",
+        )
+        self.history.save()
+
+        reloaded = DiscoveryHistory(self.path)
+        self.assertEqual(
+            reloaded.find_match("ccmixter", "12345", title="Night Drive", creator="Singer"),
+            "ccmixter:12345",
+        )
+
+    def test_sha256_deduplicates_recordings_across_sources(self):
+        digest = "a" * 64
+        self.history.remember("ccmixter", "123", sha256=digest, status="candidate")
+        self.assertEqual(
+            self.history.find_match("openverse", "uuid-1", sha256=digest),
+            "ccmixter:123",
+        )
+
+    def test_stable_page_and_media_urls_ignore_query_strings(self):
+        self.history.remember(
+            "openverse", "uuid-1",
+            page_url="https://example.org/song/42?utm_source=one",
+            media_url="https://cdn.example.org/audio/42.mp3?token=old",
+        )
+        self.assertEqual(
+            self.history.find_match(
+                "another-source", "different-id",
+                page_url="https://example.org/song/42?utm_source=two",
+            ),
+            "openverse:uuid-1",
+        )
+        self.assertEqual(
+            self.history.find_match(
+                "another-source", "different-id",
+                media_url="https://cdn.example.org/audio/42.mp3?token=new",
+            ),
+            "openverse:uuid-1",
+        )
+
+    def test_normalized_title_and_creator_identify_same_song(self):
+        self.history.remember(
+            "ccmixter", "123", title="The Midnight-Train!",
+            creator="The Artist", status="candidate",
+        )
+        self.assertEqual(
+            self.history.find_match(
+                "openverse", "abc", title="the midnight train",
+                creator="the artist",
+            ),
+            "ccmixter:123",
+        )
+
+    def test_approved_manifest_is_seeded_into_history(self):
+        approved = self.root / "approved.json"
+        approved.write_text(json.dumps({
+            "song.mp3": {
+                "title": "Approved Song",
+                "artist": "Original Artist",
+                "page_url": "https://ccmixter.org/files/uploader/4567",
+                "direct_url": "https://ccmixter.org/content/uploader/song.mp3",
+                "sha256": "b" * 64,
+            }
+        }), encoding="utf-8")
+
+        self.assertEqual(self.history.seed_approved_manifest(approved), 1)
+        self.assertEqual(
+            self.history.find_match("ccmixter", "4567"),
+            "ccmixter:4567",
+        )
+        self.assertEqual(self.history.records["ccmixter:4567"]["status"], "approved")
+
+    def test_approved_and_candidate_statuses_are_not_downgraded(self):
+        self.history.remember("ccmixter", "1", status="approved")
+        self.history.remember("ccmixter", "1", status="duplicate")
+        self.assertEqual(self.history.records["ccmixter:1"]["status"], "approved")
+
+        self.history.remember("openverse", "2", status="candidate")
+        self.history.remember("openverse", "2", status="seen")
+        self.assertEqual(self.history.records["openverse:2"]["status"], "candidate")
+
+    def test_query_history_is_unique_and_bounded(self):
+        for index in range(15):
+            self.history.remember("ccmixter", "1", query=f"query-{index}")
+        queries = self.history.records["ccmixter:1"]["queries"]
+        self.assertEqual(len(queries), 12)
+        self.assertEqual(queries[0], "query-3")
+        self.assertEqual(queries[-1], "query-14")
+
+    def test_malformed_history_fails_closed_instead_of_resetting(self):
+        self.path.write_text("{not-json", encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "refusing to reset"):
+            DiscoveryHistory(self.path)
+        self.assertEqual(self.path.read_text(encoding="utf-8"), "{not-json")
+
+
+if __name__ == "__main__":
+    unittest.main()
