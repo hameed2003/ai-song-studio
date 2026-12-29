@@ -37,28 +37,23 @@ DOWNLOAD_TIMEOUT = 40
 SCREEN_TIMEOUT_SECONDS = 45
 SUPPORTED_FORMATS = {"mp3", "ogg", "oga", "flac", "wav", "m4a", "aac"}
 
+# One-word queries avoid requiring every word to be present in the indexed title/tags.
+# Style diversity comes from separate routes, not from matching the reference song.
 SEARCH_QUERIES = [
-    "female vocals guitar song",
-    "male vocals band song",
-    "vocal rock song",
-    "vocal pop song",
-    "vocal folk song",
-    "soul singing music",
-    "jazz vocals song",
-    "reggae vocals song",
+    "vocal", "singing", "singer", "female", "male", "song", "guitar", "band",
 ]
 
 VOCAL_TAGS = {
-    "vocal", "vocals", "singing", "singer", "female", "male", "voice",
+    "vocal", "vocals", "singing", "singer",
     "female vocal", "male vocal", "female vocals", "male vocals",
-    "choir", "chorus", "lyrics", "songwriter",
+    "choir", "chorus",
 }
 INSTRUMENT_TAGS = {
     "guitar", "electric guitar", "acoustic guitar", "bass", "bass guitar",
     "drums", "drum", "piano", "keyboard", "synth", "synthesizer",
     "strings", "violin", "cello", "percussion", "trumpet", "saxophone",
     "harmonica", "banjo", "accordion", "ukulele", "flute", "organ",
-    "orchestra", "music", "band", "instrumental",
+    "orchestra",
 }
 BLOCK_TAGS = {
     "a cappella", "acapella", "acappella", "solo voice", "solo vocals",
@@ -207,19 +202,20 @@ def load_manifest() -> dict:
     return value if isinstance(value, dict) else {}
 
 
-def search_results(query: str) -> list[dict]:
+def search_results(query: str) -> tuple[int, list[dict]]:
+    # Search broadly, then enforce music category, extension and license locally.
+    # Combining every filter with multi-word queries returned no records on the
+    # anonymous API in the first live test.
     payload = request_json({
         "q": query,
-        "category": "music",
-        "license": "by,cc0,pdm",
-        "extension": "mp3,ogg,oga,flac,wav,m4a,aac",
         "filter_dead": "true",
         "mature": "false",
         "page_size": "20",
         "page": "1",
     })
     results = payload.get("results", [])
-    return [item for item in results if isinstance(item, dict)]
+    items = [item for item in results if isinstance(item, dict)]
+    return int(payload.get("result_count") or len(items)), items
 
 
 def main() -> None:
@@ -245,8 +241,12 @@ def main() -> None:
         if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline:
             break
         try:
-            results = search_results(query)
-            print(f"Openverse search '{query}' returned {len(results)} records.", flush=True)
+            total_count, results = search_results(query)
+            print(
+                f"Openverse search '{query}' returned {len(results)} of "
+                f"{total_count} indexed results.",
+                flush=True,
+            )
         except Exception as exc:
             print(f"Openverse search '{query}' failed: {type(exc).__name__}: {exc}", flush=True)
             continue
