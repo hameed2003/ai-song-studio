@@ -517,7 +517,7 @@ def main() -> None:
                 checks += 1
                 remember(
                     page_id, title, creator, page_url, media_url, category,
-                    "seen", "Commons file indexed; metadata, license and audio checked next",
+                    "processing", "Commons file indexed; metadata, license and audio checked next",
                 )
 
                 searchable = " ".join([title, *categories]).casefold()
