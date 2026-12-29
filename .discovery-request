@@ -1,4 +1,5 @@
-request_id=2026-12-29-phase-two-quality-discovery-v3
-# Verify Openverse, Internet Archive, ccMixter and Wikimedia with persistent source history.
-# Jamendo remains safely disabled until explicit commercial API permission is confirmed.
-# Recheck interrupted processing records, preserve shared quarantine files, and report actual candidate quality.
+request_id=2026-12-29-phase-two-quality-discovery-v4
+# Verify Openverse API-side music/license/format filters, Internet Archive metadata exclusions and persistent manifest saving.
+# Retry known incomplete legacy results, accept valid OGG MIME in Wikimedia, preserve all quarantined source files.
+# Calibrate YAMNet against the seven owner-approved human-listened positive controls.
+# Jamendo remains disabled unless the owner has separate written commercial API permission.
