@@ -11,7 +11,6 @@ class PlaylistIntelligenceTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         (self.root / "songs" / "human").mkdir(parents=True)
-        (self.root / "songs" / "ai").mkdir(parents=True)
         (self.root / "output").mkdir()
         self.durations = {}
 
@@ -96,6 +95,14 @@ class PlaylistIntelligenceTests(unittest.TestCase):
         self.assertEqual(report.status, "insufficient_music")
         self.assertIn("must be inside", report.rejected[0]["reason"])
 
+    def test_ai_generated_song_path_is_rejected(self):
+        ai_dir = self.root / "songs" / "ai"
+        ai_dir.mkdir(parents=True)
+        track = self.add_track("generated.mp3", folder="ai")
+        self.write_manifest([track])
+        report = build_playlist_report(self.root, target_seconds=30, probe=self.fake_probe)
+        self.assertEqual(report.status, "insufficient_music")
+        self.assertIn("must be inside songs/human", report.rejected[0]["reason"])
     def test_unreviewed_track_is_rejected(self):
         track = self.add_track("unreviewed.mp3")
         track["human_reviewed"] = False
