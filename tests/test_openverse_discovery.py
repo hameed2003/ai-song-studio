@@ -47,6 +47,13 @@ class OpenverseDiscoveryTests(unittest.TestCase):
         self.assertEqual(page_count, 4)
         self.assertEqual(results[0]["id"], "recording-21")
         self.assertEqual(request_json.call_args.args[0]["page"], "2")
+        params = request_json.call_args.args[0]
+        self.assertEqual(params["category"], "music")
+        self.assertEqual(params["license"], "by,cc0,pdm")
+        self.assertEqual(
+            params["extension"], "mp3,ogg,oga,flac,wav,m4a,aac"
+        )
+        self.assertEqual(params["length"], "medium,long")
 
     @patch("fetch_openverse.time.sleep")
     @patch("fetch_openverse.request_bytes")
