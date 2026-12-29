@@ -19,6 +19,8 @@ import urllib.parse
 import urllib.request
 from urllib.parse import urlparse
 
+from audio_screening import screen_audio
+
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
@@ -393,6 +395,11 @@ def main() -> None:
                     if seconds < MIN_DURATION_SECONDS or seconds > MAX_DURATION_SECONDS:
                         target.unlink(missing_ok=True)
                         continue
+                    screening = screen_audio(target)
+                    if screening.get("status") != "likely_vocal_with_instrumental":
+                        target.unlink(missing_ok=True)
+                        print(f"Rejected by acoustic screen: {title}: {screening.get('reasons', [])}")
+                        continue
                     digest = hashlib.sha256(target.read_bytes()).hexdigest()
                     if digest in seen_hashes:
                         target.unlink(missing_ok=True)
@@ -407,7 +414,10 @@ def main() -> None:
                 page_url = "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(page_title)
                 manifest[target.name] = {
                     "title": plain(metadata.get("ObjectName", {}).get("value", "")) or Path(title).stem,
-                    "artist": plain(metadata.get("Artist", {}).get("value", "")) or "Artist not listed",
+                    "artist": "Performer not verified",
+                    "attributed_creator": plain(metadata.get("Artist", {}).get("value", "")) or "Creator not listed",
+                    "discovery_category": category,
+                    "audio_screening": screening,
                     "page_url": page_url,
                     "direct_url": url,
                     "license": license_name,
@@ -430,7 +440,7 @@ def main() -> None:
     )
     write_review_page(manifest)
     print(f"Unreviewed music candidates found: {len(manifest)}")
-    print("Listen to every candidate. A category label is not proof of musical accompaniment.")
+    print("Only candidates with YAMNet singing + instrument co-occurrence reached review. Human review and rights verification remain mandatory.")
 
 
 if __name__ == "__main__":
