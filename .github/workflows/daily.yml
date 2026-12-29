@@ -1,5 +1,4 @@
 name: AI Song Studio
-# Archive discovery is bounded; unreviewed candidates never enter production.
 
 on:
   push:
@@ -18,7 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,38 +27,25 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies
+      - name: Install build dependencies
         run: pip install -r requirements.txt
-      - name: Install free CPU audio-screening model
-        run: pip install -r requirements-audio-screening.txt
-      - name: Search and acoustically screen music candidates (quarantine only)
-        run: python fetch_human_tracks.py
-      - name: Discover additional CC-licensed songs from Internet Archive (quarantine only)
-        timeout-minutes: 12
-        continue-on-error: true
-        run: python -u fetch_internet_archive.py
-      - name: Discover varied CC BY vocal songs from ccMixter
-        timeout-minutes: 12
-        continue-on-error: true
-        run: python -u fetch_ccmixter.py
-      - name: Discover additional openly licensed vocal music with Openverse (quarantine only)
-        timeout-minutes: 9
-        continue-on-error: true
-        run: python -u fetch_openverse.py
-      - name: Build from reviewed songs only
-        run: python main.py
-      - name: Upload unreviewed music candidates for manual listening
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: music-candidates-unreviewed
-          path: songs/candidates/
-          if-no-files-found: ignore
-          retention-days: 7
-      - name: Upload video artifact
+      - name: Download and verify owner-approved tracks only
+        run: python -u import_approved_tracks.py
+      - name: Build unique approved-song compilation
+        run: python -u main.py
+      - name: Upload validated video and publication credits
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: song-compilation
           path: output/
-          retention-days: 3
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: song-compilation-diagnostics
+          path: output/
+          if-no-files-found: ignore
+          retention-days: 7
