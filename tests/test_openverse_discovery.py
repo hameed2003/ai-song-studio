@@ -1,10 +1,13 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 import urllib.error
 from email.message import Message
 from unittest.mock import patch
 
 import fetch_openverse
-from fetch_openverse import allowed_license, has_vocal_and_instrument_tags, search_results, tag_names
+from fetch_openverse import allowed_license, has_vocal_and_instrument_tags, search_results, tag_names, load_manifest, save_manifest
 
 
 class OpenverseDiscoveryTests(unittest.TestCase):
@@ -72,6 +75,24 @@ class OpenverseDiscoveryTests(unittest.TestCase):
         self.assertEqual(payload["result_count"], 1)
         self.assertEqual(request_bytes.call_count, 2)
         sleep.assert_called_once_with(2.0)
+
+    def test_candidate_manifest_is_written_atomically(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "candidate_manifest.json"
+            payload = {"track.mp3": {"discovery_source": "Openverse"}}
+            with patch("fetch_openverse.MANIFEST", path):
+                save_manifest(payload)
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8")), payload)
+            self.assertFalse(path.with_suffix(".json.tmp").exists())
+
+    def test_corrupt_shared_manifest_fails_closed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "candidate_manifest.json"
+            path.write_text("{bad-json", encoding="utf-8")
+            with patch("fetch_openverse.MANIFEST", path):
+                with self.assertRaisesRegex(RuntimeError, "refusing to overwrite"):
+                    load_manifest()
+            self.assertEqual(path.read_text(encoding="utf-8"), "{bad-json")
 
     def test_vocal_and_instrument_tags_are_both_required(self):
         tags = ["female vocals", "guitar", "drums", "rock"]
