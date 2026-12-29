@@ -28,8 +28,10 @@ MANIFEST = DEST / "candidate_manifest.json"
 API = "https://api.openverse.org/v1/audio/"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
 MAX_NEW_CANDIDATES = 6
-MAX_SEARCHES = 8
-MAX_PAGES_PER_QUERY = 4
+MAX_SEARCHES = 12
+MAX_PAGES_PER_QUERY = 3
+MAX_DUPLICATE_STREAK = 10
+MAX_EMPTY_QUERIES = 2
 MAX_BYTES = 50 * 1024 * 1024
 MIN_SECONDS = 60
 MAX_SECONDS = 900
@@ -42,7 +44,9 @@ SUPPORTED_FORMATS = {"mp3", "ogg", "oga", "flac", "wav", "m4a", "aac"}
 # One-word queries avoid requiring every word to be present in the indexed title/tags.
 # Style diversity comes from separate routes, not from matching the reference song.
 SEARCH_QUERIES = [
-    "vocal", "singing", "singer", "female", "male", "song", "guitar", "band",
+    "vocal music", "live band", "singer songwriter", "female singing",
+    "male singing", "rock vocals", "pop vocals", "folk song",
+    "soul singer", "jazz vocal", "reggae song", "indie band",
 ]
 
 VOCAL_TAGS = {
@@ -280,11 +284,12 @@ def main() -> None:
     deadline = started + RUN_BUDGET_SECONDS
 
     print(
-        "Openverse discovery started. Required content: clear singing with "
-        "instrumental accompaniment; no genre/style matching. Previously-seen "
-        "results are skipped using the persistent discovery ledger.",
+        "Openverse discovery started. Search routes rotate across distinct music "
+        "terms. A query stops after repeated old results; the source stops after "
+        "two empty queries so the workflow can fall back to ccMixter.",
         flush=True,
     )
+    empty_queries = 0
 
     for query in SEARCH_QUERIES[:MAX_SEARCHES]:
         if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline:
@@ -301,6 +306,10 @@ def main() -> None:
             continue
 
         pages_to_scan = min(page_count, MAX_PAGES_PER_QUERY)
+        duplicate_streak = 0
+        new_in_query = 0
+        stop_query = False
+        page_signatures = set()
         for page in range(1, pages_to_scan + 1):
             if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline:
                 break
@@ -314,8 +323,20 @@ def main() -> None:
                     print(f"Openverse search '{query}' page {page} failed: {type(exc).__name__}: {exc}", flush=True)
                     continue
 
+            page_ids = tuple(sorted(
+                clean(item.get("id")) for item in results if clean(item.get("id"))
+            ))
+            if page_ids in page_signatures:
+                print(
+                    f"Openverse query '{query}' repeated an identical page at page {page}; "
+                    "stopping this query and rotating to another search term.",
+                    flush=True,
+                )
+                break
+            page_signatures.add(page_ids)
+
             for item in results:
-                if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline:
+                if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline or stop_query:
                     break
                 identifier = clean(item.get("id"))
                 if not identifier:
@@ -341,9 +362,19 @@ def main() -> None:
                             duplicate_of=match,
                         )
                         history.save()
-                    print(f"Skipped previously-seen Openverse result {identifier} (matched {match}).", flush=True)
+                    duplicate_streak += 1
+                    print(f"Skipped previously-seen Openverse result {identifier} (matched {match}; duplicate streak {duplicate_streak}/{MAX_DUPLICATE_STREAK}).", flush=True)
+                    if duplicate_streak >= MAX_DUPLICATE_STREAK:
+                        print(
+                            f"Openverse query '{query}' hit {MAX_DUPLICATE_STREAK} "
+                            "consecutive previously-seen results; stopping this query.",
+                            flush=True,
+                        )
+                        stop_query = True
                     continue
 
+                duplicate_streak = 0
+                new_in_query += 1
                 history.remember(
                     "openverse", identifier, title=title, creator=creator,
                     page_url=landing_url, media_url=direct_url,
@@ -487,6 +518,31 @@ def main() -> None:
                     history.save()
                     print(f"Skipped Openverse {identifier}: {type(exc).__name__}: {exc}", flush=True)
 
+            if stop_query:
+                break
+
+        if new_in_query == 0:
+            empty_queries += 1
+            print(
+                f"Openverse query '{query}' produced no unseen IDs "
+                f"({empty_queries}/{MAX_EMPTY_QUERIES} empty queries in a row).",
+                flush=True,
+            )
+            if empty_queries >= MAX_EMPTY_QUERIES:
+                print(
+                    "Openverse has no fresh results across consecutive search routes; "
+                    "stopping this source so the workflow can continue to ccMixter.",
+                    flush=True,
+                )
+                break
+        else:
+            empty_queries = 0
+            print(
+                f"Openverse query '{query}' found {new_in_query} unseen source IDs "
+                f"and quarantined {added} candidate(s) so far.",
+                flush=True,
+            )
+
     MANIFEST.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -495,7 +551,8 @@ def main() -> None:
     elapsed = time.monotonic() - started
     print(
         f"Openverse discovery finished in {elapsed:.1f}s: {added} new candidates "
-        f"from {checks} previously-unseen API results. Persistent history now stores "
+        f"from {checks} previously-unseen API results; empty query routes={empty_queries}. "
+        f"Persistent history now stores "
         f"{len(history.records)} unique source records. All candidates remain unapproved; "
         "verify original source license and the exact recording before publication.",
         flush=True,
