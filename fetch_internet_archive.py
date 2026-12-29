@@ -1,13 +1,15 @@
-"""Discover Creative Commons vocal-song candidates from Internet Archive.
+"""Bounded Internet Archive discovery for vocal songs with instrumental backing.
 
-All files remain quarantined in songs/candidates. This discovery script never
-adds anything to the production approval manifest.
+Candidates stay quarantined. This script never grants publication approval.
+It uses strict wall-clock, request, download, item-count and per-track screening
+limits so a slow external archive cannot hold the Actions job indefinitely.
 """
 from __future__ import annotations
 
 import hashlib
 import json
 import re
+import signal
 import subprocess
 import time
 import urllib.parse
@@ -20,11 +22,17 @@ from audio_screening import screen_audio
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
-USER_AGENT = "AI-Song-Studio/1.4 (https://github.com/hameed2003/ai-song-studio)"
-MAX_ITEMS = 80
+USER_AGENT = "AI-Song-Studio/1.5 (https://github.com/hameed2003/ai-song-studio)"
+MAX_ITEMS = 12
+MAX_ATTEMPTS = 24
 MAX_BYTES = 50 * 1024 * 1024
 MIN_SECONDS = 45
 MAX_SECONDS = 900
+RUN_BUDGET_SECONDS = 8 * 60
+SEARCH_TIMEOUT = 15
+METADATA_TIMEOUT = 20
+DOWNLOAD_TIMEOUT = 30
+SCREEN_TIMEOUT_SECONDS = 75
 AUDIO_FORMATS = {"VBR MP3", "MP3", "OGG", "OGG VORBIS", "FLAC", "WAVE", "WAV", "MPEG AUDIO"}
 BLOCK = ("podcast", "interview", "speech", "spoken word", "a cappella",
          "acapella", "solo voice", "voice sample", "audiobook", "lecture",
@@ -44,15 +52,18 @@ SEARCHES = [
     f'mediatype:audio AND {LICENSE_QUERY} AND (title:folk OR subject:"folk music")',
 ]
 
-def request_json(url: str) -> dict:
+
+def request_json(url: str, timeout: int) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=45) as response:
+    with urllib.request.urlopen(req, timeout=timeout) as response:
         return json.loads(response.read().decode("utf-8"))
+
 
 def clean(value) -> str:
     if isinstance(value, list):
         value = "; ".join(str(x) for x in value)
-    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", str(value or "")))).strip()
+    return re.sub(r"\\s+", " ", unescape(re.sub(r"<[^>]+>", "", str(value or "")))).strip()
+
 
 def allowed_license(url: str) -> bool:
     value = url.lower().rstrip("/")
@@ -62,18 +73,20 @@ def allowed_license(url: str) -> bool:
         or "creativecommons.org/licenses/by/4.0" in value
     )
 
+
 def duration(path: Path) -> float:
     p = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
          "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
-        capture_output=True, text=True, check=True,
+        capture_output=True, text=True, check=True, timeout=20,
     )
     return float(p.stdout.strip())
+
 
 def download(url: str, target: Path) -> None:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     total = 0
-    with urllib.request.urlopen(req, timeout=120) as response, target.open("wb") as out:
+    with urllib.request.urlopen(req, timeout=DOWNLOAD_TIMEOUT) as response, target.open("wb") as out:
         while True:
             chunk = response.read(256 * 1024)
             if not chunk:
@@ -85,35 +98,67 @@ def download(url: str, target: Path) -> None:
     if total == 0:
         raise ValueError("empty download")
 
-def main() -> None:
-    DEST.mkdir(parents=True, exist_ok=True)
-    manifest_path = MANIFEST
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _screen_with_timeout(path: Path) -> dict:
+    def expired(_signum, _frame):
+        raise TimeoutError(f"audio screening exceeded {SCREEN_TIMEOUT_SECONDS}s")
+    previous = signal.signal(signal.SIGALRM, expired)
+    signal.alarm(SCREEN_TIMEOUT_SECONDS)
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+        return screen_audio(path)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def main() -> None:
+    started = time.monotonic()
+    deadline = started + RUN_BUDGET_SECONDS
+    DEST.mkdir(parents=True, exist_ok=True)
+    try:
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
     except (OSError, json.JSONDecodeError):
         manifest = {}
     seen_hashes = {v.get("sha256") for v in manifest.values() if isinstance(v, dict)}
     seen_ids = set()
     added = 0
+    attempts = 0
 
-    for query in SEARCHES:
-        if added >= MAX_ITEMS:
+    print(
+        f"Internet Archive discovery started: budget={RUN_BUDGET_SECONDS}s, "
+        f"max_items={MAX_ITEMS}, max_attempts={MAX_ATTEMPTS}.",
+        flush=True,
+    )
+
+    for search_number, query in enumerate(SEARCHES, start=1):
+        if added >= MAX_ITEMS or attempts >= MAX_ATTEMPTS or time.monotonic() >= deadline:
             break
         params = urllib.parse.urlencode({
             "q": query,
             "fl[]": ["identifier", "title", "creator", "licenseurl"],
-            "rows": 100,
+            "rows": 30,
             "sort[]": "downloads desc",
             "output": "json",
         }, doseq=True)
         try:
-            docs = request_json("https://archive.org/advancedsearch.php?" + params).get("response", {}).get("docs", [])
+            docs = request_json(
+                "https://archive.org/advancedsearch.php?" + params, SEARCH_TIMEOUT
+            ).get("response", {}).get("docs", [])
+            print(f"Search {search_number}/{len(SEARCHES)} returned {len(docs)} records.", flush=True)
         except Exception as exc:
-            print(f"Internet Archive search failed: {exc}")
+            print(f"Search {search_number} failed: {type(exc).__name__}: {exc}", flush=True)
             continue
 
         for doc in docs:
-            if added >= MAX_ITEMS:
+            if added >= MAX_ITEMS or attempts >= MAX_ATTEMPTS or time.monotonic() >= deadline:
                 break
             identifier = clean(doc.get("identifier"))
             if not identifier or identifier in seen_ids:
@@ -126,28 +171,39 @@ def main() -> None:
             if any(term in searchable for term in BLOCK) or not allowed_license(license_url):
                 continue
 
+            attempts += 1
+            print(
+                f"Candidate check {attempts}/{MAX_ATTEMPTS}: {identifier} "
+                f"({added} accepted so far).",
+                flush=True,
+            )
+            target = None
             try:
-                metadata = request_json("https://archive.org/metadata/" + urllib.parse.quote(identifier, safe=""))
+                metadata = request_json(
+                    "https://archive.org/metadata/" + urllib.parse.quote(identifier, safe=""),
+                    METADATA_TIMEOUT,
+                )
                 meta = metadata.get("metadata", {})
                 actual_license = clean(meta.get("licenseurl") or license_url)
                 if not allowed_license(actual_license):
                     continue
-                files = metadata.get("files", [])
                 playable = []
-                for f in files:
-                    fmt = clean(f.get("format")).upper()
-                    name = clean(f.get("name"))
-                    size = int(f.get("size") or 0)
+                for item in metadata.get("files", []):
+                    fmt = clean(item.get("format")).upper()
+                    name = clean(item.get("name"))
+                    size = int(item.get("size") or 0)
                     if fmt in AUDIO_FORMATS and name and 0 < size <= MAX_BYTES:
                         try:
-                            seconds = float(f.get("length") or 0)
+                            seconds = float(item.get("length") or 0)
                         except (TypeError, ValueError):
                             seconds = 0
                         if MIN_SECONDS <= seconds <= MAX_SECONDS:
                             playable.append((seconds, name, size))
                 if not playable:
+                    print(f"Skipped {identifier}: no eligible audio file.", flush=True)
                     continue
-                seconds, filename, _ = max(playable, key=lambda x: x[0])
+
+                seconds, filename, _ = max(playable, key=lambda item: item[0])
                 safe = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(filename).name)[:90]
                 target = DEST / f"ia_{identifier[:45]}_{safe}"
                 if target.exists():
@@ -162,15 +218,20 @@ def main() -> None:
                 if not MIN_SECONDS <= actual_duration <= MAX_SECONDS:
                     target.unlink(missing_ok=True)
                     continue
-                digest = hashlib.sha256(target.read_bytes()).hexdigest()
+                digest = sha256_file(target)
                 if digest in seen_hashes:
                     target.unlink(missing_ok=True)
                     continue
-                screening = screen_audio(target)
+
+                screening = _screen_with_timeout(target)
                 if screening.get("status") != "likely_vocal_with_instrumental":
                     target.unlink(missing_ok=True)
-                    print(f"Rejected IA candidate {identifier}: {screening.get('reasons', [])}")
+                    print(
+                        f"Rejected {identifier}: {screening.get('reasons', [])}",
+                        flush=True,
+                    )
                     continue
+
                 seen_hashes.add(digest)
                 page_url = "https://archive.org/details/" + urllib.parse.quote(identifier, safe="")
                 manifest[target.name] = {
@@ -188,15 +249,21 @@ def main() -> None:
                     "approval_status": "UNREVIEWED - DO NOT PUBLISH",
                 }
                 added += 1
-                print(f"IA candidate quarantined: {target.name} ({actual_duration:.0f}s)")
-                time.sleep(0.5)
+                print(f"Quarantined candidate {added}/{MAX_ITEMS}: {target.name} ({actual_duration:.0f}s)", flush=True)
             except Exception as exc:
-                (DEST / f"ia_{identifier[:45]}_{Path(item_title or 'candidate').stem[:20]}.tmp").unlink(missing_ok=True)
-                print(f"Skipped IA item {identifier}: {exc}")
+                if target is not None:
+                    target.unlink(missing_ok=True)
+                print(f"Skipped {identifier}: {type(exc).__name__}: {exc}", flush=True)
 
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Internet Archive candidates added: {added}")
-    print("All candidates remain unapproved; rights and content review are still required.")
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    elapsed = time.monotonic() - started
+    print(
+        f"Internet Archive discovery finished in {elapsed:.1f}s. "
+        f"New candidates: {added}; checked: {attempts}.",
+        flush=True,
+    )
+    print("All candidates remain unapproved; rights and content review are still required.", flush=True)
+
 
 if __name__ == "__main__":
     main()
