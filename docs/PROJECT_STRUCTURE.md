@@ -9,7 +9,7 @@
 
 ## Discovery path
 
-The discovery workflow is manually started and pinned to `chatgpt/feature-kit`. It uses `discovery_history.py` to record each result before content filtering, then persists source IDs, stable URLs, title/creator identities, and audio SHA-256 values in `discovery_history.json`. The ledger is seeded from `approved.json`, committed back to the branch at the end of each run, and protected from concurrent discovery runs. ccMixter uses limit/offset pagination and Openverse uses page pagination so previously-seen top results do not permanently block newer results. Results are candidates only and must stay quarantined until the owner listens to each recording and verifies the exact recording/composition rights. Discovery results never enter production automatically.
+The discovery workflow is triggered only by changes to `.discovery-request` on `chatgpt/feature-kit`, and is pinned to that branch. It uses `discovery_history.py` to record each result before content filtering, then persists source IDs, stable URLs, title/creator identities, and audio SHA-256 values in `discovery_history.json`. The ledger is seeded from `approved.json`, committed back to the branch at the end of each run, and protected from concurrent discovery runs. ccMixter uses limit/offset pagination and Openverse uses page pagination so previously-seen top results do not permanently block newer results. Results are candidates only and must stay quarantined until the owner listens to each recording and verifies the exact recording/composition rights. Discovery results never enter production automatically.
 
 ## Music scope
 
