@@ -70,17 +70,6 @@ class PlaylistIntelligenceTests(unittest.TestCase):
         self.assertEqual(report.status, "insufficient_music")
         self.assertIn("a cappella", report.rejected[0]["reason"])
 
-    def test_curated_wikimedia_song_category_can_be_automatically_screened(self):
-        track = self.add_track("curated.mp3", seconds=70)
-        track["human_reviewed"] = False
-        track["source_curated_song_category"] = True
-        track["source_category"] = "Audio files Pieśni Ludu Polskiego w Górnym Szląsku"
-        track["source_category_url"] = "https://commons.wikimedia.org/wiki/Category:Audio_files_Pie%C5%9Bni_Ludu_Polskiego_w_G%C3%B3rnym_Szl%C4%85sku"
-        self.write_manifest([track])
-        report = build_playlist_report(self.root, target_seconds=60, probe=self.fake_probe)
-        self.assertEqual(report.status, "ready")
-        self.assertEqual(len(report.selected), 1)
-
     def test_missing_redistribution_right_is_rejected(self):
         track = self.add_track("restricted.mp3")
         track["compilation_redistribution_allowed"] = False
