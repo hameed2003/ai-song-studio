@@ -1,1 +1,72 @@
-{}
+{
+  "ccmixter_64191_zep_hurme_-_Traveling_Lights.mp3": {
+    "approval_status": "APPROVED BY OWNER",
+    "approved": true,
+    "human_reviewed": true,
+    "rights_verified": true,
+    "commercial_use_allowed": true,
+    "compilation_redistribution_allowed": true,
+    "content_type": "vocal_with_instrumental",
+    "user_approved_example": true,
+    "human_feedback": "User listened and confirmed clear singing with instrumental accompaniment; use this as the positive reference example for the desired music type.",
+    "title": "Traveling Lights",
+    "artist": "Zep Hurme feat. DeBenedictis (Lisa DeBenedictis)",
+    "performer_confirmed": "Zep Hurme feat. Lisa DeBenedictis",
+    "direct_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
+    "page_url": "https://ccmixter.org/files/zep_hurme/64191",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "duration_seconds": 324.04898,
+    "sha256": "75577eb92d02959944af8ed3920d9645205f84d2b122dfb601fd179ad0d80973",
+    "attribution_text": "“Traveling Lights” by Zep Hurme, featuring vocals by Lisa DeBenedictis (DeBenedictis), available at https://ccmixter.org/files/zep_hurme/64191. The vocal source “Traveling Lights” by DeBenedictis is at https://ccmixter.org/files/lisadb/56847. Licensed under Creative Commons Attribution 3.0 (CC BY 3.0): https://creativecommons.org/licenses/by/3.0/.",
+    "audio_screening": {
+      "model": "Google YAMNet / AudioSet",
+      "model_license": "Apache-2.0",
+      "status": "rejected",
+      "singing_coverage": 0.0208,
+      "instrument_coverage": 0.0712,
+      "cooccurrence_coverage": 0.0015,
+      "speech_coverage": 0,
+      "top_labels": [
+        {
+          "label": "Music",
+          "mean_score": 0.9009
+        },
+        {
+          "label": "Independent music",
+          "mean_score": 0.0311
+        },
+        {
+          "label": "Percussion",
+          "mean_score": 0.0309
+        },
+        {
+          "label": "Musical instrument",
+          "mean_score": 0.0263
+        },
+        {
+          "label": "Drum",
+          "mean_score": 0.0254
+        },
+        {
+          "label": "Rock music",
+          "mean_score": 0.0237
+        },
+        {
+          "label": "Drum kit",
+          "mean_score": 0.0212
+        },
+        {
+          "label": "Singing",
+          "mean_score": 0.0193
+        }
+      ],
+      "reasons": [
+        "singing signal too weak or absent",
+        "instrument signal too weak or absent",
+        "singing and instruments rarely overlap"
+      ],
+      "human_review_still_required": true
+    }
+  }
+}
