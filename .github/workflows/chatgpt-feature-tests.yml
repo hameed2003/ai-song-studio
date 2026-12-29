@@ -28,7 +28,7 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
       - name: Compile Python modules
-        run: python -m compileall -q main.py import_approved_tracks.py fetch_human_tracks.py playlist_intelligence.py audio_screening.py discovery_history.py fetch_ccmixter.py fetch_openverse.py fetch_internet_archive.py fetch_jamendo.py tests
+        run: python -m compileall -q main.py import_approved_tracks.py fetch_human_tracks.py playlist_intelligence.py audio_screening.py discovery_history.py fetch_ccmixter.py fetch_openverse.py fetch_internet_archive.py fetch_jamendo.py calibrate_audio_screening.py tests
       - name: Run unit and media pipeline tests
         run: python -m unittest discover -s tests -v
       - name: Verify empty approvals fail closed
