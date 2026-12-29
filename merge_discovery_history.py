@@ -1,0 +1,148 @@
+"""Safely merge two persistent discovery-history ledgers.
+
+The tool is used when Actions runners finish from an older branch revision. It
+preserves all source records, first/last-seen timestamps, query history, and
+owner-approved/candidate/duplicate terminal states.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+STATUS_PRIORITY = {
+    "seen": 10,
+    "processing": 20,
+    "retryable": 30,
+    "rejected": 40,
+    "duplicate": 60,
+    "candidate": 80,
+    "approved": 100,
+}
+
+
+def parse_time(value: Any) -> datetime | None:
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+
+
+def newest_record(records: list[dict]) -> dict:
+    return max(
+        records,
+        key=lambda record: (
+            int(record.get("policy_version", 0) or 0),
+            parse_time(record.get("last_seen_at")) or datetime.min,
+        ),
+    )
+
+
+def merge_record(left: dict, right: dict) -> dict:
+    if not isinstance(left, dict) or not isinstance(right, dict):
+        raise ValueError("Discovery records must be JSON objects")
+
+    merged = dict(newest_record([left, right]))
+    older = left if merged is not left else right
+    for key, value in older.items():
+        if key not in merged or merged[key] in (None, "", [], {}):
+            merged[key] = value
+
+    for key in ("first_seen_at", "last_seen_at"):
+        values = [value for value in (left.get(key), right.get(key)) if value]
+        parsed = [(parse_time(value), value) for value in values]
+        parsed = [(dt, value) for dt, value in parsed if dt is not None]
+        if parsed:
+            merged[key] = (
+                min(parsed, key=lambda item: item[0])[1]
+                if key == "first_seen_at"
+                else max(parsed, key=lambda item: item[0])[1]
+            )
+
+    queries = []
+    for record in (left, right):
+        for query in record.get("queries", []) or []:
+            if query and query not in queries:
+                queries.append(query)
+    merged["queries"] = queries[-12:]
+
+    # Approval and human-reviewed candidates are never downgraded by older
+    # seen/rejected rows. A duplicate is terminal but lower than a candidate.
+    statuses = [status for status in (left.get("status"), right.get("status")) if status]
+    if statuses:
+        merged["status"] = max(statuses, key=lambda s: STATUS_PRIORITY.get(str(s), 0))
+
+    versions = [
+        int(value or 0)
+        for value in (left.get("policy_version"), right.get("policy_version"))
+        if value is not None
+    ]
+    if versions:
+        merged["policy_version"] = max(versions)
+
+    chosen_status = merged.get("status")
+    status_records = [
+        record for record in (left, right) if record.get("status") == chosen_status
+    ]
+    if status_records:
+        preferred = newest_record(status_records)
+        if preferred.get("reason"):
+            merged["reason"] = preferred["reason"]
+
+    return merged
+
+
+def merge_ledgers(base: dict, incoming: dict) -> dict:
+    if not isinstance(base, dict) or not isinstance(incoming, dict):
+        raise ValueError("Both discovery ledgers must be JSON objects")
+    base_records = base.get("records", {})
+    incoming_records = incoming.get("records", {})
+    if not isinstance(base_records, dict) or not isinstance(incoming_records, dict):
+        raise ValueError("Each discovery ledger must contain a records object")
+
+    records = {key: dict(value) for key, value in base_records.items()}
+    for key, value in incoming_records.items():
+        if not isinstance(value, dict):
+            continue
+        if key in records:
+            records[key] = merge_record(records[key], value)
+        else:
+            records[key] = dict(value)
+
+    return {
+        "schema_version": max(
+            int(base.get("schema_version", 1) or 1),
+            int(incoming.get("schema_version", 1) or 1),
+        ),
+        "record_count": len(records),
+        "records": dict(sorted(records.items())),
+    }
+
+
+def merge_files(base_path: Path, incoming_path: Path, output_path: Path) -> dict:
+    base = json.loads(Path(base_path).read_text(encoding="utf-8"))
+    incoming = json.loads(Path(incoming_path).read_text(encoding="utf-8"))
+    merged = merge_ledgers(base, incoming)
+    Path(output_path).write_text(
+        json.dumps(merged, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return merged
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("base", type=Path)
+    parser.add_argument("incoming", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    merged = merge_files(args.base, args.incoming, args.output)
+    print(f"Merged discovery history: {merged['record_count']} unique source records.")
+
+
+if __name__ == "__main__":
+    main()
