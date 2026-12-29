@@ -173,7 +173,7 @@ class DiscoveryHistory:
 
         # Never downgrade previously approved/candidate records to a plain "seen".
         existing_status = record.get("status", "")
-        if status and (status != "seen" or existing_status not in {"approved", "candidate"}):
+        if status and (existing_status not in {"approved", "candidate"} or status in {"approved", "candidate"}):
             record["status"] = status
         if reason:
             record["reason"] = reason
