@@ -1,9 +1,11 @@
 import unittest
+from unittest.mock import patch
 
 from fetch_ccmixter import (
     allowed_commercial_license,
     best_audio_file,
     entries,
+    fetch_page_tags,
     is_obvious_non_song,
 )
 
@@ -59,6 +61,18 @@ class CcMixterDiscoveryTests(unittest.TestCase):
         self.assertEqual(best_audio_file(files), (
             "track.mp3", "https://ccmixter.org/content/u/track.mp3"
         ))
+
+
+    @patch("fetch_ccmixter.request_bytes")
+    def test_page_tag_parser_reads_single_and_double_quoted_tags(self, request):
+        request.return_value = (
+            b'<a href="/tags/acappella">acappella</a>'
+            b'<a href="https://ccmixter.org/tags/female_vocals">female_vocals</a>'
+        )
+        self.assertEqual(
+            fetch_page_tags("https://ccmixter.org/files/artist/123"),
+            ["acappella", "female vocals"],
+        )
 
     def test_api_search_payload_shapes_are_supported(self):
         rows = [{"upload_id": "123", "upload_name": "A Song"}]
