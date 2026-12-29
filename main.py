@@ -36,7 +36,7 @@ def run(command: list[str], *, capture: bool = False) -> subprocess.CompletedPro
 def probe_media(path: Path) -> dict[str, Any]:
     result = run([
         "ffprobe", "-v", "error", "-show_entries",
-        "format=duration:stream=codec_type,codec_name,width,height,sample_rate,channels",
+        "format=duration:stream=codec_type,codec_name,width,height,sample_rate,channels,duration,avg_frame_rate,pix_fmt",
         "-of", "json", str(path),
     ], capture=True)
     payload = json.loads(result.stdout)
@@ -133,53 +133,93 @@ def write_concat_file(tracks: list[dict[str, Any]]) -> Path:
 
 
 def validate_video(path: Path, minimum_seconds: int) -> dict[str, Any]:
+    """Validate the actual MP4 container, streams, duration, and audible signal."""
     if not path.is_file() or path.stat().st_size < 100_000:
         raise RuntimeError("Output MP4 is missing or unexpectedly small.")
 
     facts = probe_media(path)
     video_streams = [s for s in facts["streams"] if s.get("codec_type") == "video"]
     audio_streams = [s for s in facts["streams"] if s.get("codec_type") == "audio"]
-    if not video_streams or not audio_streams:
-        raise RuntimeError("MP4 must contain both video and audio streams.")
+    if len(video_streams) != 1 or len(audio_streams) != 1:
+        raise RuntimeError(
+            "MP4 must contain exactly one video stream and one audio stream "
+            f"(found {len(video_streams)} video, {len(audio_streams)} audio)."
+        )
 
     video = video_streams[0]
+    audio = audio_streams[0]
     if video.get("width") != WIDTH or video.get("height") != HEIGHT:
         raise RuntimeError(
             f"Unexpected video resolution: {video.get('width')}x{video.get('height')}"
         )
-    if facts["duration_seconds"] + 1.0 < minimum_seconds:
+    if video.get("codec_name") != "h264":
+        raise RuntimeError(f"Expected H.264 video, found {video.get('codec_name')}.")
+    if video.get("pix_fmt") != "yuv420p":
+        raise RuntimeError(f"Expected yuv420p pixel format, found {video.get('pix_fmt')}.")
+
+    frame_rate = video.get("avg_frame_rate")
+    if frame_rate and "/" in frame_rate:
+        numerator, denominator = (int(part) for part in frame_rate.split("/", 1))
+        actual_fps = numerator / denominator if denominator else 0
+        if abs(actual_fps - FPS) > 0.01:
+            raise RuntimeError(f"Expected {FPS} FPS, found {frame_rate}.")
+
+    if audio.get("codec_name") != "aac":
+        raise RuntimeError(f"Expected AAC audio, found {audio.get('codec_name')}.")
+    if int(audio.get("sample_rate") or 0) != 44100:
+        raise RuntimeError(f"Expected 44100 Hz audio, found {audio.get('sample_rate')}.")
+    if int(audio.get("channels") or 0) != 2:
+        raise RuntimeError(f"Expected stereo audio, found {audio.get('channels')} channels.")
+
+    if facts["duration_seconds"] + 0.5 < minimum_seconds:
         raise RuntimeError(
             f"MP4 duration is {facts['duration_seconds']:.1f}s; "
             f"at least {minimum_seconds}s is required."
         )
+    for stream in (video, audio):
+        stream_duration = float(stream.get("duration") or 0)
+        if stream_duration and abs(stream_duration - facts["duration_seconds"]) > 1.5:
+            raise RuntimeError(
+                "Audio/video stream duration mismatch: "
+                f"stream={stream_duration:.2f}s, container={facts['duration_seconds']:.2f}s."
+            )
 
     volume = run([
         "ffmpeg", "-hide_banner", "-i", str(path), "-vn",
         "-af", "volumedetect", "-f", "null", "-",
     ], capture=True).stderr
-    match = re.search(r"max_volume: (-?[\d.]+) dB", volume)
-    if not match:
-        raise RuntimeError("Could not verify output audio level; refusing validation.")
-    max_volume = float(match.group(1))
-    if max_volume <= -55:
-        raise RuntimeError(f"Output audio is silent or nearly silent ({max_volume} dB).")
+    max_match = re.search(r"max_volume: (-?[\\d.]+) dB", volume)
+    mean_match = re.search(r"mean_volume: (-?[\\d.]+) dB", volume)
+    if not max_match or not mean_match:
+        raise RuntimeError("Could not verify peak and average audio levels; refusing validation.")
+    max_volume = float(max_match.group(1))
+    mean_volume = float(mean_match.group(1))
+    if max_volume <= -55 or mean_volume <= -45:
+        raise RuntimeError(
+            f"Output audio is silent or nearly silent "
+            f"(peak {max_volume} dB, mean {mean_volume} dB)."
+        )
 
     return {
         "file": str(path.relative_to(ROOT)),
         "size_bytes": path.stat().st_size,
         "duration_seconds": facts["duration_seconds"],
         "resolution": f"{video.get('width')}x{video.get('height')}",
+        "frame_rate": frame_rate or "unknown",
+        "pixel_format": video.get("pix_fmt"),
         "video_codec": video.get("codec_name"),
-        "audio_codec": audio_streams[0].get("codec_name"),
+        "audio_codec": audio.get("codec_name"),
+        "audio_sample_rate": int(audio.get("sample_rate") or 0),
+        "audio_channels": int(audio.get("channels") or 0),
         "audio_streams": len(audio_streams),
         "max_volume_db": max_volume,
+        "mean_volume_db": mean_volume,
         "technical_validation": "passed",
         "content_validation": (
             "Requires listening review; FFprobe and volume checks cannot prove "
             "that recordings are genuine songs or have instrumental backing."
         ),
     }
-
 
 def render_video(tracks: list[dict[str, Any]], target_seconds: int) -> Path:
     OUT_DIR.mkdir(parents=True, exist_ok=True)

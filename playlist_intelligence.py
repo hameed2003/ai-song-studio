@@ -208,6 +208,12 @@ def build_playlist_report(
             status="blocked", target_seconds=target_seconds, selected_duration_seconds=0,
             selected=[], rejected=[{"track_id": "*", "reason": f"Invalid manifest: {exc}"}], notes=[],
         )
+    if not isinstance(manifest, dict):
+        return PlaylistReport(
+            status="blocked", target_seconds=target_seconds, selected_duration_seconds=0,
+            selected=[], rejected=[{"track_id": "*", "reason": "Manifest root must be a JSON object"}],
+            notes=[],
+        )
     if manifest.get("schema_version") != 1 or not isinstance(manifest.get("tracks"), list):
         return PlaylistReport(
             status="blocked", target_seconds=target_seconds, selected_duration_seconds=0,
@@ -219,6 +225,7 @@ def build_playlist_report(
     rejected: list[dict] = []
     seen_hashes: dict[str, str] = {}
     seen_paths: set[str] = set()
+    seen_ids: set[str] = set()
     for record in manifest["tracks"]:
         if not isinstance(record, dict):
             rejected.append({"track_id": "*", "reason": "Track entry must be an object"})
@@ -226,10 +233,13 @@ def build_playlist_report(
         track_id = str(record.get("id", "")).strip() or "*"
         try:
             track = _validate_one(root, record, probe)
+            if track.track_id in seen_ids:
+                raise ValueError(f"Duplicate track id already listed ({track.track_id})")
             if track.path in seen_paths:
                 raise ValueError(f"Duplicate path already listed ({track.path})")
             if track.sha256 in seen_hashes:
                 raise ValueError(f"Duplicate audio content matches track {seen_hashes[track.sha256]}")
+            seen_ids.add(track.track_id)
             seen_paths.add(track.path)
             seen_hashes[track.sha256] = track.track_id
             approved.append(track)

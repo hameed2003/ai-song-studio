@@ -2,6 +2,19 @@
 
 A free-first workflow for researching licensed music candidates and assembling reviewed tracks into a 20+ minute video.
 
+## Project structure
+
+- `.github/workflows/`: production builds, automated tests, source discovery, and source snapshots.
+- `fetch_*.py`: source-specific discovery and owner-approved import adapters.
+- `audio_screening.py`: optional YAMNet pre-screen; never a replacement for listening.
+- `playlist_intelligence.py`: manifest validation, duplicate prevention, and playlist selection.
+- `main.py`: normalization, video rendering, track credits, and final MP4 validation.
+- `songs/human/` and `songs/ai/`: approved audio only; discovery candidates remain quarantined.
+- `tests/`: offline regression tests, including a synthetic media-render smoke test.
+- `docs/`: architecture and operational notes.
+
+Production builds and discovery are separate workflows: a normal code push can run tests and a production build, while discovery is started manually to avoid unnecessary searches on every commit.
+
 ## Safety: search results are not approved songs
 
 The first discovery version made a serious classification mistake: it treated membership in a broad Commons category such as "Audio files of songs", a supported audio extension, a duration range, and a CC license as enough to call a file a song. That does not prove the recording has instrumental backing. It also copied the Commons `Artist` field as the performer, although it may identify the uploader/metadata creator.

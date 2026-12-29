@@ -3,6 +3,14 @@ name: AI Song Studio
 on:
   push:
     branches: [main, chatgpt/feature-kit]
+    paths:
+      - "main.py"
+      - "playlist_intelligence.py"
+      - "import_approved_tracks.py"
+      - "fetch_human_tracks.py"
+      - "approved.json"
+      - "requirements.txt"
+      - ".github/workflows/daily.yml"
   workflow_dispatch:
   schedule:
     - cron: "0 16 * * *"

@@ -118,6 +118,23 @@ class PlaylistIntelligenceTests(unittest.TestCase):
         self.assertEqual(report.status, "blocked")
         self.assertIn("manifest not found", report.rejected[0]["reason"])
 
+    def test_non_object_manifest_is_blocked_cleanly(self):
+        path = self.root / "songs" / "approved_tracks.json"
+        path.write_text(json.dumps([{"id": "not-a-manifest"}]), encoding="utf-8")
+        report = build_playlist_report(self.root, target_seconds=30, probe=self.fake_probe)
+        self.assertEqual(report.status, "blocked")
+        self.assertIn("root must be a JSON object", report.rejected[0]["reason"])
+
+    def test_duplicate_track_ids_are_rejected(self):
+        first = self.add_track("first.mp3", 80, artist="Singer One")
+        second = self.add_track("second.mp3", 80, artist="Singer Two",
+                                source="https://archive.org/second")
+        second["id"] = first["id"]
+        self.write_manifest([first, second])
+        report = build_playlist_report(self.root, target_seconds=120, probe=self.fake_probe)
+        self.assertEqual(report.status, "insufficient_music")
+        self.assertIn("Duplicate track id", report.rejected[0]["reason"])
+
     def test_aac_extension_is_supported(self):
         track = self.add_track("aac-track.aac", 60)
         self.write_manifest([track])

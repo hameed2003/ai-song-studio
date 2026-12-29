@@ -1,8 +1,6 @@
 name: Free Music Discovery Test
 
 on:
-  push:
-    branches: [chatgpt/feature-kit]
   workflow_dispatch:
 
 permissions:
