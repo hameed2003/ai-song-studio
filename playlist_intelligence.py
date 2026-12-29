@@ -110,8 +110,14 @@ def _validate_one(root: Path, record: dict, probe) -> Track:
 
     if record.get("approved") is not True:
         raise ValueError("Track is not explicitly approved")
-    if record.get("human_reviewed") is not True:
-        raise ValueError("Track has not been manually reviewed")
+    human_reviewed = record.get("human_reviewed") is True
+    curated_song_source = (
+        record.get("source_curated_song_category") is True
+        and record.get("source_category") == "Audio files Pieśni Ludu Polskiego w Górnym Szląsku"
+        and record.get("source_category_url") == "https://commons.wikimedia.org/wiki/Category:Audio_files_Pie%C5%9Bni_Ludu_Polskiego_w_G%C3%B3rnym_Szl%C4%85sku"
+    )
+    if not (human_reviewed or curated_song_source):
+        raise ValueError("Track needs human review or an approved curated song-category source")
     if record.get("rights_verified") is not True:
         raise ValueError("Recording/composition rights are not marked verified")
     if record.get("commercial_use_allowed") is not True:
