@@ -265,8 +265,27 @@ def validate_approval(name: str, item: dict) -> None:
             raise ValueError(f"Missing approval metadata: {field}")
 
 
+def production_approval_entries(entries: dict) -> dict:
+    """Exclude content-type reference examples that were not approved as production songs."""
+    if not isinstance(entries, dict):
+        raise RuntimeError("approved.json must be an object keyed by candidate filename")
+    return {
+        name: item
+        for name, item in entries.items()
+        if not (
+            isinstance(item, dict)
+            and item.get("user_approved_example") is True
+            and item.get("user_confirmed_content_type") is not True
+        )
+    }
+
+
 def fetch_approved() -> list[dict]:
-    entries = load_approved_input()
+    all_entries = load_approved_input()
+    entries = production_approval_entries(all_entries)
+    skipped_examples = len(all_entries) - len(entries)
+    if skipped_examples:
+        print(f"Reference-only examples excluded from production: {skipped_examples}")
     HUMAN_DIR.mkdir(parents=True, exist_ok=True)
     AI_DIR.mkdir(parents=True, exist_ok=True)
 
