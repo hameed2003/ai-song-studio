@@ -245,6 +245,9 @@ def write_description(tracks: list[dict[str, Any]], validation: dict[str, Any]) 
             f"License: {track.get('license', '')} | "
             f"License URL: {track.get('license_url', '')}"
         )
+        attribution = str(track.get("attribution_text", "")).strip()
+        if attribution:
+            lines.append(f"  Attribution: {attribution}")
         cursor += float(track["duration_seconds"])
     lines += [
         "",
