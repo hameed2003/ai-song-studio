@@ -1,7 +1,10 @@
-"""Optional Jamendo API discovery; requires a free developer client ID.
+"""Optional Jamendo API discovery, disabled unless commercial API use is authorized.
 
-Only tracks explicitly marked downloadable by the API and carrying a plain
-Creative Commons Attribution license are downloaded. Results remain quarantined.
+Jamendo states that its API is free for non-commercial use; commercial API use,
+including use directed toward advertising revenue, requires separate permission.
+A track-level Creative Commons license does not override the API terms. The source
+therefore stays disabled until JAMENDO_COMMERCIAL_API_AUTHORIZED is explicitly true.
+All downloaded tracks remain quarantined for listening and rights review.
 """
 from __future__ import annotations
 
@@ -26,7 +29,7 @@ DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
 API = "https://api.jamendo.com/v3.0/tracks/"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
-POLICY_VERSION = 1
+POLICY_VERSION = 2
 MAX_CANDIDATES = 12
 MAX_CHECKS = 45
 MAX_BYTES = 50 * 1024 * 1024
@@ -45,16 +48,51 @@ def clean(value) -> str:
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
 
+def explicitly_false(value) -> bool:
+    """Accept only an explicit API false value; missing flags fail closed."""
+    if value is False or value == 0:
+        return True
+    return isinstance(value, str) and value.strip().casefold() in {"false", "0"}
+
+
 def allowed_license(track: dict) -> bool:
     url = clean(track.get("license_ccurl") or track.get("license_url")).lower().rstrip("/")
     normalized = url.replace("http://", "https://", 1) if url.startswith("http://") else url
-    if not normalized.endswith(("/licenses/by/3.0", "/licenses/by/4.0")):
+    allowed_urls = {
+        f"https://creativecommons.org/licenses/by/{version}"
+        for version in ("2.0", "2.5", "3.0", "4.0")
+    }
+    if normalized not in allowed_urls:
         return False
     # All three exclusions must be explicitly false; missing metadata is not enough.
-    for field in ("license_ccnc", "license_ccsa", "license_ccnd"):
-        if track.get(field) is not False and track.get(field) != 0:
-            return False
-    return True
+    return all(
+        explicitly_false(track.get(field))
+        for field in ("license_ccnc", "license_ccsa", "license_ccnd")
+    )
+
+
+def commercial_api_authorized(value: str | None) -> bool:
+    """Require an explicit owner-set authorization after permission from Jamendo."""
+    return str(value or "").strip().casefold() in {"true", "1", "yes"}
+
+
+def build_search_params(client_id: str, term: str, offset: int) -> dict:
+    """Build a documented vocal-track query; use boost, not order, to retain relevance."""
+    return {
+        "client_id": client_id,
+        "format": "json",
+        "limit": 100,
+        "offset": max(0, int(offset)),
+        "search": term,
+        "vocalinstrumental": "vocal",
+        "durationbetween": f"{MIN_SECONDS}_{MAX_SECONDS}",
+        "ccnc": "false",
+        "ccsa": "false",
+        "ccnd": "false",
+        "audiodlformat": "mp32",
+        "boost": "popularity_total",
+        "include": "licenses,musicinfo",
+    }
 
 
 def request_json(params: dict) -> dict:
@@ -70,6 +108,17 @@ def request_json(params: dict) -> dict:
         payload = json.loads(response.read().decode("utf-8"))
     if not isinstance(payload, dict) or not isinstance(payload.get("results"), list):
         raise ValueError("Unexpected Jamendo API response")
+    headers = payload.get("headers") if isinstance(payload.get("headers"), dict) else {}
+    if headers:
+        try:
+            api_code = int(headers.get("code", -1))
+        except (TypeError, ValueError):
+            api_code = -1
+        if headers.get("status") != "success" or api_code != 0:
+            raise RuntimeError(
+                f"Jamendo API error {headers.get('code')}: "
+                f"{headers.get('error_message') or 'request was not successful'}"
+            )
     return payload
 
 
@@ -148,11 +197,21 @@ def load_manifest() -> dict:
 
 
 def main() -> None:
+    if not commercial_api_authorized(os.environ.get("JAMENDO_COMMERCIAL_API_AUTHORIZED")):
+        print(
+            "Jamendo source safely skipped: the official API terms allow free API use "
+            "for non-commercial purposes; this project may support monetized publishing. "
+            "Do not enable this source until Jamendo grants explicit commercial API permission. "
+            "A track's CC license does not replace permission to use the API commercially.",
+            flush=True,
+        )
+        return
+
     client_id = clean(os.environ.get("JAMENDO_CLIENT_ID"))
     if not client_id:
         print(
-            "Jamendo source skipped: set the free developer API value as the "
-            "GitHub Actions secret JAMENDO_CLIENT_ID. No sample/test client ID is embedded.",
+            "Jamendo source skipped: commercial API authorization is enabled, but "
+            "the developer client ID secret JAMENDO_CLIENT_ID is missing.",
             flush=True,
         )
         return
@@ -176,22 +235,7 @@ def main() -> None:
         for offset in (0, 100):
             if added >= MAX_CANDIDATES or checks >= MAX_CHECKS or time.monotonic() >= deadline:
                 break
-            params = {
-                "client_id": client_id,
-                "format": "json",
-                "limit": 100,
-                "offset": offset,
-                "order": "popularity_total",
-                "search": term,
-                "vocalinstrumental": "vocal",
-                "durationbetween": f"{MIN_SECONDS}_{MAX_SECONDS}",
-                "ccnc": "false",
-                "ccsa": "false",
-                "ccnd": "false",
-                "audiodownload": "true",
-                "audiodlformat": "mp32",
-                "include": "licenses,musicinfo",
-            }
+            params = build_search_params(client_id, term, offset)
             try:
                 payload = request_json(params)
                 rows = payload.get("results", [])
@@ -238,6 +282,7 @@ def main() -> None:
                 history.remember(
                     "jamendo", track_id, title=title, creator=artist,
                     page_url=page_url, media_url=direct_url,
+                    query=f"{term}:offset={offset}",
                     status="seen", reason="Track indexed; license and audio access checked next",
                     policy_version=POLICY_VERSION,
                 )
