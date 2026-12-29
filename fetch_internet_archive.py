@@ -82,7 +82,21 @@ def allowed_license(url: str) -> bool:
     return value in {item.rstrip("/") for item in LICENSE_URLS}
 
 
+ARCHIVE_MIN_REQUEST_INTERVAL = 0.8
+_LAST_ARCHIVE_REQUEST_AT = 0.0
+
+
+def pace_archive_request() -> None:
+    global _LAST_ARCHIVE_REQUEST_AT
+    if _LAST_ARCHIVE_REQUEST_AT:
+        wait = ARCHIVE_MIN_REQUEST_INTERVAL - (time.monotonic() - _LAST_ARCHIVE_REQUEST_AT)
+        if wait > 0:
+            time.sleep(wait)
+    _LAST_ARCHIVE_REQUEST_AT = time.monotonic()
+
+
 def request_json(url: str, timeout: int) -> dict:
+    pace_archive_request()
     parsed = urlparse(url)
     if parsed.scheme != "https" or not parsed.hostname:
         raise ValueError("Internet Archive API URL must use HTTPS")
@@ -164,6 +178,7 @@ def download_url(identifier: str, filename: str) -> str:
 
 
 def download(url: str, target: Path) -> None:
+    pace_archive_request()
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.hostname not in {"archive.org", "ia800.us.archive.org", "ia801.us.archive.org", "ia802.us.archive.org", "ia803.us.archive.org"} and not (parsed.hostname or "").endswith(".archive.org"):
         raise ValueError("Audio URL is not a trusted HTTPS Internet Archive host")
@@ -245,6 +260,19 @@ def load_manifest() -> dict:
     if not isinstance(value, dict):
         raise RuntimeError("Candidate manifest must be an object; refusing to overwrite it")
     return value
+
+
+def save_manifest(manifest: dict) -> None:
+    """Atomically merge and persist this source's candidates in the shared review manifest."""
+    if not isinstance(manifest, dict):
+        raise ValueError("Candidate manifest must be a JSON object")
+    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+    temporary = MANIFEST.with_suffix(MANIFEST.suffix + ".tmp")
+    temporary.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\\n",
+        encoding="utf-8",
+    )
+    temporary.replace(MANIFEST)
 
 
 def search_page(query: str, page: int) -> list[dict]:
@@ -536,6 +564,9 @@ def main() -> None:
                 )
                 history.save()
 
+    # This was previously missing: files were downloaded and hashed, but
+    # their metadata never reached the shared review manifest.
+    save_manifest(manifest)
     history.save()
     elapsed = time.monotonic() - started
     print(
