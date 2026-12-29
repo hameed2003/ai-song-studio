@@ -325,6 +325,7 @@ def main() -> None:
         duplicate_streak = 0
         new_in_query = 0
         stop_query = False
+        stop_source = False
         page_signatures = set()
         for page in range(1, pages_to_scan + 1):
             if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline:
@@ -339,6 +340,7 @@ def main() -> None:
                     print(f"Openverse search '{query}' page {page} failed: {type(exc).__name__}: {exc}", flush=True)
                     if isinstance(exc, OpenverseRateLimited):
                         stop_query = True
+                        stop_source = True
                         break
                     continue
 
@@ -537,11 +539,14 @@ def main() -> None:
                     history.save()
                     print(f"Skipped Openverse {identifier}: {type(exc).__name__}: {exc}", flush=True)
 
-            if stop_query:
-                if isinstance(locals().get("exc"), OpenverseRateLimited):
-                    print("Openverse rate limit reached; ending this source and continuing to the fallback source.", flush=True)
-                    break
+            if stop_source:
+                print("Openverse rate limit reached; ending this source and continuing to the fallback source.", flush=True)
                 break
+            if stop_query:
+                break
+
+        if stop_source:
+            break
 
         if new_in_query == 0:
             empty_queries += 1
