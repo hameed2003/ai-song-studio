@@ -129,7 +129,7 @@ def duration_seconds(path: Path) -> float:
     return duration
 
 
-def download(url: str, target: Path) -> None:
+def download(url: str, target: Path, referer: str | None = None) -> None:
     parsed = urlparse(url)
     if parsed.scheme != "https":
         raise ValueError("Audio download URL must use HTTPS")
@@ -140,7 +140,7 @@ def download(url: str, target: Path) -> None:
             headers={
                 "User-Agent": USER_AGENT,
                 "Accept": "audio/*,*/*;q=0.8",
-                "Referer": "https://commons.wikimedia.org/",
+                "Referer": referer or "https://commons.wikimedia.org/",
             },
         )
         try:
@@ -298,7 +298,7 @@ def fetch_approved() -> list[dict]:
             print(f"Approved recording already verified: {name}")
         else:
             target.unlink(missing_ok=True)
-            download(item["direct_url"], target)
+            download(item["direct_url"], target, referer=item["page_url"])
 
         actual_hash = hashlib.sha256(target.read_bytes()).hexdigest()
         if actual_hash != expected_hash:
