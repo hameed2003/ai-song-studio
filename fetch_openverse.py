@@ -288,6 +288,7 @@ def main() -> None:
                 creator = clean(item.get("creator")) or "Creator not listed"
                 landing_url = clean(item.get("foreign_landing_url"))
                 direct_url = clean(item.get("url"))
+                query_label = f"{query}:page={page}"
                 match = history.find_match(
                     "openverse", identifier, title=title, creator=creator,
                     page_url=landing_url, media_url=direct_url,
@@ -298,7 +299,7 @@ def main() -> None:
                         history.remember(
                             "openverse", identifier, title=title, creator=creator,
                             page_url=landing_url, media_url=direct_url,
-                            query=query, status="duplicate",
+                            query=query_label, status="duplicate",
                             reason="Previously searched or matched to a known recording",
                             duplicate_of=match,
                         )
@@ -309,7 +310,7 @@ def main() -> None:
                 history.remember(
                     "openverse", identifier, title=title, creator=creator,
                     page_url=landing_url, media_url=direct_url,
-                    query=query, status="seen",
+                    query=query_label, status="seen",
                     reason="Search result recorded before metadata/audio screening",
                 )
                 history.save()
@@ -427,7 +428,7 @@ def main() -> None:
                     history.remember(
                         "openverse", identifier, title=title, creator=creator,
                         page_url=landing_url, media_url=direct_url, sha256=digest,
-                        query=query, status="candidate",
+                        query=query_label, status="candidate",
                         reason="Downloaded and quarantined for owner listening review",
                     )
                     history.save()
