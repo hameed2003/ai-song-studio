@@ -229,10 +229,31 @@ def validate_approval(name: str, item: dict) -> None:
 
     direct_url = urlparse(str(item.get("direct_url", "")))
     page_url = urlparse(str(item.get("page_url", "")))
-    if direct_url.scheme != "https" or direct_url.hostname != "upload.wikimedia.org":
-        raise ValueError("Direct audio URL is not an approved Wikimedia upload URL")
-    if page_url.scheme != "https" or page_url.hostname != "commons.wikimedia.org":
-        raise ValueError("Source page is not an approved Wikimedia Commons page")
+
+    # Keep source-specific URL allowlists strict while supporting reviewed ccMixter
+    # recordings as well as Wikimedia Commons.
+    valid_wikimedia_download = (
+        direct_url.scheme == "https"
+        and direct_url.hostname == "upload.wikimedia.org"
+    )
+    valid_ccmixter_download = (
+        direct_url.scheme == "https"
+        and direct_url.hostname == "ccmixter.org"
+        and direct_url.path.startswith("/content/")
+    )
+    valid_wikimedia_page = (
+        page_url.scheme == "https"
+        and page_url.hostname == "commons.wikimedia.org"
+    )
+    valid_ccmixter_page = (
+        page_url.scheme == "https"
+        and page_url.hostname == "ccmixter.org"
+        and page_url.path.startswith("/files/")
+    )
+    if not (valid_wikimedia_download or valid_ccmixter_download):
+        raise ValueError("Direct audio URL is not an approved Wikimedia or ccMixter audio URL")
+    if not (valid_wikimedia_page or valid_ccmixter_page):
+        raise ValueError("Source page is not an approved Wikimedia Commons or ccMixter page")
 
     expected_hash = str(item.get("sha256", "")).lower()
     if not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
@@ -306,6 +327,10 @@ def fetch_approved() -> list[dict]:
             "commercial_use_allowed": True,
             "compilation_redistribution_allowed": True,
             "content_type": "vocal_with_instrumental",
+            "user_approved_example": item.get("user_approved_example") is True,
+            "human_feedback": item.get("human_feedback", ""),
+            "audio_screening": item.get("audio_screening", {}),
+            "attribution_text": item.get("attribution_text", ""),
         })
         time.sleep(1)
 
