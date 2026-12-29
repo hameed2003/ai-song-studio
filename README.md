@@ -1,6 +1,6 @@
 # AI Song Studio
 
-A free-first workflow for researching licensed music candidates and assembling reviewed tracks into a 20+ minute video.
+A free-first workflow for discovering existing music, reviewing candidates, and assembling approved recordings into a 20+ minute video. It does not generate music.
 
 ## Project structure
 
@@ -9,7 +9,7 @@ A free-first workflow for researching licensed music candidates and assembling r
 - `audio_screening.py`: optional YAMNet pre-screen; never a replacement for listening.
 - `playlist_intelligence.py`: manifest validation, duplicate prevention, and playlist selection.
 - `main.py`: normalization, video rendering, track credits, and final MP4 validation.
-- `songs/human/` and `songs/ai/`: approved audio only; discovery candidates remain quarantined.
+- `songs/human/`: the only production music library; discovered candidates remain quarantined until reviewed.
 - `tests/`: offline regression tests, including a synthetic media-render smoke test.
 - `docs/`: architecture and operational notes.
 
@@ -33,7 +33,7 @@ YAMNet is a 521-class sound-event model, not a perfect music-production judge. I
 
 ## Build safeguards
 
-- The builder uses only approved files in `songs/human/` and `songs/ai/`.
+- The builder uses only manually approved existing recordings in `songs/human/`.
 - Candidate files are never used automatically.
 - The builder requires more than 20 minutes of unique audio. It will fail instead of repeating one short clip to fake a 20+ minute compilation.
 - No track is looped or repeated to reach the target.
@@ -41,8 +41,8 @@ YAMNet is a 521-class sound-event model, not a perfect music-production judge. I
 
 ## Add approved tracks
 
-- Real songs: `songs/human/`
-- AI-generated songs: `songs/ai/`
+- Existing songs with vocals and instrumental backing: `songs/human/`
+- AI-generated music is deliberately outside this project: no AI song generation, AI-song import folder, or AI-generated track path is supported. AI may still assist with audio screening, metadata checks, and playlist analysis.
 
 Supported formats: MP3, WAV, M4A, OGG, FLAC.
 
