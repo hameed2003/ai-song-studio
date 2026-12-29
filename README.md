@@ -1,6 +1,6 @@
 # AI Song Studio
 
-A free-first workflow for researching licensed music candidates and assembling reviewed tracks into a 30-minute video.
+A free-first workflow for researching licensed music candidates and assembling reviewed tracks into a 20+ minute video.
 
 ## Safety: search results are not approved songs
 
@@ -17,8 +17,8 @@ These filters improve discovery but cannot reliably determine whether a recordin
 
 - The builder uses only approved files in `songs/human/` and `songs/ai/`.
 - Candidate files are never used automatically.
-- The builder requires at least 30 minutes of unique audio. It will fail instead of repeating one short clip to fake a 30-minute compilation.
-- Each track can be played at most twice if a future playlist policy needs a small top-up; the current 30-minute unique-audio requirement normally makes that unnecessary.
+- The builder requires more than 20 minutes of unique audio. It will fail instead of repeating one short clip to fake a 20+ minute compilation.
+- Each track can be played at most twice if a future playlist policy needs a small top-up; the current 20-minute unique-audio requirement normally makes that unnecessary.
 - The old Actions cache for `songs/human` has been removed so the previously cached false-positive cannot silently return.
 
 ## Add approved tracks
@@ -41,7 +41,7 @@ Before adding a track, verify the exact recording and composition rights, commer
 
 ## Run
 
-Open GitHub Actions → AI Song Studio → Run workflow. The workflow searches for candidates and then builds from approved songs only. If fewer than 30 minutes of reviewed music are available, the build correctly fails and no MP4 artifact is published.
+Open GitHub Actions → AI Song Studio → Run workflow. The workflow searches for candidates and then builds from approved songs only. If fewer than more than 20 minutes of reviewed music are available, the build correctly fails and no MP4 artifact is published.
 
 The schedule is 16:00 UTC (19:00 Iraq time); GitHub may delay scheduled runs. Actions has usage limits and is not guaranteed to support unlimited daily rendering.
 
