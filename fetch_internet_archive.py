@@ -28,7 +28,7 @@ USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
 POLICY_VERSION = 2
 MAX_NEW_CANDIDATES = 12
 MAX_ITEMS = 30
-MAX_FILES_PER_ITEM = 3
+MAX_FILES_PER_ITEM = 5
 MAX_ATTEMPTS = 45
 MAX_BYTES = 50 * 1024 * 1024
 MIN_SECONDS = 60
@@ -77,6 +77,8 @@ def clean(value) -> str:
 
 def allowed_license(url: str) -> bool:
     value = clean(url).lower().rstrip("/")
+    if value.startswith("http://"):
+        value = "https://" + value[len("http://"):]
     return value in {item.rstrip("/") for item in LICENSE_URLS}
 
 
@@ -375,9 +377,6 @@ def main() -> None:
                         source_id = identifier + "::" + filename
                         known = history.find_match(
                             "internet_archive", source_id,
-                            title=item_title if len(audio_files) == 1 else Path(filename).stem,
-                            creator=creator,
-                            page_url=page_url,
                             media_url=download_url(identifier, filename),
                             policy_version=POLICY_VERSION,
                         )
@@ -403,7 +402,7 @@ def main() -> None:
                                 )
                             digest = sha256_file(target)
                             duplicate = history.find_match(
-                                sha256=digest, page_url=page_url, media_url=direct_url,
+                                sha256=digest, media_url=direct_url,
                                 policy_version=POLICY_VERSION,
                             )
                             if duplicate:
