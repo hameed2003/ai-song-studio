@@ -7,6 +7,7 @@ from fetch_ccmixter import (
     entries,
     fetch_page_tags,
     is_obvious_non_song,
+    search_uploads,
 )
 
 
@@ -73,6 +74,15 @@ class CcMixterDiscoveryTests(unittest.TestCase):
             fetch_page_tags("https://ccmixter.org/files/artist/123"),
             ["acappella", "female vocals"],
         )
+
+    @patch("fetch_ccmixter.request_json")
+    def test_search_uploads_uses_offset_for_pagination(self, request_json):
+        request_json.return_value = [{"upload_id": "456", "upload_name": "New Song"}]
+        results = search_uploads("tags", "female_vocals", offset=30)
+        self.assertEqual(results[0]["upload_id"], "456")
+        params = request_json.call_args.args[0]
+        self.assertEqual(params["offset"], 30)
+        self.assertEqual(params["limit"], 30)
 
     def test_api_search_payload_shapes_are_supported(self):
         rows = [{"upload_id": "123", "upload_name": "A Song"}]
