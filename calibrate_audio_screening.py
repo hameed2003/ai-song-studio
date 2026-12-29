@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Callable
 
 from audio_screening import screen_audio
-from fetch_human_tracks import APPROVED_OUTPUT, ROOT, fetch_approved
+from fetch_human_tracks import ROOT, fetch_approved
 
 
 def calibrate_records(
@@ -61,7 +61,7 @@ def main() -> None:
     destination = ROOT / "songs" / "candidates" / "approved-audio-screening-calibration.json"
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(
