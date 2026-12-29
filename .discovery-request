@@ -1,2 +1,2 @@
-request_id=2026-12-29-second-rate-limit-retry-pass
-# Change this value and commit to request another discovery run.
+request_id=2026-12-29-bounded-search-fallback-v2
+# Openverse bounded duplicate detection, rate-limit deferral, and ccMixter fallback validation.
