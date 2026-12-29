@@ -171,7 +171,7 @@ def fetch_page_tags(page_url: str) -> list[str]:
     """Read ccMixter's visible tag links; API metadata omits tags on some uploads."""
     html = request_bytes(page_url, timeout=15).decode("utf-8", "replace")
     values = re.findall(
-        r'href=["\\\'](?:https?://ccmixter\\.org)?/tags/([^"\\\'/?#]+)',
+        r"href=['\\\"](?:https?://ccmixter\\.org)?/tags/([^'\\\"/?#]+)",
         html,
         flags=re.IGNORECASE,
     )
@@ -179,7 +179,6 @@ def fetch_page_tags(page_url: str) -> list[str]:
         urllib.parse.unquote(value).replace("_", " ").strip().lower()
         for value in values if value.strip()
     })
-
 
 def fetch_upload_details(upload_id: str, fallback: dict) -> tuple[dict, list[dict]]:
     info_payload = request_json({
@@ -302,97 +301,97 @@ def main() -> None:
         target: Path | None = None
         try:
             info, files = fetch_upload_details(upload_id, row)
-                title = clean(info.get("upload_name") or info.get("title") or fallback_title)
-                user = clean(info.get("user_name") or fallback_user)
-                artist = clean(info.get("user_real_name") or user) or "Performer not verified"
-                license_url = clean(info.get("license_url") or row.get("license_url"))
-                license_name = clean(info.get("license_name") or row.get("license_name") or "CC BY")
-                if not allowed_commercial_license(license_url, license_name):
-                    print(f"Skipped {upload_id}: incompatible license {license_url}", flush=True)
-                    continue
+            title = clean(info.get("upload_name") or info.get("title") or fallback_title)
+            user = clean(info.get("user_name") or fallback_user)
+            artist = clean(info.get("user_real_name") or user) or "Performer not verified"
+            license_url = clean(info.get("license_url") or row.get("license_url"))
+            license_name = clean(info.get("license_name") or row.get("license_name") or "CC BY")
+            if not allowed_commercial_license(license_url, license_name):
+                print(f"Skipped {upload_id}: incompatible license {license_url}", flush=True)
+                continue
 
-                if user:
-                    page_url = f"https://ccmixter.org/files/{urllib.parse.quote(user)}/{upload_id}"
-                if not page_url:
-                    print(f"Skipped {upload_id}: no attributable source page.", flush=True)
-                    continue
+            if user:
+                page_url = f"https://ccmixter.org/files/{urllib.parse.quote(user)}/{upload_id}"
+            if not page_url:
+                print(f"Skipped {upload_id}: no attributable source page.", flush=True)
+                continue
 
-                chosen = best_audio_file(files)
-                if not chosen:
-                    print(f"Skipped {upload_id}: no complete supported audio file.", flush=True)
-                    continue
-                filename, direct_url = chosen
+            chosen = best_audio_file(files)
+            if not chosen:
+                print(f"Skipped {upload_id}: no complete supported audio file.", flush=True)
+                continue
+            filename, direct_url = chosen
 
-                api_tags = clean(info.get("usertags") or info.get("tags") or row.get("usertags") or row.get("tags"))
-                page_tags = fetch_page_tags(page_url)
-                tags = " ".join(filter(None, [api_tags, " ".join(page_tags)]))
-                if is_obvious_non_song(title, tags, filename):
-                    print(f"Skipped {upload_id}: source page identifies a stem, loop, a cappella, instrumental or non-song.", flush=True)
-                    continue
+            api_tags = clean(info.get("usertags") or info.get("tags") or row.get("usertags") or row.get("tags"))
+            page_tags = fetch_page_tags(page_url)
+            tags = " ".join(filter(None, [api_tags, " ".join(page_tags)]))
+            if is_obvious_non_song(title, tags, filename):
+                print(f"Skipped {upload_id}: source page identifies a stem, loop, a cappella, instrumental or non-song.", flush=True)
+                continue
 
-                safe = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(filename).name).strip("._")[:90]
-                target = DEST / f"ccmixter_{upload_id}_{safe or 'track.mp3'}"
-                if target.exists():
-                    continue
+            safe = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(filename).name).strip("._")[:90]
+            target = DEST / f"ccmixter_{upload_id}_{safe or 'track.mp3'}"
+            if target.exists():
+                continue
 
-                data = request_bytes(direct_url, timeout=DOWNLOAD_TIMEOUT, referer=page_url)
-                if not data or len(data) > MAX_BYTES:
-                    raise ValueError("Audio download is empty or exceeds size limit")
-                target.write_bytes(data)
+            data = request_bytes(direct_url, timeout=DOWNLOAD_TIMEOUT, referer=page_url)
+            if not data or len(data) > MAX_BYTES:
+                raise ValueError("Audio download is empty or exceeds size limit")
+            target.write_bytes(data)
 
-                seconds = duration_seconds(target)
-                if not MIN_SECONDS <= seconds <= MAX_SECONDS:
-                    raise ValueError(f"Duration outside {MIN_SECONDS}-{MAX_SECONDS} seconds: {seconds:.1f}")
-                digest = sha256_file(target)
-                if digest in seen_hashes:
-                    target.unlink(missing_ok=True)
-                    continue
+            seconds = duration_seconds(target)
+            if not MIN_SECONDS <= seconds <= MAX_SECONDS:
+                raise ValueError(f"Duration outside {MIN_SECONDS}-{MAX_SECONDS} seconds: {seconds:.1f}")
+            digest = sha256_file(target)
+            if digest in seen_hashes:
+                target.unlink(missing_ok=True)
+                continue
 
-                try:
-                    screening = screen_with_timeout(target)
-                except Exception as exc:
-                    screening = {
-                        "model": "Google YAMNet / AudioSet",
-                        "status": "screening_error",
-                        "error": f"{type(exc).__name__}: {exc}",
-                        "human_review_still_required": True,
-                    }
-
-                # The model is only triage. Do not delete a licensed song because
-                # a classifier misses a quiet, layered, or sparse vocal performance.
-                safe_title = title or Path(filename).stem
-                manifest[target.name] = {
-                    "title": safe_title,
-                    "artist": artist,
-                    "performer_verified": False,
-                    "attributed_creator": artist,
-                    "discovery_source": "ccMixter",
-                    "discovery_query": term,
-                    "discovery_tags": tags,
-                    "source_page_tags": page_tags,
-                    "page_url": page_url,
-                    "direct_url": direct_url,
-                    "license": license_name,
-                    "license_url": license_url,
-                    "duration_seconds": round(seconds, 2),
-                    "sha256": digest,
-                    "audio_screening": screening,
-                    "screening_role": "triage_only_not_an_approval_decision",
-                    "human_listening_required": True,
-                    "reference_matching": "content_type_only; no genre, tempo, rhythm, language, singer or arrangement matching",
-                    "approval_status": "UNREVIEWED - DO NOT PUBLISH",
-                }
-                seen_hashes.add(digest)
-                added += 1
-                print(
-                    f"Quarantined {added}/{MAX_NEW_CANDIDATES}: {safe_title} "
-                    f"({seconds / 60:.2f} min; YAMNet={screening.get('status')}).",
-                    flush=True,
-                )
+            try:
+                screening = screen_with_timeout(target)
             except Exception as exc:
-                if target is not None:
-                    target.unlink(missing_ok=True)
-                print(f"Skipped ccMixter upload {upload_id}: {type(exc).__name__}: {exc}", flush=True)
+                screening = {
+                    "model": "Google YAMNet / AudioSet",
+                    "status": "screening_error",
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "human_review_still_required": True,
+                }
+
+            # The model is only triage. Do not delete a licensed song because
+            # a classifier misses a quiet, layered, or sparse vocal performance.
+            safe_title = title or Path(filename).stem
+            manifest[target.name] = {
+                "title": safe_title,
+                "artist": artist,
+                "performer_verified": False,
+                "attributed_creator": artist,
+                "discovery_source": "ccMixter",
+                "discovery_query": term,
+                "discovery_tags": tags,
+                "source_page_tags": page_tags,
+                "page_url": page_url,
+                "direct_url": direct_url,
+                "license": license_name,
+                "license_url": license_url,
+                "duration_seconds": round(seconds, 2),
+                "sha256": digest,
+                "audio_screening": screening,
+                "screening_role": "triage_only_not_an_approval_decision",
+                "human_listening_required": True,
+                "reference_matching": "content_type_only; no genre, tempo, rhythm, language, singer or arrangement matching",
+                "approval_status": "UNREVIEWED - DO NOT PUBLISH",
+            }
+            seen_hashes.add(digest)
+            added += 1
+            print(
+                f"Quarantined {added}/{MAX_NEW_CANDIDATES}: {safe_title} "
+                f"({seconds / 60:.2f} min; YAMNet={screening.get('status')}).",
+                flush=True,
+            )
+        except Exception as exc:
+            if target is not None:
+                target.unlink(missing_ok=True)
+            print(f"Skipped ccMixter upload {upload_id}: {type(exc).__name__}: {exc}", flush=True)
 
     MANIFEST.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
