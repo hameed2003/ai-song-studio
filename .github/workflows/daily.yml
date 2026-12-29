@@ -29,7 +29,9 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Search for openly licensed music candidates (quarantine only)
+      - name: Install free CPU audio-screening model
+        run: pip install -r requirements-audio-screening.txt
+      - name: Search and acoustically screen music candidates (quarantine only)
         run: python fetch_human_tracks.py
       - name: Build from reviewed songs only
         run: python main.py
