@@ -11,7 +11,7 @@ import re
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 SCHEMA_VERSION = 1
 UNKNOWN_CREATORS = {
@@ -42,7 +42,13 @@ def _normal_url(value: str) -> str:
     if parts.port:
         host = f"{host}:{parts.port}"
     path = re.sub(r"/+", "/", parts.path or "/").rstrip("/")
-    return urlunsplit((parts.scheme.lower(), host, path, "", ""))
+    volatile = {"token", "access_token", "signature", "sig", "expires", "auth", "policy", "fbclid", "gclid"}
+    stable_query = [
+        (key, value)
+        for key, value in parse_qsl(parts.query, keep_blank_values=True)
+        if key.casefold() not in volatile and not key.casefold().startswith("utm_")
+    ]
+    return urlunsplit((parts.scheme.lower(), host, path, urlencode(sorted(stable_query)), ""))
 
 
 def _identity(title: str, creator: str) -> str:
