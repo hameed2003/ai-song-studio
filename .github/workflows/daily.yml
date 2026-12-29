@@ -1,4 +1,5 @@
 name: AI Song Studio
+# Archive discovery is bounded; unreviewed candidates never enter production.
 
 on:
   push:
