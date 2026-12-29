@@ -29,6 +29,14 @@ jobs:
         run: python fetch_human_tracks.py
       - name: Build from reviewed songs only
         run: python main.py
+      - name: Upload unreviewed music candidates for manual listening
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: music-candidates-unreviewed
+          path: songs/candidates/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Upload video artifact
         if: success()
         uses: actions/upload-artifact@v4
