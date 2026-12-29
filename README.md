@@ -22,9 +22,9 @@ Supported formats: MP3, WAV, M4A, OGG.
 
 ## Run
 
-GitHub Actions -> Actions -> AI Song Studio -> Run workflow.
+Open GitHub Actions -> AI Song Studio -> Run workflow. On success, download the `song-compilation` artifact from that run. The scheduled workflow is set for 16:00 UTC (19:00 Iraq time), but GitHub may delay scheduled runs.
 
-The workflow creates an MP4 as a downloadable artifact. It does not upload or schedule videos to YouTube. GitHub Actions has usage limits and is not guaranteed to support unlimited daily 30-minute renders.
+The workflow creates an MP4 artifact. It does not upload or schedule videos to YouTube. GitHub Actions has usage limits and is not guaranteed to support unlimited daily 30-minute renders.
 
 ## Monetization warning
 
@@ -32,4 +32,4 @@ A compilation of third-party tracks may be considered reused or repetitive conte
 
 ## Automation limitations
 
-This version only assembles tracks already present in the repository. It does not automatically generate songs, download from libraries, obtain licenses, or publish to YouTube. OAuth and YouTube upload are intentionally not configured.
+This version only assembles tracks already present in the repository. It does not automatically generate songs, download from libraries, obtain licenses, or publish to YouTube.
