@@ -10,6 +10,7 @@ from fetch_internet_archive import (
     eligible_audio_files,
     parse_duration,
     save_manifest,
+    has_blocked_archive_metadata,
 )
 
 
@@ -67,6 +68,23 @@ class InternetArchiveDiscoveryTests(unittest.TestCase):
             download_url("sample item", "Disc 1/track one.mp3"),
             "https://archive.org/download/sample%20item/Disc%201/track%20one.mp3",
         )
+
+    def test_archive_screens_out_speeches_covers_and_obvious_mirrors(self):
+        self.assertTrue(has_blocked_archive_metadata(
+            "Upasana Ke Kshan 06", "Bhagwan Rajneesh", ["Hindi audio"]
+        ))
+        self.assertTrue(has_blocked_archive_metadata(
+            "Song", "Unknown uploader", "Aking Pagmamahal MASHUP Cover"
+        ))
+        self.assertTrue(has_blocked_archive_metadata(
+            "Official topic", "YouTube", "lyrics video"
+        ))
+        self.assertFalse(has_blocked_archive_metadata(
+            "Bedtime Blues", "A known independent musician", ["CC BY music", "vocals"]
+        ))
+        self.assertFalse(has_blocked_archive_metadata(
+            "Rich", "Hans Atom feat. Adisa McKenzie", ["song", "soul"]
+        ))
 
     def test_manifest_is_atomically_persisted_for_later_sources(self):
         with tempfile.TemporaryDirectory() as folder:
