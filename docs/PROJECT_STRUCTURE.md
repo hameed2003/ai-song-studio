@@ -9,7 +9,7 @@
 
 ## Discovery path
 
-The discovery workflow is manually started. Results are candidates only and must stay quarantined until the owner listens to each recording and verifies the exact recording/composition rights. Discovery results never enter production automatically.
+The discovery workflow is manually started and pinned to `chatgpt/feature-kit`. It uses `discovery_history.py` to record each result before content filtering, then persists source IDs, stable URLs, title/creator identities, and audio SHA-256 values in `discovery_history.json`. The ledger is seeded from `approved.json`, committed back to the branch at the end of each run, and protected from concurrent discovery runs. ccMixter uses limit/offset pagination and Openverse uses page pagination so previously-seen top results do not permanently block newer results. Results are candidates only and must stay quarantined until the owner listens to each recording and verifies the exact recording/composition rights. Discovery results never enter production automatically.
 
 ## Music scope
 
@@ -21,6 +21,6 @@ Automated checks verify file integrity, duration, stream layout, codecs, frame r
 
 ## Test strategy
 
-- Unit tests cover manifest validation, approval rules, duplicate detection, and candidate filters.
+- Unit tests cover manifest validation, approval rules, duplicate detection, persistent discovery history, pagination, and candidate filters.
 - A synthetic short tone is used only to smoke-test FFmpeg rendering and MP4 validation; it is never an approved song or a publishing asset.
 - The production workflow independently downloads the current approved library and renders a fresh compilation from scratch.
