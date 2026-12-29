@@ -1,7 +1,9 @@
 import unittest
-
+import urllib.error
+from email.message import Message
 from unittest.mock import patch
 
+import fetch_openverse
 from fetch_openverse import allowed_license, has_vocal_and_instrument_tags, search_results, tag_names
 
 
@@ -45,6 +47,24 @@ class OpenverseDiscoveryTests(unittest.TestCase):
         self.assertEqual(page_count, 4)
         self.assertEqual(results[0]["id"], "recording-21")
         self.assertEqual(request_json.call_args.args[0]["page"], "2")
+
+    @patch("fetch_openverse.time.sleep")
+    @patch("fetch_openverse.request_bytes")
+    def test_request_json_retries_rate_limit_and_honors_retry_after(self, request_bytes, sleep):
+        headers = Message()
+        headers["Retry-After"] = "2"
+        limited = urllib.error.HTTPError(
+            "https://api.openverse.org/v1/audio/", 429, "Too Many Requests", headers, None
+        )
+        request_bytes.side_effect = [
+            limited,
+            b'{"result_count": 1, "page_count": 1, "results": []}',
+        ]
+        with patch("fetch_openverse._LAST_SEARCH_REQUEST_AT", 0.0):
+            payload = fetch_openverse.request_json({"q": "vocal"})
+        self.assertEqual(payload["result_count"], 1)
+        self.assertEqual(request_bytes.call_count, 2)
+        sleep.assert_called_once_with(2.0)
 
     def test_vocal_and_instrument_tags_are_both_required(self):
         tags = ["female vocals", "guitar", "drums", "rock"]
