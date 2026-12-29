@@ -1,6 +1,8 @@
 import unittest
 
-from fetch_openverse import allowed_license, has_vocal_and_instrument_tags, tag_names
+from unittest.mock import patch
+
+from fetch_openverse import allowed_license, has_vocal_and_instrument_tags, search_results, tag_names
 
 
 class OpenverseDiscoveryTests(unittest.TestCase):
@@ -30,6 +32,19 @@ class OpenverseDiscoveryTests(unittest.TestCase):
         for item, expected in cases:
             with self.subTest(item=item):
                 self.assertEqual(allowed_license(item), expected)
+
+    @patch("fetch_openverse.request_json")
+    def test_search_results_supports_page_offsets(self, request_json):
+        request_json.return_value = {
+            "result_count": 61,
+            "page_count": 4,
+            "results": [{"id": "recording-21"}],
+        }
+        total, page_count, results = search_results("singing", page=2)
+        self.assertEqual(total, 61)
+        self.assertEqual(page_count, 4)
+        self.assertEqual(results[0]["id"], "recording-21")
+        self.assertEqual(request_json.call_args.args[0]["page"], "2")
 
     def test_vocal_and_instrument_tags_are_both_required(self):
         tags = ["female vocals", "guitar", "drums", "rock"]
