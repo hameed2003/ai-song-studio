@@ -1,0 +1,85 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from fetch_human_tracks import (
+    allowed_license,
+    load_candidate_manifest,
+    validate_approval,
+)
+
+
+class WikimediaDiscoveryTests(unittest.TestCase):
+    def test_cc_by_and_cc0_are_allowed_but_restrictive_licenses_are_not(self):
+        self.assertTrue(allowed_license(
+            "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"
+        ))
+        self.assertTrue(allowed_license(
+            "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"
+        ))
+        self.assertFalse(allowed_license(
+            "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"
+        ))
+        self.assertFalse(allowed_license(
+            "CC BY-NC 4.0", "https://creativecommons.org/licenses/by-nc/4.0/"
+        ))
+
+    def test_shared_candidate_manifest_is_loaded_without_clearing_other_sources(self):
+        with tempfile.TemporaryDirectory() as folder:
+            manifest = Path(folder) / "candidate_manifest.json"
+            existing = {
+                "ccmixter_123_song.mp3": {"discovery_source": "ccMixter"},
+                "openverse_456_track.ogg": {"discovery_source": "Openverse"},
+            }
+            manifest.write_text(json.dumps(existing), encoding="utf-8")
+            with patch("fetch_human_tracks.MANIFEST", manifest):
+                loaded = load_candidate_manifest()
+            self.assertEqual(loaded, existing)
+            self.assertEqual(json.loads(manifest.read_text(encoding="utf-8")), existing)
+
+    def test_corrupt_shared_manifest_fails_closed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            manifest = Path(folder) / "candidate_manifest.json"
+            manifest.write_text("{broken", encoding="utf-8")
+            with patch("fetch_human_tracks.MANIFEST", manifest):
+                with self.assertRaisesRegex(RuntimeError, "refusing to overwrite"):
+                    load_candidate_manifest()
+            self.assertEqual(manifest.read_text(encoding="utf-8"), "{broken")
+
+    def valid_jamendo_approval(self):
+        return {
+            "approval_status": "APPROVED BY OWNER",
+            "approved": True,
+            "human_reviewed": True,
+            "rights_verified": True,
+            "commercial_use_allowed": True,
+            "compilation_redistribution_allowed": True,
+            "content_type": "vocal_with_instrumental",
+            "direct_url": "https://prod-1.storage.jamendo.com/download/track/12345/mp32/",
+            "page_url": "https://www.jamendo.com/track/12345",
+            "sha256": "a" * 64,
+            "license": "CC BY 4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "title": "Test Song",
+            "artist": "Test Artist",
+        }
+
+    def test_owner_approved_jamendo_track_uses_strict_official_urls(self):
+        validate_approval("jamendo_song.mp3", self.valid_jamendo_approval())
+
+    def test_jamendo_approval_rejects_untrusted_download_or_page_hosts(self):
+        bad_download = self.valid_jamendo_approval()
+        bad_download["direct_url"] = "https://evil.example/download/track/12345/file.mp3"
+        with self.assertRaisesRegex(ValueError, "Direct audio URL"):
+            validate_approval("jamendo_song.mp3", bad_download)
+
+        bad_page = self.valid_jamendo_approval()
+        bad_page["page_url"] = "https://jamendo.example/track/12345"
+        with self.assertRaisesRegex(ValueError, "Source page"):
+            validate_approval("jamendo_song.mp3", bad_page)
+
+
+if __name__ == "__main__":
+    unittest.main()
