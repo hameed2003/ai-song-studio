@@ -1,10 +1,15 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 from fetch_internet_archive import (
     allowed_license,
     download_url,
     eligible_audio_files,
     parse_duration,
+    save_manifest,
 )
 
 
@@ -62,6 +67,20 @@ class InternetArchiveDiscoveryTests(unittest.TestCase):
             download_url("sample item", "Disc 1/track one.mp3"),
             "https://archive.org/download/sample%20item/Disc%201/track%20one.mp3",
         )
+
+    def test_manifest_is_atomically_persisted_for_later_sources(self):
+        with tempfile.TemporaryDirectory() as folder:
+            manifest_path = Path(folder) / "candidate_manifest.json"
+            payload = {
+                "ia_test_track.mp3": {
+                    "discovery_source": "Internet Archive",
+                    "approval_status": "UNREVIEWED - DO NOT PUBLISH",
+                }
+            }
+            with patch("fetch_internet_archive.MANIFEST", manifest_path):
+                save_manifest(payload)
+            self.assertEqual(json.loads(manifest_path.read_text(encoding="utf-8")), payload)
+            self.assertFalse(manifest_path.with_suffix(".json.tmp").exists())
 
 
 if __name__ == "__main__":
