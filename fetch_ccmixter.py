@@ -1,7 +1,9 @@
-"""Fetch one curated ccMixter vocal-with-instrumental track for review.
+"""Discover varied, commercially usable ccMixter songs for human review.
 
-This seed test deliberately fetches one known CC BY remix. It never auto-approves
-or publishes the recording; audio and rights remain in the quarantine manifest.
+The only required content property is audible singing with instrumental backing.
+Genre, tempo, rhythm, language, singer and arrangement are intentionally NOT
+matched to the user's reference song. YAMNet is triage-only: it never decides
+whether a candidate is a song and never deletes a validly licensed download.
 """
 from __future__ import annotations
 
@@ -11,31 +13,56 @@ import re
 import signal
 import subprocess
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
+from html import unescape
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.parse import urljoin, urlparse
 
 from audio_screening import screen_audio
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
-
-UPLOAD_ID = "64191"
-ARTIST_SLUG = "zep_hurme"
-TITLE = "Traveling Lights"
-ARTIST = "Zep Hurme feat. DeBenedictis (Lisa DeBenedictis)"
-PAGE_URL = f"https://ccmixter.org/files/{ARTIST_SLUG}/{UPLOAD_ID}"
-EXPECTED_LICENSE = "https://creativecommons.org/licenses/by/3.0/"
-USER_AGENT = "AI-Song-Studio/1.0 (open-source educational music discovery)"
-MAX_BYTES = 50 * 1024 * 1024
-MAX_SECONDS = 600
+API = "https://ccmixter.org/api/query"
+USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
+MAX_NEW_CANDIDATES = 6
+MAX_TRACK_CHECKS = 18
+MAX_BYTES = 40 * 1024 * 1024
+MIN_SECONDS = 60
+MAX_SECONDS = 900
+RUN_BUDGET_SECONDS = 8 * 60
+REQUEST_TIMEOUT = 25
 DOWNLOAD_TIMEOUT = 35
-SCREEN_TIMEOUT = 75
+SCREEN_TIMEOUT_SECONDS = 45
+AUDIO_EXTENSIONS = {".mp3", ".ogg", ".oga", ".flac", ".wav", ".m4a", ".aac"}
+
+# Broad discovery vocabulary. These are search routes, not musical-style filters.
+SEARCH_TERMS = [
+    "song", "vocal", "vocals", "singer", "singing", "band",
+    "rock", "pop", "folk", "soul", "jazz", "country",
+    "reggae", "hip hop", "electronic", "indie", "acoustic",
+    "punk", "metal", "gospel", "world music",
+]
+
+BLOCK_TERMS = (
+    "acapella", "a cappella", "acappella", "without accompaniment",
+    "vocal stem", "lead vox", "back vox", "isolated vocal", "isolated vocals",
+    "instrumental only", "instrumental version", "backing track", "karaoke",
+    "drum loop", "bass loop", "guitar loop", "one shot", "sound effect",
+    "podcast", "interview", "speech", "spoken word", "audiobook",
+    "lecture", "radio show", "voice sample", "sample pack", "stems",
+)
 
 
-def request_bytes(url: str, timeout: int = 25, referer: str | None = None) -> bytes:
+def clean(value) -> str:
+    if isinstance(value, list):
+        value = " ".join(str(x) for x in value)
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", str(value or "")))).strip()
+
+
+def request_bytes(url: str, timeout: int = REQUEST_TIMEOUT, referer: str | None = None) -> bytes:
     headers = {
         "User-Agent": USER_AGENT,
         "Accept": "application/json,audio/*,*/*;q=0.8",
@@ -47,34 +74,46 @@ def request_bytes(url: str, timeout: int = 25, referer: str | None = None) -> by
         return response.read()
 
 
-def request_json(url: str) -> object:
+def request_json(params: dict) -> object:
+    query = urllib.parse.urlencode(params, doseq=True)
+    url = API + "?" + query
     return json.loads(request_bytes(url).decode("utf-8"))
 
 
-def first_entries(payload: object) -> list[dict]:
+def entries(payload: object) -> list[dict]:
     if isinstance(payload, list):
         return [x for x in payload if isinstance(x, dict)]
     if isinstance(payload, dict):
-        for key in ("response", "results", "data"):
+        for key in ("uploads", "results", "data", "response"):
             value = payload.get(key)
             if isinstance(value, list):
                 return [x for x in value if isinstance(x, dict)]
     return []
 
 
-def allowed_by_license(url: str, name: str) -> bool:
-    u = (url or "").strip().lower().rstrip("/")
-    n = (name or "").strip().lower()
+def allowed_commercial_license(url: str, name: str) -> bool:
+    """Allow only plain CC BY 3.0/4.0 here; exclude NC, SA, ND and Sampling."""
+    value = (url or "").strip().lower().rstrip("/")
+    label = (name or "").strip().lower()
+    if any(term in value or term in label for term in (
+        "by-nc", "by-sa", "by-nd", "noncommercial", "sharealike",
+        "noderivatives", "sampling",
+    )):
+        return False
     return (
-        "creativecommons.org/licenses/by/3.0" in u
-        or "creativecommons.org/licenses/by/4.0" in u
-    ) and not any(term in u or term in n for term in ("by-nc", "by-sa", "by-nd", "noncommercial", "sharealike", "noderivatives"))
+        value.endswith("/licenses/by/3.0")
+        or value.endswith("/licenses/by/4.0")
+        or value.endswith("/licenses/by/3.0/")
+        or value.endswith("/licenses/by/4.0/")
+    )
 
 
-def safe_filename(value: str) -> str:
-    name = Path(value).name
-    name = re.sub(r"[^A-Za-z0-9._-]+", "_", name).strip("._")
-    return (name or "ccmixter_track.mp3")[:100]
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def duration_seconds(path: Path) -> float:
@@ -91,19 +130,11 @@ def duration_seconds(path: Path) -> float:
     return seconds
 
 
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def screen_with_timeout(path: Path) -> dict:
     def expired(_signum, _frame):
-        raise TimeoutError(f"audio screening exceeded {SCREEN_TIMEOUT}s")
+        raise TimeoutError(f"YAMNet triage exceeded {SCREEN_TIMEOUT_SECONDS}s")
     previous = signal.signal(signal.SIGALRM, expired)
-    signal.alarm(SCREEN_TIMEOUT)
+    signal.alarm(SCREEN_TIMEOUT_SECONDS)
     try:
         return screen_audio(path)
     finally:
@@ -111,140 +142,230 @@ def screen_with_timeout(path: Path) -> dict:
         signal.signal(signal.SIGALRM, previous)
 
 
-def discover_downloads() -> tuple[list[dict], dict]:
-    base = "https://ccmixter.org/api/query"
-    files_url = base + "?" + urllib.parse.urlencode(
-        {"f": "json", "dataview": "files", "ids": UPLOAD_ID}
-    )
-    info_url = base + "?" + urllib.parse.urlencode(
-        {"f": "json", "dataview": "info", "ids": UPLOAD_ID}
-    )
-    files_payload = request_json(files_url)
-    info_payload = request_json(info_url)
+def search_uploads(term: str) -> list[dict]:
+    payload = request_json({
+        "f": "json",
+        "search": term,
+        "search_type": "any",
+        "lic": "by",
+        "limit": 30,
+        "sort": "num_scores",
+        "ord": "desc",
+    })
+    return entries(payload)
 
-    file_entries = first_entries(files_payload)
-    info_entries = first_entries(info_payload)
-    info = info_entries[0] if info_entries else {}
 
+def fetch_upload_details(upload_id: str, fallback: dict) -> tuple[dict, list[dict]]:
+    info_payload = request_json({
+        "f": "json", "dataview": "info", "ids": upload_id,
+    })
+    file_payload = request_json({
+        "f": "json", "dataview": "files", "ids": upload_id,
+    })
+    info_rows = entries(info_payload)
+    info = info_rows[0] if info_rows else dict(fallback)
     files: list[dict] = []
-    for entry in file_entries:
-        nested = entry.get("files")
+    for row in entries(file_payload):
+        nested = row.get("files")
         if isinstance(nested, list):
             files.extend(x for x in nested if isinstance(x, dict))
-        elif entry.get("download_url") or entry.get("file_url"):
-            files.append(entry)
+        elif row.get("download_url") or row.get("file_url"):
+            files.append(row)
+    return info, files
 
-    # The legacy m3u response is a fallback when the structured file view is empty.
-    if not files:
-        m3u_url = base + "?" + urllib.parse.urlencode({"f": "m3u", "ids": UPLOAD_ID})
-        lines = request_bytes(m3u_url).decode("utf-8", "replace").splitlines()
-        for line in lines:
-            value = line.strip()
-            if value and not value.startswith("#"):
-                files.append({"download_url": value, "file_name": value.rsplit("/", 1)[-1]})
 
-    return files, info
+def is_obvious_non_song(title: str, tags: str, filenames: str) -> bool:
+    text = " ".join((title, tags, filenames)).lower()
+    return any(term in text for term in BLOCK_TERMS)
+
+
+def best_audio_file(files: list[dict]) -> tuple[str, str] | None:
+    candidates = []
+    for item in files:
+        url = clean(item.get("download_url") or item.get("file_url"))
+        filename = clean(
+            item.get("file_name") or item.get("filename")
+            or item.get("file_nicname") or urlparse(url).path.rsplit("/", 1)[-1]
+        )
+        if not url:
+            continue
+        extension = Path(urlparse(filename).path).suffix.lower()
+        if extension not in AUDIO_EXTENSIONS:
+            continue
+        try:
+            size = int(item.get("file_rawsize") or item.get("filesize") or 0)
+        except (TypeError, ValueError):
+            size = 0
+        if size > MAX_BYTES:
+            continue
+        # Prefer complete MP3/FLAC/OGG mixes over stems or compressed previews.
+        rank = {".mp3": 0, ".flac": 1, ".ogg": 2, ".oga": 3, ".wav": 4, ".m4a": 5, ".aac": 6}[extension]
+        candidates.append((rank, filename, url))
+    if not candidates:
+        return None
+    _, filename, url = sorted(candidates)[0]
+    return filename, url
+
+
+def load_manifest() -> dict:
+    try:
+        value = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        value = {}
+    return value if isinstance(value, dict) else {}
 
 
 def main() -> None:
     DEST.mkdir(parents=True, exist_ok=True)
-    manifest = {}
-    if MANIFEST.exists():
-        try:
-            manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-            if not isinstance(manifest, dict):
-                manifest = {}
-        except (OSError, json.JSONDecodeError):
-            manifest = {}
+    manifest = load_manifest()
+    seen_hashes = {
+        str(value.get("sha256", ""))
+        for value in manifest.values() if isinstance(value, dict)
+    }
+    seen_ids: set[str] = set()
+    started = time.monotonic()
+    deadline = started + RUN_BUDGET_SECONDS
+    checks = 0
+    added = 0
 
-    print(f"ccMixter one-song discovery: {TITLE} ({UPLOAD_ID})", flush=True)
-    files, info = discover_downloads()
-    license_url = str(info.get("license_url") or EXPECTED_LICENSE)
-    license_name = str(info.get("license_name") or "Creative Commons Attribution 3.0")
     print(
-        f"ccMixter metadata: files={len(files)}, license={license_name}, "
-        f"license_url={license_url}",
+        "ccMixter diverse song discovery started. Required content: clear singing "
+        "with instrumental accompaniment; no style matching.",
         flush=True,
     )
-    if not allowed_by_license(license_url, license_name):
-        raise RuntimeError(f"Refusing non-commercial or incompatible license: {license_url}")
 
-    candidates = []
-    for entry in files:
-        url = str(entry.get("download_url") or entry.get("file_url") or "").strip()
-        file_name = str(
-            entry.get("file_name") or entry.get("filename") or
-            entry.get("file_nicname") or url.rsplit("/", 1)[-1]
-        )
-        if not url or not re.search(r"\.(mp3|ogg|oga|flac|wav|m4a)(?:$|[?#])", file_name, re.I):
+    for term in SEARCH_TERMS:
+        if added >= MAX_NEW_CANDIDATES or checks >= MAX_TRACK_CHECKS or time.monotonic() >= deadline:
+            break
+        try:
+            results = search_uploads(term)
+            print(f"Search '{term}' returned {len(results)} records.", flush=True)
+        except Exception as exc:
+            print(f"Search '{term}' failed: {type(exc).__name__}: {exc}", flush=True)
             continue
-        size = int(entry.get("file_rawsize") or entry.get("filesize") or 0)
-        if size and size > MAX_BYTES:
-            continue
-        candidates.append((0 if file_name.lower().endswith(".mp3") else 1, file_name, url))
 
-    if not candidates:
-        raise RuntimeError("ccMixter API returned no supported audio download for the selected track")
+        for row in results:
+            if added >= MAX_NEW_CANDIDATES or checks >= MAX_TRACK_CHECKS or time.monotonic() >= deadline:
+                break
+            upload_id = clean(row.get("upload_id") or row.get("id"))
+            if not upload_id.isdigit() or upload_id in seen_ids:
+                continue
+            seen_ids.add(upload_id)
+            fallback_title = clean(row.get("upload_name") or row.get("title"))
+            fallback_user = clean(row.get("user_name"))
+            page_url = f"https://ccmixter.org/files/{urllib.parse.quote(fallback_user)}/{upload_id}" if fallback_user else ""
+            title_tags = " ".join([
+                fallback_title,
+                clean(row.get("usertags")),
+                clean(row.get("tags")),
+            ])
+            if is_obvious_non_song(title_tags, "", ""):
+                continue
 
-    _, file_name, direct_url = sorted(candidates)[0]
-    target = DEST / f"ccmixter_{UPLOAD_ID}_{safe_filename(file_name)}"
-    if target.exists():
-        target.unlink()
+            checks += 1
+            print(f"Checking ccMixter upload {upload_id}: {fallback_title}", flush=True)
+            target: Path | None = None
+            try:
+                info, files = fetch_upload_details(upload_id, row)
+                title = clean(info.get("upload_name") or info.get("title") or fallback_title)
+                user = clean(info.get("user_name") or fallback_user)
+                artist = clean(info.get("user_real_name") or user) or "Performer not verified"
+                license_url = clean(info.get("license_url") or row.get("license_url"))
+                license_name = clean(info.get("license_name") or row.get("license_name") or "CC BY")
+                if not allowed_commercial_license(license_url, license_name):
+                    print(f"Skipped {upload_id}: incompatible license {license_url}", flush=True)
+                    continue
 
-    try:
-        data = request_bytes(direct_url, timeout=DOWNLOAD_TIMEOUT, referer=PAGE_URL)
-        if not data:
-            raise RuntimeError("ccMixter returned an empty audio download")
-        if len(data) > MAX_BYTES:
-            raise RuntimeError("ccMixter audio exceeds the configured size limit")
-        target.write_bytes(data)
+                if user:
+                    page_url = f"https://ccmixter.org/files/{urllib.parse.quote(user)}/{upload_id}"
+                if not page_url:
+                    print(f"Skipped {upload_id}: no attributable source page.", flush=True)
+                    continue
 
-        seconds = duration_seconds(target)
-        if seconds > MAX_SECONDS:
-            raise RuntimeError(f"Unexpectedly long one-song file: {seconds:.1f}s")
+                chosen = best_audio_file(files)
+                if not chosen:
+                    print(f"Skipped {upload_id}: no complete supported audio file.", flush=True)
+                    continue
+                filename, direct_url = chosen
 
-        screening = screen_with_timeout(target)
-        print(f"Audio duration: {seconds:.1f}s", flush=True)
-        print(f"Audio screening: {json.dumps(screening, ensure_ascii=False)}", flush=True)
-        # YAMNet is a screening aid, not an authority on song identity.
-        # Keep the downloaded file for human listening even if the model is uncertain.
-        digest = sha256_file(target)
-        manifest[target.name] = {
-            "title": TITLE,
-            "artist": ARTIST,
-            "attributed_creator": "Zep Hurme",
-            "featured_vocalist": "Lisa DeBenedictis (DeBenedictis)",
-            "discovery_source": "ccMixter",
-            "page_url": PAGE_URL,
-            "direct_url": direct_url,
-            "license": license_name,
-            "license_url": license_url,
-            "duration_seconds": round(seconds, 2),
-            "sha256": digest,
-            "audio_screening": screening,
-            "human_listening_required": True,
-            "attribution_text": (
-                '“Traveling Lights” by Zep Hurme, featuring vocals by Lisa DeBenedictis '
-                '(DeBenedictis), available at ' + PAGE_URL + '. '
-                'The vocal source “Traveling Lights” by DeBenedictis is at '
-                'https://ccmixter.org/files/lisadb/56847. '
-                'Licensed under Creative Commons Attribution 3.0 (CC BY 3.0): '
-                'https://creativecommons.org/licenses/by/3.0/.'
-            ),
-            "approval_status": "UNREVIEWED - DO NOT PUBLISH",
-        }
-        MANIFEST.write_text(
-            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
-        print(
-            f"SUCCESS: one unreviewed song candidate saved: {target.name} "
-            f"({seconds / 60:.2f} minutes). Model result: {screening.get('status')}. It remains unapproved.",
-            flush=True,
-        )
-    except Exception:
-        target.unlink(missing_ok=True)
-        raise
+                tags = clean(info.get("usertags") or info.get("tags") or row.get("usertags") or row.get("tags"))
+                if is_obvious_non_song(title, tags, filename):
+                    print(f"Skipped {upload_id}: looks like a stem, loop, a cappella or non-song.", flush=True)
+                    continue
+
+                safe = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(filename).name).strip("._")[:90]
+                target = DEST / f"ccmixter_{upload_id}_{safe or 'track.mp3'}"
+                if target.exists():
+                    continue
+
+                data = request_bytes(direct_url, timeout=DOWNLOAD_TIMEOUT, referer=page_url)
+                if not data or len(data) > MAX_BYTES:
+                    raise ValueError("Audio download is empty or exceeds size limit")
+                target.write_bytes(data)
+
+                seconds = duration_seconds(target)
+                if not MIN_SECONDS <= seconds <= MAX_SECONDS:
+                    raise ValueError(f"Duration outside {MIN_SECONDS}-{MAX_SECONDS} seconds: {seconds:.1f}")
+                digest = sha256_file(target)
+                if digest in seen_hashes:
+                    target.unlink(missing_ok=True)
+                    continue
+
+                try:
+                    screening = screen_with_timeout(target)
+                except Exception as exc:
+                    screening = {
+                        "model": "Google YAMNet / AudioSet",
+                        "status": "screening_error",
+                        "error": f"{type(exc).__name__}: {exc}",
+                        "human_review_still_required": True,
+                    }
+
+                # The model is only triage. Do not delete a licensed song because
+                # a classifier misses a quiet, layered, or sparse vocal performance.
+                safe_title = title or Path(filename).stem
+                manifest[target.name] = {
+                    "title": safe_title,
+                    "artist": artist,
+                    "performer_verified": False,
+                    "attributed_creator": artist,
+                    "discovery_source": "ccMixter",
+                    "discovery_query": term,
+                    "discovery_tags": tags,
+                    "page_url": page_url,
+                    "direct_url": direct_url,
+                    "license": license_name,
+                    "license_url": license_url,
+                    "duration_seconds": round(seconds, 2),
+                    "sha256": digest,
+                    "audio_screening": screening,
+                    "screening_role": "triage_only_not_an_approval_decision",
+                    "human_listening_required": True,
+                    "reference_matching": "content_type_only; no genre, tempo, rhythm, language, singer or arrangement matching",
+                    "approval_status": "UNREVIEWED - DO NOT PUBLISH",
+                }
+                seen_hashes.add(digest)
+                added += 1
+                print(
+                    f"Quarantined {added}/{MAX_NEW_CANDIDATES}: {safe_title} "
+                    f"({seconds / 60:.2f} min; YAMNet={screening.get('status')}).",
+                    flush=True,
+                )
+            except Exception as exc:
+                if target is not None:
+                    target.unlink(missing_ok=True)
+                print(f"Skipped ccMixter upload {upload_id}: {type(exc).__name__}: {exc}", flush=True)
+
+    MANIFEST.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    elapsed = time.monotonic() - started
+    print(
+        f"ccMixter discovery finished in {elapsed:.1f}s: {added} new candidates "
+        f"from {checks} upload checks. All remain unapproved.",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":
