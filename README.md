@@ -4,14 +4,17 @@ A free-first workflow for researching licensed music candidates and assembling r
 
 ## Safety: search results are not approved songs
 
-The Wikimedia Commons search step is improved to:
-- search several song/music-specific phrases rather than broad voice terms;
-- inspect file categories and metadata;
-- reject obvious podcast, speech, interview, voice-intro, and audiobook candidates;
-- accept only CC BY or CC0 metadata at the discovery stage;
-- place downloads in `songs/candidates/` with an explicit **UNREVIEWED - DO NOT PUBLISH** status.
+The first discovery version made a serious classification mistake: it treated membership in a broad Commons category such as "Audio files of songs", a supported audio extension, a duration range, and a CC license as enough to call a file a song. That does not prove the recording has instrumental backing. It also copied the Commons `Artist` field as the performer, although it may identify the uploader/metadata creator.
 
-These filters improve discovery but cannot reliably determine whether a recording is actually a song. A person must listen to every candidate. Move only confirmed songs into `songs/human/` and keep the source/license information. The known false-positive `VIP-Teresa-Drozda.wav` is explicitly excluded.
+The current discovery step:
+- keeps search results quarantined and records the exact source category;
+- uses YAMNet (AudioSet) to look for singing and identifiable instruments occurring together in the recording;
+- rejects likely a cappella, instrumental-only, speech-heavy, or ambiguous files before presenting candidates;
+- records the model's singing, instrument, overlap, and speech evidence;
+- labels the Commons creator separately from the unverified performer;
+- keeps every candidate marked **UNREVIEWED - DO NOT PUBLISH** until listening and rights checks are completed.
+
+YAMNet is a 521-class sound-event model, not a perfect music-production judge. The acoustic filter reduces obvious false positives; it does not certify the presence of accompaniment or prove copyright ownership. Manual content and rights review remains required before a track can enter the publishing playlist.
 
 ## Build safeguards
 
@@ -33,7 +36,7 @@ Before adding a track, verify the exact recording and composition rights, commer
 ## Feature kit / roadmap (free-only)
 
 1. **Better source discovery:** multi-query search, category-aware filtering, license metadata, deduplication, and a quarantine/review queue. Future sources must be genuinely free, require no card/subscription, and explicitly permit commercial use and compilation redistribution.
-2. **Song quality gate:** add a tested open-source audio classifier only after validating it against real songs and speech samples. Until then, listening review is mandatory; no fake AI verification.
+2. **Song quality gate:** YAMNet now provides a conservative singing/instrument co-occurrence pre-screen. Its thresholds still need calibration against confirmed positive and negative recordings; human listening and rights review remain mandatory.
 3. **Playlist intelligence:** artist/source diversity, duplicate detection, duration planning, loudness consistency, transitions, and no excessive repetition.
 4. **Video packaging:** reusable visual templates, tracklist/timestamps, complete credits, and quality checks for final MP4/audio duration.
 5. **Retti-inspired AI Retention & Growth Engine:** connect the channel's YouTube Analytics data (with user authorization), identify retention dips and strong segments, review titles/thumbnails/hooks, and generate actionable editing recommendations. It must not invent retention data when Analytics is not connected.
