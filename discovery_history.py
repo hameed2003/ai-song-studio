@@ -216,9 +216,19 @@ class DiscoveryHistory:
             queries.append(query)
             del queries[:-12]
 
-        # Never downgrade previously approved/candidate records to a plain "seen".
+        # Preserve terminal status and its precedence: approved > candidate > duplicate.
+        # A duplicate can never replace an owner approval or an existing candidate.
         existing_status = record.get("status", "")
-        if status and (existing_status not in {"approved", "candidate", "duplicate"} or status in {"approved", "candidate", "duplicate"}):
+        if existing_status == "approved":
+            if status == "approved":
+                record["status"] = status
+        elif existing_status == "candidate":
+            if status in {"candidate", "approved"}:
+                record["status"] = status
+        elif existing_status == "duplicate":
+            if status == "duplicate":
+                record["status"] = status
+        elif status:
             record["status"] = status
         if reason:
             record["reason"] = reason
