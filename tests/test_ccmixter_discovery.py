@@ -64,7 +64,6 @@ class CcMixterDiscoveryTests(unittest.TestCase):
         ))
 
 
-    @patch("fetch_ccmixter.request_bytes")
     def test_generic_words_in_unrelated_tags_do_not_trigger_false_rejection(self):
         self.assertFalse(is_obvious_non_song(
             "A Song About Growth", "stem education; instrumental creativity", "full_mix.mp3"
@@ -83,6 +82,7 @@ class CcMixterDiscoveryTests(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertTrue(is_obvious_non_song(title, tags, filename))
 
+    @patch("fetch_ccmixter.request_bytes")
     def test_page_tag_parser_reads_single_and_double_quoted_tags(self, request):
         request.return_value = (
             b'<a href="/tags/acappella">acappella</a>'
