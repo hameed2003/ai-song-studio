@@ -105,6 +105,7 @@ class DiscoveryHistoryTests(unittest.TestCase):
     def test_approved_and_candidate_statuses_are_not_downgraded(self):
         self.history.remember("ccmixter", "1", status="approved")
         self.history.remember("ccmixter", "1", status="duplicate")
+        self.history.remember("ccmixter", "1", status="seen")
         self.assertEqual(self.history.records["ccmixter:1"]["status"], "approved")
 
         self.history.remember("openverse", "2", status="candidate")
