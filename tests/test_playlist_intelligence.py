@@ -111,7 +111,7 @@ class PlaylistIntelligenceTests(unittest.TestCase):
         self.assertEqual(report.status, "insufficient_music")
         self.assertEqual(len(report.selected), 1)
         self.assertEqual(report.selected_duration_seconds, 90)
-        self.assertTrue(any("not repeated" in note for note in report.notes))
+        self.assertTrue(any("No track is repeated" in note for note in report.notes))
 
     def test_missing_manifest_is_blocked(self):
         report = build_playlist_report(self.root, target_seconds=30, probe=self.fake_probe)
