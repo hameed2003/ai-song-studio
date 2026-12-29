@@ -29,7 +29,7 @@ API = "https://api.openverse.org/v1/audio/"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
 MAX_NEW_CANDIDATES = 6
 MAX_SEARCHES = 8
-MAX_PAGES_PER_QUERY = 2
+MAX_PAGES_PER_QUERY = 4
 MAX_BYTES = 50 * 1024 * 1024
 MIN_SECONDS = 60
 MAX_SECONDS = 900
@@ -102,13 +102,50 @@ def request_bytes(url: str, timeout: int, referer: str | None = None) -> bytes:
         return response.read()
 
 
+OPENVERSE_MIN_REQUEST_INTERVAL = 1.0
+OPENVERSE_MAX_RETRIES = 4
+_LAST_SEARCH_REQUEST_AT = 0.0
+
+
 def request_json(params: dict) -> dict:
+    """Request Openverse JSON with pacing and Retry-After-aware 429 handling."""
+    global _LAST_SEARCH_REQUEST_AT
     query = urllib.parse.urlencode(params)
     url = API + "?" + query
-    payload = json.loads(request_bytes(url, REQUEST_TIMEOUT).decode("utf-8"))
-    if not isinstance(payload, dict):
-        raise ValueError("Unexpected Openverse API response")
-    return payload
+
+    for attempt in range(OPENVERSE_MAX_RETRIES):
+        if _LAST_SEARCH_REQUEST_AT:
+            wait = OPENVERSE_MIN_REQUEST_INTERVAL - (time.monotonic() - _LAST_SEARCH_REQUEST_AT)
+            if wait > 0:
+                time.sleep(wait)
+        try:
+            raw = request_bytes(url, REQUEST_TIMEOUT)
+            _LAST_SEARCH_REQUEST_AT = time.monotonic()
+            payload = json.loads(raw.decode("utf-8"))
+            if not isinstance(payload, dict):
+                raise ValueError("Unexpected Openverse API response")
+            return payload
+        except urllib.error.HTTPError as exc:
+            retryable = exc.code == 429 or exc.code in {500, 502, 503, 504}
+            if not retryable or attempt == OPENVERSE_MAX_RETRIES - 1:
+                raise
+
+            retry_after = None
+            headers = getattr(exc, "headers", None)
+            if headers:
+                retry_after = headers.get("Retry-After")
+            try:
+                delay = max(1.0, float(retry_after)) if retry_after else min(45.0, 5.0 * (2 ** attempt))
+            except (TypeError, ValueError):
+                delay = min(45.0, 5.0 * (2 ** attempt))
+            print(
+                f"Openverse returned HTTP {exc.code}; retry {attempt + 1}/"
+                f"{OPENVERSE_MAX_RETRIES - 1} after {delay:.1f}s.",
+                flush=True,
+            )
+            time.sleep(delay)
+
+    raise RuntimeError("Openverse request retries were exhausted")
 
 
 def allowed_license(item: dict) -> bool:
