@@ -39,6 +39,8 @@ REQUEST_TIMEOUT = 25
 DOWNLOAD_TIMEOUT = 35
 SCREEN_TIMEOUT_SECONDS = 45
 DISCOVERY_POLICY_VERSION = 2
+CCMIXTER_MIN_REQUEST_INTERVAL = 0.8
+_LAST_CCMIXTER_REQUEST_AT = 0.0
 AUDIO_EXTENSIONS = {".mp3", ".ogg", ".oga", ".flac", ".wav", ".m4a", ".aac"}
 
 # Broad discovery vocabulary. These are search routes, not musical-style filters.
@@ -77,6 +79,12 @@ def clean(value) -> str:
 
 
 def request_bytes(url: str, timeout: int = REQUEST_TIMEOUT, referer: str | None = None) -> bytes:
+    global _LAST_CCMIXTER_REQUEST_AT
+    if _LAST_CCMIXTER_REQUEST_AT:
+        wait = CCMIXTER_MIN_REQUEST_INTERVAL - (time.monotonic() - _LAST_CCMIXTER_REQUEST_AT)
+        if wait > 0:
+            time.sleep(wait)
+    _LAST_CCMIXTER_REQUEST_AT = time.monotonic()
     headers = {
         "User-Agent": USER_AGENT,
         "Accept": "application/json,audio/*,*/*;q=0.8",
@@ -271,6 +279,7 @@ def main() -> None:
     deadline = started + RUN_BUDGET_SECONDS
     checks = 0
     added = 0
+    seen_this_run: set[str] = set()
 
     print(
         "ccMixter diverse song discovery started. Required content: clear singing "
@@ -310,8 +319,9 @@ def main() -> None:
         if added >= MAX_NEW_CANDIDATES or checks >= MAX_TRACK_CHECKS or time.monotonic() >= deadline:
             break
         upload_id = clean(row.get("upload_id") or row.get("id"))
-        if not upload_id.isdigit():
+        if not upload_id.isdigit() or upload_id in seen_this_run:
             continue
+        seen_this_run.add(upload_id)
 
         fallback_title = clean(row.get("upload_name") or row.get("title"))
         fallback_user = clean(row.get("user_name"))
