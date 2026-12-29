@@ -1,4 +1,5 @@
 name: ChatGPT Feature Kit Tests
+# Includes regression tests for owner-approved CC BY ccMixter imports.
 
 on:
   push:
