@@ -1,0 +1,64 @@
+import unittest
+
+from fetch_openverse import allowed_license, has_vocal_and_instrument_tags, tag_names
+
+
+class OpenverseDiscoveryTests(unittest.TestCase):
+    def test_only_plain_by_cc0_and_pdm_licenses_are_allowed(self):
+        cases = [
+            ({"license": "by", "license_version": "4.0",
+              "license_url": "https://creativecommons.org/licenses/by/4.0/"}, True),
+            ({"license": "by", "license_version": "3.0",
+              "license_url": "https://creativecommons.org/licenses/by/3.0/"}, True),
+            ({"license": "cc0", "license_version": "1.0",
+              "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}, True),
+            ({"license": "pdm", "license_version": "1.0",
+              "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"}, True),
+            ({"license": "by-nc-sa", "license_version": "3.0",
+              "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"}, False),
+            ({"license": "by-sa", "license_version": "4.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"}, False),
+            ({"license": "by-nd", "license_version": "4.0",
+              "license_url": "https://creativecommons.org/licenses/by-nd/4.0/"}, False),
+            ({"license": "pdm", "license_version": "1.0",
+              "license_url": ""}, False),
+        ]
+        for item, expected in cases:
+            with self.subTest(item=item):
+                self.assertEqual(allowed_license(item), expected)
+
+    def test_vocal_and_instrument_tags_are_both_required(self):
+        tags = ["female vocals", "guitar", "drums", "rock"]
+        vocal, instrument = has_vocal_and_instrument_tags(tags)
+        self.assertTrue(vocal)
+        self.assertTrue(instrument)
+
+    def test_vocal_tag_without_instrument_tags_is_not_a_positive_metadata_match(self):
+        vocal, instrument = has_vocal_and_instrument_tags(["male vocals", "voice"])
+        self.assertTrue(vocal)
+        self.assertFalse(instrument)
+
+    def test_acapella_or_instrumental_only_tags_block_candidates(self):
+        for tags in [
+            ["female vocals", "acappella", "guitar"],
+            ["male vocals", "instrumental only", "drums"],
+            ["singing", "isolated vocals", "piano"],
+        ]:
+            with self.subTest(tags=tags):
+                vocal, instrument = has_vocal_and_instrument_tags(tags)
+                self.assertFalse(vocal)
+                self.assertFalse(instrument)
+
+    def test_tag_parser_supports_openverse_objects_and_strings(self):
+        self.assertEqual(
+            tag_names([{"name": "Female Vocals"}, {"name": "Guitar"}, {"name": "Female Vocals"}]),
+            ["female vocals", "guitar"],
+        )
+        self.assertEqual(
+            tag_names("vocal, guitar; drums"),
+            ["drums", "guitar", "vocal"],
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
