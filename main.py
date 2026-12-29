@@ -74,7 +74,7 @@ def build_video(tracks):
     with list_file.open("w",encoding="utf-8") as file:
         for path in playlist:
             safe_path=str(path.resolve()).replace("'","'\\''")
-            file.write(f"file '{safe_path}'\\n")
+            file.write(f"file '{safe_path}'\n")
     cover=make_cover()
     output=OUT_DIR/"song_compilation_30min.mp4"
     run(["ffmpeg","-hide_banner","-y","-loop","1","-framerate","25","-i",str(cover),
@@ -97,7 +97,7 @@ def write_description(tracks):
             lines.append(f"- {track.name} | Type: {kind} | Artist/Creator: [ADD NAME] | Source URL: [ADD URL] | Exact license/terms: [ADD DETAILS]")
     lines += ["","Only reviewed tracks belong in songs/human or songs/ai.",
               "Verify commercial use, compilation/redistribution rights, and YouTube Content ID risk before publishing."]
-    (OUT_DIR/"description.txt").write_text("\\n".join(lines),encoding="utf-8")
+    (OUT_DIR/"description.txt").write_text("\n".join(lines),encoding="utf-8")
 
 def main():
     OUT_DIR.mkdir(parents=True,exist_ok=True)
