@@ -38,7 +38,7 @@ jobs:
       - name: Install audio screening model
         run: pip install -r requirements-audio-screening.txt
       - name: Validate discovery scripts
-        run: python -m py_compile fetch_openverse.py fetch_internet_archive.py fetch_ccmixter.py discovery_history.py
+        run: python -m py_compile fetch_openverse.py fetch_internet_archive.py fetch_ccmixter.py fetch_jamendo.py discovery_history.py
       # Openverse is attempted first with strict duplicate/empty-result stops.
       # Even if its API is unavailable, continue to the independent ccMixter source.
       - name: Discover Openverse vocal music candidates
@@ -48,6 +48,13 @@ jobs:
       - name: Discover varied licensed songs from Internet Archive
         timeout-minutes: 9
         run: python -u fetch_internet_archive.py
+      # Jamendo stays disabled unless the owner has separate commercial API permission.
+      - name: Optional Jamendo discovery (commercial API authorization required)
+        timeout-minutes: 8
+        env:
+          JAMENDO_CLIENT_ID: ${{ secrets.JAMENDO_CLIENT_ID }}
+          JAMENDO_COMMERCIAL_API_AUTHORIZED: ${{ vars.JAMENDO_COMMERCIAL_API_AUTHORIZED }}
+        run: python -u fetch_jamendo.py
       - name: Discover varied CC BY vocal songs (fallback source)
         timeout-minutes: 12
         run: python -u fetch_ccmixter.py
