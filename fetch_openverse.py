@@ -28,8 +28,8 @@ MANIFEST = DEST / "candidate_manifest.json"
 API = "https://api.openverse.org/v1/audio/"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
 MAX_NEW_CANDIDATES = 8
-MAX_SEARCHES = 12
-MAX_PAGES_PER_QUERY = 3
+MAX_SEARCHES = 4
+MAX_PAGES_PER_QUERY = 2
 MAX_DUPLICATE_STREAK = 10
 MAX_EMPTY_QUERIES = 2
 MAX_BYTES = 50 * 1024 * 1024
@@ -107,7 +107,7 @@ def request_bytes(url: str, timeout: int, referer: str | None = None) -> bytes:
         return response.read()
 
 
-OPENVERSE_MIN_REQUEST_INTERVAL = 1.0
+OPENVERSE_MIN_REQUEST_INTERVAL = 2.0
 OPENVERSE_MAX_RETRIES = 4
 _LAST_SEARCH_REQUEST_AT = 0.0
 
@@ -260,11 +260,14 @@ def load_manifest() -> dict:
 
 
 def search_results(query: str, page: int = 1) -> tuple[int, int, list[dict]]:
-    # Search broadly, then enforce music category, extension and license locally.
-    # Combining every filter with multi-word queries returned no records on the
-    # anonymous API in the first live test.
+    # Ask the API for genuinely musical, commercially compatible records first.
+    # Original-source license validation and local file/type checks still run afterwards.
     payload = request_json({
         "q": query,
+        "category": "music",
+        "license": "by,cc0,pdm",
+        "extension": "mp3,ogg,oga,flac,wav,m4a,aac",
+        "length": "medium,long",
         "filter_dead": "true",
         "mature": "false",
         "page_size": "20",
