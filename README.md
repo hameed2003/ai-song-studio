@@ -20,7 +20,7 @@ Production builds and discovery are separate workflows. Discovery only starts wh
 
 The first discovery version made a serious classification mistake: it treated membership in a broad Commons category such as "Audio files of songs", a supported audio extension, a duration range, and a CC license as enough to call a file a song. That does not prove the recording has instrumental backing. It also copied the Commons `Artist` field as the performer, although it may identify the uploader/metadata creator.
 
-The repository contains discovery adapters for Wikimedia Commons, Internet Archive, ccMixter and Openverse. The current manual discovery workflow invokes ccMixter and Openverse:
+The repository contains discovery adapters for Wikimedia Commons, Internet Archive, ccMixter and Openverse, plus an optional Jamendo adapter. The current manual discovery workflow invokes Openverse, Internet Archive, ccMixter and Wikimedia Commons. Jamendo is present but safely skipped unless the owner sets an explicit commercial-API authorization flag and supplies a developer client ID:
 - keeps search results quarantined and records the source page, license, tags, exact media URL and SHA-256;
 - ccMixter searches multiple vocal/genre routes with offset pagination; Openverse searches openly licensed audio with page pagination and local license, category, duration, filetype and vocal/instrument-tag checks;
 - every result ID is recorded before filtering, including rejected results, so the same source item is not repeatedly rechecked on later runs; source APIs still return result pages, but known records are skipped locally before metadata lookup, download, or audio screening;
@@ -29,12 +29,14 @@ The repository contains discovery adapters for Wikimedia Commons, Internet Archi
 - malformed history fails closed rather than silently resetting and rediscovering old tracks;
 - accepts varied genres, tempos, rhythms, languages, singers and arrangements; the approved reference song defines only “singing with instrumental accompaniment”, not a style to imitate;
 - uses YAMNet (AudioSet) as a triage signal to look for singing and identifiable instruments occurring together in the recording;
-- rejects likely a cappella, instrumental-only, speech-heavy, or ambiguous files before presenting candidates;
+- rejects only clear non-song cases from source metadata before downloading; YAMNet results are recorded as triage evidence and do not automatically discard downloaded candidates;
 - records the model's singing, instrument, overlap, and speech evidence;
 - labels the Commons creator separately from the unverified performer;
 - keeps every candidate marked **UNREVIEWED - DO NOT PUBLISH** until listening and rights checks are completed.
 
-YAMNet is a 521-class sound-event model, not a perfect music-production judge. It can miss audible vocals, so ccMixter/Openverse candidates are retained in quarantine even when YAMNet rejects or cannot screen them. The user's approved example is a positive reference for the content type only; it does not retrain YAMNet. Metadata and tags do not certify the presence of accompaniment or prove copyright ownership. Manual content and rights review remains required before a new track can enter the publishing playlist. Openverse is an index and its license metadata must be checked on the original source page.
+YAMNet is a 521-class sound-event model, not a perfect music-production judge. It can miss audible vocals, so candidates from ccMixter, Openverse, Wikimedia Commons and Internet Archive remain in quarantine even when YAMNet rejects or cannot screen them. The Wikimedia adapter merges into the shared candidate manifest and never clears other sources' downloaded files. Interrupted records marked as seen are eligible for a safe retry; candidates, approved records and duplicates remain terminal. The user's approved example is a positive reference for the content type only; it does not retrain YAMNet. Metadata and tags do not certify the presence of accompaniment or prove copyright ownership. Manual content and rights review remains required before a new track can enter the publishing playlist. Openverse is an index and its license metadata must be checked on the original source page.
+
+Jamendo's API terms state that API access is free for non-commercial uses; commercial use, including use directed toward advertising revenue, requires separate permission from Jamendo. Individual track Creative Commons licenses do not override those API terms. Therefore the Jamendo adapter is disabled by default and must not be enabled for monetized publishing without explicit commercial API permission. See the [official Jamendo API terms](https://devportal.jamendo.com/api_terms_of_use).
 
 ## Build safeguards
 
@@ -55,7 +57,7 @@ Before adding a track, verify the exact recording and composition rights, commer
 
 ## Feature kit / roadmap (free-only)
 
-1. **Better source discovery:** multi-query search, category-aware filtering, license metadata, deduplication, and a quarantine/review queue. Future sources must be genuinely free, require no card/subscription, and explicitly permit commercial use and compilation redistribution.
+1. **Better source discovery:** multi-query search, category-aware filtering, license metadata, persistent deduplication, and a quarantine/review queue. Sources must permit commercial use and compilation redistribution; API terms are checked separately from track-level licenses.
 2. **Song quality gate:** YAMNet now provides a conservative singing/instrument co-occurrence pre-screen. Its thresholds still need calibration against confirmed positive and negative recordings; human listening and rights review remain mandatory.
 3. **Playlist intelligence:** artist/source diversity, duplicate detection, duration planning, loudness consistency, transitions, and no excessive repetition.
 4. **Video packaging:** reusable visual templates, tracklist/timestamps, complete credits, and quality checks for final MP4/audio duration.
