@@ -38,6 +38,10 @@ jobs:
         timeout-minutes: 12
         continue-on-error: true
         run: python -u fetch_internet_archive.py
+      - name: Discover and screen one CC BY vocal song from ccMixter
+        timeout-minutes: 5
+        continue-on-error: true
+        run: python -u fetch_ccmixter.py
       - name: Build from reviewed songs only
         run: python main.py
       - name: Upload unreviewed music candidates for manual listening
