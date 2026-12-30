@@ -68,6 +68,20 @@ SEARCH_QUERIES = [
     ("search", "song vocals"),
 ]
 
+
+# Recent-upload discovery is separate from the popularity-ranked routes. ccMixter
+# documents sort=date + ord=DESC and sinceu for recent upload searches.
+RECENT_SEARCH_QUERIES = [
+    ("search", "english vocals"),
+    ("search", "sung in english"),
+    ("search", "english song"),
+    ("tags", "english_vocals"),
+    ("tags", "female_vocals"),
+    ("tags", "male_vocals"),
+]
+RECENT_LOOKBACK_SECONDS = 365 * 24 * 60 * 60
+RECENT_PAGES_PER_ROUTE = int(os.environ.get("CCMIXTER_RECENT_PAGES", "2"))
+
 BLOCK_TERMS = (
     "a cappella", "a capella", "acapella", "acappella", "accap",
     "without accompaniment", "vocal stem", "lead vox", "back vox",
@@ -166,11 +180,13 @@ def community_engagement(
     if page_rank is not None and offset_match:
         absolute_rank = page_rank + int(offset_match.group(1))
 
+    recent_order = ":sort=date:" in f":{search_route}:"
     return {
         "source": "ccMixter Query API",
-        "ranking_method": "num_scores descending",
+        "ranking_method": "upload date descending" if recent_order else "num_scores descending",
+        "ranking_basis": "upload_recency" if recent_order else "community_ratings",
         "query_page_rank": page_rank,
-        "within_query_rank": absolute_rank,
+        "within_query_rank": absolute_rank if not recent_order else None,
         "search_route": search_route,
         "metrics": metrics,
         "play_count_available": "play_count" in metrics,
@@ -250,15 +266,27 @@ def screening_deferred() -> dict:
     }
 
 
-def search_uploads(kind: str, term: str, offset: int = 0) -> list[dict]:
+def search_uploads(
+    kind: str,
+    term: str,
+    offset: int = 0,
+    *,
+    sort_by: str = "num_scores",
+    since_unix: int | None = None,
+) -> list[dict]:
+    """Search licensed vocal-song leads by community ratings or upload recency."""
+    if sort_by not in {"num_scores", "date"}:
+        raise ValueError(f"Unsupported ccMixter sort field: {sort_by}")
     params = {
         "f": "json",
         "lic": "by",
         "limit": 30,
         "offset": max(0, int(offset)),
-        "sort": "num_scores",
+        "sort": sort_by,
         "ord": "desc",
     }
+    if since_unix is not None:
+        params["sinceu"] = max(0, int(since_unix))
     if kind == "tags":
         params.update({"tags": term, "type": "all"})
     else:
@@ -418,9 +446,38 @@ def main() -> None:
                 )
                 if not results:
                     break
-                result_groups.append((f"{kind}:{term}:offset={offset}", results))
+                result_groups.append((f"{kind}:{term}:sort=num_scores:offset={offset}", results))
             except Exception as exc:
                 print(f"Search {kind}='{term}' offset={offset} failed: {type(exc).__name__}: {exc}", flush=True)
+                break
+
+    # A separate date-ordered search ensures new uploads are not buried under
+    # long-established tracks with many historical ratings.
+    recent_since = int(time.time() - RECENT_LOOKBACK_SECONDS)
+    for kind, term in RECENT_SEARCH_QUERIES:
+        for page_index in range(RECENT_PAGES_PER_ROUTE):
+            if time.monotonic() >= deadline:
+                break
+            offset = page_index * 30
+            try:
+                results = search_uploads(
+                    kind, term, offset=offset,
+                    sort_by="date", since_unix=recent_since,
+                )
+                print(
+                    f"Recent search {kind}='{term}' offset={offset} returned {len(results)} records.",
+                    flush=True,
+                )
+                if not results:
+                    break
+                result_groups.append(
+                    (f"recent:{kind}:{term}:sort=date:offset={offset}", results)
+                )
+            except Exception as exc:
+                print(
+                    f"Recent search {kind}='{term}' failed: {type(exc).__name__}: {exc}",
+                    flush=True,
+                )
                 break
 
     ordered_rows: list[tuple[str, dict]] = []
@@ -633,6 +690,8 @@ def main() -> None:
                 "attributed_creator": artist,
                 "discovery_source": "ccMixter",
                 "discovery_query": term,
+                "discovery_search_route": term,
+                "discovery_sort_basis": "upload_recency" if ":sort=date:" in f":{term}:" else "community_ratings",
                 "discovery_tags": tags,
                 "community_engagement": community_engagement(
                     row, info, query_rank=row.get("_query_rank"), search_route=term

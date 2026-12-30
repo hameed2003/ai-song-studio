@@ -17,6 +17,7 @@ from fetch_ccmixter import (
     normalize_commercial_license,
     community_engagement,
     SEARCH_QUERIES,
+    RECENT_SEARCH_QUERIES,
 )
 
 
@@ -40,6 +41,17 @@ class CcMixterDiscoveryTests(unittest.TestCase):
         self.assertFalse(evidence["play_count_available"])
         self.assertEqual(evidence["within_query_rank"], 2)
 
+
+    def test_recent_route_is_not_used_as_a_popularity_rank(self):
+        evidence = community_engagement(
+            {"num_scores": "18"},
+            {},
+            query_rank=2,
+            search_route="recent:search:english vocals:sort=date:offset=30",
+        )
+        self.assertEqual(evidence["ranking_method"], "upload date descending")
+        self.assertEqual(evidence["ranking_basis"], "upload_recency")
+        self.assertIsNone(evidence["within_query_rank"])
 
     def test_community_engagement_applies_pagination_offset_to_rank(self):
         evidence = community_engagement(
@@ -157,6 +169,24 @@ class CcMixterDiscoveryTests(unittest.TestCase):
             fetch_page_tags("https://ccmixter.org/files/artist/123"),
             ["acappella", "female vocals"],
         )
+
+    def test_recent_english_routes_are_separate_and_prioritized(self):
+        self.assertIn(("search", "english vocals"), RECENT_SEARCH_QUERIES)
+        self.assertIn(("tags", "english_vocals"), RECENT_SEARCH_QUERIES)
+
+    @patch("fetch_ccmixter.request_json")
+    def test_recent_search_uses_date_order_and_one_year_cutoff(self, request_json):
+        request_json.return_value = [{"upload_id": "987"}]
+        results = search_uploads(
+            "search", "english vocals", offset=30,
+            sort_by="date", since_unix=1_700_000_000,
+        )
+        self.assertEqual(results[0]["upload_id"], "987")
+        params = request_json.call_args.args[0]
+        self.assertEqual(params["sort"], "date")
+        self.assertEqual(params["ord"], "desc")
+        self.assertEqual(params["sinceu"], 1_700_000_000)
+        self.assertEqual(params["offset"], 30)
 
     @patch("fetch_ccmixter.request_json")
     def test_search_uploads_uses_offset_for_pagination(self, request_json):
