@@ -2,7 +2,7 @@ name: Free Music Discovery
 
 on:
   push:
-    branches: [chatgpt/feature-kit, claude/feature-kit]
+    branches: [chatgpt/feature-kit, claude/feature-kit, chatgpt/production-hardening]
     paths:
       - ".discovery-request"
   workflow_dispatch:
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 90
     steps:
       - name: Checkout selected feature branch
         id: checkout
@@ -37,11 +37,20 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Cache AudioBox packages and model weights
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface/hub
+          key: audiobox-${{ runner.os }}-${{ hashFiles('requirements-audiobox.txt') }}
+          restore-keys: |
+            audiobox-${{ runner.os }}-
       - name: Install discovery dependencies
         run: pip install -r requirements.txt
 
       - name: Validate discovery scripts
-        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py candidate_evidence.py discovery_history.py merge_discovery_history.py prune_candidate_sources.py review_page.py reconcile_history.py audit_candidates.py used_tracks.py
+        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py candidate_evidence.py discovery_history.py score_candidates.py production_capacity.py merge_discovery_history.py prune_candidate_sources.py review_page.py reconcile_history.py audit_candidates.py used_tracks.py
 
       # Recover the previous quarantine bundle so older candidate files remain
       # available across separate GitHub Actions runners. A one-time request can
@@ -136,6 +145,34 @@ jobs:
         continue-on-error: true
         run: python -u fetch_human_tracks.py
 
+      - name: Prepare isolated CPU AudioBox environment
+        timeout-minutes: 18
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv .venv-audiobox
+          .venv-audiobox/bin/python -m pip install --upgrade pip
+          .venv-audiobox/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.8.0+cpu" "torchaudio==2.8.0+cpu"
+          .venv-audiobox/bin/python -m pip install -r requirements.txt -r requirements-audiobox.txt
+
+      - name: Score candidate audio quality across four song sections
+        timeout-minutes: 20
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHON_BIN=python
+          if [ -x .venv-audiobox/bin/python ]; then
+            PYTHON_BIN=.venv-audiobox/bin/python
+          fi
+          "$PYTHON_BIN" -u score_candidates.py --max-candidates 20 --samples 4 --window-seconds 10
+
+      - name: Calculate approved unused minutes and remaining gap
+        if: always()
+        continue-on-error: true
+        run: python -u production_capacity.py --target-seconds 1201
+
       - name: Rebuild the review page from every source
         if: always()
         run: python review_page.py
@@ -149,7 +186,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: open-music-discovery-candidates
-          path: songs/candidates/
+          path: |
+            songs/candidates/
+            output/music_quality_report.json
+            output/production_capacity.json
           if-no-files-found: ignore
           retention-days: 30
 

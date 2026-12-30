@@ -2,6 +2,7 @@ output/*
 !output/.gitkeep
 __pycache__/
 *.pyc
+.venv-audiobox/
 songs/candidates/
 songs/human/*
 !songs/human/.gitkeep

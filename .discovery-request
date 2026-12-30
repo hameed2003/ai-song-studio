@@ -1,12 +1,2 @@
-request_id=2026-12-30-phase-two-queue-recovery-v12
-# Restore the latest branch quarantine and persistent history.
-# Prune only explicit a-cappella/isolated-stem and disabled-source files; preserve all owner approvals.
-# Persist structured source-policy rejections and preserve them across all future history merges.
-# Canonicalize restored and newly discovered ccMixter licences to official HTTPS CC BY version labels.
-# Attach metadata-only vocal evidence tiers (high/medium/low) to each candidate; never treat these as audio verdicts.
-# Prioritize stronger vocal metadata evidence in the review page; all candidates stay unapproved until human listening.
-# Openverse uses field-specific vocal searches; ccMixter uses paginated search and rejects explicit stems; accept plain CC BY only.
-# Wikimedia searches vocal, singing, vocalist, song, folk, traditional and choral categories with transparent evidence levels.
-# YAMNet remains disabled after 0/7 owner-approved positive controls; human listening remains mandatory.
-# Internet Archive remains disabled; Jamendo remains gated behind explicit written commercial API permission.
-# Reject explicit full-stem/stems declarations from ccMixter, including titles such as 'Full Stems'.
+request_id=2026-12-30-audiobox-quality-and-capacity-v1
+Score existing quarantine candidates, preserve all approvals/history, and report unique approved minutes before any production build.
