@@ -74,8 +74,12 @@ def merge_record(left: dict, right: dict) -> dict:
                 queries.append(query)
     merged["queries"] = queries[-12:]
 
-    # Owner approval outranks a candidate, and a candidate outranks a duplicate.
-    # These states are terminal: an older runner must never downgrade them.
+    # Owner approval is absolute and must never be downgraded.
+    approved_records = [
+        record for record in (left, right) if record.get("status") == "approved"
+    ]
+    # Explicit content-policy/source-disable decisions outrank an unreviewed
+    # candidate, but never outrank an owner-approved recording.
     explicit_rejections = [
         record for record in (left, right)
         if record.get("status") == "rejected"
@@ -83,7 +87,10 @@ def merge_record(left: dict, right: dict) -> dict:
             ("Rejected from quarantine because", "Source disabled:")
         )
     ]
-    if explicit_rejections:
+    if approved_records:
+        selected = newest_record(approved_records)
+        merged["status"] = "approved"
+    elif explicit_rejections:
         # A verified content-policy rejection (e.g. an explicitly tagged a cappella
         # stem) must override an earlier generic candidate quarantine.
         selected = newest_record(explicit_rejections)
