@@ -1,2 +1,2 @@
-request_id=2026-12-30-audiobox-ffmpeg-wav-v5
-Run the current FFmpeg-normalized WAV AudioBox scorer with TorchCodec on the preserved candidate queue. Do not overwrite approvals or used-track history.
+request_id=2026-12-30-audiobox-soundfile-wav-v6
+Run AudioBox scoring on the preserved candidate queue using FFmpeg-normalized PCM WAV plus the SoundFile torchaudio.load compatibility decoder. Preserve approvals and used-track history; do not auto-approve or produce a video unless the existing approval and duration gates are met.
