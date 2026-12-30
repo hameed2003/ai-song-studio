@@ -3,7 +3,7 @@ name: AI Song Studio Tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/strict-english-vocals-manifest]
   workflow_dispatch:
 
 permissions:
