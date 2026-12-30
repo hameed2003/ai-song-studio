@@ -1,0 +1,50 @@
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import upload_youtube
+
+ENV = {name: "x" for name in upload_youtube.CREDENTIALS}
+
+
+class Reply(io.BytesIO):
+    def __init__(self, payload=b"", headers=None):
+        super().__init__(payload)
+        self.headers = headers or {}
+
+
+class UploadTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.out = Path(folder.name)
+        (self.out / "title.txt").write_text("Mix\n", encoding="utf-8")
+        (self.out / "description.txt").write_text("Credits <here>\n", encoding="utf-8")
+        (self.out / "song_compilation_20min.mp4").write_bytes(b"video")
+
+    def test_uploads_as_private(self):
+        requests = []
+        replies = [Reply(b'{"access_token": "t"}'),
+                   Reply(headers={"Location": "https://upload.example/session"}),
+                   Reply(b'{"id": "abc"}')]
+
+        def opener(request, timeout):
+            requests.append(request)
+            return replies.pop(0)
+
+        self.assertEqual(upload_youtube.upload(self.out, ENV, opener), "abc")
+        sent = json.loads(requests[1].data)
+        self.assertEqual(sent["status"]["privacyStatus"], "private")
+        self.assertEqual(sent["snippet"]["description"], "Credits (here)")
+        self.assertEqual(requests[2].get_method(), "PUT")
+
+    def test_refuses_to_cut_credits(self):
+        (self.out / "description.txt").write_text("a" * 5001, encoding="utf-8")
+        with self.assertRaises(RuntimeError):
+            upload_youtube.metadata(self.out)
+
+
+if __name__ == "__main__":
+    unittest.main()
