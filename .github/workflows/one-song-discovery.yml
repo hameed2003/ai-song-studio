@@ -89,7 +89,7 @@ jobs:
           fi
 
           if [ -f songs/candidates/candidate_manifest.json ]; then
-            python prune_candidate_sources.py --directory songs/candidates --review-template review_template.html --disable-source "Internet Archive"
+            python prune_candidate_sources.py --directory songs/candidates --review-template review_template.html --history discovery_history.json --disable-source "Internet Archive"
           fi
 
       - name: Discover vocal music in Openverse
