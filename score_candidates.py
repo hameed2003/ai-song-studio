@@ -12,6 +12,7 @@ import hashlib
 import json
 import math
 import os
+import subprocess
 from pathlib import Path
 import tempfile
 from typing import Any
@@ -171,6 +172,19 @@ def _atomic_json(path: Path, payload: Any) -> None:
         raise
 
 
+def _convert_to_audiobox_wav(source: Path, destination: Path) -> None:
+    """Decode any FFmpeg-supported source format to a stable PCM WAV for AudioBox."""
+    command = [
+        "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
+        "-i", str(source), "-vn", "-ac", "1", "-ar", "16000",
+        "-c:a", "pcm_s16le", str(destination),
+    ]
+    completed = subprocess.run(command, capture_output=True, text=True, timeout=180)
+    if completed.returncode != 0 or not destination.is_file() or destination.stat().st_size < 1024:
+        detail = (completed.stderr or completed.stdout or "FFmpeg produced no usable WAV").strip()
+        raise RuntimeError(f"FFmpeg audio normalization failed: {detail[-1200:]}")
+
+
 def score_queue(root: Path, manifest_path: Path, candidate_dir: Path,
                 predictor: Any | None = None, limit: int = DEFAULT_MAX_CANDIDATES,
                 samples: int = DEFAULT_SAMPLES,
@@ -238,11 +252,17 @@ def score_queue(root: Path, manifest_path: Path, candidate_dir: Path,
         try:
             duration = float(item["duration_seconds"])
             windows = plan_windows(duration, samples=samples, window_seconds=window_seconds)
-            batch = [
-                {"path": str(path), "start_time": start, "end_time": end}
-                for start, end in windows
-            ]
-            prediction = predictor.forward(batch)
+            # AudioBox/torchaudio on current CPU runners may not have a decoder
+            # registered for MP3/OGG/OGA. Decode with FFmpeg first, then give
+            # AudioBox a plain mono PCM WAV while retaining original time windows.
+            with tempfile.TemporaryDirectory(prefix="audiobox-") as temp_dir:
+                normalized = Path(temp_dir) / "normalized.wav"
+                _convert_to_audiobox_wav(path, normalized)
+                batch = [
+                    {"path": str(normalized), "start_time": start, "end_time": end}
+                    for start, end in windows
+                ]
+                prediction = predictor.forward(batch)
             assessment = aggregate_scores(prediction)
             assessment["window_seconds"] = min(window_seconds, int(duration))
             assessment["windows"] = [{"start": start, "end": end} for start, end in windows]
