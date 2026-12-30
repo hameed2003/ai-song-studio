@@ -10,7 +10,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: song-build-${{ github.ref }}
+  group: ai-song-studio-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:

@@ -14,7 +14,7 @@ A free-first workflow for discovering existing music, reviewing candidates, and 
 - `tests/`: offline regression tests, including a synthetic media-render smoke test.
 - `docs/`: architecture and operational notes.
 
-Production builds and discovery are separate workflows. Discovery starts when `.discovery-request` changes on either `chatgpt/feature-kit` or `claude/feature-kit`. Each branch has its own concurrency lock, persistent history, and quarantined-candidate artifact; a branch never writes to the other branch.
+Production and discovery now use `main` as the canonical branch. Discovery starts when `.discovery-request` changes on `main`; it restores the previous candidate quarantine and discovery history from successful runs on `main`, then safely persists the merged history.
 
 ## Safety: search results are not approved songs
 
@@ -46,7 +46,7 @@ Jamendo's API terms state that API access is free for non-commercial uses; comme
 
 ## Exact-duration build
 
-`python main.py --exact-seconds 1361` is optional and trims the last track with a fade-out. The default build keeps every selected track complete and only requires at least 15 minutes. On `claude/feature-kit`, edit `.build-request` to run it in GitHub Actions.
+`python main.py --exact-seconds 1361` is optional and trims the last track with a fade-out. The default build keeps every selected track complete and only requires at least 15 minutes. On `main`, edit `.build-request` to request a production build in GitHub Actions.
 
 ## No repeated songs
 
@@ -61,7 +61,7 @@ Supported formats: MP3, WAV, M4A, OGG, FLAC.
 
 Before adding a track, verify the exact recording and composition rights, commercial use, YouTube monetization, and permission to redistribute it inside a compilation. CC BY/CC0 metadata alone is not a legal guarantee. Content ID claims can still occur.
 
-## Feature kit / roadmap (free-only)
+## Roadmap (free-only)
 
 1. **Better source discovery:** multi-query search, category-aware filtering, license metadata, persistent deduplication, and a quarantine/review queue. Sources must permit commercial use and compilation redistribution; API terms are checked separately from track-level licenses.
 2. **Song quality gate:** source metadata may prioritize likely vocal recordings, but human listening decides whether a full song has vocals with instrumental backing. Automated classification stays disabled until a model passes positive-control validation.
@@ -72,7 +72,7 @@ Before adding a track, verify the exact recording and composition rights, commer
 
 ## Run
 
-Open GitHub Actions → AI Song Studio → Run workflow to build from already approved songs. To request music discovery, edit `.discovery-request` on the branch you are working on (`chatgpt/feature-kit` or `claude/feature-kit`) and commit the change. Each branch restores its own previous quarantine artifact, checks its persistent `discovery_history.json`, pages past known results, and saves the updated ledger to that same branch. Discovery never adds candidates to production automatically. If less than 15 minutes of reviewed music are available, the build correctly fails and no MP4 artifact is published.
+Open GitHub Actions → AI Song Studio → Run workflow to build from already approved songs. To request music discovery, edit `.discovery-request` on `main` and commit the change. The workflow restores the previous quarantine artifact, checks the persistent `discovery_history.json`, pages past known results, and saves the updated ledger to `main`. Discovery never adds candidates to production automatically. If less than 15 minutes of reviewed music are available, the build correctly fails and no MP4 artifact is published.
 
 The schedule is 16:00 UTC (19:00 Iraq time); GitHub may delay scheduled runs. Actions has usage limits and is not guaranteed to support unlimited daily rendering.
 
