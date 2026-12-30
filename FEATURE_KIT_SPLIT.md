@@ -1,44 +1,45 @@
-# Feature Kit Work Split
+# Independent Feature Kit Copies
 
-Both work branches start from the same baseline commit:
-`246edfcee1e4044718073bf183b898f054ca9664`.
+The user has requested two independent copies of the same complete project state.
 
-- `chatgpt/feature-kit`: Playlist Intelligence and Media Quality Assurance.
-- `claude/feature-kit`: Music discovery, vocal/content screening, and candidate approval workflow.
+## Branch ownership
 
-## Shared non-negotiable rules
+- `chatgpt/feature-kit`: maintained by ChatGPT only.
+- `claude/feature-kit`: to be overwritten with the final `chatgpt/feature-kit` snapshot only after Phase 2 is complete and verified; maintained by Claude after that.
+- `main`: production branch; neither assistant may modify it during this parallel development period.
 
-- Do not make paid API, subscription, trial, or card-required services a dependency.
-- Verify licenses and commercial/redistribution rights per recording and per model.
-- Keep unreviewed candidates quarantined; never auto-publish them.
-- Never classify spoken word, a cappella, or instrumental-only recordings as full vocal songs with instrumental backing.
-- Never fake 30 minutes by looping a short clip.
-- A workflow success is not proof that the audio is music. Validate audio and final MP4.
-- Do not merge either work branch into `main` until it passes review and its tests.
+At the Phase 2 handoff, both feature branches must point to the exact same commit. After that snapshot, commits, workflows, candidate history and artifacts stay independent per branch. Neither assistant merges its changes into the other branch. The user will choose whether and when to compare or merge work.
 
-## ChatGPT scope
+## Shared project rules
 
-Build an independent, testable playlist planner and media preflight:
-- explicit approval/rights metadata checks;
-- exact duplicate detection;
-- unique-duration planning (minimum 30 minutes, no track looping);
-- artist/source diversity where metadata is available;
-- FFprobe-based technical checks and a machine-readable report;
-- standard-library tests, with no new paid or model dependencies.
+- No paid API, subscription, free trial or card-required dependency.
+- The project discovers existing music only; it does not generate AI songs.
+- Preserve all seven owner-approved recordings. Never edit or delete them.
+- Do not force 30 minutes by looping songs. The build requires more than 20 minutes of unique approved audio.
+- Never move an unreviewed candidate into production.
+- Verify the exact source page, creator/uploader, license, commercial use, redistribution/compilation permission and attribution for each recording.
+- A title, category, file extension, license label, tag or model score alone does not prove a recording is a complete song with vocals and instrumental backing.
+- Keep discovery and production workflows separate.
 
-Do not silently approve any file or claim that technical checks prove a track is a song.
+## Phase 2: music discovery quality
 
-## Claude scope
+Phase 2 must be complete before either assistant starts Phase 3. Its completion criteria are:
+- reliable, bounded and diverse discovery from Openverse, ccMixter and Wikimedia Commons;
+- Internet Archive remains disabled until uploader/source provenance and recording-level rights can be checked reliably;
+- Jamendo remains disabled for monetized use unless separate written commercial API permission is obtained;
+- persistent per-branch search history and candidate quarantine artifacts with deduplication;
+- explicit handling of rate limits, partial runs, corrupted manifests and concurrent branch commits;
+- no automated vocal classifier unless it first passes the seven owner-approved positive controls and verified negative examples;
+- all candidates remain marked UNREVIEWED until full-track listening and rights review.
 
-Improve the free/open music sourcing and candidate review pipeline:
-- find enough candidates beyond the current Wikimedia Commons set;
-- screen for genuine music and distinguish vocal-with-backing, a cappella, instrumental, speech, and podcast;
-- preserve candidate quarantine and per-recording source/license metadata;
-- require explicit human approval and documented commercial/compilation rights;
-- test rate limits, API requirements, and all license filters.
+YAMNet failed positive-control calibration (0/7 owner-approved reference tracks passed) and is therefore disabled in the discovery workflow. Human listening is currently the quality gate.
 
-Do not weaken the production safeguards to force a successful build.
+## Phase 3 handoff
 
-## Integration
+When Phase 2 is complete:
+1. Verify the latest ChatGPT branch tests and a real discovery run, including the saved history and candidate artifact.
+2. Replace the existing `claude/feature-kit` branch head with the exact final `chatgpt/feature-kit` commit; do not make a new branch.
+3. Verify both branch refs point to the same commit SHA.
+4. Only then start Phase 3 on both branches independently.
 
-Keep work isolated in the assigned branches. When both parts are ready, compare changes against the common baseline, review conflicts and tests, then integrate through pull requests. The first release milestone remains a genuine, verified 30-minute music MP4.
+After the handoff, ChatGPT must work only on `chatgpt/feature-kit`; Claude must work only on `claude/feature-kit`. Do not touch `main`, and do not sync branches again unless the user requests it.
