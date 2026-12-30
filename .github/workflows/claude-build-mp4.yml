@@ -21,7 +21,7 @@ jobs:
       - run: pip install -r requirements.txt pytest
       - run: python -m pytest -q
       - run: python -u import_approved_tracks.py
-      - run: python -u main.py --exact-seconds 1361
+      - run: python -u main.py
       - name: Full decode check and report
         run: |
           ffmpeg -v error -xerror -i output/song_compilation_20min.mp4 -f null -
@@ -31,7 +31,7 @@ jobs:
           sha256sum output/song_compilation_20min.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: song-compilation-22m41s
+          name: song-compilation-full-tracks
           path: output/
           if-no-files-found: error
           retention-days: 30

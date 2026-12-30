@@ -42,7 +42,7 @@ jobs:
       - name: Download and verify owner-approved tracks only
         run: python -u import_approved_tracks.py
       - name: Build unique approved-song compilation
-        run: python -u main.py --exact-seconds 1361
+        run: python -u main.py
       - name: Upload validated video and publication credits
         if: success()
         uses: actions/upload-artifact@v4

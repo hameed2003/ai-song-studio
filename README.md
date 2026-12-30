@@ -46,7 +46,7 @@ Jamendo's API terms state that API access is free for non-commercial uses; comme
 
 ## Exact-duration build
 
-`python main.py --exact-seconds 1361` produces exactly 22:41 from whole approved tracks and fades out the end of the last one. On `claude/feature-kit`, edit `.build-request` to run it in GitHub Actions.
+`python main.py --exact-seconds 1361` is optional and trims the last track with a fade-out. The default build keeps every selected track complete and only requires more than 20 minutes. On `claude/feature-kit`, edit `.build-request` to run it in GitHub Actions.
 
 ## Add approved tracks
 
