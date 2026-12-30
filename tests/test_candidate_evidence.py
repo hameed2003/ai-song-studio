@@ -86,6 +86,36 @@ class CandidateEvidenceTests(unittest.TestCase):
         })
         self.assertEqual(result["vocal_metadata_level"], "low")
 
+    def test_explicit_english_source_metadata_is_high_language_evidence(self):
+        result = evaluate_candidate_metadata({
+            "discovery_source": "Wikimedia Commons",
+            "discovery_category": "Audio files of songs in English",
+        })
+        language = result["language_evidence"]
+        self.assertEqual(language["level"], "high")
+        self.assertFalse(language["verified_from_audio"])
+        self.assertTrue(language["human_language_confirmation_required"])
+
+    def test_english_search_query_is_only_medium_language_evidence(self):
+        result = evaluate_candidate_metadata({
+            "discovery_source": "ccMixter",
+            "discovery_query": "search:english vocals",
+            "discovery_tags": "female vocals guitar",
+        })
+        self.assertEqual(result["language_evidence"]["level"], "medium")
+
+    def test_explicit_other_language_metadata_is_not_mislabeled_english(self):
+        result = evaluate_candidate_metadata({
+            "discovery_source": "Openverse",
+            "discovery_tags": ["spanish vocals", "guitar"],
+        })
+        self.assertEqual(result["language_evidence"]["level"], "low")
+        self.assertFalse(result["language_evidence"]["verified_from_audio"])
+
+    def test_missing_language_metadata_stays_unknown(self):
+        result = evaluate_candidate_metadata({"discovery_source": "ccMixter"})
+        self.assertEqual(result["language_evidence"]["level"], "unknown")
+
 
 if __name__ == "__main__":
     unittest.main()

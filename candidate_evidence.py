@@ -14,6 +14,62 @@ def _normalize(value) -> str:
     return re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
 
 
+def evaluate_language_metadata(item: dict) -> dict:
+    """Estimate English-language metadata evidence without claiming audio verification."""
+    if not isinstance(item, dict):
+        raise ValueError("Candidate metadata must be an object")
+
+    metadata_fields = (
+        "title", "discovery_tags", "source_page_tags", "categories",
+        "discovery_category", "genres", "language",
+    )
+    metadata_text = _normalize([item.get(field, "") for field in metadata_fields])
+    query_text = _normalize(item.get("discovery_query", ""))
+
+    english_terms = (
+        "english", "english language", "english vocals", "english vocal",
+        "english lyrics", "lyrics in english", "sung in english",
+        "songs in english", "song in english",
+    )
+    other_languages = (
+        "spanish", "french", "german", "italian", "portuguese", "arabic",
+        "hindi", "urdu", "japanese", "korean", "russian", "chinese",
+        "turkish", "dutch", "swedish", "polish", "greek",
+    )
+
+    def matches(text: str, terms: tuple[str, ...]) -> list[str]:
+        padded = f" {text} "
+        return [term for term in terms if f" {term} " in padded]
+
+    metadata_matches = matches(metadata_text, english_terms)
+    query_matches = matches(query_text, english_terms)
+    other_matches = matches(metadata_text, other_languages)
+
+    if metadata_matches:
+        level = "high"
+        signals = [f"Source metadata mentions {term}" for term in metadata_matches]
+    elif query_matches:
+        level = "medium"
+        signals = [f"English-targeted search route: {term}" for term in query_matches]
+    elif other_matches:
+        level = "low"
+        signals = [f"Source metadata mentions another language: {term}" for term in other_matches]
+    else:
+        level = "unknown"
+        signals = []
+
+    return {
+        "level": level,
+        "signals": signals,
+        "verified_from_audio": False,
+        "human_language_confirmation_required": True,
+        "note": (
+            "Language labels and search terms are discovery clues only. "
+            "Confirm the sung language by listening to the full recording."
+        ),
+    }
+
+
 def evaluate_candidate_metadata(item: dict) -> dict:
     if not isinstance(item, dict):
         raise ValueError("Candidate metadata must be an object")
@@ -122,4 +178,5 @@ def evaluate_candidate_metadata(item: dict) -> dict:
         "warnings": warnings,
         "human_listening_required": True,
         "automated_audio_verdict": "not_performed",
+        "language_evidence": evaluate_language_metadata(item),
     }
