@@ -20,10 +20,13 @@ from urllib.parse import urlparse
 
 from discovery_history import DiscoveryHistory
 from candidate_evidence import evaluate_candidate_metadata
+from candidate_manifest import save_candidate_manifest, render_candidate_review
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
+REVIEW_TEMPLATE = ROOT / "review_template.html"
+REVIEW_PAGE = DEST / "review.html"
 API = "https://api.openverse.org/v1/audio/"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
 MAX_NEW_CANDIDATES = 16
@@ -269,16 +272,9 @@ def load_manifest() -> dict:
 
 
 def save_manifest(manifest: dict) -> None:
-    """Atomically persist this source's candidates in the shared review manifest."""
-    if not isinstance(manifest, dict):
-        raise ValueError("Candidate manifest must be a JSON object")
-    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    temporary = MANIFEST.with_suffix(MANIFEST.suffix + ".tmp")
-    temporary.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
-    temporary.replace(MANIFEST)
+    """Persist the shared quarantine and refresh review after every source update."""
+    save_candidate_manifest(MANIFEST, manifest)
+    render_candidate_review(manifest, REVIEW_TEMPLATE, REVIEW_PAGE)
 
 
 def search_results(
@@ -622,6 +618,7 @@ def main() -> None:
                     }
                     candidate["metadata_evidence"] = evaluate_candidate_metadata(candidate)
                     manifest[target.name] = candidate
+                    save_manifest(manifest)
                     seen_hashes.add(digest)
                     history.remember(
                         "openverse", identifier, title=title, creator=creator,
