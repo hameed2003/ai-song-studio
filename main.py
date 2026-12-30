@@ -17,6 +17,7 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
+import used_tracks
 from playlist_intelligence import build_playlist_report
 
 ROOT = Path(__file__).resolve().parent
@@ -333,6 +334,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build a reviewed music compilation.")
     parser.add_argument("--target-seconds", type=int, default=DEFAULT_TARGET_SECONDS)
     parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument("--record-used", metavar="LABEL",
+                        help="After a successful build, mark its songs as used.")
     parser.add_argument("--exact-seconds", type=int, default=None,
                         help="Produce exactly this duration, fading out the last track.")
     args = parser.parse_args(argv)
@@ -360,7 +363,7 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     if report.status != "ready":
-        for issue in report.rejected[:15]:
+        for issue in report.rejected:
             print(f"- {issue.get('track_id', '*')}: {issue.get('reason', 'Rejected')}")
         print("No MP4 was produced. Review and approve enough real songs first.")
         return 1
@@ -385,6 +388,8 @@ def main(argv: list[str] | None = None) -> int:
             raise RuntimeError(f"Duration is {validation['duration_seconds']:.2f}s, not {args.exact_seconds}s.")
         write_tracklist(normalized_for_credits)
         write_description(normalized_for_credits, validation)
+        if args.record_used:
+            used_tracks.record(ROOT, normalized_for_credits, args.record_used)
         (OUT_DIR / "validation.json").write_text(
             json.dumps(validation, ensure_ascii=False, indent=2), encoding="utf-8"
         )

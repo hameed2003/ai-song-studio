@@ -16,6 +16,8 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from urllib.parse import urlparse
 
+import used_tracks
+
 SUPPORTED_AUDIO_EXTENSIONS = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".oga", ".flac"}
 DEFAULT_TARGET_SECONDS = 20 * 60 + 1
 
@@ -227,6 +229,7 @@ def build_playlist_report(
     seen_hashes: dict[str, str] = {}
     seen_paths: set[str] = set()
     seen_ids: set[str] = set()
+    published = used_tracks.keys(used_tracks.load(root))
     for record in manifest["tracks"]:
         if not isinstance(record, dict):
             rejected.append({"track_id": "*", "reason": "Track entry must be an object"})
@@ -240,6 +243,8 @@ def build_playlist_report(
                 raise ValueError(f"Duplicate path already listed ({track.path})")
             if track.sha256 in seen_hashes:
                 raise ValueError(f"Duplicate audio content matches track {seen_hashes[track.sha256]}")
+            if {track.sha256.lower(), track.source_url.lower().rstrip("/")} & published:
+                raise ValueError("Already used in an earlier video")
             seen_ids.add(track.track_id)
             seen_paths.add(track.path)
             seen_hashes[track.sha256] = track.track_id

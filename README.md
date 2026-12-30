@@ -48,6 +48,10 @@ Jamendo's API terms state that API access is free for non-commercial uses; comme
 
 `python main.py --exact-seconds 1361` is optional and trims the last track with a fade-out. The default build keeps every selected track complete and only requires more than 20 minutes. On `claude/feature-kit`, edit `.build-request` to run it in GitHub Actions.
 
+## No repeated songs
+
+`used_tracks.json` lists every song already in a video. The build skips them and fails when fewer than 20 minutes of unused approved audio remain.
+
 ## Add approved tracks
 
 - Existing songs with vocals and instrumental backing: `songs/human/`

@@ -41,7 +41,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Validate discovery scripts
-        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py candidate_evidence.py discovery_history.py merge_discovery_history.py prune_candidate_sources.py review_page.py reconcile_history.py
+        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py candidate_evidence.py discovery_history.py merge_discovery_history.py prune_candidate_sources.py review_page.py reconcile_history.py audit_candidates.py used_tracks.py
 
       # Recover the previous quarantine bundle so older candidate files remain
       # available across separate GitHub Actions runners. A one-time request can
@@ -127,6 +127,10 @@ jobs:
       - name: Rebuild the review page from every source
         if: always()
         run: python review_page.py
+
+      - name: Audit the candidate queue
+        if: always()
+        run: python audit_candidates.py
 
       - name: Upload accumulated quarantined music candidates for review
         if: always()
