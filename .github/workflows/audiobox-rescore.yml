@@ -37,18 +37,28 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p songs/candidates
+          rm -rf /tmp/restored-candidates
+          mkdir -p /tmp/restored-candidates songs/candidates
           gh run download 52764379720 \
             --repo "$GITHUB_REPOSITORY" \
             --name open-music-discovery-candidates \
-            --dir songs/candidates
+            --dir /tmp/restored-candidates
+          MANIFEST="$(find /tmp/restored-candidates -name candidate_manifest.json -type f -print -quit)"
+          if [ -z "$MANIFEST" ]; then
+            echo "candidate_manifest.json was not found anywhere in the downloaded artifact."
+            find /tmp/restored-candidates -maxdepth 4 -type f | head -50
+            exit 1
+          fi
+          SOURCE_DIR="$(dirname "$MANIFEST")"
+          echo "Using candidate manifest: $MANIFEST"
+          cp -a "$SOURCE_DIR"/. songs/candidates/
           test -s songs/candidates/candidate_manifest.json
           python - <<'PY'
           import json
           from pathlib import Path
           p = Path("songs/candidates/candidate_manifest.json")
           data = json.loads(p.read_text(encoding="utf-8"))
-          print(f"{len(data)} candidate records")
+          print(f"{len(data)} candidate records restored")
           PY
 
       - name: Prepare isolated CPU AudioBox environment
