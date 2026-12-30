@@ -13,7 +13,7 @@ from playlist_intelligence import build_playlist_report
 
 
 def capacity_summary(approved_seconds: float, candidate_seconds: float,
-                     target_seconds: int = 1201, candidate_count: int = 0) -> dict[str, Any]:
+                     target_seconds: int = 900, candidate_count: int = 0) -> dict[str, Any]:
     approved_seconds = max(0.0, float(approved_seconds))
     candidate_seconds = max(0.0, float(candidate_seconds))
     shortfall = max(0.0, float(target_seconds) - approved_seconds)
@@ -86,7 +86,7 @@ def candidate_pool(candidate_dir: Path, manifest_path: Path, excluded: set[str])
     return seconds, count
 
 
-def build_report(root: Path, target_seconds: int = 1201) -> dict[str, Any]:
+def build_report(root: Path, target_seconds: int = 900) -> dict[str, Any]:
     root = Path(root).resolve()
     playlist = build_playlist_report(root, target_seconds=target_seconds)
     approved_seconds = float(playlist.selected_duration_seconds)
@@ -129,7 +129,7 @@ def build_report(root: Path, target_seconds: int = 1201) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Report remaining approved and quarantined music minutes.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent)
-    parser.add_argument("--target-seconds", type=int, default=1201)
+    parser.add_argument("--target-seconds", type=int, default=900)
     args = parser.parse_args()
     report = build_report(args.root, args.target_seconds)
     output = args.root / "output" / "production_capacity.json"
