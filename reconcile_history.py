@@ -15,6 +15,7 @@ def reconcile(history: DiscoveryHistory, manifest: dict) -> int:
     for record in history.records.values():
         if record.get("status") == "candidate" and str(record.get("sha256", "")).lower() not in hashes:
             record["status"] = "retryable"
+            record.pop("sha256", None)  # or the re-download matches itself as a duplicate
             record["reason"] = "Quarantined file was lost; eligible for download again"
             reopened += 1
     return reopened

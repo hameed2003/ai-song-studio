@@ -57,7 +57,7 @@ jobs:
           set -euo pipefail
           REQUIRED=false
           if [ -f .history-recovery-request ]; then
-            RUN_ID="$(tr -d '[:space:]' < .history-recovery-request)"
+            RUN_ID="$(head -n1 .history-recovery-request | tr -d '[:space:]')"
             REQUIRED=true
             echo "Recovering explicit previous run: $RUN_ID"
           else
@@ -92,6 +92,14 @@ jobs:
           elif [ "$REQUIRED" = "true" ]; then
             echo "The explicitly requested previous history backup could not be downloaded."
             exit 1
+          fi
+
+          # Further lines of the recovery request name extra bundles to fold in.
+          if [ "$REQUIRED" = "true" ]; then
+            for extra in $(tail -n +2 .history-recovery-request); do
+              gh run download "$extra" --repo "$GITHUB_REPOSITORY" --name open-music-discovery-candidates --dir "/tmp/extra-$extra"
+              python merge_queues.py "/tmp/extra-$extra" songs/candidates
+            done
           fi
 
           if [ -f songs/candidates/candidate_manifest.json ]; then

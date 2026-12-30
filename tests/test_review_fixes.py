@@ -33,6 +33,7 @@ class ReviewFixTests(unittest.TestCase):
             history.remember("ccmixter", "1", sha256="ab", status="candidate")
             self.assertEqual(reconcile(history, {}), 1)
             self.assertIsNone(history.find_match("ccmixter", "1"))
+            self.assertIsNone(history.find_match(sha256="ab"))
 
     def test_closest_fit(self):
         tracks = [{"duration_seconds": value} for value in (100, 200, 300)]
