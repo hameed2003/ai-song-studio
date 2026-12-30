@@ -1,2 +1,2 @@
-request_id=2026-12-30-audiobox-soundfile-wav-v6
-Run AudioBox scoring on the preserved candidate queue using FFmpeg-normalized PCM WAV plus the SoundFile torchaudio.load compatibility decoder. Preserve approvals and used-track history; do not auto-approve or produce a video unless the existing approval and duration gates are met.
+request_id=2026-12-30-compact-review-bundle-v1
+Rebuild the preserved candidate review page and score report, retaining all existing candidate files, approvals, used-track history, and discovery history. Upload the compact review HTML and JSON reports as a separate small artifact so the ranked candidate list can be inspected without downloading the large audio bundle. Do not auto-approve candidates and do not produce or replace any video.
