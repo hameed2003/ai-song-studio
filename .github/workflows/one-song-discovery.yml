@@ -2,7 +2,7 @@ name: Free Music Discovery
 
 on:
   push:
-    branches: [chatgpt/feature-kit, claude/feature-kit, chatgpt/production-hardening]
+    branches: [main]
     paths:
       - ".discovery-request"
   workflow_dispatch:
@@ -11,7 +11,7 @@ permissions:
   contents: write
   actions: read
 
-# Separate locks: ChatGPT and Claude can run their own discovery pipelines independently.
+# Main is the canonical discovery and history branch.
 concurrency:
   group: free-music-discovery-${{ github.ref }}
   cancel-in-progress: false
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - name: Checkout selected feature branch
+      - name: Checkout canonical main branch
         id: checkout
         uses: actions/checkout@v4
         with:
