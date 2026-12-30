@@ -115,7 +115,7 @@ def merge_record(left: dict, right: dict) -> dict:
     return merged
 
 
-def merge_ledgers(base: dict, incoming: dict) -> dict:
+def merge_ledgers(base: dict, incoming: dict, disabled_sources: set[str] | None = None) -> dict:
     if not isinstance(base, dict) or not isinstance(incoming, dict):
         raise ValueError("Both discovery ledgers must be JSON objects")
     base_records = base.get("records", {})
@@ -123,7 +123,8 @@ def merge_ledgers(base: dict, incoming: dict) -> dict:
     if not isinstance(base_records, dict) or not isinstance(incoming_records, dict):
         raise ValueError("Each discovery ledger must contain a records object")
 
-    records = {key: dict(value) for key, value in base_records.items()}
+    disabled = {str(source).strip().casefold().replace(" ", "_") for source in (disabled_sources or set())}
+    records = {key: dict(value) for key, value in base_records.items() if isinstance(value, dict)}
     for key, value in incoming_records.items():
         if not isinstance(value, dict):
             continue
@@ -131,6 +132,15 @@ def merge_ledgers(base: dict, incoming: dict) -> dict:
             records[key] = merge_record(records[key], value)
         else:
             records[key] = dict(value)
+
+    for record in records.values():
+        source = str(record.get("source", "")).strip().casefold().replace(" ", "_")
+        if source in disabled and record.get("status") in {"candidate", "seen", "processing", "retryable"}:
+            record["status"] = "rejected"
+            record["reason"] = (
+                "Source disabled: uploader provenance and recording-level rights "
+                "could not be verified reliably by automated discovery."
+            )
 
     return {
         "schema_version": max(
@@ -158,8 +168,20 @@ def main() -> None:
     parser.add_argument("base", type=Path)
     parser.add_argument("incoming", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--disable-source",
+        action="append",
+        default=[],
+        help="Mark non-approved records from this source as rejected during merge.",
+    )
     args = parser.parse_args()
-    merged = merge_files(args.base, args.incoming, args.output)
+    base = json.loads(args.base.read_text(encoding="utf-8"))
+    incoming = json.loads(args.incoming.read_text(encoding="utf-8"))
+    merged = merge_ledgers(base, incoming, set(args.disable_source))
+    args.output.write_text(
+        json.dumps(merged, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
     print(f"Merged discovery history: {merged['record_count']} unique source records.")
 
 
