@@ -15,10 +15,35 @@ from fetch_ccmixter import (
     save_manifest,
     explicit_non_song_reason,
     normalize_commercial_license,
+    community_engagement,
+    SEARCH_QUERIES,
 )
 
 
 class CcMixterDiscoveryTests(unittest.TestCase):
+    def test_english_search_routes_are_prioritized(self):
+        rendered = [f"{kind}:{term}".lower() for kind, term in SEARCH_QUERIES[:6]]
+        self.assertIn("search:english vocals", rendered)
+        self.assertIn("search:sung in english", rendered)
+
+    def test_community_engagement_preserves_only_source_returned_counters(self):
+        evidence = community_engagement(
+            {"num_scores": "18", "num_playlists": 7},
+            {"num_remixes": 3},
+            query_rank=2,
+            search_route="search:english vocals:offset=0",
+        )
+        self.assertEqual(evidence["metrics"]["ratings_count"], 18)
+        self.assertEqual(evidence["metrics"]["playlist_inclusions"], 7)
+        self.assertEqual(evidence["metrics"]["remix_count"], 3)
+        self.assertNotIn("play_count", evidence["metrics"])
+        self.assertFalse(evidence["play_count_available"])
+        self.assertEqual(evidence["within_query_rank"], 2)
+
+    def test_community_engagement_does_not_fabricate_missing_numbers(self):
+        evidence = community_engagement({"upload_id": "123"}, {})
+        self.assertEqual(evidence["metrics"], {})
+        self.assertFalse(evidence["play_count_available"])
     def test_plain_cc_by_2_0_2_5_3_and_4_are_allowed(self):
         for version in ("2.0", "2.5", "3.0", "4.0"):
             with self.subTest(version=version):

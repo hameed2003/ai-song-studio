@@ -38,13 +38,20 @@ RUN_BUDGET_SECONDS = 8 * 60
 REQUEST_TIMEOUT = 25
 DOWNLOAD_TIMEOUT = 35
 SCREEN_TIMEOUT_SECONDS = 45
-DISCOVERY_POLICY_VERSION = 2
+DISCOVERY_POLICY_VERSION = 3
 CCMIXTER_MIN_REQUEST_INTERVAL = 0.8
 _LAST_CCMIXTER_REQUEST_AT = 0.0
 AUDIO_EXTENSIONS = {".mp3", ".ogg", ".oga", ".flac", ".wav", ".m4a", ".aac"}
 
 # Broad discovery vocabulary. These are search routes, not musical-style filters.
 SEARCH_QUERIES = [
+    # English-specific routes are searched first; tags/queries are clues only.
+    ("tags", "english_vocals"),
+    ("tags", "english"),
+    ("search", "english vocals"),
+    ("search", "english lyrics"),
+    ("search", "sung in english"),
+    ("search", "english song"),
     ("tags", "female_vocals"),
     ("tags", "male_vocals"),
     ("tags", "vocals rock"),
@@ -111,6 +118,60 @@ def entries(payload: object) -> list[dict]:
             if isinstance(value, list):
                 return [x for x in value if isinstance(x, dict)]
     return []
+
+
+def _counter_value(records: list[dict], aliases: tuple[str, ...]) -> int | None:
+    """Read a non-negative community counter only when the source returns one."""
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        for key in aliases:
+            value = record.get(key)
+            if isinstance(value, bool) or value is None:
+                continue
+            try:
+                number = int(str(value).replace(",", "").strip())
+            except (TypeError, ValueError):
+                continue
+            if number >= 0:
+                return number
+    return None
+
+
+def community_engagement(
+    search_row: dict,
+    details: dict | None = None,
+    *,
+    query_rank: int | None = None,
+    search_route: str = "",
+) -> dict:
+    """Preserve ccMixter community signals without treating sort order as stream counts."""
+    records = [search_row, details or {}]
+    metrics = {}
+    definitions = (
+        ("ratings_count", ("num_scores", "upload_num_scores", "rating_count", "ratings_count", "num_ratings")),
+        ("playlist_inclusions", ("num_playlists", "playlist_count", "playlists_count")),
+        ("remix_count", ("num_remixes", "remix_count", "remixes_count")),
+        ("downloads_count", ("num_downloads", "download_count", "downloads")),
+        ("play_count", ("num_plays", "play_count", "plays", "listen_count", "listens")),
+    )
+    for output_name, aliases in definitions:
+        value = _counter_value(records, aliases)
+        if value is not None:
+            metrics[output_name] = value
+
+    return {
+        "source": "ccMixter Query API",
+        "ranking_method": "num_scores descending",
+        "within_query_rank": query_rank if isinstance(query_rank, int) and query_rank > 0 else None,
+        "search_route": search_route,
+        "metrics": metrics,
+        "play_count_available": "play_count" in metrics,
+        "interpretation": (
+            "Community recommendation/rating order is a popularity clue, not a stream count. "
+            "Only counters actually returned by the source are recorded."
+        ),
+    }
 
 
 def allowed_commercial_license(url: str, name: str) -> bool:
@@ -359,7 +420,7 @@ def main() -> None:
     for index in range(max((len(rows) for _, rows in result_groups), default=0)):
         for label, rows in result_groups:
             if index < len(rows):
-                ordered_rows.append((label, rows[index]))
+                ordered_rows.append((label, {**rows[index], "_query_rank": index + 1}))
 
     for term, row in ordered_rows:
         if added >= MAX_NEW_CANDIDATES or checks >= MAX_TRACK_CHECKS or time.monotonic() >= deadline:
@@ -566,6 +627,9 @@ def main() -> None:
                 "discovery_source": "ccMixter",
                 "discovery_query": term,
                 "discovery_tags": tags,
+                "community_engagement": community_engagement(
+                    row, info, query_rank=row.get("_query_rank"), search_route=term
+                ),
                 "source_page_tags": page_tags,
                 "page_url": page_url,
                 "direct_url": direct_url,
