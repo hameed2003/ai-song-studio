@@ -164,6 +164,21 @@ def prune_directory(
             target.unlink()
 
     write_json_atomic(manifest_path, kept)
+
+    if history is not None:
+        records = history["records"]
+        for filename in removed:
+            key = source_record_key(manifest[filename], filename)
+            if not key or key not in records:
+                continue
+            record = records[key]
+            if record.get("status") in {"approved", "duplicate"}:
+                continue
+            record["status"] = "rejected"
+            record["reason"] = removal_reasons[filename]
+        history["record_count"] = len(records)
+        write_json_atomic(Path(history_path), history)
+
     render_review_page(kept, Path(template_path), directory / "review.html")
     return {
         "before": len(manifest),
