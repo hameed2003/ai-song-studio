@@ -14,6 +14,7 @@ from fetch_ccmixter import (
     load_manifest,
     save_manifest,
     explicit_non_song_reason,
+    normalize_commercial_license,
 )
 
 
@@ -155,6 +156,36 @@ class CcMixterDiscoveryTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "refusing to overwrite"):
                     load_manifest()
             self.assertEqual(path.read_text(encoding="utf-8"), "{bad-json")
+
+    def test_generic_attribution_metadata_is_canonicalized_to_https_cc_by(self):
+        self.assertEqual(
+            normalize_commercial_license(
+                "http://creativecommons.org/licenses/by/2.5/",
+                "Attribution",
+            ),
+            ("CC BY 2.5", "https://creativecommons.org/licenses/by/2.5/"),
+        )
+        self.assertEqual(
+            normalize_commercial_license(
+                "http://creativecommons.org/licenses/by/3.0/",
+                "Attribution (3.0)",
+            ),
+            ("CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/"),
+        )
+
+    def test_license_normalization_rejects_noncanonical_or_unsafe_urls(self):
+        self.assertIsNone(normalize_commercial_license(
+            "http://creativecommons.org/licenses/by-nc/3.0/",
+            "Attribution-NonCommercial",
+        ))
+        self.assertIsNone(normalize_commercial_license(
+            "https://evil.example/licenses/by/3.0/",
+            "CC BY 3.0",
+        ))
+        self.assertIsNone(normalize_commercial_license(
+            "https://creativecommons.org/licenses/by/3.0/?redirect=evil",
+            "CC BY 3.0",
+        ))
 
 
 if __name__ == "__main__":
