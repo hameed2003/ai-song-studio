@@ -10,10 +10,25 @@ from fetch_human_tracks import (
     load_candidate_manifest,
     validate_approval,
     supported_audio_mime,
+    CATEGORIES,
 )
 
 
 class WikimediaDiscoveryTests(unittest.TestCase):
+    def test_discovery_categories_cover_general_and_varied_vocal_music(self):
+        required = {
+            "Audio files of songs",
+            "Audio files of vocal music",
+            "Audio files of male vocalists",
+            "Audio files of female vocalists",
+            "Audio files of folk music",
+            "Audio files of traditional music",
+            "Audio files of choral music",
+        }
+        self.assertTrue(required.issubset(set(CATEGORIES)))
+        self.assertNotIn("Audio files of a cappella music", CATEGORIES)
+        self.assertNotIn("Audio files of singing synthesizers", CATEGORIES)
+
     def test_cc_by_and_cc0_are_allowed_but_restrictive_licenses_are_not(self):
         self.assertTrue(allowed_license(
             "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"
