@@ -9,7 +9,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import signal
 import subprocess
 import time
 import urllib.error
@@ -18,7 +17,6 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
-from audio_screening import screen_audio
 from discovery_history import DiscoveryHistory
 
 ROOT = Path(__file__).resolve().parent
@@ -184,16 +182,14 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def screen_with_timeout(path: Path) -> dict:
-    def expired(_signum, _frame):
-        raise TimeoutError(f"YAMNet screening exceeded {SCREEN_TIMEOUT_SECONDS}s")
-    previous = signal.signal(signal.SIGALRM, expired)
-    signal.alarm(SCREEN_TIMEOUT_SECONDS)
-    try:
-        return screen_audio(path)
-    finally:
-        signal.alarm(0)
-        signal.signal(signal.SIGALRM, previous)
+def screening_deferred() -> dict:
+    """Do not use a model that failed all seven owner-approved positive controls."""
+    return {
+        "model": "YAMNet retired from automated discovery",
+        "status": "not_run",
+        "reason": "Positive-control calibration was 0/7; content classification is deferred to human listening.",
+        "human_review_still_required": True,
+    }
 
 
 def safe_name(value: str) -> str:
@@ -340,7 +336,7 @@ def main() -> None:
     seen_in_run: set[str] = set()
     print(
         "Internet Archive discovery started: persistent history, cross-source "
-        "deduplication, bounded download and YAMNet-as-triage-only.",
+        "deduplication, bounded download and human-listening-only review.",
         flush=True,
     )
 
@@ -499,7 +495,7 @@ def main() -> None:
                                 continue
 
                             try:
-                                screening = screen_with_timeout(target)
+                                screening = screening_deferred()
                             except Exception as exc:
                                 screening = {
                                     "model": "Google YAMNet / AudioSet",
@@ -544,7 +540,7 @@ def main() -> None:
                                 f"Quarantined Internet Archive candidate {added}/"
                                 f"{MAX_NEW_CANDIDATES}: {track_title} "
                                 f"({actual_seconds / 60:.2f} min; "
-                                f"YAMNet={screening.get('status')}).",
+                                f"audio-check={screening.get('status')}).",
                                 flush=True,
                             )
                         except (urllib.error.URLError, TimeoutError, OSError) as exc:
