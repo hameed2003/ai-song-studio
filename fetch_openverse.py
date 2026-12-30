@@ -10,7 +10,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import signal
 import subprocess
 import time
 import urllib.error
@@ -19,7 +18,6 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
-from audio_screening import screen_audio
 from discovery_history import DiscoveryHistory
 
 ROOT = Path(__file__).resolve().parent
@@ -242,16 +240,14 @@ def duration_seconds(path: Path) -> float:
     return seconds
 
 
-def screen_with_timeout(path: Path) -> dict:
-    def expired(_signum, _frame):
-        raise TimeoutError(f"YAMNet triage exceeded {SCREEN_TIMEOUT_SECONDS}s")
-    previous = signal.signal(signal.SIGALRM, expired)
-    signal.alarm(SCREEN_TIMEOUT_SECONDS)
-    try:
-        return screen_audio(path)
-    finally:
-        signal.alarm(0)
-        signal.signal(signal.SIGALRM, previous)
+def screening_deferred() -> dict:
+    """Do not use a model that failed all seven owner-approved positive controls."""
+    return {
+        "model": "YAMNet retired from automated discovery",
+        "status": "not_run",
+        "reason": "Positive-control calibration was 0/7; content classification is deferred to human listening.",
+        "human_review_still_required": True,
+    }
 
 
 def safe_filename(title: str, extension: str) -> str:
@@ -583,7 +579,7 @@ def main() -> None:
                         continue
 
                     try:
-                        screening = screen_with_timeout(target)
+                        screening = screening_deferred()
                     except Exception as exc:
                         screening = {
                             "model": "Google YAMNet / AudioSet",
@@ -629,7 +625,7 @@ def main() -> None:
                     print(
                         f"Quarantined Openverse {added}/{MAX_NEW_CANDIDATES}: {title} "
                         f"({actual_duration / 60:.2f} min; license={license_code}; "
-                        f"YAMNet={screening.get('status')}).",
+                        f"audio-check={screening.get('status')}).",
                         flush=True,
                     )
                 except Exception as exc:
