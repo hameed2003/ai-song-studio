@@ -1,5 +1,5 @@
 {
-  "record_count": 1290,
+  "record_count": 1303,
   "records": {
     "ccmixter:14514": {
       "creator": "mullion",
@@ -166,6 +166,25 @@
       "title": "Lady of Shalott (Down to Camelot)",
       "title_creator_key": "lady of shalott down to camelot|ivan chew"
     },
+    "ccmixter:18763": {
+      "creator": "spinmeister",
+      "first_seen_at": "2026-12-30T13:52:06+00:00",
+      "last_seen_at": "2026-12-30T13:52:08+00:00",
+      "media_url": "https://ccmixter.org/content/spinmeister/spinmeister_-_Remixing_is_Okay_(Lessig_and_Colbert_on_45).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/spinmeister/spinmeister_-_Remixing_is_Okay_(Lessig_and_Colbert_on_45).mp3",
+      "page_url": "https://ccmixter.org/files/spinmeister/18763",
+      "page_url_normalized": "https://ccmixter.org/files/spinmeister/18763",
+      "policy_version": 2,
+      "queries": [
+        "search:vocal band:offset=60"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "18763",
+      "status": "rejected",
+      "title": "Remixing is Okay (Lessig and Colbert on 45)",
+      "title_creator_key": "remixing is okay lessig and colbert on 45|spinmeister"
+    },
     "ccmixter:19367": {
       "creator": "gmz",
       "duplicate_of": "ccmixter:19367",
@@ -267,6 +286,26 @@
       "title": "Persephone",
       "title_creator_key": "persephone|madam snowflake"
     },
+    "ccmixter:23719": {
+      "creator": "J.Lang",
+      "first_seen_at": "2026-12-30T13:51:32+00:00",
+      "last_seen_at": "2026-12-30T13:51:35+00:00",
+      "media_url": "https://ccmixter.org/content/djlang59/djlang59_-_The_White_Cube-_so_so_cold_treatmeant.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/djlang59/djlang59_-_The_White_Cube-_so_so_cold_treatmeant.mp3",
+      "page_url": "https://ccmixter.org/files/djlang59/23719",
+      "page_url_normalized": "https://ccmixter.org/files/djlang59/23719",
+      "policy_version": 2,
+      "queries": [
+        "tags:female_vocals:offset=60"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "ba0dfbf8e3d4cdf2e6b370457ecd43126d847d51cabb5fc059dc63037be252ff",
+      "source": "ccmixter",
+      "source_id": "23719",
+      "status": "candidate",
+      "title": "The White Cube- so so cold treatmeant",
+      "title_creator_key": "the white cube so so cold treatmeant|j lang"
+    },
     "ccmixter:23846": {
       "creator": "J.Lang",
       "duplicate_of": "ccmixter:23846",
@@ -288,6 +327,46 @@
       "title": "Put You Hands Up- Rude Boy Remix",
       "title_creator_key": "put you hands up rude boy remix|j lang"
     },
+    "ccmixter:23890": {
+      "creator": "Anchor",
+      "first_seen_at": "2026-12-30T13:51:35+00:00",
+      "last_seen_at": "2026-12-30T13:51:39+00:00",
+      "media_url": "https://ccmixter.org/content/anchormejans/anchormejans_-_Seraphim_of_The_White_Cube.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/anchormejans/anchormejans_-_Seraphim_of_The_White_Cube.mp3",
+      "page_url": "https://ccmixter.org/files/anchormejans/23890",
+      "page_url_normalized": "https://ccmixter.org/files/anchormejans/23890",
+      "policy_version": 2,
+      "queries": [
+        "tags:female_vocals:offset=90"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "d9ce56a8de2b76287981c7b38ca465b1a12fb317bac1e99ca08ebbb36ff83dfa",
+      "source": "ccmixter",
+      "source_id": "23890",
+      "status": "candidate",
+      "title": "Seraphim of The White Cube",
+      "title_creator_key": "seraphim of the white cube|anchor"
+    },
+    "ccmixter:24069": {
+      "creator": "Scott Altham",
+      "first_seen_at": "2026-12-30T13:52:15+00:00",
+      "last_seen_at": "2026-12-30T13:52:19+00:00",
+      "media_url": "https://ccmixter.org/content/scottaltham/scottaltham_-_Stretch_At_The_Grave.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/scottaltham/scottaltham_-_Stretch_At_The_Grave.mp3",
+      "page_url": "https://ccmixter.org/files/scottaltham/24069",
+      "page_url_normalized": "https://ccmixter.org/files/scottaltham/24069",
+      "policy_version": 2,
+      "queries": [
+        "tags:female_vocals:offset=60"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "19dd4052957286fb7b2c4d1b137cfa06fe177113a4a9a15c012f556a86eb07b5",
+      "source": "ccmixter",
+      "source_id": "24069",
+      "status": "candidate",
+      "title": "Stretch At The Grave",
+      "title_creator_key": "stretch at the grave|scott altham"
+    },
     "ccmixter:24177": {
       "creator": "SackJo22",
       "duplicate_of": "ccmixter:24177",
@@ -308,6 +387,26 @@
       "status": "candidate",
       "title": "White Out (Shade of the Moon Mix)",
       "title_creator_key": "white out shade of the moon mix|sackjo22"
+    },
+    "ccmixter:24221": {
+      "creator": "jacindae",
+      "first_seen_at": "2026-12-30T13:52:12+00:00",
+      "last_seen_at": "2026-12-30T13:52:15+00:00",
+      "media_url": "https://ccmixter.org/content/jacindae/jacindae_-_The_White_Cube_(Kyrie_Eleison).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/jacindae/jacindae_-_The_White_Cube_(Kyrie_Eleison).mp3",
+      "page_url": "https://ccmixter.org/files/jacindae/24221",
+      "page_url_normalized": "https://ccmixter.org/files/jacindae/24221",
+      "policy_version": 2,
+      "queries": [
+        "search:song vocals:offset=90"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "acdb97ebd737a592e38a22741aa3178ffd0dc84537e2e74b83c58dfd9c5a2a88",
+      "source": "ccmixter",
+      "source_id": "24221",
+      "status": "candidate",
+      "title": "The White Cube (Kyrie Eleison)",
+      "title_creator_key": "the white cube kyrie eleison|jacindae"
     },
     "ccmixter:24553": {
       "creator": "Madam Snowflake",
@@ -749,7 +848,7 @@
     "ccmixter:29560": {
       "creator": "Gonzo feat. Madam Snowflake",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:52:35+00:00",
       "media_url": "https://ccmixter.org/content/Gonzo/Gonzo_-_I_miss_u.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Gonzo/Gonzo_-_I_miss_u.mp3",
       "page_url": "https://ccmixter.org/files/Gonzo/29560",
@@ -871,7 +970,7 @@
     "ccmixter:32556": {
       "creator": "Hans Atom feat. Adisa McKenzie",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:52:35+00:00",
       "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_Rich.mp3",
       "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_Rich.mp3",
       "page_url": "https://ccmixter.org/files/hansatom/32556",
@@ -1026,6 +1125,26 @@
       "status": "rejected",
       "title": "In Peace",
       "title_creator_key": "in peace|madam snowflake"
+    },
+    "ccmixter:33646": {
+      "creator": "Admiral Bob",
+      "first_seen_at": "2026-12-30T13:52:08+00:00",
+      "last_seen_at": "2026-12-30T13:52:12+00:00",
+      "media_url": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Rooted_In_Peace.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Rooted_In_Peace.mp3",
+      "page_url": "https://ccmixter.org/files/admiralbob77/33646",
+      "page_url_normalized": "https://ccmixter.org/files/admiralbob77/33646",
+      "policy_version": 2,
+      "queries": [
+        "search:vocal band:offset=90"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "e2b59d883871ac9f668a20b0fe3798621ea4928bf0447442bbc049e2dc7c461f",
+      "source": "ccmixter",
+      "source_id": "33646",
+      "status": "candidate",
+      "title": "Rooted In Peace",
+      "title_creator_key": "rooted in peace|admiral bob"
     },
     "ccmixter:33696": {
       "creator": "J.Lang",
@@ -1205,6 +1324,26 @@
       "title": "Please Don't Wish Me A Merry Christmas",
       "title_creator_key": "please don t wish me a merry christmas|kara square"
     },
+    "ccmixter:34744": {
+      "creator": "Zep Hurme",
+      "first_seen_at": "2026-12-30T13:51:39+00:00",
+      "last_seen_at": "2026-12-30T13:51:43+00:00",
+      "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Keep_Your_Worries_Away.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Keep_Your_Worries_Away.mp3",
+      "page_url": "https://ccmixter.org/files/zep_hurme/34744",
+      "page_url_normalized": "https://ccmixter.org/files/zep_hurme/34744",
+      "policy_version": 2,
+      "queries": [
+        "tags:male_vocals:offset=60"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "7484c0ebc6c8dd483abb596d98905d2b6077fbbe360b1b6c6824fa9ed5ee0dc5",
+      "source": "ccmixter",
+      "source_id": "34744",
+      "status": "candidate",
+      "title": "Keep Your Worries Away",
+      "title_creator_key": "keep your worries away|zep hurme"
+    },
     "ccmixter:34925": {
       "creator": "coruscate",
       "first_seen_at": "2026-12-30T09:03:21+00:00",
@@ -1382,7 +1521,7 @@
     "ccmixter:37848": {
       "creator": "Nethis feat. Ivan Chew (source vocals)",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:52:35+00:00",
       "media_url": "https://ccmixter.org/content/Nethis/Nethis_-_Like_A_Child.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Nethis/Nethis_-_Like_A_Child.mp3",
       "page_url": "https://ccmixter.org/files/Nethis/37848",
@@ -1732,6 +1871,26 @@
       "status": "candidate",
       "title": "Black Shadow",
       "title_creator_key": "black shadow|hans atom"
+    },
+    "ccmixter:42461": {
+      "creator": "Shyness",
+      "first_seen_at": "2026-12-30T13:51:47+00:00",
+      "last_seen_at": "2026-12-30T13:51:50+00:00",
+      "media_url": "https://ccmixter.org/content/Shyness/Shyness_-_You.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Shyness/Shyness_-_You.mp3",
+      "page_url": "https://ccmixter.org/files/Shyness/42461",
+      "page_url_normalized": "https://ccmixter.org/files/Shyness/42461",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals electronic:offset=60"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "1cebdf04580bb7bfdd44e69031bd5492c23735e2334a28dd9a9457e096a2051d",
+      "source": "ccmixter",
+      "source_id": "42461",
+      "status": "candidate",
+      "title": "You",
+      "title_creator_key": "you|shyness"
     },
     "ccmixter:42632": {
       "creator": "Donnie Ozone",
@@ -2650,7 +2809,7 @@
     "ccmixter:57918": {
       "creator": "mykleanthony feat. Airtone",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:52:35+00:00",
       "media_url": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_I_m_Not_Sure.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_I_m_Not_Sure.mp3",
       "page_url": "https://ccmixter.org/files/mykleanthony/57918",
@@ -2665,6 +2824,26 @@
       "status": "approved",
       "title": "I'm Not Sure",
       "title_creator_key": "i m not sure|mykleanthony feat airtone"
+    },
+    "ccmixter:58232": {
+      "creator": "starfrosch",
+      "first_seen_at": "2026-12-30T13:51:54+00:00",
+      "last_seen_at": "2026-12-30T13:51:58+00:00",
+      "media_url": "https://ccmixter.org/content/starfrosch/starfrosch_-_Put_Your_Hands_Up_feat._Andres_Franco.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/starfrosch/starfrosch_-_Put_Your_Hands_Up_feat._Andres_Franco.mp3",
+      "page_url": "https://ccmixter.org/files/starfrosch/58232",
+      "page_url_normalized": "https://ccmixter.org/files/starfrosch/58232",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals hip_hop:offset=60"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "f6ec3303e202ac963cf30e8505cc026e27abfeb5ca1413f88573c2c5f21ba497",
+      "source": "ccmixter",
+      "source_id": "58232",
+      "status": "candidate",
+      "title": "Put Your Hands Up feat. Andres Franco",
+      "title_creator_key": "put your hands up feat andres franco|starfrosch"
     },
     "ccmixter:58322": {
       "creator": "Apoxode",
@@ -2789,7 +2968,7 @@
     "ccmixter:58898": {
       "creator": "Kara Square feat. Mr. Yesterday (vocals) and Tobias Weber (guitar)",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:52:35+00:00",
       "media_url": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Top_of_the_Mountain_1.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Top_of_the_Mountain_1.mp3",
       "page_url": "https://ccmixter.org/files/mindmapthat/58898",
@@ -2842,6 +3021,26 @@
       "status": "candidate",
       "title": "Dirtbag",
       "title_creator_key": "dirtbag|robbero"
+    },
+    "ccmixter:59729": {
+      "creator": "J.Lang",
+      "first_seen_at": "2026-12-30T13:51:43+00:00",
+      "last_seen_at": "2026-12-30T13:51:47+00:00",
+      "media_url": "https://ccmixter.org/content/djlang59/djlang59_-_Probably_Shouldn_t.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/djlang59/djlang59_-_Probably_Shouldn_t.mp3",
+      "page_url": "https://ccmixter.org/files/djlang59/59729",
+      "page_url_normalized": "https://ccmixter.org/files/djlang59/59729",
+      "policy_version": 2,
+      "queries": [
+        "tags:male_vocals:offset=90"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "aa04f42278ad2a2dd1f77894f4967c27b5439d25ef9a26d35d4563fb6b0f5dd0",
+      "source": "ccmixter",
+      "source_id": "59729",
+      "status": "candidate",
+      "title": "Probably Shouldn't",
+      "title_creator_key": "probably shouldn t|j lang"
     },
     "ccmixter:59840": {
       "creator": "Admiral Bob",
@@ -2923,7 +3122,7 @@
     "ccmixter:60052": {
       "creator": "Zep Hurme feat. i_rebel",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:52:35+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Leaving_Babylon.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Leaving_Babylon.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/60052",
@@ -3140,7 +3339,7 @@
     "ccmixter:64191": {
       "creator": "Zep Hurme feat. Lisa DeBenedictis",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:52:35+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/64191",
@@ -3195,6 +3394,26 @@
       "status": "candidate",
       "title": "Trancemutate",
       "title_creator_key": "trancemutate|rataxes"
+    },
+    "ccmixter:65841": {
+      "creator": "Radioontheshelf",
+      "first_seen_at": "2026-12-30T13:51:58+00:00",
+      "last_seen_at": "2026-12-30T13:52:02+00:00",
+      "media_url": "https://ccmixter.org/content/Radioontheshelf/Radioontheshelf_-_A_Movement_Of_Notes_1.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Radioontheshelf/Radioontheshelf_-_A_Movement_Of_Notes_1.mp3",
+      "page_url": "https://ccmixter.org/files/Radioontheshelf/65841",
+      "page_url_normalized": "https://ccmixter.org/files/Radioontheshelf/65841",
+      "policy_version": 2,
+      "queries": [
+        "search:singing:offset=60"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "bb34994d5ca32dfca5f388cd8e1f127fd877e80e0bc6247f26775114a13909f0",
+      "source": "ccmixter",
+      "source_id": "65841",
+      "status": "candidate",
+      "title": "A Movement Of Notes",
+      "title_creator_key": "a movement of notes|radioontheshelf"
     },
     "ccmixter:65897": {
       "creator": "Admiral Bob",
@@ -3255,6 +3474,26 @@
       "title": "Goodbar Good night",
       "title_creator_key": "goodbar good night|thespinwires"
     },
+    "ccmixter:66309": {
+      "creator": "Radioontheshelf",
+      "first_seen_at": "2026-12-30T13:52:02+00:00",
+      "last_seen_at": "2026-12-30T13:52:06+00:00",
+      "media_url": "https://ccmixter.org/content/Radioontheshelf/Radioontheshelf_-_Such_A_Good_Night.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Radioontheshelf/Radioontheshelf_-_Such_A_Good_Night.mp3",
+      "page_url": "https://ccmixter.org/files/Radioontheshelf/66309",
+      "page_url_normalized": "https://ccmixter.org/files/Radioontheshelf/66309",
+      "policy_version": 2,
+      "queries": [
+        "search:singing:offset=90"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "20a70053de9c96beb9020997637b10497778af49cfb6babfbbff0be85b62ff05",
+      "source": "ccmixter",
+      "source_id": "66309",
+      "status": "candidate",
+      "title": "Such A Good Night",
+      "title_creator_key": "such a good night|radioontheshelf"
+    },
     "ccmixter:66403": {
       "creator": "Radioontheshelf",
       "first_seen_at": "2026-12-30T09:15:05+00:00",
@@ -3278,7 +3517,7 @@
     "ccmixter:66421": {
       "creator": "Bocrew feat. THEDEEPR",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:52:35+00:00",
       "media_url": "https://ccmixter.org/content/BOCrew/BOCrew_-_R_ves_et_Perspectives_album_Promo.mp3",
       "media_url_normalized": "https://ccmixter.org/content/BOCrew/BOCrew_-_R_ves_et_Perspectives_album_Promo.mp3",
       "page_url": "https://ccmixter.org/files/BOCrew/66421",
@@ -3410,6 +3649,26 @@
       "status": "rejected",
       "title": "The Most Beautiful Girl I've Ever Seen (Acapella)",
       "title_creator_key": "the most beautiful girl i ve ever seen acapella|moetrain"
+    },
+    "ccmixter:815": {
+      "creator": "Philozophi",
+      "first_seen_at": "2026-12-30T13:51:50+00:00",
+      "last_seen_at": "2026-12-30T13:51:54+00:00",
+      "media_url": "https://ccmixter.org/content/philozophi/philozophi_-_Creep_Deep.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/philozophi/philozophi_-_Creep_Deep.mp3",
+      "page_url": "https://ccmixter.org/files/philozophi/815",
+      "page_url_normalized": "https://ccmixter.org/files/philozophi/815",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals electronic:offset=90"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "436bf987b0845100ad444fd8a67f0e30cd8e62d74d3fc32a4f68026d11810bd6",
+      "source": "ccmixter",
+      "source_id": "815",
+      "status": "candidate",
+      "title": "Creep Deep",
+      "title_creator_key": "creep deep|philozophi"
     },
     "ccmixter:8721": {
       "creator": "Ghost_k (Ghost Kollective)",
