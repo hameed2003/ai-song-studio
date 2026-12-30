@@ -28,7 +28,7 @@ MANIFEST = DEST / "candidate_manifest.json"
 API = "https://api.openverse.org/v1/audio/"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
 MAX_NEW_CANDIDATES = 16
-MAX_SEARCHES = 10
+MAX_SEARCHES = 14
 MAX_PAGES_PER_QUERY = int(os.environ.get("OPENVERSE_MAX_PAGES_PER_QUERY", "12"))
 MAX_DUPLICATE_STREAK = 10
 MAX_EMPTY_QUERIES = 4
@@ -39,13 +39,18 @@ RUN_BUDGET_SECONDS = 7 * 60
 REQUEST_TIMEOUT = 25
 DOWNLOAD_TIMEOUT = 40
 SCREEN_TIMEOUT_SECONDS = 45
-DISCOVERY_POLICY_VERSION = 2
+DISCOVERY_POLICY_VERSION = 3
 SUPPORTED_FORMATS = {"mp3", "ogg", "oga", "flac", "wav", "m4a", "aac"}
 
 # Openverse supports separate field search for tags/title/creator; q must not
 # be combined with those fields. Single-tag routes reduce false-empty searches.
 # Queries describe content type only, never the user's preferred genre or style.
 SEARCH_ROUTES = [
+    # English-focused queries first; language is still verified by listening.
+    ("tags", "english"),
+    ("tags", "english vocals"),
+    ("q", "english song vocals"),
+    ("q", "sung in english"),
     ("tags", "vocal"),
     ("tags", "vocals"),
     ("tags", "singing"),

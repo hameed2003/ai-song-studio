@@ -11,6 +11,9 @@ from fetch_openverse import allowed_license, has_vocal_and_instrument_tags, sear
 
 
 class OpenverseDiscoveryTests(unittest.TestCase):
+    def test_english_search_routes_are_prioritized_before_general_vocal_search(self):
+        self.assertIn(("tags", "english"), fetch_openverse.SEARCH_ROUTES[:4])
+        self.assertEqual(fetch_openverse.MAX_SEARCHES, 14)
     def test_only_plain_by_cc0_and_pdm_licenses_are_allowed(self):
         cases = [
             ({"license": "by", "license_version": "4.0",
