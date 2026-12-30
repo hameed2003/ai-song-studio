@@ -46,10 +46,15 @@ AUDIO_EXTENSIONS = {".ogg", ".oga", ".mp3", ".wav", ".flac", ".m4a", ".aac"}
 
 CATEGORIES = [
     "Audio files of songs",
-    "Audio files of songs in English",
     "Audio files of vocal music",
     "Audio files of male singing",
     "Audio files of female singing",
+    "Audio files of male vocalists",
+    "Audio files of female vocalists",
+    "Audio files of folk music",
+    "Audio files of traditional music",
+    "Audio files of choral music",
+    "Audio files of songs in English",
 ]
 BLOCK_TERMS = (
     "podcast", "podcaster", "voice intro", "voice sample", "spoken word",
@@ -480,7 +485,7 @@ def main() -> None:
 
     print(
         "Wikimedia Commons discovery started. Shared candidate files are preserved; "
-        "YAMNet is a triage signal and cannot discard a downloaded candidate.",
+        "Automated vocal classification is disabled; every candidate requires human listening.",
         flush=True,
     )
 
