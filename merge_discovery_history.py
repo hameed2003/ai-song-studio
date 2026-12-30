@@ -27,9 +27,12 @@ def parse_time(value: Any) -> datetime | None:
     if not value:
         return None
     try:
-        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
     except (TypeError, ValueError):
         return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
 
 
 def newest_record(records: list[dict]) -> dict:
@@ -71,11 +74,35 @@ def merge_record(left: dict, right: dict) -> dict:
                 queries.append(query)
     merged["queries"] = queries[-12:]
 
-    # Approval and human-reviewed candidates are never downgraded by older
-    # seen/rejected rows. A duplicate is terminal but lower than a candidate.
-    statuses = [status for status in (left.get("status"), right.get("status")) if status]
-    if statuses:
-        merged["status"] = max(statuses, key=lambda s: STATUS_PRIORITY.get(str(s), 0))
+    # Owner approval outranks a candidate, and a candidate outranks a duplicate.
+    # These states are terminal: an older runner must never downgrade them.
+    terminal = [
+        record for record in (left, right)
+        if record.get("status") in {"approved", "candidate", "duplicate"}
+    ]
+    if terminal:
+        preferred_status = max(
+            (record.get("status") for record in terminal),
+            key=lambda status: STATUS_PRIORITY.get(str(status), 0),
+        )
+        status_records = [
+            record for record in terminal
+            if record.get("status") == preferred_status
+        ]
+        selected = newest_record(status_records)
+        merged["status"] = preferred_status
+    else:
+        # For non-terminal states, newer policy/timestamp wins. This prevents an
+        # old rejection from suppressing a newer retryable or processing state.
+        selected = winner
+        if not selected.get("status"):
+            other = right if winner is left else left
+            selected = other if other.get("status") else selected
+        if selected.get("status"):
+            merged["status"] = selected["status"]
+
+    if selected.get("reason"):
+        merged["reason"] = selected["reason"]
 
     versions = [
         int(value or 0)
@@ -84,15 +111,6 @@ def merge_record(left: dict, right: dict) -> dict:
     ]
     if versions:
         merged["policy_version"] = max(versions)
-
-    chosen_status = merged.get("status")
-    status_records = [
-        record for record in (left, right) if record.get("status") == chosen_status
-    ]
-    if status_records:
-        preferred = newest_record(status_records)
-        if preferred.get("reason"):
-            merged["reason"] = preferred["reason"]
 
     return merged
 
