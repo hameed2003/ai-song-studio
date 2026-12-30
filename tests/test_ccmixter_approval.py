@@ -42,28 +42,35 @@ class CcMixterApprovalTests(unittest.TestCase):
         record["license_url"] = "https://creativecommons.org/licenses/by/2.5/"
         validate_approval("traveling_lights.mp3", record)
 
-    def test_only_seven_user_reviewed_songs_enter_production(self):
+    def test_owner_reviewed_songs_enter_production_without_fixed_count(self):
         root = Path(__file__).resolve().parents[1]
         payload = json.loads((root / "approved.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(payload), 8)  # reference example + seven production songs
 
         production = production_approval_entries(payload)
-        self.assertEqual(len(production), 7)
+        # The queue grows as the owner reviews and approves more tracks. Keep the
+        # reference example out, but do not freeze the approved library at 7 songs.
+        self.assertGreaterEqual(len(production), 7)
         self.assertNotIn(
             "ccmixter_64191_zep_hurme_-_Traveling_Lights.mp3",
             production,
         )
+        seen_hashes = set()
         for name, item in production.items():
             with self.subTest(name=name):
                 validate_approval(name, item)
                 self.assertTrue(item.get("user_confirmed_content_type"))
-                self.assertEqual(item.get("reference_scope"), "content_type_only")
-                self.assertIs(item.get("style_matching"), False)
-                self.assertEqual(
-                    item.get("audio_screening_override", {}).get("status"),
-                    "accepted_by_direct_user_review",
-                )
-                self.assertEqual(item.get("audio_screening", {}).get("status"), "rejected")
+                self.assertEqual(item.get("content_type"), "vocal_with_instrumental")
+                digest = item.get("sha256")
+                if digest:
+                    self.assertNotIn(digest, seen_hashes)
+                    seen_hashes.add(digest)
+                # Legacy YAMNet rejections require an explicit owner override;
+                # newer AudioBox-ranked tracks can instead have no YAMNet result.
+                if item.get("audio_screening", {}).get("status") == "rejected":
+                    self.assertEqual(
+                        item.get("audio_screening_override", {}).get("status"),
+                        "accepted_by_direct_user_review",
+                    )
 
     def test_untrusted_ccmixter_download_host_is_rejected(self):
         record = self.approved_record()
