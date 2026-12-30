@@ -85,7 +85,9 @@ def supported_audio_mime(mime: str, suffix: str) -> bool:
 def allowed_license(short_name: str, license_url: str) -> bool:
     short = plain(short_name).lower()
     url = plain(license_url).lower()
-    if short == "cc0" or "creativecommons.org/publicdomain/zero/" in url:
+    if short.startswith("cc0") or "creativecommons.org/publicdomain/zero/" in url:
+        return True
+    if short.startswith("pdm") and "creativecommons.org/publicdomain/mark/1.0" in url:
         return True
     return (
         short.startswith("cc by ")
@@ -366,7 +368,11 @@ def fetch_approved() -> list[dict]:
     for name, item in entries.items():
         if not isinstance(item, dict):
             raise RuntimeError(f"Approval entry must be an object: {name}")
-        validate_approval(name, item)
+        try:
+            validate_approval(name, item)
+        except (ValueError, TypeError) as exc:
+            print(f"Skipping invalid approval {name}: {exc}")
+            continue
         expected_hash = item["sha256"].lower()
         if expected_hash in seen_hashes:
             raise RuntimeError(f"Duplicate approved recording in approved.json: {name}")
