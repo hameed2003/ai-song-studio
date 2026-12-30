@@ -17,6 +17,7 @@ class CcMixterApprovalTests(unittest.TestCase):
             "commercial_use_allowed": True,
             "compilation_redistribution_allowed": True,
             "content_type": "vocal_with_instrumental",
+            "english_vocals_confirmed": True,
             "title": "Traveling Lights",
             "artist": "Zep Hurme feat. DeBenedictis (Lisa DeBenedictis)",
             "direct_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
@@ -35,6 +36,18 @@ class CcMixterApprovalTests(unittest.TestCase):
             self.approved_record(),
         )
 
+
+    def test_missing_english_confirmation_is_rejected(self):
+        record = self.approved_record()
+        record.pop("english_vocals_confirmed")
+        with self.assertRaisesRegex(ValueError, "English lyrics/vocals"):
+            validate_approval("traveling_lights.mp3", record)
+
+    def test_false_english_confirmation_is_rejected(self):
+        record = self.approved_record()
+        record["english_vocals_confirmed"] = False
+        with self.assertRaisesRegex(ValueError, "English lyrics/vocals"):
+            validate_approval("traveling_lights.mp3", record)
 
     def test_cc_by_2_5_is_accepted_for_commercial_use_entries(self):
         record = self.approved_record()
@@ -57,9 +70,13 @@ class CcMixterApprovalTests(unittest.TestCase):
         seen_hashes = set()
         for name, item in production.items():
             with self.subTest(name=name):
-                validate_approval(name, item)
                 self.assertTrue(item.get("user_confirmed_content_type"))
                 self.assertEqual(item.get("content_type"), "vocal_with_instrumental")
+                if item.get("english_vocals_confirmed") is True:
+                    validate_approval(name, item)
+                else:
+                    with self.assertRaisesRegex(ValueError, "English lyrics/vocals"):
+                        validate_approval(name, item)
                 digest = item.get("sha256")
                 if digest:
                     self.assertNotIn(digest, seen_hashes)
