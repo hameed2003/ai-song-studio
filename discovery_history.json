@@ -1,5 +1,5 @@
 {
-  "record_count": 1274,
+  "record_count": 1290,
   "records": {
     "ccmixter:14514": {
       "creator": "mullion",
@@ -393,6 +393,26 @@
       "title": "Heart On Redial",
       "title_creator_key": "heart on redial|loveshadow"
     },
+    "ccmixter:27099": {
+      "creator": "Alex",
+      "first_seen_at": "2026-12-30T09:31:15+00:00",
+      "last_seen_at": "2026-12-30T09:31:20+00:00",
+      "media_url": "https://ccmixter.org/content/AlexBeroza/AlexBeroza_-_Tell_Somebody.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/AlexBeroza/AlexBeroza_-_Tell_Somebody.mp3",
+      "page_url": "https://ccmixter.org/files/AlexBeroza/27099",
+      "page_url_normalized": "https://ccmixter.org/files/AlexBeroza/27099",
+      "policy_version": 2,
+      "queries": [
+        "search:song vocals:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "c3d49a8117b0f0848be654ae9454903258eb4a9e35f8d14b439dd21478409465",
+      "source": "ccmixter",
+      "source_id": "27099",
+      "status": "candidate",
+      "title": "Tell Somebody",
+      "title_creator_key": "tell somebody|alex"
+    },
     "ccmixter:27808": {
       "creator": "loveshadow",
       "first_seen_at": "2026-12-29T19:09:58+00:00",
@@ -472,7 +492,7 @@
     },
     "ccmixter:27918": {
       "creator": "Admiral Bob",
-      "first_seen_at": "2026-12-30T09:21:15+00:00",
+      "first_seen_at": "2026-12-30T09:14:23+00:00",
       "last_seen_at": "2026-12-30T09:21:18+00:00",
       "media_url": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Why_.mp3",
       "media_url_normalized": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Why_.mp3",
@@ -571,7 +591,7 @@
     },
     "ccmixter:28350": {
       "creator": "cdk",
-      "first_seen_at": "2026-12-30T09:20:54+00:00",
+      "first_seen_at": "2026-12-30T09:14:03+00:00",
       "last_seen_at": "2026-12-30T09:20:58+00:00",
       "media_url": "https://ccmixter.org/content/cdk/cdk_-_Forever_(strech_mix).mp3",
       "media_url_normalized": "https://ccmixter.org/content/cdk/cdk_-_Forever_(strech_mix).mp3",
@@ -709,7 +729,7 @@
     "ccmixter:29560": {
       "creator": "Gonzo feat. Madam Snowflake",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:22:23+00:00",
+      "last_seen_at": "2026-12-30T09:32:32+00:00",
       "media_url": "https://ccmixter.org/content/Gonzo/Gonzo_-_I_miss_u.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Gonzo/Gonzo_-_I_miss_u.mp3",
       "page_url": "https://ccmixter.org/files/Gonzo/29560",
@@ -807,7 +827,7 @@
     },
     "ccmixter:31670": {
       "creator": "Alex",
-      "first_seen_at": "2026-12-30T09:21:23+00:00",
+      "first_seen_at": "2026-12-30T09:14:31+00:00",
       "last_seen_at": "2026-12-30T09:21:27+00:00",
       "media_url": "https://ccmixter.org/content/AlexBeroza/AlexBeroza_-_Start_Again.mp3",
       "media_url_normalized": "https://ccmixter.org/content/AlexBeroza/AlexBeroza_-_Start_Again.mp3",
@@ -828,7 +848,7 @@
     "ccmixter:32556": {
       "creator": "Hans Atom feat. Adisa McKenzie",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:22:23+00:00",
+      "last_seen_at": "2026-12-30T09:32:32+00:00",
       "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_Rich.mp3",
       "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_Rich.mp3",
       "page_url": "https://ccmixter.org/files/hansatom/32556",
@@ -942,6 +962,26 @@
       "title": "Lamadio Tiado",
       "title_creator_key": "lamadio tiado|sackjo22"
     },
+    "ccmixter:33579": {
+      "creator": "basematic",
+      "first_seen_at": "2026-12-30T09:31:22+00:00",
+      "last_seen_at": "2026-12-30T09:31:26+00:00",
+      "media_url": "https://ccmixter.org/content/basematic/basematic_-_Orc_March.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/basematic/basematic_-_Orc_March.mp3",
+      "page_url": "https://ccmixter.org/files/basematic/33579",
+      "page_url_normalized": "https://ccmixter.org/files/basematic/33579",
+      "policy_version": 2,
+      "queries": [
+        "tags:male_vocals:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "1bc0b7110974b7e1d20cda1132beee340dfd13e4f04a9c40712efabdc3127cb2",
+      "source": "ccmixter",
+      "source_id": "33579",
+      "status": "candidate",
+      "title": "Orc March",
+      "title_creator_key": "orc march|basematic"
+    },
     "ccmixter:33628": {
       "creator": "Madam Snowflake",
       "first_seen_at": "2026-12-29T18:42:16+00:00",
@@ -1003,7 +1043,7 @@
     },
     "ccmixter:34020": {
       "creator": "Snowfield",
-      "first_seen_at": "2026-12-30T09:21:47+00:00",
+      "first_seen_at": "2026-12-30T09:14:53+00:00",
       "last_seen_at": "2026-12-30T09:21:50+00:00",
       "media_url": "https://ccmixter.org/content/Snowfield/Snowfield_-_If_You_Can_t-_Rush_Remix.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Snowfield/Snowfield_-_If_You_Can_t-_Rush_Remix.mp3",
@@ -1040,6 +1080,26 @@
       "status": "candidate",
       "title": "Stop (One More Time Remix 2011)",
       "title_creator_key": "stop one more time remix 2011|ghost_k ghost kollective"
+    },
+    "ccmixter:34377": {
+      "creator": "Base Mode",
+      "first_seen_at": "2026-12-30T09:31:39+00:00",
+      "last_seen_at": "2026-12-30T09:31:44+00:00",
+      "media_url": "https://ccmixter.org/content/basemode/basemode_-_Snowflake_-_Longing_(Base_Mode_Chillout_Mix).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/basemode/basemode_-_Snowflake_-_Longing_(Base_Mode_Chillout_Mix).mp3",
+      "page_url": "https://ccmixter.org/files/basemode/34377",
+      "page_url_normalized": "https://ccmixter.org/files/basemode/34377",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals electronic:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "e31eed72efbb19bf5567885b2e759629383ec61861fceda45882ff6869eaa4c7",
+      "source": "ccmixter",
+      "source_id": "34377",
+      "status": "candidate",
+      "title": "Snowflake - Longing (Base Mode Chillout Mix)",
+      "title_creator_key": "snowflake longing base mode chillout mix|base mode"
     },
     "ccmixter:34402": {
       "creator": "loveshadow",
@@ -1081,9 +1141,29 @@
       "title": "Ave",
       "title_creator_key": "ave|alex"
     },
+    "ccmixter:34622": {
+      "creator": "coruscate",
+      "first_seen_at": "2026-12-30T09:31:49+00:00",
+      "last_seen_at": "2026-12-30T09:31:53+00:00",
+      "media_url": "https://ccmixter.org/content/Coruscate/Coruscate_-_Indelible_Choices_Ft._SackJo22_Tom_Ena_Klaus_Neumaier.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Coruscate/Coruscate_-_Indelible_Choices_Ft._SackJo22_Tom_Ena_Klaus_Neumaier.mp3",
+      "page_url": "https://ccmixter.org/files/Coruscate/34622",
+      "page_url_normalized": "https://ccmixter.org/files/Coruscate/34622",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals jazz:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "666669b30ead5f248b8dfcb5177d340aff4815a62e46a2b56f09b76b4930bc0e",
+      "source": "ccmixter",
+      "source_id": "34622",
+      "status": "candidate",
+      "title": "Indelible Choices Ft. SackJo22, Tom Ena & Klaus Neumaier",
+      "title_creator_key": "indelible choices ft sackjo22 tom ena klaus neumaier|coruscate"
+    },
     "ccmixter:34678": {
       "creator": "Kara Square",
-      "first_seen_at": "2026-12-30T09:21:20+00:00",
+      "first_seen_at": "2026-12-30T09:14:28+00:00",
       "last_seen_at": "2026-12-30T09:21:23+00:00",
       "media_url": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Please_Don_t_Wish_Me_A_Merry_Christmas.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Please_Don_t_Wish_Me_A_Merry_Christmas.mp3",
@@ -1256,7 +1336,7 @@
     },
     "ccmixter:37766": {
       "creator": "reusenoise",
-      "first_seen_at": "2026-12-30T09:21:43+00:00",
+      "first_seen_at": "2026-12-30T09:14:50+00:00",
       "last_seen_at": "2026-12-30T09:21:46+00:00",
       "media_url": "https://ccmixter.org/content/reusenoise/reusenoise_-_Contemporary_(Happy)_Time.mp3",
       "media_url_normalized": "https://ccmixter.org/content/reusenoise/reusenoise_-_Contemporary_(Happy)_Time.mp3",
@@ -1277,7 +1357,7 @@
     "ccmixter:37848": {
       "creator": "Nethis feat. Ivan Chew (source vocals)",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:22:23+00:00",
+      "last_seen_at": "2026-12-30T09:32:32+00:00",
       "media_url": "https://ccmixter.org/content/Nethis/Nethis_-_Like_A_Child.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Nethis/Nethis_-_Like_A_Child.mp3",
       "page_url": "https://ccmixter.org/files/Nethis/37848",
@@ -1312,6 +1392,25 @@
       "title": "Autobiography",
       "title_creator_key": "autobiography|steven m bryant"
     },
+    "ccmixter:38104": {
+      "creator": "Admiral Bob",
+      "first_seen_at": "2026-12-30T09:31:26+00:00",
+      "last_seen_at": "2026-12-30T09:31:29+00:00",
+      "media_url": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Free_Music_and_Free_Beer.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Free_Music_and_Free_Beer.mp3",
+      "page_url": "https://ccmixter.org/files/admiralbob77/38104",
+      "page_url_normalized": "https://ccmixter.org/files/admiralbob77/38104",
+      "policy_version": 2,
+      "queries": [
+        "tags:male_vocals:offset=30"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: a cappella",
+      "source": "ccmixter",
+      "source_id": "38104",
+      "status": "rejected",
+      "title": "Free Music and Free Beer",
+      "title_creator_key": "free music and free beer|admiral bob"
+    },
     "ccmixter:38156": {
       "creator": "unreal_dm",
       "first_seen_at": "2026-12-30T09:03:50+00:00",
@@ -1334,7 +1433,7 @@
     },
     "ccmixter:38226": {
       "creator": "Madam Snowflake",
-      "first_seen_at": "2026-12-30T09:21:56+00:00",
+      "first_seen_at": "2026-12-30T09:15:03+00:00",
       "last_seen_at": "2026-12-30T09:21:59+00:00",
       "media_url": "https://ccmixter.org/content/snowflake/snowflake_-_Free_Hearts_(pell).mp3",
       "media_url_normalized": "https://ccmixter.org/content/snowflake/snowflake_-_Free_Hearts_(pell).mp3",
@@ -1431,27 +1530,28 @@
     },
     "ccmixter:40208": {
       "creator": "Tom Ray",
-      "first_seen_at": "2026-12-30T09:21:34+00:00",
+      "first_seen_at": "2026-12-30T09:14:42+00:00",
       "last_seen_at": "2026-12-30T09:21:38+00:00",
       "media_url": "https://ccmixter.org/content/tmray/tmray_-_Forget_It_-_Demo.mp3",
       "media_url_normalized": "https://ccmixter.org/content/tmray/tmray_-_Forget_It_-_Demo.mp3",
       "page_url": "https://ccmixter.org/files/tmray/40208",
       "page_url_normalized": "https://ccmixter.org/files/tmray/40208",
+      "policy_decision": "explicit_source_rejection",
       "policy_version": 2,
       "queries": [
         "tags:vocals rock:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
+      "reason": "Rejected from quarantine because ccMixter source metadata explicitly identifies a cappella/isolated-stem content: stems",
       "sha256": "b6eddb70171392c6b3d5774ada9c2d938a86b62c8f8f0bd7795d9a9facd97afa",
       "source": "ccmixter",
       "source_id": "40208",
-      "status": "candidate",
+      "status": "rejected",
       "title": "Forget It - Demo",
       "title_creator_key": "forget it demo|tom ray"
     },
     "ccmixter:40493": {
       "creator": "Kamihamiha",
-      "first_seen_at": "2026-12-30T09:21:07+00:00",
+      "first_seen_at": "2026-12-30T09:14:15+00:00",
       "last_seen_at": "2026-12-30T09:21:09+00:00",
       "media_url": "https://ccmixter.org/content/Kamihamiha/Kamihamiha_-_Kamihamiha_-_The_Game_Has_Changed_(Full_Stems).mp3",
       "media_url_normalized": "https://ccmixter.org/content/Kamihamiha/Kamihamiha_-_Kamihamiha_-_The_Game_Has_Changed_(Full_Stems).mp3",
@@ -1470,12 +1570,13 @@
     },
     "ccmixter:40506": {
       "creator": "Kamihamiha",
-      "first_seen_at": "2026-12-30T09:21:52+00:00",
+      "first_seen_at": "2026-12-30T09:14:59+00:00",
       "last_seen_at": "2026-12-30T09:25:14.576Z",
       "media_url": "https://ccmixter.org/content/Kamihamiha/Kamihamiha_-_Kamihamiha_-_We_The_People_Will_Not_Be_Chipped_(Full_Stems).mp3",
       "media_url_normalized": "https://ccmixter.org/content/Kamihamiha/Kamihamiha_-_Kamihamiha_-_We_The_People_Will_Not_Be_Chipped_(Full_Stems).mp3",
       "page_url": "https://ccmixter.org/files/Kamihamiha/40506",
       "page_url_normalized": "https://ccmixter.org/files/Kamihamiha/40506",
+      "policy_decision": "explicit_source_rejection",
       "policy_version": 2,
       "queries": [
         "tags:vocals hip_hop:offset=30"
@@ -1486,8 +1587,7 @@
       "source_id": "40506",
       "status": "rejected",
       "title": "Kamihamiha! - We The People Will Not Be Chipped (Full Stems)",
-      "title_creator_key": "kamihamiha we the people will not be chipped full stems|kamihamiha",
-      "policy_decision": "explicit_source_rejection"
+      "title_creator_key": "kamihamiha we the people will not be chipped full stems|kamihamiha"
     },
     "ccmixter:40622": {
       "creator": "Jeris",
@@ -1528,6 +1628,26 @@
       "title": "Oh Dear",
       "title_creator_key": "oh dear|viking kitteh"
     },
+    "ccmixter:41137": {
+      "creator": "DavChill",
+      "first_seen_at": "2026-12-30T09:31:44+00:00",
+      "last_seen_at": "2026-12-30T09:31:48+00:00",
+      "media_url": "https://ccmixter.org/content/Davidaff/Davidaff_-_I_miss_you.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Davidaff/Davidaff_-_I_miss_you.mp3",
+      "page_url": "https://ccmixter.org/files/Davidaff/41137",
+      "page_url_normalized": "https://ccmixter.org/files/Davidaff/41137",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals electronic:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "dd55eb765d9220f83195014690e4f546a1bd0e447b1d9c249a78951083bbcaf3",
+      "source": "ccmixter",
+      "source_id": "41137",
+      "status": "candidate",
+      "title": "I miss you",
+      "title_creator_key": "i miss you|davchill"
+    },
     "ccmixter:41323": {
       "creator": "SackJo22",
       "first_seen_at": "2026-12-29T18:51:26+00:00",
@@ -1548,9 +1668,29 @@
       "title": "The Haunted Hotel",
       "title_creator_key": "the haunted hotel|sackjo22"
     },
+    "ccmixter:41593": {
+      "creator": "l4m",
+      "first_seen_at": "2026-12-30T09:31:55+00:00",
+      "last_seen_at": "2026-12-30T09:32:00+00:00",
+      "media_url": "https://ccmixter.org/content/L4M/L4M_-_L4M_feat._Cris_Supra_-_La_Playa.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/L4M/L4M_-_L4M_feat._Cris_Supra_-_La_Playa.mp3",
+      "page_url": "https://ccmixter.org/files/L4M/41593",
+      "page_url_normalized": "https://ccmixter.org/files/L4M/41593",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals hip_hop:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "f005dc4e6e3d324171a989fa3430f76ead3b75352f54bf789f284646610f7e6a",
+      "source": "ccmixter",
+      "source_id": "41593",
+      "status": "candidate",
+      "title": "L4M feat. Cris Supra - La Playa",
+      "title_creator_key": "l4m feat cris supra la playa|l4m"
+    },
     "ccmixter:42282": {
       "creator": "Hans Atom",
-      "first_seen_at": "2026-12-30T09:21:09+00:00",
+      "first_seen_at": "2026-12-30T09:14:18+00:00",
       "last_seen_at": "2026-12-30T09:21:13+00:00",
       "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_Black_Shadow.mp3",
       "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_Black_Shadow.mp3",
@@ -1570,7 +1710,7 @@
     },
     "ccmixter:42632": {
       "creator": "Donnie Ozone",
-      "first_seen_at": "2026-12-30T09:21:50+00:00",
+      "first_seen_at": "2026-12-30T09:14:57+00:00",
       "last_seen_at": "2026-12-30T09:21:52+00:00",
       "media_url": "https://ccmixter.org/content/donnieozone/donnieozone_-_Perpetual_Motion.mp3",
       "media_url_normalized": "https://ccmixter.org/content/donnieozone/donnieozone_-_Perpetual_Motion.mp3",
@@ -1662,7 +1802,7 @@
     },
     "ccmixter:45240": {
       "creator": "Thespinwires",
-      "first_seen_at": "2026-12-30T09:21:40+00:00",
+      "first_seen_at": "2026-12-30T09:14:47+00:00",
       "last_seen_at": "2026-12-30T09:21:43+00:00",
       "media_url": "https://ccmixter.org/content/Thespinwires/Thespinwires_-_Procrastinating_in_The_Sun_Vocals.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Thespinwires/Thespinwires_-_Procrastinating_in_The_Sun_Vocals.mp3",
@@ -1776,9 +1916,29 @@
       "title": "Sunshine (feat Andres Franco)",
       "title_creator_key": "sunshine feat andres franco|funnywico"
     },
+    "ccmixter:45845": {
+      "creator": "Funnywico",
+      "first_seen_at": "2026-12-30T09:31:35+00:00",
+      "last_seen_at": "2026-12-30T09:31:39+00:00",
+      "media_url": "https://ccmixter.org/content/Funnywico/Funnywico_-_Ahi_Vienen_(Country_Version).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Funnywico/Funnywico_-_Ahi_Vienen_(Country_Version).mp3",
+      "page_url": "https://ccmixter.org/files/Funnywico/45845",
+      "page_url_normalized": "https://ccmixter.org/files/Funnywico/45845",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals pop:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "e1641909022501507b6cca4d9dfab05b21236b1218845dfacc000bea4f29342c",
+      "source": "ccmixter",
+      "source_id": "45845",
+      "status": "candidate",
+      "title": "Ahi Vienen (Country Version)",
+      "title_creator_key": "ahi vienen country version|funnywico"
+    },
     "ccmixter:46066": {
       "creator": "Donnie Ozone",
-      "first_seen_at": "2026-12-30T09:21:05+00:00",
+      "first_seen_at": "2026-12-30T09:14:13+00:00",
       "last_seen_at": "2026-12-30T09:21:07+00:00",
       "media_url": "https://ccmixter.org/content/donnieozone/donnieozone_-_Power_Music.mp3",
       "media_url_normalized": "https://ccmixter.org/content/donnieozone/donnieozone_-_Power_Music.mp3",
@@ -1873,6 +2033,25 @@
       "title": "City life [Deep mix]",
       "title_creator_key": "city life deep mix|naotko"
     },
+    "ccmixter:47456": {
+      "creator": "kizzylotus",
+      "first_seen_at": "2026-12-30T09:31:20+00:00",
+      "last_seen_at": "2026-12-30T09:31:22+00:00",
+      "media_url": "https://ccmixter.org/content/kizzylotus/kizzylotus_-_Homesick.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/kizzylotus/kizzylotus_-_Homesick.mp3",
+      "page_url": "https://ccmixter.org/files/kizzylotus/47456",
+      "page_url_normalized": "https://ccmixter.org/files/kizzylotus/47456",
+      "policy_version": 2,
+      "queries": [
+        "tags:female_vocals:offset=0"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "47456",
+      "status": "rejected",
+      "title": "Homesick",
+      "title_creator_key": "homesick|kizzylotus"
+    },
     "ccmixter:48016": {
       "creator": "StillpointDigPr",
       "first_seen_at": "2026-12-30T09:02:38+00:00",
@@ -1912,7 +2091,7 @@
     },
     "ccmixter:4902": {
       "creator": "Ran Dumb Dots...... .. .",
-      "first_seen_at": "2026-12-30T09:20:58+00:00",
+      "first_seen_at": "2026-12-30T09:14:07+00:00",
       "last_seen_at": "2026-12-30T09:21:01+00:00",
       "media_url": "https://ccmixter.org/content/randumbdots/randumbdots_-_Late_Night_Vocal_Improv.mp3",
       "media_url_normalized": "https://ccmixter.org/content/randumbdots/randumbdots_-_Late_Night_Vocal_Improv.mp3",
@@ -2104,7 +2283,7 @@
     },
     "ccmixter:51905": {
       "creator": "reiswerk",
-      "first_seen_at": "2026-12-30T09:21:01+00:00",
+      "first_seen_at": "2026-12-30T09:14:09+00:00",
       "last_seen_at": "2026-12-30T09:21:05+00:00",
       "media_url": "https://ccmixter.org/content/Reiswerk/Reiswerk_-_Beat_down_Babylon.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Reiswerk/Reiswerk_-_Beat_down_Babylon.mp3",
@@ -2183,7 +2362,7 @@
     },
     "ccmixter:54335": {
       "creator": "Kara Square",
-      "first_seen_at": "2026-12-30T09:21:27+00:00",
+      "first_seen_at": "2026-12-30T09:14:35+00:00",
       "last_seen_at": "2026-12-30T09:21:30+00:00",
       "media_url": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Hanging_Eleven.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Hanging_Eleven.mp3",
@@ -2300,6 +2479,44 @@
       "title": "The Golden Door SING-ALONG",
       "title_creator_key": "the golden door sing along|kara square"
     },
+    "ccmixter:55741": {
+      "creator": "Thespinwires",
+      "first_seen_at": "2026-12-30T09:31:33+00:00",
+      "last_seen_at": "2026-12-30T09:31:35+00:00",
+      "media_url": "https://ccmixter.org/content/Thespinwires/Thespinwires_-_Blackout_Romeo_Vocals.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Thespinwires/Thespinwires_-_Blackout_Romeo_Vocals.mp3",
+      "page_url": "https://ccmixter.org/files/Thespinwires/55741",
+      "page_url_normalized": "https://ccmixter.org/files/Thespinwires/55741",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals rock:offset=30"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "55741",
+      "status": "rejected",
+      "title": "Blackout Romeo Vocals",
+      "title_creator_key": "blackout romeo vocals|thespinwires"
+    },
+    "ccmixter:56141": {
+      "creator": "Donnie Ozone",
+      "first_seen_at": "2026-12-30T09:31:53+00:00",
+      "last_seen_at": "2026-12-30T09:31:55+00:00",
+      "media_url": "https://ccmixter.org/content/donnieozone/donnieozone_-_Primitive_People.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/donnieozone/donnieozone_-_Primitive_People.mp3",
+      "page_url": "https://ccmixter.org/files/donnieozone/56141",
+      "page_url_normalized": "https://ccmixter.org/files/donnieozone/56141",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals hip_hop:offset=0"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "56141",
+      "status": "rejected",
+      "title": "Primitive People",
+      "title_creator_key": "primitive people|donnie ozone"
+    },
     "ccmixter:56173": {
       "creator": "Donnie Ozone",
       "first_seen_at": "2026-12-30T08:52:36+00:00",
@@ -2400,7 +2617,7 @@
     "ccmixter:57918": {
       "creator": "mykleanthony feat. Airtone",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:22:23+00:00",
+      "last_seen_at": "2026-12-30T09:32:32+00:00",
       "media_url": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_I_m_Not_Sure.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_I_m_Not_Sure.mp3",
       "page_url": "https://ccmixter.org/files/mykleanthony/57918",
@@ -2478,7 +2695,7 @@
     },
     "ccmixter:58540": {
       "creator": "cwbfoley",
-      "first_seen_at": "2026-12-30T09:21:18+00:00",
+      "first_seen_at": "2026-12-30T09:14:26+00:00",
       "last_seen_at": "2026-12-30T09:21:20+00:00",
       "media_url": "https://ccmixter.org/content/cwbfoley/cwbfoley_-_Love_That_Slumbers.mp3",
       "media_url_normalized": "https://ccmixter.org/content/cwbfoley/cwbfoley_-_Love_That_Slumbers.mp3",
@@ -2515,10 +2732,30 @@
       "title": "Taken by angels",
       "title_creator_key": "taken by angels|bluemillenium"
     },
+    "ccmixter:58742": {
+      "creator": "Apoxode",
+      "first_seen_at": "2026-12-30T09:31:11+00:00",
+      "last_seen_at": "2026-12-30T09:31:15+00:00",
+      "media_url": "https://ccmixter.org/content/Apoxode/Apoxode_-_Happy_Giftday.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Apoxode/Apoxode_-_Happy_Giftday.mp3",
+      "page_url": "https://ccmixter.org/files/Apoxode/58742",
+      "page_url_normalized": "https://ccmixter.org/files/Apoxode/58742",
+      "policy_version": 2,
+      "queries": [
+        "search:singer songwriter:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "3885a3d5fc58eda4bc82978689bc1c93d43dd6f1acd34c329b2ebc811bf36809",
+      "source": "ccmixter",
+      "source_id": "58742",
+      "status": "candidate",
+      "title": "Happy Giftday",
+      "title_creator_key": "happy giftday|apoxode"
+    },
     "ccmixter:58898": {
       "creator": "Kara Square feat. Mr. Yesterday (vocals) and Tobias Weber (guitar)",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:22:23+00:00",
+      "last_seen_at": "2026-12-30T09:32:32+00:00",
       "media_url": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Top_of_the_Mountain_1.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Top_of_the_Mountain_1.mp3",
       "page_url": "https://ccmixter.org/files/mindmapthat/58898",
@@ -2574,7 +2811,7 @@
     },
     "ccmixter:59840": {
       "creator": "Admiral Bob",
-      "first_seen_at": "2026-12-30T09:21:13+00:00",
+      "first_seen_at": "2026-12-30T09:14:21+00:00",
       "last_seen_at": "2026-12-30T09:21:15+00:00",
       "media_url": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Fish_in_the_Sea.mp3",
       "media_url_normalized": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Fish_in_the_Sea.mp3",
@@ -2613,7 +2850,7 @@
     },
     "ccmixter:59950": {
       "creator": "Thespinwires",
-      "first_seen_at": "2026-12-30T09:21:38+00:00",
+      "first_seen_at": "2026-12-30T09:14:45+00:00",
       "last_seen_at": "2026-12-30T09:21:40+00:00",
       "media_url": "https://ccmixter.org/content/Thespinwires/Thespinwires_-_Night_Life_-_Vocals.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Thespinwires/Thespinwires_-_Night_Life_-_Vocals.mp3",
@@ -2652,7 +2889,7 @@
     "ccmixter:60052": {
       "creator": "Zep Hurme feat. i_rebel",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:22:23+00:00",
+      "last_seen_at": "2026-12-30T09:32:32+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Leaving_Babylon.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Leaving_Babylon.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/60052",
@@ -2670,7 +2907,7 @@
     },
     "ccmixter:60053": {
       "creator": "DustyZonda",
-      "first_seen_at": "2026-12-30T09:20:58+00:00",
+      "first_seen_at": "2026-12-30T09:14:07+00:00",
       "last_seen_at": "2026-12-30T09:20:58+00:00",
       "page_url": "https://ccmixter.org/files/DustyZonda/60053",
       "page_url_normalized": "https://ccmixter.org/files/DustyZonda/60053",
@@ -2704,6 +2941,26 @@
       "status": "candidate",
       "title": "Tiny Spaceships",
       "title_creator_key": "tiny spaceships|hans atom"
+    },
+    "ccmixter:60660": {
+      "creator": "SackJo22",
+      "first_seen_at": "2026-12-30T09:32:04+00:00",
+      "last_seen_at": "2026-12-30T09:32:08+00:00",
+      "media_url": "https://ccmixter.org/content/SackJo22/SackJo22_-_Black_to_the_Night_(1000_Ways_Mix)_1.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/SackJo22/SackJo22_-_Black_to_the_Night_(1000_Ways_Mix)_1.mp3",
+      "page_url": "https://ccmixter.org/files/SackJo22/60660",
+      "page_url_normalized": "https://ccmixter.org/files/SackJo22/60660",
+      "policy_version": 2,
+      "queries": [
+        "search:singer songwriter:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "bdb57acf891905a0c0ece441d83e1e0ac9f53a04b0647b8ed1020c4c03e69315",
+      "source": "ccmixter",
+      "source_id": "60660",
+      "status": "candidate",
+      "title": "Black to the Night (1000 Ways Mix)",
+      "title_creator_key": "black to the night 1000 ways mix|sackjo22"
     },
     "ccmixter:60904": {
       "creator": "i_rebel",
@@ -2744,7 +3001,7 @@
     },
     "ccmixter:62202": {
       "creator": "Admiral Bob",
-      "first_seen_at": "2026-12-30T09:22:03+00:00",
+      "first_seen_at": "2026-12-30T09:15:09+00:00",
       "last_seen_at": "2026-12-30T09:22:07+00:00",
       "media_url": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Wanderer_(Take_2)_1.mp3",
       "media_url_normalized": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Wanderer_(Take_2)_1.mp3",
@@ -2821,10 +3078,30 @@
       "title": "Ophelia's Song (Vocals)",
       "title_creator_key": "ophelia s song vocals|musetta"
     },
+    "ccmixter:63518": {
+      "creator": "MalreDeszik",
+      "first_seen_at": "2026-12-30T09:31:29+00:00",
+      "last_seen_at": "2026-12-30T09:31:33+00:00",
+      "media_url": "https://ccmixter.org/content/MalreDeszik/MalreDeszik_-_Sackjo22_Indelible_Choices_Choices_May_Change_II.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/MalreDeszik/MalreDeszik_-_Sackjo22_Indelible_Choices_Choices_May_Change_II.mp3",
+      "page_url": "https://ccmixter.org/files/MalreDeszik/63518",
+      "page_url_normalized": "https://ccmixter.org/files/MalreDeszik/63518",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals rock:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "178ad145cb7f1628cbe94e757686a8652961831980f1027696502994d22f12a3",
+      "source": "ccmixter",
+      "source_id": "63518",
+      "status": "candidate",
+      "title": "Sackjo22_Indelible Choices Choices May Change II",
+      "title_creator_key": "sackjo22_indelible choices choices may change ii|malredeszik"
+    },
     "ccmixter:64191": {
       "creator": "Zep Hurme feat. Lisa DeBenedictis",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:22:23+00:00",
+      "last_seen_at": "2026-12-30T09:32:32+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/64191",
@@ -2878,6 +3155,26 @@
       "title": "Trancemutate",
       "title_creator_key": "trancemutate|rataxes"
     },
+    "ccmixter:65897": {
+      "creator": "Admiral Bob",
+      "first_seen_at": "2026-12-30T09:32:08+00:00",
+      "last_seen_at": "2026-12-30T09:32:13+00:00",
+      "media_url": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Vocalist_Sting_Operation.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Vocalist_Sting_Operation.mp3",
+      "page_url": "https://ccmixter.org/files/admiralbob77/65897",
+      "page_url_normalized": "https://ccmixter.org/files/admiralbob77/65897",
+      "policy_version": 2,
+      "queries": [
+        "search:singer songwriter:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "8592134f8a3220a5cabe6cffadc3362495f6e67946f9237dad23550ec3a38bcb",
+      "source": "ccmixter",
+      "source_id": "65897",
+      "status": "candidate",
+      "title": "Vocalist Sting Operation",
+      "title_creator_key": "vocalist sting operation|admiral bob"
+    },
     "ccmixter:65997": {
       "creator": "Zenboy1955",
       "first_seen_at": "2026-12-30T08:52:32+00:00",
@@ -2919,7 +3216,7 @@
     },
     "ccmixter:66403": {
       "creator": "Radioontheshelf",
-      "first_seen_at": "2026-12-30T09:21:59+00:00",
+      "first_seen_at": "2026-12-30T09:15:05+00:00",
       "last_seen_at": "2026-12-30T09:22:03+00:00",
       "media_url": "https://ccmixter.org/content/Radioontheshelf/Radioontheshelf_-_Pulse.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Radioontheshelf/Radioontheshelf_-_Pulse.mp3",
@@ -2940,7 +3237,7 @@
     "ccmixter:66421": {
       "creator": "Bocrew feat. THEDEEPR",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:22:23+00:00",
+      "last_seen_at": "2026-12-30T09:32:32+00:00",
       "media_url": "https://ccmixter.org/content/BOCrew/BOCrew_-_R_ves_et_Perspectives_album_Promo.mp3",
       "media_url_normalized": "https://ccmixter.org/content/BOCrew/BOCrew_-_R_ves_et_Perspectives_album_Promo.mp3",
       "page_url": "https://ccmixter.org/files/BOCrew/66421",
@@ -2975,9 +3272,29 @@
       "title": "Ophelia's Song",
       "title_creator_key": "ophelia s song|klaus_n"
     },
+    "ccmixter:66902": {
+      "creator": "Radioontheshelf",
+      "first_seen_at": "2026-12-30T09:32:00+00:00",
+      "last_seen_at": "2026-12-30T09:32:04+00:00",
+      "media_url": "https://ccmixter.org/content/Radioontheshelf/Radioontheshelf_-_Monks_On_Mead.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Radioontheshelf/Radioontheshelf_-_Monks_On_Mead.mp3",
+      "page_url": "https://ccmixter.org/files/Radioontheshelf/66902",
+      "page_url_normalized": "https://ccmixter.org/files/Radioontheshelf/66902",
+      "policy_version": 2,
+      "queries": [
+        "search:singing:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "a4846177317c92e3f05504203156c106eb3fef2311bc3ab4ecc2c16e0a0348e1",
+      "source": "ccmixter",
+      "source_id": "66902",
+      "status": "candidate",
+      "title": "Monks On Mead",
+      "title_creator_key": "monks on mead|radioontheshelf"
+    },
     "ccmixter:6855": {
       "creator": "William Berry",
-      "first_seen_at": "2026-12-30T09:21:30+00:00",
+      "first_seen_at": "2026-12-30T09:14:38+00:00",
       "last_seen_at": "2026-12-30T09:21:34+00:00",
       "media_url": "https://ccmixter.org/content/williamberry/williamberry_-_Time_to_Take_Out_the_Trash_(bill_berry_mix).mp3",
       "media_url_normalized": "https://ccmixter.org/content/williamberry/williamberry_-_Time_to_Take_Out_the_Trash_(bill_berry_mix).mp3",
