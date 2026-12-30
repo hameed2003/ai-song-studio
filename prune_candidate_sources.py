@@ -11,6 +11,8 @@ import re
 import urllib.parse
 from pathlib import Path
 
+from candidate_evidence import evaluate_candidate_metadata
+
 
 SCREENING_NOTE = (
     "Automated audio classification is disabled: YAMNet rejected all 7 "
@@ -93,6 +95,7 @@ def prune_manifest(
         }
         item["screening_role"] = "no_automated_content_verdict"
         item["human_listening_required"] = True
+        item["metadata_evidence"] = evaluate_candidate_metadata(item)
         kept[str(filename)] = item
 
     return kept, removed
@@ -175,6 +178,7 @@ def prune_directory(
             if record.get("status") in {"approved", "duplicate"}:
                 continue
             record["status"] = "rejected"
+            record["policy_decision"] = "explicit_source_rejection"
             record["reason"] = removal_reasons[filename]
         history["record_count"] = len(records)
         write_json_atomic(Path(history_path), history)
