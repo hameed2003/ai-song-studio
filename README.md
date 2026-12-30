@@ -8,6 +8,7 @@ A free-first workflow for discovering existing music, reviewing candidates, and 
 - `fetch_*.py`: source-specific discovery and owner-approved import adapters.
 - `audio_screening.py`: retained for offline diagnostics only; YAMNet is not used to accept or reject discovery candidates.
 - `playlist_intelligence.py`: approved-manifest validation, in-playlist duplicate prevention, and playlist selection.
+- Playlist de-duplication rejects exact file hashes, repeated canonical source pages, and normalized title/performer matches, including copies with renamed files or alternate source links.
 - `discovery_history.py`: permanent source-ID, URL, title/creator, and SHA-256 history shared by discovery sources.
 - `main.py`: normalization, video rendering, track credits, and final MP4 validation.
 - `songs/human/`: the only production music library; discovered candidates remain quarantined until reviewed.
