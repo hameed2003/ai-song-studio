@@ -1,0 +1,119 @@
+name: AI Song Studio — Single Complete Bundle
+
+on:
+  push:
+    branches: [chatgpt/feature-kit]
+    paths:
+      - ".complete-bundle-request"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ai-song-studio-complete-bundle
+  cancel-in-progress: false
+
+jobs:
+  bundle:
+    if: github.ref == 'refs/heads/chatgpt/feature-kit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout ChatGPT branch only
+        uses: actions/checkout@v4
+        with:
+          ref: chatgpt/feature-kit
+          fetch-depth: 1
+
+      - name: Find the latest successful production video
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN_ID="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "ChatGPT Branch Production Build" --branch "chatgpt/feature-kit" --status success --limit 20 --json databaseId --jq '.[0].databaseId')"
+          if [ -z "$RUN_ID" ] || [ "$RUN_ID" = "null" ]; then
+            echo "No successful production video exists for chatgpt/feature-kit."
+            exit 1
+          fi
+          echo "PRODUCTION_RUN_ID=$RUN_ID" >> "$GITHUB_ENV"
+          echo "Using successful production run: $RUN_ID"
+
+      - name: Download video artifact from production
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PRODUCTION_RUN_ID: ${{ env.PRODUCTION_RUN_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/production-files"
+          gh run download "$PRODUCTION_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "ai-song-studio-20-plus-minute-video" --dir "$RUNNER_TEMP/production-files"
+          test -s "$RUNNER_TEMP/production-files/output/song_compilation_20min.mp4"
+
+      - name: Assemble one non-nested complete program bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUNDLE="$RUNNER_TEMP/ai-song-studio-complete"
+          mkdir -p "$BUNDLE"
+          git archive HEAD | tar -x -C "$BUNDLE"
+
+          # Replace any placeholder output folder with the verified production output.
+          rm -rf "$BUNDLE/output"
+          cp -a "$RUNNER_TEMP/production-files/output" "$BUNDLE/output"
+          mkdir -p "$BUNDLE/assets"
+          if [ -f "$RUNNER_TEMP/production-files/assets/compilation_cover.png" ]; then
+            cp "$RUNNER_TEMP/production-files/assets/compilation_cover.png" "$BUNDLE/assets/compilation_cover.png"
+          fi
+
+          # Request markers are workflow controls, not user data.
+          rm -f "$BUNDLE/.complete-bundle-request" "$BUNDLE/.production-build-request" "$BUNDLE/.discovery-request"
+
+          cat > "$BUNDLE/START_HERE_AR.txt" <<'EOF'
+          AI SONG STUDIO — الحزمة الكاملة
+
+          هذه حزمة واحدة تحتوي على:
+          1) ملفات البرنامج والكود المصدري.
+          2) ملف الفيديو الناتج داخل output/song_compilation_20min.mp4.
+          3) قائمة الأغاني والتوقيتات داخل output/tracklist.txt.
+          4) وصف الفيديو وبيانات المصادر والتراخيص داخل output/description.txt.
+          5) تقارير الفحص الفني وقائمة التشغيل داخل output/.
+
+          منع التكرار:
+          - لا تُكرر الأغنية إذا تكررت بصمة الملف SHA-256.
+          - لا تُكرر إذا تكرر رابط صفحة التسجيل بعد إزالة معاملات التتبع.
+          - لا تُكرر إذا تطابق اسم الأغنية واسم المؤدي بعد توحيد الكتابة.
+          - لا يتم تكرار الأغاني اصطناعياً لبلوغ مدة الفيديو.
+
+          تشغيل البرنامج على Windows:
+          - ثبّت Python 3.11 أو أحدث وFFmpeg وأضف ffmpeg وffprobe إلى PATH.
+          - افتح CMD داخل هذا المجلد.
+          - نفّذ: python -m venv .venv
+          - نفّذ: .venv\Scripts\activate
+          - نفّذ: pip install -r requirements.txt
+          - نفّذ: python import_approved_tracks.py
+          - نفّذ: python main.py
+
+          إعادة بناء الفيديو تحتاج اتصال إنترنت لتنزيل التسجيلات المذكورة في approved.json.
+          لا تُعامل المرشحات الجديدة كأغانٍ معتمدة تلقائياً.
+          المراجعة البشرية والتحقق من الحقوق يظلان مطلوبين قبل النشر.
+          ملف MP4 الموجود هنا يحتوي الصوت بالفعل؛ لا توجد حاجة لنسخ أغاني منفصلة داخل الحزمة.
+          EOF
+
+          echo "Bundle source commit: $(git rev-parse HEAD)" > "$BUNDLE/BUNDLE_INFO.txt"
+          echo "Production run: $PRODUCTION_RUN_ID" >> "$BUNDLE/BUNDLE_INFO.txt"
+          echo "This archive is one flat program bundle; no nested project ZIP is included." >> "$BUNDLE/BUNDLE_INFO.txt"
+
+          mkdir -p "$GITHUB_WORKSPACE/bundle-output"
+          cp -a "$BUNDLE/." "$GITHUB_WORKSPACE/bundle-output/"
+
+      - name: Upload one complete bundle (source + video + credits)
+        uses: actions/upload-artifact@v4
+        with:
+          name: AI-Song-Studio-Complete-Bundle
+          path: bundle-output/
+          if-no-files-found: error
+          retention-days: 30
