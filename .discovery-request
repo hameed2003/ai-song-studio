@@ -1,6 +1,7 @@
-request_id=2026-12-30-phase-two-discovery-quality-v5
-# Recover the previous run 52600414139 history and candidate artifact.
-# Keep existing ccMixter/Wikimedia candidates; remove unverified Internet Archive candidates.
-# Openverse now uses separate single-tag field routes with local category/license/type/duration validation.
-# YAMNet remains disabled after rejecting 7/7 owner-approved positive controls.
-# Run source discovery only on the selected feature branch and persist history with safe retry/merge.
+request_id=2026-12-30-phase-two-final-quality-check-v7
+# Restore last candidate artifact, prune all explicit a cappella/isolated-stem ccMixter entries,
+# persist their rejection reasons in discovery_history.json, and keep approved/duplicate states protected.
+# Openverse uses field-specific vocal search; ccMixter rejects clear page/API stem tags;
+# Wikimedia searches additional vocal, folk, traditional, male/female vocalist and choral categories.
+# No automated vocal classifier; YAMNet remains disabled after 0/7 positive controls.
+# Internet Archive is disabled; Jamendo remains gated behind written commercial API permission.
