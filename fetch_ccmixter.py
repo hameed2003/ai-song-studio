@@ -142,7 +142,7 @@ def normalize_commercial_license(url: str, name: str) -> tuple[str, str] | None:
         return None
     if (parsed.hostname or "").lower() not in {"creativecommons.org", "www.creativecommons.org"}:
         return None
-    match = re.fullmatch(r"/licenses/by/(2\\.0|2\\.5|3\\.0|4\\.0)/?", parsed.path.lower())
+    match = re.fullmatch(r"/licenses/by/(2\.0|2\.5|3\.0|4\.0)/?", parsed.path.lower())
     if not match or parsed.query or parsed.fragment:
         return None
     version = match.group(1)
