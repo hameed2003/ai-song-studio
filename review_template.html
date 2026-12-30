@@ -40,6 +40,25 @@ const list = document.getElementById("list");
 const count = Object.keys(data).length;
 document.getElementById("summary").textContent = "عدد الملفات المرشحة: " + count;
 const controls = new Map();
+let previousApproved = {};
+const previousInput = document.getElementById("previous-approved");
+previousInput.addEventListener("change", async () => {
+  const file = previousInput.files && previousInput.files[0];
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (!parsed || Array.isArray(parsed) || typeof parsed !== "object") {
+      throw new Error("JSON root must be an object");
+    }
+    previousApproved = parsed;
+    document.getElementById("previous-status").textContent =
+      "تم تحميل " + Object.keys(parsed).length + " اعتماد سابق؛ ستُحفظ مع الاعتمادات الجديدة.";
+  } catch (error) {
+    previousApproved = {};
+    document.getElementById("previous-status").textContent =
+      "تعذّر قراءة ملف الاعتمادات: " + error.message;
+  }
+});
 const priorityRank = {high: 1, medium: 2, low: 3};
 const orderedEntries = Object.entries(data).sort((a, b) => {
   const left = priorityRank[a[1].metadata_evidence?.vocal_metadata_level] || 9;
