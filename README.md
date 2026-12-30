@@ -79,3 +79,14 @@ The schedule is 16:00 UTC (19:00 Iraq time); GitHub may delay scheduled runs. Ac
 ## YouTube monetization
 
 A compilation can still be considered reused or repetitive content even when every track is licensed. Add meaningful original value and check YouTube's current monetization policies. No monetization outcome is guaranteed.
+
+
+## Production-hardening update
+
+- Discovery scans up to 12 pages for each of 10 Openverse query routes, up to 4 pages for each ccMixter route, and up to 4 pages in each of 10 Wikimedia Commons categories. At 20/30/50 results per page respectively, that is a theoretical ceiling of about 5,680 indexed result slots per full run, not a promise that all results exist, are unique, or can be downloaded. Source rate limits, run budgets, duplicate history and per-source candidate caps remain in force.
+- Downloaded files remain in candidate quarantine. Metadata evidence (high/medium/low) only prioritizes listening review; it is not an audio-quality verdict. "Beautiful" is subjective, and the previous YAMNet calibration rejected all seven known-positive reference tracks, so the model remains disabled. A person must listen to the whole recording and confirm it is a complete vocal song with instrumental backing.
+- Production requires explicit owner approval, human listening, a written recording/composition rights review, a supported HTTPS commercial-use licence (plain CC BY 2.0/2.5/3.0/4.0, CC0 1.0 or Public Domain Mark 1.0), and compilation-redistribution permission. A metadata licence field alone is never treated as proof of rights.
+- The unattended candidate shortlist cannot copy files into songs/human or write a production approval manifest. Discovery and production are separate Actions workflows.
+- Duplicate checks now include prior SHA-256 and source URL compatibility, normalized title/performer identity, and Chromaprint fingerprints when fpcalc is installed. This is stronger cross-video protection, but no fingerprint system can guarantee detection of every alternate recording, remix or differently performed cover.
+- The MP4 builder renders to a pending file, checks streams, codecs, 20+ minute duration, audio level and full FFmpeg decode, then atomically promotes the new MP4. A failed render or QA check does not delete the previous final MP4.
+- No music is looped to fill a video. Production stops unless more than 20 minutes of unique, reviewed and rights-approved audio are available. Technical MP4 QA does not replace a final full listen or YouTube Content ID review.

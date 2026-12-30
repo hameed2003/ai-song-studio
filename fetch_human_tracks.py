@@ -288,9 +288,12 @@ def validate_approval(name: str, item: dict) -> None:
     for field in (
         "approved", "human_reviewed", "rights_verified",
         "commercial_use_allowed", "compilation_redistribution_allowed",
+        "rights_reviewed",
     ):
         if item.get(field) is not True:
             raise ValueError(f"Required owner confirmation is missing: {field}")
+    if not str(item.get("rights_review_basis", "")).strip():
+        raise ValueError("A written recording/composition rights-review basis is required")
     if item.get("content_type") != "vocal_with_instrumental":
         raise ValueError("Only vocal songs with instrumental backing are accepted")
 
@@ -410,9 +413,11 @@ def fetch_approved() -> list[dict]:
             "source_curated_song_category": item.get("source_curated_song_category") is True,
             "source_category": item.get("source_category", ""),
             "source_category_url": item.get("source_category_url", ""),
-            "rights_verified": True,
-            "commercial_use_allowed": True,
-            "compilation_redistribution_allowed": True,
+            "rights_verified": item.get("rights_verified") is True,
+            "commercial_use_allowed": item.get("commercial_use_allowed") is True,
+            "compilation_redistribution_allowed": item.get("compilation_redistribution_allowed") is True,
+            "rights_reviewed": item.get("rights_reviewed") is True,
+            "rights_review_basis": item.get("rights_review_basis", ""),
             "content_type": "vocal_with_instrumental",
             "user_approved_example": item.get("user_approved_example") is True,
             "user_confirmed_content_type": item.get("user_confirmed_content_type") is True,

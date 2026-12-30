@@ -111,6 +111,35 @@ class PlaylistIntelligenceTests(unittest.TestCase):
         self.assertEqual(report.status, "insufficient_music")
         self.assertIn("manually reviewed", report.rejected[0]["reason"])
 
+    def test_automatic_owner_policy_cannot_bypass_review(self):
+        track = self.add_track("automatic.mp3")
+        track["approval_mode"] = "automatic_owner_policy"
+        track["human_reviewed"] = False
+        track["rights_verified"] = False
+        self.write_manifest([track])
+        report = build_playlist_report(self.root, target_seconds=30, probe=self.fake_probe)
+        self.assertEqual(report.status, "insufficient_music")
+        self.assertTrue(any("manually reviewed" in item["reason"] for item in report.rejected))
+
+    def test_noncommercial_or_sharealike_licence_is_rejected(self):
+        track = self.add_track("restricted-license.mp3")
+        track["license"] = "CC BY-NC-SA 4.0"
+        track["license_url"] = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        self.write_manifest([track])
+        report = build_playlist_report(self.root, target_seconds=30, probe=self.fake_probe)
+        self.assertEqual(report.status, "insufficient_music")
+        self.assertIn("commercial-use", report.rejected[0]["reason"])
+
+    def test_same_title_and_artist_is_not_counted_twice(self):
+        first = self.add_track("cover-one.mp3", 80, artist="Same Performer")
+        second = self.add_track("cover-two.mp3", 80, artist="Same Performer")
+        second["title"] = first["title"]
+        self.write_manifest([first, second])
+        report = build_playlist_report(self.root, target_seconds=120, probe=self.fake_probe)
+        self.assertEqual(report.status, "insufficient_music")
+        self.assertEqual(len(report.selected), 1)
+        self.assertIn("title/artist identity", report.rejected[0]["reason"])
+
     def test_short_library_is_not_repeated(self):
         track = self.add_track("short.mp3", 90)
         self.write_manifest([track])

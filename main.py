@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -187,6 +188,13 @@ def validate_video(path: Path, minimum_seconds: int) -> dict[str, Any]:
                 f"stream={stream_duration:.2f}s, container={facts['duration_seconds']:.2f}s."
             )
 
+    # Decode the complete video and audio before declaring technical QA passed.
+    run([
+        "ffmpeg", "-hide_banner", "-v", "error", "-xerror",
+        "-i", str(path), "-map", "0:v:0", "-map", "0:a:0",
+        "-f", "null", "-",
+    ], capture=True)
+
     volume = run([
         "ffmpeg", "-hide_banner", "-i", str(path), "-vn",
         "-af", "volumedetect", "-f", "null", "-",
@@ -244,7 +252,8 @@ def closest_fit(tracks: list[dict[str, Any]], target_seconds: int) -> list[dict[
 
 def render_video(tracks: list[dict[str, Any]], target_seconds: int, exact: bool = False) -> Path:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    output = OUT_DIR / "song_compilation_20min.mp4"
+    # Keep the previous validated MP4 untouched until a new render passes QA.
+    output = OUT_DIR / "song_compilation_20min.pending.mp4"
     output.unlink(missing_ok=True)
 
     normalized = normalize_tracks(tracks)
@@ -418,10 +427,18 @@ def main(argv: list[str] | None = None) -> int:
         validation = validate_video(video, args.target_seconds)
         if exact and abs(validation["duration_seconds"] - args.exact_seconds) > 0.5:
             raise RuntimeError(f"Duration is {validation['duration_seconds']:.2f}s, not {args.exact_seconds}s.")
+
+        # Prepare credits and publication files before replacing the previous MP4.
         write_tracklist(normalized_for_credits)
         write_description(normalized_for_credits, validation)
         visuals.publish_files(OUT_DIR, normalized_for_credits, validation["duration_seconds"])
         shutil.copyfile(ASSET_DIR / "compilation_cover.png", OUT_DIR / "compilation_cover.png")
+
+        # Promote only after all video and metadata preparation succeeds.
+        final_video = OUT_DIR / "song_compilation_20min.mp4"
+        os.replace(video, final_video)
+        video = final_video
+        validation["file"] = str(video.relative_to(ROOT))
         if args.record_used:
             used_tracks.record(ROOT, normalized_for_credits, args.record_used)
         (OUT_DIR / "validation.json").write_text(
@@ -441,6 +458,7 @@ def main(argv: list[str] | None = None) -> int:
     finally:
         shutil.rmtree(TEMP_DIR, ignore_errors=True)
         (OUT_DIR / "concat.txt").unlink(missing_ok=True)
+        (OUT_DIR / "song_compilation_20min.pending.mp4").unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

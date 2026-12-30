@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -37,6 +38,7 @@ class Track:
     sha256: str
     attribution_text: str = ""
     approval_mode: str = ""
+    audio_fingerprint: str = ""
 
 
 @dataclass
@@ -95,6 +97,23 @@ def _inside(path: Path, parent: Path) -> bool:
         return False
 
 
+def _commercial_license_allowed(name: str, license_url: str) -> bool:
+    """Accept only exact HTTPS CC BY, CC0 or Public Domain Mark licences."""
+    parsed = urlparse(str(license_url or "").strip())
+    if parsed.scheme != "https" or parsed.hostname != "creativecommons.org":
+        return False
+    path = parsed.path.rstrip("/")
+    label = re.sub(r"\s+", " ", str(name or "").strip().casefold())
+    match = re.fullmatch(r"/licenses/by/(2\.0|2\.5|3\.0|4\.0)", path)
+    if match:
+        return label == "cc by " + match.group(1)
+    if path == "/publicdomain/zero/1.0":
+        return label in {"cc0", "cc0 1.0"}
+    if path == "/publicdomain/mark/1.0":
+        return label in {"pdm", "public domain mark", "public domain mark 1.0"}
+    return False
+
+
 def _validate_one(root: Path, record: dict, probe) -> Track:
     track_id = str(record.get("id", "")).strip()
     if not track_id:
@@ -113,12 +132,9 @@ def _validate_one(root: Path, record: dict, probe) -> Track:
 
     if record.get("approved") is not True:
         raise ValueError("Track is not explicitly approved")
-    # The owner's automatic mode skips the two human checks and says so honestly;
-    # only auto_pipeline.py writes this marker.
-    automatic = record.get("approval_mode") == "automatic_owner_policy"
-    if not automatic and record.get("human_reviewed") is not True:
+    if record.get("human_reviewed") is not True:
         raise ValueError("Track has not been manually reviewed")
-    if not automatic and record.get("rights_verified") is not True:
+    if record.get("rights_verified") is not True:
         raise ValueError("Recording/composition rights are not marked verified")
     if record.get("commercial_use_allowed") is not True:
         raise ValueError("Commercial-use permission is not confirmed")
@@ -139,6 +155,10 @@ def _validate_one(root: Path, record: dict, probe) -> Track:
     license_url = str(record.get("license_url", "")).strip()
     if not all((title, artist, source_url, license_name, license_url)):
         raise ValueError("Missing title, artist, source URL, license, or license URL")
+    if urlparse(source_url).scheme != "https":
+        raise ValueError("Source page must use HTTPS")
+    if not _commercial_license_allowed(license_name, license_url):
+        raise ValueError("License is not an approved commercial-use CC BY/CC0/PDM license")
 
     media = probe(path)
     duration = float(media["duration_seconds"])
@@ -158,6 +178,7 @@ def _validate_one(root: Path, record: dict, probe) -> Track:
         sha256=sha256_file(path),
         attribution_text=str(record.get("attribution_text", "")).strip(),
         approval_mode=str(record.get("approval_mode", "")),
+        audio_fingerprint=used_tracks.audio_fingerprint(path),
     )
 
 
@@ -232,6 +253,8 @@ def build_playlist_report(
     approved: list[Track] = []
     rejected: list[dict] = []
     seen_hashes: dict[str, str] = {}
+    seen_fingerprints: dict[str, str] = {}
+    seen_identities: dict[str, str] = {}
     seen_paths: set[str] = set()
     seen_ids: set[str] = set()
     published = used_tracks.keys(used_tracks.load(root))
@@ -248,11 +271,25 @@ def build_playlist_report(
                 raise ValueError(f"Duplicate path already listed ({track.path})")
             if track.sha256 in seen_hashes:
                 raise ValueError(f"Duplicate audio content matches track {seen_hashes[track.sha256]}")
-            if {track.sha256.lower(), track.source_url.lower().rstrip("/")} & published:
-                raise ValueError("Already used in an earlier video")
+            identity = used_tracks.identity_key(track.title, track.artist)
+            if identity and identity in seen_identities:
+                raise ValueError(f"Duplicate title/artist identity matches track {seen_identities[identity]}")
+            fingerprint = used_tracks.fingerprint_key(track.audio_fingerprint)
+            if fingerprint and fingerprint in seen_fingerprints:
+                raise ValueError(f"Duplicate audio fingerprint matches track {seen_fingerprints[fingerprint]}")
+            candidate_keys = {
+                track.sha256.lower(), track.source_url.lower().rstrip("/"),
+                identity, fingerprint,
+            } - {""}
+            if candidate_keys & published:
+                raise ValueError("Already used in an earlier video (hash, source, identity or fingerprint)")
             seen_ids.add(track.track_id)
             seen_paths.add(track.path)
             seen_hashes[track.sha256] = track.track_id
+            if identity:
+                seen_identities[identity] = track.track_id
+            if fingerprint:
+                seen_fingerprints[fingerprint] = track.track_id
             approved.append(track)
         except Exception as exc:
             rejected.append({"track_id": track_id, "reason": str(exc)})

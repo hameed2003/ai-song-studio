@@ -22,6 +22,25 @@ class UsedTracksTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 used_tracks.load(Path(directory))
 
+    def test_title_artist_identity_is_recorded_across_videos(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            song = {"sha256": "cd", "title": "A Song", "artist": "The Singer",
+                    "source_url": "https://ccmixter.org/files/x/1"}
+            used_tracks.record(root, [song], "video-1")
+            keys = used_tracks.keys(used_tracks.load(root))
+            self.assertIn(used_tracks.identity_key("A Song", "The Singer"), keys)
+
+    def test_supplied_chromaprint_is_kept_in_the_ledger(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            song = {"sha256": "ef", "title": "Fingerprint test", "artist": "Performer",
+                    "source_url": "https://example.org/fingerprint",
+                    "audio_fingerprint": "sample-fingerprint-123"}
+            used_tracks.record(root, [song], "video-1")
+            keys = used_tracks.keys(used_tracks.load(root))
+            self.assertIn("fingerprint:sample-fingerprint-123", keys)
+
 
 if __name__ == "__main__":
     unittest.main()

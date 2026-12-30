@@ -107,9 +107,11 @@ jobs:
           fi
           python reconcile_history.py
 
-      - name: Discover vocal music in Openverse
+      - name: Discover vocal music in Openverse (up to 12 pages per query)
         timeout-minutes: 10
         continue-on-error: true
+        env:
+          OPENVERSE_MAX_PAGES_PER_QUERY: "12"
         run: python -u fetch_openverse.py
 
       # Jamendo's API is not used for monetized publishing without separate written
@@ -122,9 +124,11 @@ jobs:
           JAMENDO_COMMERCIAL_API_AUTHORIZED: ${{ vars.JAMENDO_COMMERCIAL_API_AUTHORIZED }}
         run: python -u fetch_jamendo.py
 
-      - name: Discover varied CC BY vocal songs from ccMixter
+      - name: Discover varied CC BY vocal songs from ccMixter (up to 4 pages per route)
         timeout-minutes: 12
         continue-on-error: true
+        env:
+          CCMIXTER_SEARCH_PAGES_PER_ROUTE: "4"
         run: python -u fetch_ccmixter.py
 
       - name: Discover licensed song recordings from Wikimedia Commons

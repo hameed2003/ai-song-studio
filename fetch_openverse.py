@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 import time
@@ -28,7 +29,7 @@ API = "https://api.openverse.org/v1/audio/"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
 MAX_NEW_CANDIDATES = 16
 MAX_SEARCHES = 10
-MAX_PAGES_PER_QUERY = 2
+MAX_PAGES_PER_QUERY = int(os.environ.get("OPENVERSE_MAX_PAGES_PER_QUERY", "12"))
 MAX_DUPLICATE_STREAK = 10
 MAX_EMPTY_QUERIES = 4
 MAX_BYTES = 50 * 1024 * 1024
