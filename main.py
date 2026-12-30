@@ -1,4 +1,4 @@
-"""Build a 20+ minute compilation from explicitly approved vocal songs with backing.
+"""Build a 15+ minute compilation from explicitly approved vocal songs with backing.
 
 This module never treats discovered files as approved. Every selected track must
 be listed in songs/approved_tracks.json and pass playlist_intelligence checks.
