@@ -1,5 +1,5 @@
 {
-  "record_count": 1366,
+  "record_count": 1453,
   "records": {
     "ccmixter:14514": {
       "creator": "mullion",
@@ -87,14 +87,15 @@
       "creator": "grapes",
       "duplicate_of": "ccmixter:16626",
       "first_seen_at": "2026-12-29T18:42:13+00:00",
-      "last_seen_at": "2026-12-30T10:17:54+00:00",
+      "last_seen_at": "2026-12-30T22:36:33+00:00",
       "media_url": "https://ccmixter.org/content/grapes/grapes_-_I_dunno.mp3",
       "media_url_normalized": "https://ccmixter.org/content/grapes/grapes_-_I_dunno.mp3",
       "page_url": "https://ccmixter.org/files/grapes/16626",
       "page_url_normalized": "https://ccmixter.org/files/grapes/16626",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "search:song vocals:offset=0"
+        "search:song vocals:offset=0",
+        "search:sung in english:sort=num_scores:offset=0"
       ],
       "reason": "Downloaded and quarantined for owner listening review",
       "sha256": "503771de369407f8ee521741b274436d1df07890de09f427d3805847f430b952",
@@ -249,7 +250,7 @@
       "creator": "wellman",
       "duplicate_of": "ccmixter:21636",
       "first_seen_at": "2026-12-29T18:51:17+00:00",
-      "last_seen_at": "2026-12-30T21:17:27+00:00",
+      "last_seen_at": "2026-12-30T22:36:15+00:00",
       "media_url": "https://ccmixter.org/content/wellman/wellman_-_On_Your_Grave.mp3",
       "media_url_normalized": "https://ccmixter.org/content/wellman/wellman_-_On_Your_Grave.mp3",
       "page_url": "https://ccmixter.org/files/wellman/21636",
@@ -257,7 +258,8 @@
       "policy_version": 3,
       "queries": [
         "search:vocal band:offset=30",
-        "search:english vocals:offset=30"
+        "search:english vocals:offset=30",
+        "search:english vocals:sort=num_scores:offset=30"
       ],
       "reason": "Downloaded and quarantined for owner listening review",
       "sha256": "5bdb2f9bf8887353bed5bfc962f9ea629bb9d255db1548b1e512f8dc88efd114",
@@ -291,14 +293,15 @@
     "ccmixter:23719": {
       "creator": "J.Lang",
       "first_seen_at": "2026-12-30T13:51:32+00:00",
-      "last_seen_at": "2026-12-30T21:18:08+00:00",
+      "last_seen_at": "2026-12-30T22:36:50+00:00",
       "media_url": "https://ccmixter.org/content/djlang59/djlang59_-_The_White_Cube-_so_so_cold_treatmeant.mp3",
       "media_url_normalized": "https://ccmixter.org/content/djlang59/djlang59_-_The_White_Cube-_so_so_cold_treatmeant.mp3",
       "page_url": "https://ccmixter.org/files/djlang59/23719",
       "page_url_normalized": "https://ccmixter.org/files/djlang59/23719",
       "policy_version": 3,
       "queries": [
-        "tags:female_vocals:offset=60"
+        "tags:female_vocals:offset=60",
+        "tags:female_vocals:sort=num_scores:offset=60"
       ],
       "reason": "Downloaded and quarantined for owner listening review",
       "sha256": "ba0dfbf8e3d4cdf2e6b370457ecd43126d847d51cabb5fc059dc63037be252ff",
@@ -311,14 +314,15 @@
     "ccmixter:23748": {
       "creator": "Tenny",
       "first_seen_at": "2026-12-30T21:17:57+00:00",
-      "last_seen_at": "2026-12-30T21:18:00+00:00",
+      "last_seen_at": "2026-12-30T22:36:44+00:00",
       "media_url": "https://ccmixter.org/content/Tenny/Tenny_-_White_Cube_Beat_Boxing.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Tenny/Tenny_-_White_Cube_Beat_Boxing.mp3",
       "page_url": "https://ccmixter.org/files/Tenny/23748",
       "page_url_normalized": "https://ccmixter.org/files/Tenny/23748",
       "policy_version": 3,
       "queries": [
-        "search:english song:offset=60"
+        "search:english song:offset=60",
+        "search:english song:sort=num_scores:offset=60"
       ],
       "reason": "Downloaded and quarantined for owner listening review",
       "sha256": "8ac63023efd4e594e678de1e2fe0e7e34c2418dea093e083bdcf6d80138b6038",
@@ -352,14 +356,15 @@
     "ccmixter:23890": {
       "creator": "Anchor",
       "first_seen_at": "2026-12-30T13:51:35+00:00",
-      "last_seen_at": "2026-12-30T21:18:11+00:00",
+      "last_seen_at": "2026-12-30T22:36:54+00:00",
       "media_url": "https://ccmixter.org/content/anchormejans/anchormejans_-_Seraphim_of_The_White_Cube.mp3",
       "media_url_normalized": "https://ccmixter.org/content/anchormejans/anchormejans_-_Seraphim_of_The_White_Cube.mp3",
       "page_url": "https://ccmixter.org/files/anchormejans/23890",
       "page_url_normalized": "https://ccmixter.org/files/anchormejans/23890",
       "policy_version": 3,
       "queries": [
-        "tags:female_vocals:offset=90"
+        "tags:female_vocals:offset=90",
+        "tags:female_vocals:sort=num_scores:offset=90"
       ],
       "reason": "Downloaded and quarantined for owner listening review",
       "sha256": "d9ce56a8de2b76287981c7b38ca465b1a12fb317bac1e99ca08ebbb36ff83dfa",
@@ -476,7 +481,7 @@
       "creator": "wellman feat. Snowflake (vocals) and Pitx (guitars)",
       "duplicate_of": "ccmixter:24847",
       "first_seen_at": "2026-12-29T18:41:40+00:00",
-      "last_seen_at": "2026-12-30T21:18:39+00:00",
+      "last_seen_at": "2026-12-30T22:37:15+00:00",
       "media_url": "https://ccmixter.org/content/wellman/wellman_-_Harmony.mp3",
       "media_url_normalized": "https://ccmixter.org/content/wellman/wellman_-_Harmony.mp3",
       "page_url": "https://ccmixter.org/files/wellman/24847",
@@ -497,14 +502,15 @@
     "ccmixter:24925": {
       "creator": "DoKashiteru",
       "first_seen_at": "2026-12-30T21:17:47+00:00",
-      "last_seen_at": "2026-12-30T21:17:51+00:00",
+      "last_seen_at": "2026-12-30T22:36:37+00:00",
       "media_url": "https://ccmixter.org/content/DoKashiteru/DoKashiteru_-_Watching_Seabirds_Soar_(Harmony).mp3",
       "media_url_normalized": "https://ccmixter.org/content/DoKashiteru/DoKashiteru_-_Watching_Seabirds_Soar_(Harmony).mp3",
       "page_url": "https://ccmixter.org/files/DoKashiteru/24925",
       "page_url_normalized": "https://ccmixter.org/files/DoKashiteru/24925",
       "policy_version": 3,
       "queries": [
-        "search:sung in english:offset=30"
+        "search:sung in english:offset=30",
+        "search:sung in english:sort=num_scores:offset=30"
       ],
       "reason": "Downloaded and quarantined for owner listening review",
       "sha256": "c07345668fb8ae8b27c8551632e029febe411b8fb36516ce7edf0321e5512619",
@@ -893,7 +899,7 @@
     "ccmixter:29560": {
       "creator": "Gonzo feat. Madam Snowflake",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T21:18:39+00:00",
+      "last_seen_at": "2026-12-30T22:37:15+00:00",
       "media_url": "https://ccmixter.org/content/Gonzo/Gonzo_-_I_miss_u.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Gonzo/Gonzo_-_I_miss_u.mp3",
       "page_url": "https://ccmixter.org/files/Gonzo/29560",
@@ -932,14 +938,15 @@
     "ccmixter:29885": {
       "creator": "loveshadow",
       "first_seen_at": "2026-12-30T21:17:31+00:00",
-      "last_seen_at": "2026-12-30T21:17:35+00:00",
+      "last_seen_at": "2026-12-30T22:36:22+00:00",
       "media_url": "https://ccmixter.org/content/Loveshadow/Loveshadow_-_Take_To_The_Sky_.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Loveshadow/Loveshadow_-_Take_To_The_Sky_.mp3",
       "page_url": "https://ccmixter.org/files/Loveshadow/29885",
       "page_url_normalized": "https://ccmixter.org/files/Loveshadow/29885",
       "policy_version": 3,
       "queries": [
-        "search:english vocals:offset=90"
+        "search:english vocals:offset=90",
+        "search:english vocals:sort=num_scores:offset=90"
       ],
       "reason": "Downloaded and quarantined for owner listening review",
       "sha256": "543933ecd96331ab4f737f249d63592cde5f39820eb643c6b2dad0a842f4cff5",
@@ -1035,7 +1042,7 @@
     "ccmixter:32556": {
       "creator": "Hans Atom feat. Adisa McKenzie",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T21:18:39+00:00",
+      "last_seen_at": "2026-12-30T22:37:15+00:00",
       "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_Rich.mp3",
       "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_Rich.mp3",
       "page_url": "https://ccmixter.org/files/hansatom/32556",
@@ -1074,14 +1081,15 @@
     "ccmixter:32880": {
       "creator": "duckett",
       "first_seen_at": "2026-12-30T21:17:43+00:00",
-      "last_seen_at": "2026-12-30T21:17:47+00:00",
+      "last_seen_at": "2026-12-30T22:36:30+00:00",
       "media_url": "https://ccmixter.org/content/duckett/duckett_-_Lest_We_Forget_(SnakeHandler_Mix).mp3",
       "media_url_normalized": "https://ccmixter.org/content/duckett/duckett_-_Lest_We_Forget_(SnakeHandler_Mix).mp3",
       "page_url": "https://ccmixter.org/files/duckett/32880",
       "page_url_normalized": "https://ccmixter.org/files/duckett/32880",
       "policy_version": 3,
       "queries": [
-        "search:english lyrics:offset=90"
+        "search:english lyrics:offset=90",
+        "search:english lyrics:sort=num_scores:offset=90"
       ],
       "reason": "Downloaded and quarantined for owner listening review",
       "sha256": "e8ca9381890bf7323842371b8d180867a8fe841af12c0a7a6572e18c50c9f7e8",
@@ -1373,14 +1381,15 @@
     "ccmixter:34432": {
       "creator": "Ivan Chew",
       "first_seen_at": "2026-12-30T21:17:51+00:00",
-      "last_seen_at": "2026-12-30T21:17:54+00:00",
+      "last_seen_at": "2026-12-30T22:36:40+00:00",
       "media_url": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_How_Do_You_Feel_About_That_(guitar_instrumental).mp3",
       "media_url_normalized": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_How_Do_You_Feel_About_That_(guitar_instrumental).mp3",
       "page_url": "https://ccmixter.org/files/ramblinglibrarian/34432",
       "page_url_normalized": "https://ccmixter.org/files/ramblinglibrarian/34432",
       "policy_version": 3,
       "queries": [
-        "search:sung in english:offset=90"
+        "search:sung in english:offset=90",
+        "search:sung in english:sort=num_scores:offset=90"
       ],
       "reason": "Downloaded and quarantined for owner listening review",
       "sha256": "60681954ec0d574d30ec61c23bd05e00653d85863d81b3432d8f2a921bf91cc2",
@@ -1432,7 +1441,7 @@
     "ccmixter:34744": {
       "creator": "Zep Hurme feat. Andres Franco",
       "first_seen_at": "2026-12-30T13:51:39+00:00",
-      "last_seen_at": "2026-12-30T21:18:39+00:00",
+      "last_seen_at": "2026-12-30T22:37:15+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Keep_Your_Worries_Away.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Keep_Your_Worries_Away.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/34744",
@@ -1589,14 +1598,15 @@
     "ccmixter:37699": {
       "creator": "Platinum Butterfly",
       "first_seen_at": "2026-12-30T21:17:27+00:00",
-      "last_seen_at": "2026-12-30T21:17:31+00:00",
+      "last_seen_at": "2026-12-30T22:36:19+00:00",
       "media_url": "https://ccmixter.org/content/F_Fact/F_Fact_-_The_Beach.mp3",
       "media_url_normalized": "https://ccmixter.org/content/F_Fact/F_Fact_-_The_Beach.mp3",
       "page_url": "https://ccmixter.org/files/F_Fact/37699",
       "page_url_normalized": "https://ccmixter.org/files/F_Fact/37699",
       "policy_version": 3,
       "queries": [
-        "search:english vocals:offset=60"
+        "search:english vocals:offset=60",
+        "search:english vocals:sort=num_scores:offset=60"
       ],
       "reason": "Downloaded and quarantined for owner listening review",
       "sha256": "4d6844ae9b2be10e4eec25cb354c3e48fb476d1f0ba499beb31e2443efb374cf",
@@ -1648,7 +1658,7 @@
     "ccmixter:37848": {
       "creator": "Nethis feat. Ivan Chew (source vocals)",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T21:18:39+00:00",
+      "last_seen_at": "2026-12-30T22:37:15+00:00",
       "media_url": "https://ccmixter.org/content/Nethis/Nethis_-_Like_A_Child.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Nethis/Nethis_-_Like_A_Child.mp3",
       "page_url": "https://ccmixter.org/files/Nethis/37848",
@@ -1843,14 +1853,15 @@
     "ccmixter:40293": {
       "creator": "SackJo22",
       "first_seen_at": "2026-12-30T21:18:00+00:00",
-      "last_seen_at": "2026-12-30T21:18:04+00:00",
+      "last_seen_at": "2026-12-30T22:36:47+00:00",
       "media_url": "https://ccmixter.org/content/SackJo22/SackJo22_-_Twinkle_Twinkle_(ft_urmymuse).mp3",
       "media_url_normalized": "https://ccmixter.org/content/SackJo22/SackJo22_-_Twinkle_Twinkle_(ft_urmymuse).mp3",
       "page_url": "https://ccmixter.org/files/SackJo22/40293",
       "page_url_normalized": "https://ccmixter.org/files/SackJo22/40293",
       "policy_version": 3,
       "queries": [
-        "search:english song:offset=90"
+        "search:english song:offset=90",
+        "search:english song:sort=num_scores:offset=90"
       ],
       "reason": "Downloaded and quarantined for owner listening review",
       "sha256": "16d2ce99e43b1243a6cbcfe05487ee3686cd00bf45b8cb5461e645be0e72c9b2",
@@ -2956,7 +2967,7 @@
     "ccmixter:57918": {
       "creator": "mykleanthony feat. Airtone",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T21:18:39+00:00",
+      "last_seen_at": "2026-12-30T22:37:15+00:00",
       "media_url": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_I_m_Not_Sure.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_I_m_Not_Sure.mp3",
       "page_url": "https://ccmixter.org/files/mykleanthony/57918",
@@ -3115,7 +3126,7 @@
     "ccmixter:58898": {
       "creator": "Kara Square feat. Mr. Yesterday (vocals) and Tobias Weber (guitar)",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T21:18:39+00:00",
+      "last_seen_at": "2026-12-30T22:37:15+00:00",
       "media_url": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Top_of_the_Mountain_1.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Top_of_the_Mountain_1.mp3",
       "page_url": "https://ccmixter.org/files/mindmapthat/58898",
@@ -3172,7 +3183,7 @@
     "ccmixter:59729": {
       "creator": "J.Lang feat. Mr_Yesterday",
       "first_seen_at": "2026-12-30T13:51:43+00:00",
-      "last_seen_at": "2026-12-30T21:18:39+00:00",
+      "last_seen_at": "2026-12-30T22:37:15+00:00",
       "media_url": "https://ccmixter.org/content/djlang59/djlang59_-_Probably_Shouldn_t.mp3",
       "media_url_normalized": "https://ccmixter.org/content/djlang59/djlang59_-_Probably_Shouldn_t.mp3",
       "page_url": "https://ccmixter.org/files/djlang59/59729",
@@ -3270,7 +3281,7 @@
     "ccmixter:60052": {
       "creator": "Zep Hurme feat. i_rebel",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T21:18:39+00:00",
+      "last_seen_at": "2026-12-30T22:37:15+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Leaving_Babylon.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Leaving_Babylon.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/60052",
@@ -3487,7 +3498,7 @@
     "ccmixter:64191": {
       "creator": "Zep Hurme feat. Lisa DeBenedictis",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T21:18:39+00:00",
+      "last_seen_at": "2026-12-30T22:37:15+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/64191",
@@ -3506,14 +3517,15 @@
     "ccmixter:6442": {
       "creator": "Tomas PhUsIoN",
       "first_seen_at": "2026-12-30T21:17:37+00:00",
-      "last_seen_at": "2026-12-30T21:17:41+00:00",
+      "last_seen_at": "2026-12-30T22:36:26+00:00",
       "media_url": "https://ccmixter.org/content/phusion/phusion_-_ophelias_symphony.mp3",
       "media_url_normalized": "https://ccmixter.org/content/phusion/phusion_-_ophelias_symphony.mp3",
       "page_url": "https://ccmixter.org/files/phusion/6442",
       "page_url_normalized": "https://ccmixter.org/files/phusion/6442",
       "policy_version": 3,
       "queries": [
-        "search:english lyrics:offset=30"
+        "search:english lyrics:offset=30",
+        "search:english lyrics:sort=num_scores:offset=30"
       ],
       "reason": "Downloaded and quarantined for owner listening review",
       "sha256": "c044f5ee300177a2203e314248f0ec8ffb505bc5819d965420b84db67093149b",
@@ -3685,7 +3697,7 @@
     "ccmixter:66421": {
       "creator": "Bocrew feat. THEDEEPR",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T21:18:39+00:00",
+      "last_seen_at": "2026-12-30T22:37:15+00:00",
       "media_url": "https://ccmixter.org/content/BOCrew/BOCrew_-_R_ves_et_Perspectives_album_Promo.mp3",
       "media_url_normalized": "https://ccmixter.org/content/BOCrew/BOCrew_-_R_ves_et_Perspectives_album_Promo.mp3",
       "page_url": "https://ccmixter.org/files/BOCrew/66421",
@@ -4526,6 +4538,25 @@
       "title": "บางกอกแรนเจอร์ (Bangkok Ranger) ~ Off Vocal",
       "title_creator_key": "บางกอกแรนเจอร bangkok ranger off vocal|kithellmotth"
     },
+    "openverse:0044bb95-c802-4241-bd52-2a482e362ba9": {
+      "creator": "Bryyn",
+      "first_seen_at": "2026-12-30T22:35:07+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=337075&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=337075",
+      "page_url": "https://www.jamendo.com/track/337075",
+      "page_url_normalized": "https://www.jamendo.com/track/337075",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "0044bb95-c802-4241-bd52-2a482e362ba9",
+      "status": "rejected",
+      "title": "How Can You Be So Sad",
+      "title_creator_key": "how can you be so sad|bryyn"
+    },
     "openverse:006576be-474a-4843-a7a7-f5d83626e3c8": {
       "creator": "NoiseCollector",
       "first_seen_at": "2026-12-29T18:52:10+00:00",
@@ -4566,14 +4597,15 @@
     "openverse:012e80c7-b054-4d7d-8261-90fe9077d584": {
       "creator": "Manuzik",
       "first_seen_at": "2026-12-30T08:16:28+00:00",
-      "last_seen_at": "2026-12-30T08:16:28+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=2084&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=2084",
       "page_url": "https://www.jamendo.com/track/2084",
       "page_url_normalized": "https://www.jamendo.com/track/2084",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=2"
+        "tags=female vocal:page=2",
+        "tags=english vocals:page=7"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -4604,14 +4636,15 @@
     "openverse:01d42f6d-a5e6-41ae-be20-b5f439c74492": {
       "creator": "14ice_music",
       "first_seen_at": "2026-12-30T08:16:28+00:00",
-      "last_seen_at": "2026-12-30T08:16:28+00:00",
+      "last_seen_at": "2026-12-30T22:35:09+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=689544&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=689544",
       "page_url": "https://www.jamendo.com/track/689544",
       "page_url_normalized": "https://www.jamendo.com/track/689544",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=2"
+        "tags=female vocal:page=2",
+        "tags=english vocals:page=8"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -4619,6 +4652,25 @@
       "status": "rejected",
       "title": "Unfaithful To You",
       "title_creator_key": "unfaithful to you|14ice_music"
+    },
+    "openverse:01f3b3a1-e613-425f-8582-4873ff6e62bf": {
+      "creator": "Adil El Miloudi",
+      "first_seen_at": "2026-12-30T22:35:10+00:00",
+      "last_seen_at": "2026-12-30T22:35:10+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=523327&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=523327",
+      "page_url": "https://www.jamendo.com/track/523327",
+      "page_url_normalized": "https://www.jamendo.com/track/523327",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "01f3b3a1-e613-425f-8582-4873ff6e62bf",
+      "status": "rejected",
+      "title": "Aalani Rabi Feat Chaba Kheira",
+      "title_creator_key": "aalani rabi feat chaba kheira|adil el miloudi"
     },
     "openverse:02a6c3f3-15e1-44dd-a7b8-7a684a76d4bd": {
       "creator": "Vibratair",
@@ -4661,14 +4713,15 @@
     "openverse:032666cd-03cb-4b0e-8f47-97791830db15": {
       "creator": "Drey",
       "first_seen_at": "2026-12-30T08:16:25+00:00",
-      "last_seen_at": "2026-12-30T08:16:25+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=620515&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=620515",
       "page_url": "https://www.jamendo.com/track/620515",
       "page_url_normalized": "https://www.jamendo.com/track/620515",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=3"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -4680,14 +4733,15 @@
     "openverse:03418e0f-71b5-4782-a9f7-dff5204cb640": {
       "creator": "Michael Ellis",
       "first_seen_at": "2026-12-30T08:16:08+00:00",
-      "last_seen_at": "2026-12-30T08:16:08+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1177890&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1177890",
       "page_url": "https://www.jamendo.com/track/1177890",
       "page_url_normalized": "https://www.jamendo.com/track/1177890",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -4695,6 +4749,25 @@
       "status": "rejected",
       "title": "Deep Down",
       "title_creator_key": "deep down|michael ellis"
+    },
+    "openverse:03575278-2053-4218-95ec-525f888c2d80": {
+      "creator": "Jemex",
+      "first_seen_at": "2026-12-30T22:35:00+00:00",
+      "last_seen_at": "2026-12-30T22:35:00+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=135659&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=135659",
+      "page_url": "https://www.jamendo.com/track/135659",
+      "page_url_normalized": "https://www.jamendo.com/track/135659",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "03575278-2053-4218-95ec-525f888c2d80",
+      "status": "rejected",
+      "title": "Dance Till Day (ft. Derrius Dean)",
+      "title_creator_key": "dance till day ft derrius dean|jemex"
     },
     "openverse:03c0c6cc-1785-4c0b-bf05-54409b8f4b22": {
       "creator": "missozzy",
@@ -4768,6 +4841,25 @@
       "title": "Cossypha caffra, 2 sing voor sonop, Pretoria, a",
       "title_creator_key": "cossypha caffra 2 sing voor sonop pretoria a|jmk"
     },
+    "openverse:05678484-c5c2-47ec-b216-5b343b2e4114": {
+      "creator": "Townhouse Woods",
+      "first_seen_at": "2026-12-30T22:35:09+00:00",
+      "last_seen_at": "2026-12-30T22:35:10+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=1038192&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1038192",
+      "page_url": "https://www.jamendo.com/track/1038192",
+      "page_url_normalized": "https://www.jamendo.com/track/1038192",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "05678484-c5c2-47ec-b216-5b343b2e4114",
+      "status": "rejected",
+      "title": "Oh, Lord",
+      "title_creator_key": "oh lord|townhouse woods"
+    },
     "openverse:05cc3db9-4fdf-4167-a7af-207cb74ac7b1": {
       "creator": "morganveilleux",
       "first_seen_at": "2026-12-29T18:52:13+00:00",
@@ -4789,14 +4881,15 @@
     "openverse:061f98ce-44e6-4ecd-b037-01c198cb684c": {
       "creator": "Robin Grey",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=851530&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=851530",
       "page_url": "https://www.jamendo.com/track/851530",
       "page_url_normalized": "https://www.jamendo.com/track/851530",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -4877,6 +4970,25 @@
       "status": "seen",
       "title": "Female Running Scared",
       "title_creator_key": "female running scared|ameangelofsin"
+    },
+    "openverse:07d423d9-a118-4a82-bf79-73910b775d00": {
+      "creator": "Lorelayne",
+      "first_seen_at": "2026-12-30T22:34:57+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=383975&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=383975",
+      "page_url": "https://www.jamendo.com/track/383975",
+      "page_url_normalized": "https://www.jamendo.com/track/383975",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=3"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "07d423d9-a118-4a82-bf79-73910b775d00",
+      "status": "rejected",
+      "title": "let me go",
+      "title_creator_key": "let me go|lorelayne"
     },
     "openverse:07febce4-cb98-463e-bb4b-172ac6af501f": {
       "creator": "Illest-rator",
@@ -5068,14 +5180,15 @@
     "openverse:0a8ed503-7ad9-4f55-b309-c382963f582b": {
       "creator": "Cherry Daikiri",
       "first_seen_at": "2026-12-30T08:16:07+00:00",
-      "last_seen_at": "2026-12-30T08:16:08+00:00",
+      "last_seen_at": "2026-12-30T22:34:52+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1161920&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1161920",
       "page_url": "https://www.jamendo.com/track/1161920",
       "page_url_normalized": "https://www.jamendo.com/track/1161920",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -5175,6 +5288,25 @@
       "title": "Symphalangus syndactylus 20170623 Doué-la-Fontaine",
       "title_creator_key": "symphalangus syndactylus 20170623 doué la fontaine|sémhur"
     },
+    "openverse:0bcbae83-9298-4608-b24f-300f8dc6bed2": {
+      "creator": "amélie",
+      "first_seen_at": "2026-12-30T22:34:59+00:00",
+      "last_seen_at": "2026-12-30T22:34:59+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=35349&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=35349",
+      "page_url": "https://www.jamendo.com/track/35349",
+      "page_url_normalized": "https://www.jamendo.com/track/35349",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "0bcbae83-9298-4608-b24f-300f8dc6bed2",
+      "status": "rejected",
+      "title": "do it over",
+      "title_creator_key": "do it over|amélie"
+    },
     "openverse:0bd8e9a8-4693-4492-bdf6-eca20168fe85": {
       "creator": "morgantj",
       "first_seen_at": "2026-12-29T19:09:10+00:00",
@@ -5231,6 +5363,25 @@
       "status": "rejected",
       "title": "Halo",
       "title_creator_key": "halo|mark ibberson"
+    },
+    "openverse:0c6ed06d-bdd9-44e2-8140-006c2d7a8c3f": {
+      "creator": "Joe Farren",
+      "first_seen_at": "2026-12-30T22:35:02+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=1055803&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1055803",
+      "page_url": "https://www.jamendo.com/track/1055803",
+      "page_url_normalized": "https://www.jamendo.com/track/1055803",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=5"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "0c6ed06d-bdd9-44e2-8140-006c2d7a8c3f",
+      "status": "rejected",
+      "title": "American Dream",
+      "title_creator_key": "american dream|joe farren"
     },
     "openverse:0c754cb4-bcb6-4f40-9449-77adc7b1765a": {
       "creator": "xSylviaMoonx",
@@ -5363,14 +5514,15 @@
     "openverse:0de1a48e-8afa-4d59-99ec-ab784b39acdf": {
       "creator": "headhunterz",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:55+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=187601&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=187601",
       "page_url": "https://www.jamendo.com/track/187601",
       "page_url_normalized": "https://www.jamendo.com/track/187601",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -5378,6 +5530,25 @@
       "status": "rejected",
       "title": "Headhunterz - The Sacrifice",
       "title_creator_key": "headhunterz the sacrifice|headhunterz"
+    },
+    "openverse:0dea427c-2917-435f-8317-4e6cefc661ce": {
+      "creator": "Bryyn",
+      "first_seen_at": "2026-12-30T22:35:08+00:00",
+      "last_seen_at": "2026-12-30T22:35:08+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=340738&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=340738",
+      "page_url": "https://www.jamendo.com/track/340738",
+      "page_url_normalized": "https://www.jamendo.com/track/340738",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "0dea427c-2917-435f-8317-4e6cefc661ce",
+      "status": "rejected",
+      "title": "Thin",
+      "title_creator_key": "thin|bryyn"
     },
     "openverse:0df56cf3-076a-42c0-bc63-7928f52fbdfc": {
       "creator": "Cyborgjeff",
@@ -5511,14 +5682,15 @@
     "openverse:108945ec-8ade-48f0-bcde-eeaacdffaba6": {
       "creator": "MOPI",
       "first_seen_at": "2026-12-30T08:16:26+00:00",
-      "last_seen_at": "2026-12-30T08:16:26+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=389934&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=389934",
       "page_url": "https://www.jamendo.com/track/389934",
       "page_url_normalized": "https://www.jamendo.com/track/389934",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=5"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -5562,6 +5734,25 @@
       "status": "seen",
       "title": "whispered sorry, female voice",
       "title_creator_key": "whispered sorry female voice|shadowisp"
+    },
+    "openverse:116ee90a-8150-416b-a797-3c8b21831522": {
+      "creator": "Circa Vitae",
+      "first_seen_at": "2026-12-30T22:34:59+00:00",
+      "last_seen_at": "2026-12-30T22:34:59+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=249101&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=249101",
+      "page_url": "https://www.jamendo.com/track/249101",
+      "page_url_normalized": "https://www.jamendo.com/track/249101",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "116ee90a-8150-416b-a797-3c8b21831522",
+      "status": "rejected",
+      "title": "Stranger",
+      "title_creator_key": "stranger|circa vitae"
     },
     "openverse:1182af6d-f20b-4ee8-8851-5c7ed89b3c55": {
       "creator": "Dystopian Soundscapes",
@@ -5622,14 +5813,15 @@
     "openverse:12d5f83b-6f82-4570-a4c9-4e5e0d4e121e": {
       "creator": "Whalers",
       "first_seen_at": "2026-12-30T08:16:07+00:00",
-      "last_seen_at": "2026-12-30T08:16:07+00:00",
+      "last_seen_at": "2026-12-30T22:34:51+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=938914&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=938914",
       "page_url": "https://www.jamendo.com/track/938914",
       "page_url_normalized": "https://www.jamendo.com/track/938914",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "Unsupported audio filetype: mp32",
       "source": "openverse",
@@ -6007,6 +6199,25 @@
       "title": "vocals panting.WAV",
       "title_creator_key": "vocals panting wav|myfreesoundaccount1998"
     },
+    "openverse:1882b9da-7989-4685-94e2-4ba0ae20841f": {
+      "creator": "Mike Falzone and the Peppermint Trick",
+      "first_seen_at": "2026-12-30T22:35:07+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=482088&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=482088",
+      "page_url": "https://www.jamendo.com/track/482088",
+      "page_url_normalized": "https://www.jamendo.com/track/482088",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "1882b9da-7989-4685-94e2-4ba0ae20841f",
+      "status": "rejected",
+      "title": "Go!",
+      "title_creator_key": "go|mike falzone and the peppermint trick"
+    },
     "openverse:18b7183d-7b0a-450d-a1d2-f12a9b82cd60": {
       "creator": "digifishmusic",
       "first_seen_at": "2026-12-29T19:09:14+00:00",
@@ -6082,17 +6293,37 @@
       "title": "Brirds singing on a Summer Morning in the Woods",
       "title_creator_key": "brirds singing on a summer morning in the woods|baumstumpf"
     },
+    "openverse:19ad9d84-6e03-4e7c-9762-539e0fcbd3ec": {
+      "creator": "Gotam Sen",
+      "first_seen_at": "2026-12-30T22:35:10+00:00",
+      "last_seen_at": "2026-12-30T22:35:10+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=411281&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=411281",
+      "page_url": "https://www.jamendo.com/track/411281",
+      "page_url_normalized": "https://www.jamendo.com/track/411281",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "19ad9d84-6e03-4e7c-9762-539e0fcbd3ec",
+      "status": "rejected",
+      "title": "the fisher man",
+      "title_creator_key": "the fisher man|gotam sen"
+    },
     "openverse:1a341383-1e7e-4238-80c7-ecf6602b89f0": {
       "creator": "Dan Bryk",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:55+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=159926&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=159926",
       "page_url": "https://www.jamendo.com/track/159926",
       "page_url_normalized": "https://www.jamendo.com/track/159926",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -6209,6 +6440,25 @@
       "status": "rejected",
       "title": "We'reScientistsM.mp3",
       "title_creator_key": "we rescientistsm mp3|damsel89"
+    },
+    "openverse:1eaa6a92-d614-47eb-9488-3fa3e54bff77": {
+      "creator": "Ralph Buckley",
+      "first_seen_at": "2026-12-30T22:35:02+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=189372&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=189372",
+      "page_url": "https://www.jamendo.com/track/189372",
+      "page_url_normalized": "https://www.jamendo.com/track/189372",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=5"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "1eaa6a92-d614-47eb-9488-3fa3e54bff77",
+      "status": "rejected",
+      "title": "So Long Ago",
+      "title_creator_key": "so long ago|ralph buckley"
     },
     "openverse:1efc7a20-e2a3-4cb8-95f6-4c7c2d13939b": {
       "creator": "MadamVicious",
@@ -6364,14 +6614,15 @@
     "openverse:2145a2b0-e880-4f70-8ca9-1df488b4d8f7": {
       "creator": "Bessonn&amp;sa",
       "first_seen_at": "2026-12-30T08:16:25+00:00",
-      "last_seen_at": "2026-12-30T08:16:25+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=90155&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=90155",
       "page_url": "https://www.jamendo.com/track/90155",
       "page_url_normalized": "https://www.jamendo.com/track/90155",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=5"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -6454,6 +6705,25 @@
       "status": "rejected",
       "title": "Regrets",
       "title_creator_key": "regrets|page 54"
+    },
+    "openverse:227ef471-18d8-4854-85f8-d132d2a0880d": {
+      "creator": "NYCO",
+      "first_seen_at": "2026-12-30T22:35:00+00:00",
+      "last_seen_at": "2026-12-30T22:35:00+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=150378&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=150378",
+      "page_url": "https://www.jamendo.com/track/150378",
+      "page_url_normalized": "https://www.jamendo.com/track/150378",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "227ef471-18d8-4854-85f8-d132d2a0880d",
+      "status": "rejected",
+      "title": "SURRENDER",
+      "title_creator_key": "surrender|nyco"
     },
     "openverse:22d82af6-3cff-4383-a9c4-fdbd1620dd21": {
       "creator": "daalvinz",
@@ -6642,14 +6912,15 @@
     "openverse:2683d359-3b9d-40b7-91dd-38660f822703": {
       "creator": "Vernissage",
       "first_seen_at": "2026-12-30T08:16:25+00:00",
-      "last_seen_at": "2026-12-30T08:16:25+00:00",
+      "last_seen_at": "2026-12-30T22:35:00+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=941895&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=941895",
       "page_url": "https://www.jamendo.com/track/941895",
       "page_url_normalized": "https://www.jamendo.com/track/941895",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=4"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -6749,6 +7020,25 @@
       "title": "LL-Q1860 (eng)-Mélange a trois-vocal",
       "title_creator_key": "ll q1860 eng mélange a trois vocal|speaker mélange a trois recorder mélange a trois"
     },
+    "openverse:291c71bb-5515-4494-a49c-56cb93e3b921": {
+      "creator": "The Easton Ellises",
+      "first_seen_at": "2026-12-30T22:35:04+00:00",
+      "last_seen_at": "2026-12-30T22:35:04+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=998852&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=998852",
+      "page_url": "https://www.jamendo.com/track/998852",
+      "page_url_normalized": "https://www.jamendo.com/track/998852",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "291c71bb-5515-4494-a49c-56cb93e3b921",
+      "status": "rejected",
+      "title": "Dance it, Dance All (Original)",
+      "title_creator_key": "dance it dance all original|the easton ellises"
+    },
     "openverse:2940a020-319e-442b-b1b2-ebf43f821987": {
       "creator": "martian",
       "first_seen_at": "2026-12-29T18:52:15+00:00",
@@ -6789,14 +7079,15 @@
     "openverse:2a1d661a-7d62-4077-928c-45e5d00849a0": {
       "creator": "Paul Lisak & After The Ice",
       "first_seen_at": "2026-12-30T08:16:30+00:00",
-      "last_seen_at": "2026-12-30T08:16:30+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=744852&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=744852",
       "page_url": "https://www.jamendo.com/track/744852",
       "page_url_normalized": "https://www.jamendo.com/track/744852",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=male vocal:page=1"
+        "tags=male vocal:page=1",
+        "tags=english vocals:page=3"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -6860,6 +7151,25 @@
       "title": "tada!.wav",
       "title_creator_key": "tada wav|reitanna"
     },
+    "openverse:2ba816a7-eeea-4ff1-a61a-a39a9ed5fff4": {
+      "creator": "Shadegrown",
+      "first_seen_at": "2026-12-30T22:34:57+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=176873&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=176873",
+      "page_url": "https://www.jamendo.com/track/176873",
+      "page_url_normalized": "https://www.jamendo.com/track/176873",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=3"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "2ba816a7-eeea-4ff1-a61a-a39a9ed5fff4",
+      "status": "rejected",
+      "title": "SongofDespair_vbr",
+      "title_creator_key": "songofdespair_vbr|shadegrown"
+    },
     "openverse:2bc72755-f273-44d2-9bed-b8a2bbad18b7": {
       "creator": "EIVISSA SALINAS feat. DJ HSERES",
       "first_seen_at": "2026-12-29T18:51:53+00:00",
@@ -6881,14 +7191,15 @@
     "openverse:2be57e44-fa16-4119-9799-8dc2b0003c43": {
       "creator": "Avec elle",
       "first_seen_at": "2026-12-30T08:16:26+00:00",
-      "last_seen_at": "2026-12-30T08:16:26+00:00",
+      "last_seen_at": "2026-12-30T22:35:04+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=14456&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=14456",
       "page_url": "https://www.jamendo.com/track/14456",
       "page_url_normalized": "https://www.jamendo.com/track/14456",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=6"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -6915,6 +7226,25 @@
       "status": "rejected",
       "title": "chamber_choir_chord_o.wav",
       "title_creator_key": "chamber_choir_chord_o wav|uair01"
+    },
+    "openverse:2c7a099b-ca1c-4e98-94b3-eaccdd3dd8c4": {
+      "creator": "Slobbery Dognose",
+      "first_seen_at": "2026-12-30T22:35:10+00:00",
+      "last_seen_at": "2026-12-30T22:35:10+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=715037&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=715037",
+      "page_url": "https://www.jamendo.com/track/715037",
+      "page_url_normalized": "https://www.jamendo.com/track/715037",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "2c7a099b-ca1c-4e98-94b3-eaccdd3dd8c4",
+      "status": "rejected",
+      "title": "HEADBANGER'S HELL",
+      "title_creator_key": "headbanger s hell|slobbery dognose"
     },
     "openverse:2c89ea94-5a64-455b-aa27-c20ec3b9e741": {
       "creator": "lonemonk",
@@ -6994,14 +7324,15 @@
     "openverse:2d280a0d-ae36-47ff-961d-5b889d7a757d": {
       "creator": "InShape",
       "first_seen_at": "2026-12-30T08:16:08+00:00",
-      "last_seen_at": "2026-12-30T08:16:08+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1108307&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1108307",
       "page_url": "https://www.jamendo.com/track/1108307",
       "page_url_normalized": "https://www.jamendo.com/track/1108307",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -7101,17 +7432,37 @@
       "title": "Lounge Singer",
       "title_creator_key": "lounge singer|complicated people"
     },
+    "openverse:2eb4d890-9b42-4f48-81db-e519497e86bd": {
+      "creator": "Mike Falzone",
+      "first_seen_at": "2026-12-30T22:35:02+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=708494&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=708494",
+      "page_url": "https://www.jamendo.com/track/708494",
+      "page_url_normalized": "https://www.jamendo.com/track/708494",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=5"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "2eb4d890-9b42-4f48-81db-e519497e86bd",
+      "status": "rejected",
+      "title": "Famous (MM)",
+      "title_creator_key": "famous mm|mike falzone"
+    },
     "openverse:2ec39e90-faa9-4703-8b61-46fae6ffb327": {
       "creator": "Misteur Valaire",
       "first_seen_at": "2026-12-30T08:16:07+00:00",
-      "last_seen_at": "2026-12-30T08:16:07+00:00",
+      "last_seen_at": "2026-12-30T22:34:50+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1084940&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1084940",
       "page_url": "https://www.jamendo.com/track/1084940",
       "page_url_normalized": "https://www.jamendo.com/track/1084940",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -7138,6 +7489,25 @@
       "title": "LL-Q150 (fra)-Mecanautes-Singer",
       "title_creator_key": "ll q150 fra mecanautes singer|speaker mecanautes recorder mecanautes"
     },
+    "openverse:2eea9f18-7eb0-4ebf-82fd-63d26576beec": {
+      "creator": "Blackwell",
+      "first_seen_at": "2026-12-30T22:35:03+00:00",
+      "last_seen_at": "2026-12-30T22:35:03+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=381579&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=381579",
+      "page_url": "https://www.jamendo.com/track/381579",
+      "page_url_normalized": "https://www.jamendo.com/track/381579",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=5"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "2eea9f18-7eb0-4ebf-82fd-63d26576beec",
+      "status": "rejected",
+      "title": "Blackrutz - The Anthem",
+      "title_creator_key": "blackrutz the anthem|blackwell"
+    },
     "openverse:2efe07a6-acbf-486e-8067-6eb0ca184e6b": {
       "creator": "jorickhoofd",
       "first_seen_at": "2026-12-29T18:42:28+00:00",
@@ -7159,14 +7529,15 @@
     "openverse:2fad9e1c-7017-4f17-8731-ad0352f86330": {
       "creator": "Leslie Hunt",
       "first_seen_at": "2026-12-30T08:16:28+00:00",
-      "last_seen_at": "2026-12-30T08:16:28+00:00",
+      "last_seen_at": "2026-12-30T22:35:09+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=469570&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=469570",
       "page_url": "https://www.jamendo.com/track/469570",
       "page_url_normalized": "https://www.jamendo.com/track/469570",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=2"
+        "tags=female vocal:page=2",
+        "tags=english vocals:page=8"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -7178,14 +7549,15 @@
     "openverse:300367f6-4166-4a90-b6be-d7be4f08479a": {
       "creator": "Souled Out",
       "first_seen_at": "2026-12-30T08:16:07+00:00",
-      "last_seen_at": "2026-12-30T08:16:07+00:00",
+      "last_seen_at": "2026-12-30T22:34:51+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=173484&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=173484",
       "page_url": "https://www.jamendo.com/track/173484",
       "page_url_normalized": "https://www.jamendo.com/track/173484",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -7197,14 +7569,15 @@
     "openverse:301d5c09-1852-4f4f-b884-65c36904bee5": {
       "creator": "oldboyz79",
       "first_seen_at": "2026-12-30T08:16:30+00:00",
-      "last_seen_at": "2026-12-30T08:16:30+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=601576&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=601576",
       "page_url": "https://www.jamendo.com/track/601576",
       "page_url_normalized": "https://www.jamendo.com/track/601576",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=male vocal:page=1"
+        "tags=male vocal:page=1",
+        "tags=english vocals:page=3"
       ],
       "reason": "Unsupported audio filetype: mp32",
       "source": "openverse",
@@ -7230,6 +7603,25 @@
       "status": "seen",
       "title": "Antonio Sacco - Female Breath",
       "title_creator_key": "antonio sacco female breath|cyberdread"
+    },
+    "openverse:3053b542-9f61-4558-8015-6a956df55013": {
+      "creator": "NYCO",
+      "first_seen_at": "2026-12-30T22:34:59+00:00",
+      "last_seen_at": "2026-12-30T22:34:59+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=150486&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=150486",
+      "page_url": "https://www.jamendo.com/track/150486",
+      "page_url_normalized": "https://www.jamendo.com/track/150486",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "3053b542-9f61-4558-8015-6a956df55013",
+      "status": "rejected",
+      "title": "OUT OF MY HEAD",
+      "title_creator_key": "out of my head|nyco"
     },
     "openverse:309f12d1-f7bc-402c-9ed5-ebb614216d79": {
       "creator": "enhuber",
@@ -7289,14 +7681,15 @@
     "openverse:31b87f1c-9a56-4f54-9288-e72f2e1978f4": {
       "creator": "Leslie Hunt",
       "first_seen_at": "2026-12-30T08:16:27+00:00",
-      "last_seen_at": "2026-12-30T08:16:27+00:00",
+      "last_seen_at": "2026-12-30T22:35:05+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=469550&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=469550",
       "page_url": "https://www.jamendo.com/track/469550",
       "page_url_normalized": "https://www.jamendo.com/track/469550",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=2"
+        "tags=female vocal:page=2",
+        "tags=english vocals:page=6"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -7549,14 +7942,15 @@
     "openverse:35f6e9de-115a-42aa-a5f7-af0934fec2b2": {
       "creator": "Leslie Hunt",
       "first_seen_at": "2026-12-30T08:16:26+00:00",
-      "last_seen_at": "2026-12-30T08:16:26+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=469573&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=469573",
       "page_url": "https://www.jamendo.com/track/469573",
       "page_url_normalized": "https://www.jamendo.com/track/469573",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=5"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -7605,14 +7999,15 @@
     "openverse:3650f896-1dac-4369-bd3f-38896dcfac32": {
       "creator": "Michael Ellis",
       "first_seen_at": "2026-12-30T08:16:08+00:00",
-      "last_seen_at": "2026-12-30T08:16:08+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1177885&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1177885",
       "page_url": "https://www.jamendo.com/track/1177885",
       "page_url_normalized": "https://www.jamendo.com/track/1177885",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -7715,6 +8110,25 @@
       "status": "seen",
       "title": "LL-Q150 (fra)-Bananax47-singer",
       "title_creator_key": "ll q150 fra bananax47 singer|speaker bananax47 recorder bananax47"
+    },
+    "openverse:3837380c-651d-4e8c-a71c-207088b0a867": {
+      "creator": "The League",
+      "first_seen_at": "2026-12-30T22:34:57+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=319980&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=319980",
+      "page_url": "https://www.jamendo.com/track/319980",
+      "page_url_normalized": "https://www.jamendo.com/track/319980",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=3"
+      ],
+      "reason": "Unsupported audio filetype: mp32",
+      "source": "openverse",
+      "source_id": "3837380c-651d-4e8c-a71c-207088b0a867",
+      "status": "rejected",
+      "title": "London Again",
+      "title_creator_key": "london again|the league"
     },
     "openverse:38bc2dbb-d018-457d-937f-1c3169e5920c": {
       "creator": "Zabuhailo",
@@ -8053,14 +8467,15 @@
     "openverse:3e2974ff-47e5-4a89-a5cb-43fea6c11cc8": {
       "creator": "Anna Craig",
       "first_seen_at": "2026-12-30T08:16:25+00:00",
-      "last_seen_at": "2026-12-30T08:16:25+00:00",
+      "last_seen_at": "2026-12-30T22:34:59+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=777275&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=777275",
       "page_url": "https://www.jamendo.com/track/777275",
       "page_url_normalized": "https://www.jamendo.com/track/777275",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=4"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -8072,14 +8487,15 @@
     "openverse:3e30ec3f-ca95-42d4-a424-88e85dadb5f1": {
       "creator": "Shadegrown",
       "first_seen_at": "2026-12-30T08:16:30+00:00",
-      "last_seen_at": "2026-12-30T08:16:30+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=176869&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=176869",
       "page_url": "https://www.jamendo.com/track/176869",
       "page_url_normalized": "https://www.jamendo.com/track/176869",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=male vocal:page=1"
+        "tags=male vocal:page=1",
+        "tags=english vocals:page=3"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -8235,6 +8651,25 @@
       "status": "seen",
       "title": "human male yell.wav",
       "title_creator_key": "human male yell wav|natemarler"
+    },
+    "openverse:4427d786-3ae8-49e6-9733-89285399529c": {
+      "creator": "Brad Sucks",
+      "first_seen_at": "2026-12-30T22:35:08+00:00",
+      "last_seen_at": "2026-12-30T22:35:08+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=1001519&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1001519",
+      "page_url": "https://www.jamendo.com/track/1001519",
+      "page_url_normalized": "https://www.jamendo.com/track/1001519",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "4427d786-3ae8-49e6-9733-89285399529c",
+      "status": "rejected",
+      "title": "In Your Face",
+      "title_creator_key": "in your face|brad sucks"
     },
     "openverse:445add2c-3483-4d12-974c-9da3940ff76a": {
       "creator": "MatteusNova",
@@ -8511,17 +8946,37 @@
       "title": "Male grunt Uh",
       "title_creator_key": "male grunt uh|cigaro30"
     },
+    "openverse:48746a3a-9686-485e-86dc-fa50937b042e": {
+      "creator": "amélie",
+      "first_seen_at": "2026-12-30T22:34:59+00:00",
+      "last_seen_at": "2026-12-30T22:34:59+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=35352&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=35352",
+      "page_url": "https://www.jamendo.com/track/35352",
+      "page_url_normalized": "https://www.jamendo.com/track/35352",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "48746a3a-9686-485e-86dc-fa50937b042e",
+      "status": "rejected",
+      "title": "get high",
+      "title_creator_key": "get high|amélie"
+    },
     "openverse:48b1b983-9adf-4d34-8a84-127c342b487f": {
       "creator": "Monkeyman",
       "first_seen_at": "2026-12-30T08:16:27+00:00",
-      "last_seen_at": "2026-12-30T08:16:27+00:00",
+      "last_seen_at": "2026-12-30T22:35:05+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1090229&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1090229",
       "page_url": "https://www.jamendo.com/track/1090229",
       "page_url_normalized": "https://www.jamendo.com/track/1090229",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=2"
+        "tags=female vocal:page=2",
+        "tags=english vocals:page=6"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -8571,14 +9026,15 @@
     "openverse:491cc236-59e3-4e99-802e-c8751f1c13cd": {
       "creator": "NYCO",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=150380&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=150380",
       "page_url": "https://www.jamendo.com/track/150380",
       "page_url_normalized": "https://www.jamendo.com/track/150380",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -8754,6 +9210,25 @@
       "title": "NEPTUN-Solo-07 Tibetan Singing Bowl",
       "title_creator_key": "neptun solo 07 tibetan singing bowl|the_very_real_horst"
     },
+    "openverse:4e9b2e5d-135a-4d24-9f03-b789024a63bf": {
+      "creator": "Anawin",
+      "first_seen_at": "2026-12-30T22:35:07+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=14065&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=14065",
+      "page_url": "https://www.jamendo.com/track/14065",
+      "page_url_normalized": "https://www.jamendo.com/track/14065",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "4e9b2e5d-135a-4d24-9f03-b789024a63bf",
+      "status": "rejected",
+      "title": "Bluer",
+      "title_creator_key": "bluer|anawin"
+    },
     "openverse:4f1ccf37-d216-462b-8ea9-cc63c9eafc11": {
       "creator": "Ronny Matthes (Gemafreie Musik - Weihnachtsmusik)",
       "first_seen_at": "2026-12-29T18:42:25+00:00",
@@ -8884,6 +9359,25 @@
       "status": "rejected",
       "title": "Coin and Cost",
       "title_creator_key": "coin and cost|john russell band"
+    },
+    "openverse:50e78a95-44b9-45a4-a6fb-26706333a521": {
+      "creator": "Basement Skylights",
+      "first_seen_at": "2026-12-30T22:35:09+00:00",
+      "last_seen_at": "2026-12-30T22:35:09+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=939887&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=939887",
+      "page_url": "https://www.jamendo.com/track/939887",
+      "page_url_normalized": "https://www.jamendo.com/track/939887",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "50e78a95-44b9-45a4-a6fb-26706333a521",
+      "status": "rejected",
+      "title": "Strings",
+      "title_creator_key": "strings|basement skylights"
     },
     "openverse:510a2bb5-0e3b-4e86-b8e1-8c3391c7331d": {
       "creator": "Koda H, Lemasson A, Oyakawa C, Rizaldi, Pamungkas J, Masataka N",
@@ -9185,14 +9679,15 @@
     "openverse:5543fd3c-6fb7-449d-99ec-ce15036070e3": {
       "creator": "The Windy City",
       "first_seen_at": "2026-12-30T08:16:07+00:00",
-      "last_seen_at": "2026-12-30T08:16:07+00:00",
+      "last_seen_at": "2026-12-30T22:34:51+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=767990&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=767990",
       "page_url": "https://www.jamendo.com/track/767990",
       "page_url_normalized": "https://www.jamendo.com/track/767990",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -9425,6 +9920,25 @@
       "title": "Dolphin Chirps, Vocal PE024601",
       "title_creator_key": "dolphin chirps vocal pe024601|bfdicream123"
     },
+    "openverse:5acb8288-6e7c-4a95-b3b9-bec7dd942636": {
+      "creator": "Not From Georgia",
+      "first_seen_at": "2026-12-30T22:35:07+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=218404&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=218404",
+      "page_url": "https://www.jamendo.com/track/218404",
+      "page_url_normalized": "https://www.jamendo.com/track/218404",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "5acb8288-6e7c-4a95-b3b9-bec7dd942636",
+      "status": "rejected",
+      "title": "Mine",
+      "title_creator_key": "mine|not from georgia"
+    },
     "openverse:5b1fe277-4e9a-40a0-88b9-09390f193aa2": {
       "creator": "Ken Verheecke",
       "first_seen_at": "2026-12-29T18:42:25+00:00",
@@ -9497,6 +10011,25 @@
       "title": "Siberian Shaman (Overtone flute and Throat singing)",
       "title_creator_key": "siberian shaman overtone flute and throat singing|saregama"
     },
+    "openverse:5c6e55d1-03d0-4260-baba-ea8746ea7f9d": {
+      "creator": "Killa Wali",
+      "first_seen_at": "2026-12-30T22:35:04+00:00",
+      "last_seen_at": "2026-12-30T22:35:04+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=146064&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=146064",
+      "page_url": "https://www.jamendo.com/track/146064",
+      "page_url_normalized": "https://www.jamendo.com/track/146064",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "5c6e55d1-03d0-4260-baba-ea8746ea7f9d",
+      "status": "rejected",
+      "title": "Killa Wali ft.Trae,Lil Wayne - Screwed Up",
+      "title_creator_key": "killa wali ft trae lil wayne screwed up|killa wali"
+    },
     "openverse:5c8870da-18a8-48f2-9955-04771bd66c89": {
       "creator": "Luis hartzler",
       "first_seen_at": "2026-12-29T19:09:10+00:00",
@@ -9515,6 +10048,25 @@
       "status": "rejected",
       "title": "Es-Anywhere But Home-article",
       "title_creator_key": "es anywhere but home article|luis hartzler"
+    },
+    "openverse:5d6fc631-b833-4b62-bc11-0a3c42c59b68": {
+      "creator": "Sickboys and Lowmen",
+      "first_seen_at": "2026-12-30T22:35:07+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=179608&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=179608",
+      "page_url": "https://www.jamendo.com/track/179608",
+      "page_url_normalized": "https://www.jamendo.com/track/179608",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "5d6fc631-b833-4b62-bc11-0a3c42c59b68",
+      "status": "rejected",
+      "title": "The Little Lies",
+      "title_creator_key": "the little lies|sickboys and lowmen"
     },
     "openverse:5d8107c9-32c3-434f-83b9-919db512ab31": {
       "creator": "brodjaman",
@@ -9571,6 +10123,25 @@
       "title": "abdelali doukali 04",
       "title_creator_key": "abdelali doukali 04|abdelali doukali"
     },
+    "openverse:5e3782f2-7bd3-4016-b0c3-eec881f74d5a": {
+      "creator": "The Old Dada Weatherman",
+      "first_seen_at": "2026-12-30T22:34:59+00:00",
+      "last_seen_at": "2026-12-30T22:34:59+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=43983&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=43983",
+      "page_url": "https://www.jamendo.com/track/43983",
+      "page_url_normalized": "https://www.jamendo.com/track/43983",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "5e3782f2-7bd3-4016-b0c3-eec881f74d5a",
+      "status": "rejected",
+      "title": "Moon",
+      "title_creator_key": "moon|the old dada weatherman"
+    },
     "openverse:5ea70af3-8237-4f98-9604-e4aec364acbe": {
       "creator": "Robinhood76",
       "first_seen_at": "2026-12-29T18:52:13+00:00",
@@ -9588,6 +10159,25 @@
       "status": "seen",
       "title": "03814 male evil cackle laughter.wav",
       "title_creator_key": "03814 male evil cackle laughter wav|robinhood76"
+    },
+    "openverse:5eb77afc-a993-47da-ad32-0ef70a86a385": {
+      "creator": "Farmertan",
+      "first_seen_at": "2026-12-30T22:35:07+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=239540&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=239540",
+      "page_url": "https://www.jamendo.com/track/239540",
+      "page_url_normalized": "https://www.jamendo.com/track/239540",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "5eb77afc-a993-47da-ad32-0ef70a86a385",
+      "status": "rejected",
+      "title": "life of crime",
+      "title_creator_key": "life of crime|farmertan"
     },
     "openverse:5ec02ace-9cf4-45ed-ad6e-367d1595cdb7": {
       "creator": "cormi",
@@ -9648,14 +10238,15 @@
     "openverse:5f425753-38ca-4e32-a597-b96e4f08d01e": {
       "creator": "Leslie Hunt",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=469548&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=469548",
       "page_url": "https://www.jamendo.com/track/469548",
       "page_url_normalized": "https://www.jamendo.com/track/469548",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -9775,14 +10366,15 @@
     "openverse:60a976d9-144d-4784-8df1-acd611ee2619": {
       "creator": "Jemex",
       "first_seen_at": "2026-12-30T08:16:25+00:00",
-      "last_seen_at": "2026-12-30T08:16:25+00:00",
+      "last_seen_at": "2026-12-30T22:35:00+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=135660&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=135660",
       "page_url": "https://www.jamendo.com/track/135660",
       "page_url_normalized": "https://www.jamendo.com/track/135660",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=4"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -9961,14 +10553,15 @@
     "openverse:62a07143-4f2e-49d9-af7a-e810f417efe0": {
       "creator": "coran",
       "first_seen_at": "2026-12-30T08:16:08+00:00",
-      "last_seen_at": "2026-12-30T08:16:08+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=553414&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=553414",
       "page_url": "https://www.jamendo.com/track/553414",
       "page_url_normalized": "https://www.jamendo.com/track/553414",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -9980,14 +10573,15 @@
     "openverse:62e16eb1-abfe-407c-86d7-28c83b61e295": {
       "creator": "Not From Georgia",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=218351&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=218351",
       "page_url": "https://www.jamendo.com/track/218351",
       "page_url_normalized": "https://www.jamendo.com/track/218351",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -9995,6 +10589,25 @@
       "status": "rejected",
       "title": "Cry on my Shoulder",
       "title_creator_key": "cry on my shoulder|not from georgia"
+    },
+    "openverse:63054b03-0b7b-45f9-a2cc-dfb47a1f0bd8": {
+      "creator": "Racecar",
+      "first_seen_at": "2026-12-30T22:35:04+00:00",
+      "last_seen_at": "2026-12-30T22:35:04+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=130376&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=130376",
+      "page_url": "https://www.jamendo.com/track/130376",
+      "page_url_normalized": "https://www.jamendo.com/track/130376",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "63054b03-0b7b-45f9-a2cc-dfb47a1f0bd8",
+      "status": "rejected",
+      "title": "She Dont Call Me Baby Till She Cries",
+      "title_creator_key": "she dont call me baby till she cries|racecar"
     },
     "openverse:633de7dc-6e59-41a4-89fb-3ae5ba3879b4": {
       "creator": "abcopen",
@@ -10421,6 +11034,63 @@
       "title": "(Some Nights) He'd Hallucinate He Was A Cabaret Singer",
       "title_creator_key": "some nights he d hallucinate he was a cabaret singer|yellow omm"
     },
+    "openverse:6b4c81ad-2d6a-4b08-9fcd-7c1f656c5c6b": {
+      "creator": "Camilo Artigas",
+      "first_seen_at": "2026-12-30T22:35:09+00:00",
+      "last_seen_at": "2026-12-30T22:35:09+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=321073&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=321073",
+      "page_url": "https://www.jamendo.com/track/321073",
+      "page_url_normalized": "https://www.jamendo.com/track/321073",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "6b4c81ad-2d6a-4b08-9fcd-7c1f656c5c6b",
+      "status": "rejected",
+      "title": "Me bastas",
+      "title_creator_key": "me bastas|camilo artigas"
+    },
+    "openverse:6b795ed4-7716-494a-b507-86b93bb77abb": {
+      "creator": "Jonay",
+      "first_seen_at": "2026-12-30T22:34:59+00:00",
+      "last_seen_at": "2026-12-30T22:34:59+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=172023&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=172023",
+      "page_url": "https://www.jamendo.com/track/172023",
+      "page_url_normalized": "https://www.jamendo.com/track/172023",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "6b795ed4-7716-494a-b507-86b93bb77abb",
+      "status": "rejected",
+      "title": "It's Over (feat. Daniel Gidlund)",
+      "title_creator_key": "it s over feat daniel gidlund|jonay"
+    },
+    "openverse:6b8b7c96-65cf-4102-be4c-a1879a88b935": {
+      "creator": "Jonay",
+      "first_seen_at": "2026-12-30T22:35:02+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=172018&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=172018",
+      "page_url": "https://www.jamendo.com/track/172018",
+      "page_url_normalized": "https://www.jamendo.com/track/172018",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=5"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "6b8b7c96-65cf-4102-be4c-a1879a88b935",
+      "status": "rejected",
+      "title": "Want You To Know",
+      "title_creator_key": "want you to know|jonay"
+    },
     "openverse:6bcc3ae3-4a06-425c-806b-3042951cddc7": {
       "creator": "Tooth Nashley",
       "first_seen_at": "2026-12-29T18:52:05+00:00",
@@ -10461,14 +11131,15 @@
     "openverse:6c6aa74c-d20f-4619-b1fc-ce967ec0bbfb": {
       "creator": "Drey",
       "first_seen_at": "2026-12-30T08:16:28+00:00",
-      "last_seen_at": "2026-12-30T08:16:28+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=620519&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=620519",
       "page_url": "https://www.jamendo.com/track/620519",
       "page_url_normalized": "https://www.jamendo.com/track/620519",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=2"
+        "tags=female vocal:page=2",
+        "tags=english vocals:page=7"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -10813,17 +11484,37 @@
       "title": "Footsteps, Tile, Male Tennis Shoes, Slow Pace.wav",
       "title_creator_key": "footsteps tile male tennis shoes slow pace wav|splicesound"
     },
+    "openverse:718049bf-12be-40a0-932e-d7d0798a7919": {
+      "creator": "Matt Lammin",
+      "first_seen_at": "2026-12-30T22:35:07+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=790507&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=790507",
+      "page_url": "https://www.jamendo.com/track/790507",
+      "page_url_normalized": "https://www.jamendo.com/track/790507",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "718049bf-12be-40a0-932e-d7d0798a7919",
+      "status": "rejected",
+      "title": "What You Doin' With Your Life Now",
+      "title_creator_key": "what you doin with your life now|matt lammin"
+    },
     "openverse:71943200-706c-4e1d-98bb-fb98eb5f3eb2": {
       "creator": "Tony Petersen",
       "first_seen_at": "2026-12-30T08:16:07+00:00",
-      "last_seen_at": "2026-12-30T08:16:07+00:00",
+      "last_seen_at": "2026-12-30T22:34:50+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1521106&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1521106",
       "page_url": "https://www.jamendo.com/track/1521106",
       "page_url_normalized": "https://www.jamendo.com/track/1521106",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -10887,6 +11578,25 @@
       "title": "Characterization-and-Generation-of-Male-Courtship-Song-in-Cotesia-congregata-(Hymenoptera-pone.0062051.s001",
       "title_creator_key": "characterization and generation of male courtship song in cotesia congregata hymenoptera pone 0062051 s001|bredlau j mohajer y cameron t kester k fine m"
     },
+    "openverse:72882d1c-a0aa-4e88-9281-b88eb2696ca4": {
+      "creator": "Not From Georgia",
+      "first_seen_at": "2026-12-30T22:34:57+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=218384&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=218384",
+      "page_url": "https://www.jamendo.com/track/218384",
+      "page_url_normalized": "https://www.jamendo.com/track/218384",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=3"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "72882d1c-a0aa-4e88-9281-b88eb2696ca4",
+      "status": "rejected",
+      "title": "Lonely for TV",
+      "title_creator_key": "lonely for tv|not from georgia"
+    },
     "openverse:72a2b817-485a-48cc-91cb-bfb03c29f564": {
       "creator": "John Russell Band",
       "first_seen_at": "2026-12-30T08:16:21+00:00",
@@ -10905,6 +11615,25 @@
       "status": "rejected",
       "title": "The Fountain",
       "title_creator_key": "the fountain|john russell band"
+    },
+    "openverse:72e2e902-07d1-46e0-9c90-656ab353886c": {
+      "creator": "Boom Boom Beckett",
+      "first_seen_at": "2026-12-30T22:35:05+00:00",
+      "last_seen_at": "2026-12-30T22:35:05+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=34579&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=34579",
+      "page_url": "https://www.jamendo.com/track/34579",
+      "page_url_normalized": "https://www.jamendo.com/track/34579",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "72e2e902-07d1-46e0-9c90-656ab353886c",
+      "status": "rejected",
+      "title": "Macedonia",
+      "title_creator_key": "macedonia|boom boom beckett"
     },
     "openverse:730774fb-9048-4f82-b67d-a58c5cd86520": {
       "creator": "beatgorilla",
@@ -11254,6 +11983,25 @@
       "title": "LL-Q150 (fra)-Lepticed7-singer",
       "title_creator_key": "ll q150 fra lepticed7 singer|speaker lepticed7 recorder lepticed7"
     },
+    "openverse:77f8dd3a-ae6f-4067-9c4b-66b95a4c4f0b": {
+      "creator": "Josh Woodward",
+      "first_seen_at": "2026-12-30T22:35:07+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=301955&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=301955",
+      "page_url": "https://www.jamendo.com/track/301955",
+      "page_url_normalized": "https://www.jamendo.com/track/301955",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "Unsupported audio filetype: mp32",
+      "source": "openverse",
+      "source_id": "77f8dd3a-ae6f-4067-9c4b-66b95a4c4f0b",
+      "status": "rejected",
+      "title": "Of Dark Rooms and Crooked Candles",
+      "title_creator_key": "of dark rooms and crooked candles|josh woodward"
+    },
     "openverse:78265f62-61ce-46d9-bec5-7fc1bfbc84a3": {
       "creator": "Sabino Arana Goiri, in 1902.",
       "first_seen_at": "2026-12-29T18:42:25+00:00",
@@ -11275,15 +12023,16 @@
     "openverse:782b81cc-0f72-4b82-bb8c-43899c0cca3c": {
       "creator": "Snabisch",
       "first_seen_at": "2026-12-29T18:42:25+00:00",
-      "last_seen_at": "2026-12-30T08:16:28+00:00",
+      "last_seen_at": "2026-12-30T22:35:05+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=576939&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=576939",
       "page_url": "https://www.jamendo.com/track/576939",
       "page_url_normalized": "https://www.jamendo.com/track/576939",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
         "vocal:page=1",
-        "tags=female vocal:page=2"
+        "tags=female vocal:page=2",
+        "tags=english vocals:page=6"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -11295,14 +12044,15 @@
     "openverse:7a502a9a-b9a3-492e-9a59-787274a85f72": {
       "creator": "Still Nameless",
       "first_seen_at": "2026-12-30T08:16:25+00:00",
-      "last_seen_at": "2026-12-30T08:16:25+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=429360&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=429360",
       "page_url": "https://www.jamendo.com/track/429360",
       "page_url_normalized": "https://www.jamendo.com/track/429360",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=3"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -11534,6 +12284,44 @@
       "title": "ᴼᴬᵇᵉᵃᵗˢ - I Need U (Deep House Instrumental Vocal Deep Slap House Type Beat)",
       "title_creator_key": "oabeats i need u deep house instrumental vocal deep slap house type beat|oa beats"
     },
+    "openverse:7e85efbb-7a22-46ae-9940-e05f160e5ad6": {
+      "creator": "Karmavibe",
+      "first_seen_at": "2026-12-30T22:35:00+00:00",
+      "last_seen_at": "2026-12-30T22:35:00+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=959836&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=959836",
+      "page_url": "https://www.jamendo.com/track/959836",
+      "page_url_normalized": "https://www.jamendo.com/track/959836",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "7e85efbb-7a22-46ae-9940-e05f160e5ad6",
+      "status": "rejected",
+      "title": "Avalanche",
+      "title_creator_key": "avalanche|karmavibe"
+    },
+    "openverse:7f31a68f-ef18-4073-8ee6-406c1b5cd640": {
+      "creator": "BREEZELESS",
+      "first_seen_at": "2026-12-30T22:35:10+00:00",
+      "last_seen_at": "2026-12-30T22:35:10+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=760428&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=760428",
+      "page_url": "https://www.jamendo.com/track/760428",
+      "page_url_normalized": "https://www.jamendo.com/track/760428",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "7f31a68f-ef18-4073-8ee6-406c1b5cd640",
+      "status": "rejected",
+      "title": "Strong",
+      "title_creator_key": "strong|breezeless"
+    },
     "openverse:7f3b19f1-5454-4cfb-aea0-01f37836b785": {
       "creator": "Reitanna",
       "first_seen_at": "2026-12-30T21:16:13+00:00",
@@ -11701,6 +12489,25 @@
       "status": "rejected",
       "title": "female singing 'poison' in harmony",
       "title_creator_key": "female singing poison in harmony|womb_affliction"
+    },
+    "openverse:81965a02-b4f3-4dcb-8985-fe8d432c1627": {
+      "creator": "Emerald Park",
+      "first_seen_at": "2026-12-30T22:35:07+00:00",
+      "last_seen_at": "2026-12-30T22:35:08+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=774127&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=774127",
+      "page_url": "https://www.jamendo.com/track/774127",
+      "page_url_normalized": "https://www.jamendo.com/track/774127",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "81965a02-b4f3-4dcb-8985-fe8d432c1627",
+      "status": "rejected",
+      "title": "Swimming in the Rain",
+      "title_creator_key": "swimming in the rain|emerald park"
     },
     "openverse:822005e6-2159-4194-be31-6aa6d4eb7f3e": {
       "creator": "MadamVicious",
@@ -11884,6 +12691,25 @@
       "title": "Singing bowl 2.wav",
       "title_creator_key": "singing bowl 2 wav|juskiddink"
     },
+    "openverse:842b10e1-9f97-4a58-9a9b-c2084bbfb113": {
+      "creator": "Maher Zain - Insyaallah",
+      "first_seen_at": "2026-12-30T22:35:02+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=750296&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=750296",
+      "page_url": "https://www.jamendo.com/track/750296",
+      "page_url_normalized": "https://www.jamendo.com/track/750296",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=5"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "842b10e1-9f97-4a58-9a9b-c2084bbfb113",
+      "status": "rejected",
+      "title": "Ya Nabi Salam Alayka (Arabic)",
+      "title_creator_key": "ya nabi salam alayka arabic|maher zain insyaallah"
+    },
     "openverse:84373cd2-2dd1-430a-93f3-87a69b713f8a": {
       "creator": "Walter_Odington",
       "first_seen_at": "2026-12-29T18:42:27+00:00",
@@ -11905,14 +12731,15 @@
     "openverse:844fbe7f-2ea4-438b-8cef-e904c4fde86a": {
       "creator": "Marco Margna",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1121396&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1121396",
       "page_url": "https://www.jamendo.com/track/1121396",
       "page_url_normalized": "https://www.jamendo.com/track/1121396",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -11938,6 +12765,25 @@
       "status": "seen",
       "title": "CHOIR FROM 5000 SINGERS : ALUNKI as CANON",
       "title_creator_key": "choir from 5000 singers alunki as canon|gras_sg"
+    },
+    "openverse:850bbabc-f098-4a5d-91ef-70c138586cb7": {
+      "creator": "Townhouse Woods",
+      "first_seen_at": "2026-12-30T22:35:10+00:00",
+      "last_seen_at": "2026-12-30T22:35:10+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=1038195&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1038195",
+      "page_url": "https://www.jamendo.com/track/1038195",
+      "page_url_normalized": "https://www.jamendo.com/track/1038195",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "850bbabc-f098-4a5d-91ef-70c138586cb7",
+      "status": "rejected",
+      "title": "Steppin' On Pretty Flowers",
+      "title_creator_key": "steppin on pretty flowers|townhouse woods"
     },
     "openverse:855a33d6-824b-46ef-a30b-40584ad8bc71": {
       "creator": "Kodack",
@@ -12119,6 +12965,25 @@
       "title": "male-foot-walk-marble-stereo.aif",
       "title_creator_key": "male foot walk marble stereo aif|ragamuffin"
     },
+    "openverse:88e60ebd-ff6a-44d3-adbe-b88f08dc4ff2": {
+      "creator": "Diablo Swing Orchestra",
+      "first_seen_at": "2026-12-30T22:35:03+00:00",
+      "last_seen_at": "2026-12-30T22:35:03+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=391010&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=391010",
+      "page_url": "https://www.jamendo.com/track/391010",
+      "page_url_normalized": "https://www.jamendo.com/track/391010",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=5"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "88e60ebd-ff6a-44d3-adbe-b88f08dc4ff2",
+      "status": "rejected",
+      "title": "Heroines",
+      "title_creator_key": "heroines|diablo swing orchestra"
+    },
     "openverse:8a32c554-db1c-421e-a555-b7f0300feb7b": {
       "creator": "NaTaN CoLD",
       "first_seen_at": "2026-12-29T18:42:25+00:00",
@@ -12231,14 +13096,15 @@
     "openverse:8d088834-7067-4723-9fa6-e9598c8de9d6": {
       "creator": "Diablo Swing Orchestra",
       "first_seen_at": "2026-12-30T08:16:08+00:00",
-      "last_seen_at": "2026-12-30T08:16:08+00:00",
+      "last_seen_at": "2026-12-30T22:34:53+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=391007&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=391007",
       "page_url": "https://www.jamendo.com/track/391007",
       "page_url_normalized": "https://www.jamendo.com/track/391007",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -12306,14 +13172,15 @@
     "openverse:8de4d604-c5b1-4ce0-a2fc-4d5bea28491c": {
       "creator": "Leslie Hunt",
       "first_seen_at": "2026-12-30T08:16:28+00:00",
-      "last_seen_at": "2026-12-30T08:16:28+00:00",
+      "last_seen_at": "2026-12-30T22:35:05+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=469599&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=469599",
       "page_url": "https://www.jamendo.com/track/469599",
       "page_url_normalized": "https://www.jamendo.com/track/469599",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=2"
+        "tags=female vocal:page=2",
+        "tags=english vocals:page=6"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -12344,14 +13211,15 @@
     "openverse:8e9de13a-137f-4f23-8b3c-d9187fc693e1": {
       "creator": "Monkeyman",
       "first_seen_at": "2026-12-30T08:16:25+00:00",
-      "last_seen_at": "2026-12-30T08:16:26+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1090230&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1090230",
       "page_url": "https://www.jamendo.com/track/1090230",
       "page_url_normalized": "https://www.jamendo.com/track/1090230",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=5"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -12359,6 +13227,25 @@
       "status": "rejected",
       "title": "Work it Out (Feat.D'Layna)",
       "title_creator_key": "work it out feat d layna|monkeyman"
+    },
+    "openverse:8efe7cd6-bd5c-421b-806f-e67259d31fcc": {
+      "creator": "Tryad",
+      "first_seen_at": "2026-12-30T22:35:02+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=26736&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=26736",
+      "page_url": "https://www.jamendo.com/track/26736",
+      "page_url_normalized": "https://www.jamendo.com/track/26736",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=5"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "8efe7cd6-bd5c-421b-806f-e67259d31fcc",
+      "status": "rejected",
+      "title": "Struttin'",
+      "title_creator_key": "struttin|tryad"
     },
     "openverse:8f008275-9313-4802-8941-8676991bc9a7": {
       "creator": "Roland VIANO",
@@ -12451,6 +13338,25 @@
       "title": "Oh my God...",
       "title_creator_key": "oh my god|hauntedswkids"
     },
+    "openverse:90261054-470d-4244-8694-10f6d7743b82": {
+      "creator": "Jediah",
+      "first_seen_at": "2026-12-30T22:34:58+00:00",
+      "last_seen_at": "2026-12-30T22:34:58+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=121461&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=121461",
+      "page_url": "https://www.jamendo.com/track/121461",
+      "page_url_normalized": "https://www.jamendo.com/track/121461",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=3"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "90261054-470d-4244-8694-10f6d7743b82",
+      "status": "rejected",
+      "title": "Butterfly",
+      "title_creator_key": "butterfly|jediah"
+    },
     "openverse:9057bcb4-b27f-4b95-877c-9b3333333124": {
       "creator": "Snapper4298",
       "first_seen_at": "2026-12-29T19:09:09+00:00",
@@ -12529,14 +13435,15 @@
     "openverse:9144aedc-cbd4-460c-83fd-1cfb13afd81b": {
       "creator": "res-dead.com",
       "first_seen_at": "2026-12-30T08:16:08+00:00",
-      "last_seen_at": "2026-12-30T08:16:08+00:00",
+      "last_seen_at": "2026-12-30T22:34:52+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=359866&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=359866",
       "page_url": "https://www.jamendo.com/track/359866",
       "page_url_normalized": "https://www.jamendo.com/track/359866",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -12673,6 +13580,25 @@
       "status": "rejected",
       "title": "Roots Music - Nu-Jazz Club Vers",
       "title_creator_key": "roots music nu jazz club vers|cyberdread"
+    },
+    "openverse:9342eca0-05e7-4898-ac78-d71aa1cf8bd2": {
+      "creator": "Fresh Body Shop",
+      "first_seen_at": "2026-12-30T22:34:57+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=1009675&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1009675",
+      "page_url": "https://www.jamendo.com/track/1009675",
+      "page_url_normalized": "https://www.jamendo.com/track/1009675",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=3"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "9342eca0-05e7-4898-ac78-d71aa1cf8bd2",
+      "status": "rejected",
+      "title": "Mad Jungle",
+      "title_creator_key": "mad jungle|fresh body shop"
     },
     "openverse:9350782e-829c-4201-9e01-85b43ea7f6a9": {
       "creator": "AmeAngelofSin",
@@ -12861,6 +13787,25 @@
       "title": "Short male shouts vocals beatbox",
       "title_creator_key": "short male shouts vocals beatbox|unfa"
     },
+    "openverse:953a9fda-8950-498c-bfc1-0eb846491a87": {
+      "creator": "Emerald Park",
+      "first_seen_at": "2026-12-30T22:35:05+00:00",
+      "last_seen_at": "2026-12-30T22:35:05+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=525911&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=525911",
+      "page_url": "https://www.jamendo.com/track/525911",
+      "page_url_normalized": "https://www.jamendo.com/track/525911",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "953a9fda-8950-498c-bfc1-0eb846491a87",
+      "status": "rejected",
+      "title": "Ume",
+      "title_creator_key": "ume|emerald park"
+    },
     "openverse:95530432-d1e9-4645-bc9a-7578cc753f03": {
       "creator": "ParadoxicIll",
       "first_seen_at": "2026-12-29T18:52:05+00:00",
@@ -12917,17 +13862,75 @@
       "title": "Urban English Thunder Storm July 2014",
       "title_creator_key": "urban english thunder storm july 2014|kernowrules"
     },
+    "openverse:9592775c-0ed4-4427-a68f-e06b0b8dff9c": {
+      "creator": "Dennis Caraher",
+      "first_seen_at": "2026-12-30T22:35:04+00:00",
+      "last_seen_at": "2026-12-30T22:35:04+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=144377&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=144377",
+      "page_url": "https://www.jamendo.com/track/144377",
+      "page_url_normalized": "https://www.jamendo.com/track/144377",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "9592775c-0ed4-4427-a68f-e06b0b8dff9c",
+      "status": "rejected",
+      "title": "Picture on the Fridge",
+      "title_creator_key": "picture on the fridge|dennis caraher"
+    },
+    "openverse:961a1b31-493c-4e12-b22a-dc7f206577ea": {
+      "creator": "NODREAMS",
+      "first_seen_at": "2026-12-30T22:35:10+00:00",
+      "last_seen_at": "2026-12-30T22:35:10+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=802591&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=802591",
+      "page_url": "https://www.jamendo.com/track/802591",
+      "page_url_normalized": "https://www.jamendo.com/track/802591",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "Unsupported audio filetype: mp32",
+      "source": "openverse",
+      "source_id": "961a1b31-493c-4e12-b22a-dc7f206577ea",
+      "status": "rejected",
+      "title": "Just to be OK",
+      "title_creator_key": "just to be ok|nodreams"
+    },
+    "openverse:966e99e7-3ebc-4d7e-8c03-1948a3ab2bf1": {
+      "creator": "Brad Sucks",
+      "first_seen_at": "2026-12-30T22:35:03+00:00",
+      "last_seen_at": "2026-12-30T22:35:03+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=30059&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=30059",
+      "page_url": "https://www.jamendo.com/track/30059",
+      "page_url_normalized": "https://www.jamendo.com/track/30059",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=5"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "966e99e7-3ebc-4d7e-8c03-1948a3ab2bf1",
+      "status": "rejected",
+      "title": "Look and Feel Years Younger",
+      "title_creator_key": "look and feel years younger|brad sucks"
+    },
     "openverse:967c00fe-01f8-464e-b846-efdf8bf454ad": {
       "creator": "Swear and Shake",
       "first_seen_at": "2026-12-30T08:16:25+00:00",
-      "last_seen_at": "2026-12-30T08:16:25+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=745866&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=745866",
       "page_url": "https://www.jamendo.com/track/745866",
       "page_url_normalized": "https://www.jamendo.com/track/745866",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=3"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -12976,14 +13979,15 @@
     "openverse:97de2502-680b-426b-970b-9f8d5f8a1cca": {
       "creator": "MOPI",
       "first_seen_at": "2026-12-30T08:16:26+00:00",
-      "last_seen_at": "2026-12-30T08:16:26+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=389933&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=389933",
       "page_url": "https://www.jamendo.com/track/389933",
       "page_url_normalized": "https://www.jamendo.com/track/389933",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=5"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -13125,14 +14129,15 @@
     "openverse:9a711570-f7d2-4ccc-9763-1b59e531fc1c": {
       "creator": "The Very Sexuals",
       "first_seen_at": "2026-12-30T08:16:08+00:00",
-      "last_seen_at": "2026-12-30T08:16:08+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=304926&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=304926",
       "page_url": "https://www.jamendo.com/track/304926",
       "page_url_normalized": "https://www.jamendo.com/track/304926",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -13256,14 +14261,15 @@
     "openverse:9e0f8e43-bddc-4d5e-ad93-9fb03d580a88": {
       "creator": "Teresa",
       "first_seen_at": "2026-12-30T08:16:08+00:00",
-      "last_seen_at": "2026-12-30T08:16:08+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1169061&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1169061",
       "page_url": "https://www.jamendo.com/track/1169061",
       "page_url_normalized": "https://www.jamendo.com/track/1169061",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -13308,6 +14314,25 @@
       "status": "seen",
       "title": "Hard Female Footstep (1)",
       "title_creator_key": "hard female footstep 1|owlstorm"
+    },
+    "openverse:9ed7b1ea-319a-4d4c-917c-1ee4a7b480bc": {
+      "creator": "Cyberdread",
+      "first_seen_at": "2026-12-30T22:35:00+00:00",
+      "last_seen_at": "2026-12-30T22:35:00+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=49014&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=49014",
+      "page_url": "https://www.jamendo.com/track/49014",
+      "page_url_normalized": "https://www.jamendo.com/track/49014",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "9ed7b1ea-319a-4d4c-917c-1ee4a7b480bc",
+      "status": "rejected",
+      "title": "Martina",
+      "title_creator_key": "martina|cyberdread"
     },
     "openverse:9ef2bf73-d447-407b-90cb-714f0c00f1dd": {
       "creator": "Luigi Talluto",
@@ -13424,17 +14449,37 @@
       "title": "Countdown female 5 to 1 + finishings",
       "title_creator_key": "countdown female 5 to 1 finishings|hrusilov"
     },
+    "openverse:9ffe0f1f-749b-4373-b54d-94c82ad2ca60": {
+      "creator": "Bryyn",
+      "first_seen_at": "2026-12-30T22:35:07+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=344276&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=344276",
+      "page_url": "https://www.jamendo.com/track/344276",
+      "page_url_normalized": "https://www.jamendo.com/track/344276",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "9ffe0f1f-749b-4373-b54d-94c82ad2ca60",
+      "status": "rejected",
+      "title": "Im Waiting for You",
+      "title_creator_key": "im waiting for you|bryyn"
+    },
     "openverse:a0474b42-9a29-4ef2-97a5-62e1e7d319b2": {
       "creator": "The Big East",
       "first_seen_at": "2026-12-30T08:16:08+00:00",
-      "last_seen_at": "2026-12-30T08:16:08+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1314487&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1314487",
       "page_url": "https://www.jamendo.com/track/1314487",
       "page_url_normalized": "https://www.jamendo.com/track/1314487",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -13442,6 +14487,25 @@
       "status": "rejected",
       "title": "Every Heart",
       "title_creator_key": "every heart|the big east"
+    },
+    "openverse:a0b144de-33ef-4acf-9132-580414bfceb6": {
+      "creator": "NYCO",
+      "first_seen_at": "2026-12-30T22:34:59+00:00",
+      "last_seen_at": "2026-12-30T22:34:59+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=150411&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=150411",
+      "page_url": "https://www.jamendo.com/track/150411",
+      "page_url_normalized": "https://www.jamendo.com/track/150411",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "a0b144de-33ef-4acf-9132-580414bfceb6",
+      "status": "rejected",
+      "title": "PISSED OFF",
+      "title_creator_key": "pissed off|nyco"
     },
     "openverse:a0b26d84-eb2b-47c4-8eeb-0b6e1158781e": {
       "creator": "Lost-Minded",
@@ -13516,6 +14580,25 @@
       "title": "All of Us ( Male Vocal Mix )",
       "title_creator_key": "all of us male vocal mix|hasenchat"
     },
+    "openverse:a2a0d60c-1562-486f-b6f2-38681d4bcb01": {
+      "creator": "Jonay",
+      "first_seen_at": "2026-12-30T22:35:00+00:00",
+      "last_seen_at": "2026-12-30T22:35:00+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=172016&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=172016",
+      "page_url": "https://www.jamendo.com/track/172016",
+      "page_url_normalized": "https://www.jamendo.com/track/172016",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "a2a0d60c-1562-486f-b6f2-38681d4bcb01",
+      "status": "rejected",
+      "title": "Hold You Tight (feat. Daniel Gidlund)",
+      "title_creator_key": "hold you tight feat daniel gidlund|jonay"
+    },
     "openverse:a365df7b-57c8-4efd-b03f-38f483a65b68": {
       "creator": "Daniel Martín",
       "first_seen_at": "2026-12-29T18:42:27+00:00",
@@ -13534,17 +14617,37 @@
       "title": "Singer",
       "title_creator_key": "singer|daniel martín"
     },
+    "openverse:a36ed1d8-8d53-4558-99f8-9ba7ddcfeba9": {
+      "creator": "Abdou Day",
+      "first_seen_at": "2026-12-30T22:35:04+00:00",
+      "last_seen_at": "2026-12-30T22:35:04+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=1120&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1120",
+      "page_url": "https://www.jamendo.com/track/1120",
+      "page_url_normalized": "https://www.jamendo.com/track/1120",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "a36ed1d8-8d53-4558-99f8-9ba7ddcfeba9",
+      "status": "rejected",
+      "title": "Jaoranary",
+      "title_creator_key": "jaoranary|abdou day"
+    },
     "openverse:a372f38e-e26f-4d76-a6d4-d9fdff9f44c1": {
       "creator": "Swear and Shake",
       "first_seen_at": "2026-12-30T08:16:25+00:00",
-      "last_seen_at": "2026-12-30T08:16:25+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=745869&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=745869",
       "page_url": "https://www.jamendo.com/track/745869",
       "page_url_normalized": "https://www.jamendo.com/track/745869",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=3"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -13606,6 +14709,25 @@
       "status": "seen",
       "title": "interior walla cafe many voices close female conversation and then close male talking.aif",
       "title_creator_key": "interior walla cafe many voices close female conversation and then close male talking aif|dcaudio"
+    },
+    "openverse:a59a4744-a3a7-41f0-9bec-4a0ec637a9ea": {
+      "creator": "Boom Boom Beckett",
+      "first_seen_at": "2026-12-30T22:35:04+00:00",
+      "last_seen_at": "2026-12-30T22:35:05+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=34575&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=34575",
+      "page_url": "https://www.jamendo.com/track/34575",
+      "page_url_normalized": "https://www.jamendo.com/track/34575",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "a59a4744-a3a7-41f0-9bec-4a0ec637a9ea",
+      "status": "rejected",
+      "title": "Onda su Ombra",
+      "title_creator_key": "onda su ombra|boom boom beckett"
     },
     "openverse:a59aa1e2-78f2-4d0e-9ac2-8ecd81e4e28a": {
       "creator": "BrainClaim",
@@ -13829,14 +14951,15 @@
     "openverse:a96886ed-01c3-4bf3-a226-389b41becc14": {
       "creator": "Mezzamo",
       "first_seen_at": "2026-12-30T08:16:25+00:00",
-      "last_seen_at": "2026-12-30T08:16:25+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=502930&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=502930",
       "page_url": "https://www.jamendo.com/track/502930",
       "page_url_normalized": "https://www.jamendo.com/track/502930",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=3"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -13904,14 +15027,15 @@
     "openverse:aa53935c-462e-4b0d-b92f-d9867c313984": {
       "creator": "Hobotwang",
       "first_seen_at": "2026-12-30T08:16:07+00:00",
-      "last_seen_at": "2026-12-30T08:16:07+00:00",
+      "last_seen_at": "2026-12-30T22:34:50+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=902222&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=902222",
       "page_url": "https://www.jamendo.com/track/902222",
       "page_url_normalized": "https://www.jamendo.com/track/902222",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -13919,6 +15043,25 @@
       "status": "rejected",
       "title": "Brighter Sun",
       "title_creator_key": "brighter sun|hobotwang"
+    },
+    "openverse:aa5e0791-f20d-452e-bf5f-5c8a3dc3ac78": {
+      "creator": "MMO",
+      "first_seen_at": "2026-12-30T22:34:57+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=1074874&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1074874",
+      "page_url": "https://www.jamendo.com/track/1074874",
+      "page_url_normalized": "https://www.jamendo.com/track/1074874",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=3"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "aa5e0791-f20d-452e-bf5f-5c8a3dc3ac78",
+      "status": "rejected",
+      "title": "Happy",
+      "title_creator_key": "happy|mmo"
     },
     "openverse:aad42a8f-6f91-4150-b375-cbd5e50cee9a": {
       "creator": "paulw2k",
@@ -13958,17 +15101,37 @@
       "title": "Lorenzo's Music - downtown",
       "title_creator_key": "lorenzo s music downtown|lorenzo s music"
     },
+    "openverse:ab6a448c-789c-4244-9745-1af076fc9259": {
+      "creator": "Amity in Fame",
+      "first_seen_at": "2026-12-30T22:35:04+00:00",
+      "last_seen_at": "2026-12-30T22:35:04+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=188743&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=188743",
+      "page_url": "https://www.jamendo.com/track/188743",
+      "page_url_normalized": "https://www.jamendo.com/track/188743",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "ab6a448c-789c-4244-9745-1af076fc9259",
+      "status": "rejected",
+      "title": "New Born Son",
+      "title_creator_key": "new born son|amity in fame"
+    },
     "openverse:abbddf68-4738-465f-972d-8ba882a75d17": {
       "creator": "Swear and Shake",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:55+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=745868&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=745868",
       "page_url": "https://www.jamendo.com/track/745868",
       "page_url_normalized": "https://www.jamendo.com/track/745868",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -13980,14 +15143,15 @@
     "openverse:abec7324-7f18-4b2c-be7a-a0e31336080c": {
       "creator": "Ben Drake",
       "first_seen_at": "2026-12-30T08:16:08+00:00",
-      "last_seen_at": "2026-12-30T08:16:08+00:00",
+      "last_seen_at": "2026-12-30T22:34:53+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=675775&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=675775",
       "page_url": "https://www.jamendo.com/track/675775",
       "page_url_normalized": "https://www.jamendo.com/track/675775",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -14033,6 +15197,25 @@
       "title": "Sisters voices.wav",
       "title_creator_key": "sisters voices wav|maurolupo"
     },
+    "openverse:ac5ad56e-3641-455e-b887-0917aca68960": {
+      "creator": "Gotam Sen",
+      "first_seen_at": "2026-12-30T22:35:05+00:00",
+      "last_seen_at": "2026-12-30T22:35:05+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=411284&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=411284",
+      "page_url": "https://www.jamendo.com/track/411284",
+      "page_url_normalized": "https://www.jamendo.com/track/411284",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "ac5ad56e-3641-455e-b887-0917aca68960",
+      "status": "rejected",
+      "title": "come on girl",
+      "title_creator_key": "come on girl|gotam sen"
+    },
     "openverse:acc07b35-7933-415e-a962-3187d971a673": {
       "creator": "TeamMasaka",
       "first_seen_at": "2026-12-30T21:16:19+00:00",
@@ -14055,14 +15238,15 @@
     "openverse:acee64ad-8c3b-4575-9945-5dc4b18d0093": {
       "creator": "Katherine",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=259287&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=259287",
       "page_url": "https://www.jamendo.com/track/259287",
       "page_url_normalized": "https://www.jamendo.com/track/259287",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -14074,14 +15258,15 @@
     "openverse:ad241c5e-5a72-4c45-80c9-60fe4061bea5": {
       "creator": "Jediah",
       "first_seen_at": "2026-12-30T08:16:30+00:00",
-      "last_seen_at": "2026-12-30T08:16:30+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=121469&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=121469",
       "page_url": "https://www.jamendo.com/track/121469",
       "page_url_normalized": "https://www.jamendo.com/track/121469",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=male vocal:page=1"
+        "tags=male vocal:page=1",
+        "tags=english vocals:page=3"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -14125,6 +15310,25 @@
       "status": "seen",
       "title": "Between Worlds (Bonustrack - Vocal Version)",
       "title_creator_key": "between worlds bonustrack vocal version|roger subirana mata"
+    },
+    "openverse:ade4d6bc-0f12-490f-92b9-4ed480fac8dd": {
+      "creator": "Camilo Artigas",
+      "first_seen_at": "2026-12-30T22:34:57+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=321058&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=321058",
+      "page_url": "https://www.jamendo.com/track/321058",
+      "page_url_normalized": "https://www.jamendo.com/track/321058",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=3"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "ade4d6bc-0f12-490f-92b9-4ed480fac8dd",
+      "status": "rejected",
+      "title": "No hablemos de manzanas",
+      "title_creator_key": "no hablemos de manzanas|camilo artigas"
     },
     "openverse:ae21784f-f36c-42e3-8c18-753f84ac48b5": {
       "creator": "SpliceSound",
@@ -14234,6 +15438,63 @@
       "status": "seen",
       "title": "Woman, female, laughing, giggling.wav",
       "title_creator_key": "woman female laughing giggling wav|splicesound"
+    },
+    "openverse:afbbd9a0-b23a-49a9-9f12-c57e48e92240": {
+      "creator": "Kain",
+      "first_seen_at": "2026-12-30T22:35:07+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=151393&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=151393",
+      "page_url": "https://www.jamendo.com/track/151393",
+      "page_url_normalized": "https://www.jamendo.com/track/151393",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "afbbd9a0-b23a-49a9-9f12-c57e48e92240",
+      "status": "rejected",
+      "title": "Latidos",
+      "title_creator_key": "latidos|kain"
+    },
+    "openverse:afcc3f2b-f523-4cfe-bbf6-27b9fb633459": {
+      "creator": "NYCO",
+      "first_seen_at": "2026-12-30T22:34:59+00:00",
+      "last_seen_at": "2026-12-30T22:34:59+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=150483&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=150483",
+      "page_url": "https://www.jamendo.com/track/150483",
+      "page_url_normalized": "https://www.jamendo.com/track/150483",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "afcc3f2b-f523-4cfe-bbf6-27b9fb633459",
+      "status": "rejected",
+      "title": "OFFICE DAYS",
+      "title_creator_key": "office days|nyco"
+    },
+    "openverse:b0427a50-7234-4e32-9576-79548c4b0916": {
+      "creator": "Diablo Swing Orchestra",
+      "first_seen_at": "2026-12-30T22:34:57+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=391006&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=391006",
+      "page_url": "https://www.jamendo.com/track/391006",
+      "page_url_normalized": "https://www.jamendo.com/track/391006",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=3"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "b0427a50-7234-4e32-9576-79548c4b0916",
+      "status": "rejected",
+      "title": "Wedding March for a Bullet",
+      "title_creator_key": "wedding march for a bullet|diablo swing orchestra"
     },
     "openverse:b0cf425c-2982-4d28-91bf-0053484d07be": {
       "creator": "Hasenchat",
@@ -14345,6 +15606,25 @@
       "status": "rejected",
       "title": "Jarvis Cocker - This Cultural Life - 14 May 2022",
       "title_creator_key": "jarvis cocker this cultural life 14 may 2022|bbc"
+    },
+    "openverse:b2b6b8b0-0b3d-42fc-a89d-20c2edae92f4": {
+      "creator": "Swear and Shake",
+      "first_seen_at": "2026-12-30T22:35:09+00:00",
+      "last_seen_at": "2026-12-30T22:35:09+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=745865&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=745865",
+      "page_url": "https://www.jamendo.com/track/745865",
+      "page_url_normalized": "https://www.jamendo.com/track/745865",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "b2b6b8b0-0b3d-42fc-a89d-20c2edae92f4",
+      "status": "rejected",
+      "title": "Being and Time",
+      "title_creator_key": "being and time|swear and shake"
     },
     "openverse:b2bd07c3-914e-4414-bf63-5a7af769f093": {
       "creator": "GUAGUA BAND (Dorada en vivo 2009)",
@@ -14475,6 +15755,63 @@
       "title": "female heels in staircase short.wav",
       "title_creator_key": "female heels in staircase short wav|martian"
     },
+    "openverse:b4c17246-3952-4708-ae4e-d170dd92e042": {
+      "creator": "Brad Sucks",
+      "first_seen_at": "2026-12-30T22:35:04+00:00",
+      "last_seen_at": "2026-12-30T22:35:04+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=210913&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=210913",
+      "page_url": "https://www.jamendo.com/track/210913",
+      "page_url_normalized": "https://www.jamendo.com/track/210913",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "b4c17246-3952-4708-ae4e-d170dd92e042",
+      "status": "rejected",
+      "title": "Total Breakdown",
+      "title_creator_key": "total breakdown|brad sucks"
+    },
+    "openverse:b4d24463-911f-4087-a854-e3c1d0a4b0d2": {
+      "creator": "Falling Blind",
+      "first_seen_at": "2026-12-30T22:35:09+00:00",
+      "last_seen_at": "2026-12-30T22:35:09+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=665493&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=665493",
+      "page_url": "https://www.jamendo.com/track/665493",
+      "page_url_normalized": "https://www.jamendo.com/track/665493",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "b4d24463-911f-4087-a854-e3c1d0a4b0d2",
+      "status": "rejected",
+      "title": "Cupid Kills",
+      "title_creator_key": "cupid kills|falling blind"
+    },
+    "openverse:b579fffa-0a8d-4c23-89cf-d0899949e9f5": {
+      "creator": "Can't Stop The Daggers",
+      "first_seen_at": "2026-12-30T22:35:00+00:00",
+      "last_seen_at": "2026-12-30T22:35:00+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=150394&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=150394",
+      "page_url": "https://www.jamendo.com/track/150394",
+      "page_url_normalized": "https://www.jamendo.com/track/150394",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "b579fffa-0a8d-4c23-89cf-d0899949e9f5",
+      "status": "rejected",
+      "title": "Go Driving Fast",
+      "title_creator_key": "go driving fast|can t stop the daggers"
+    },
     "openverse:b5948779-7389-4af5-8d9d-34c7d3d20996": {
       "creator": "LaBarcaDeSua",
       "first_seen_at": "2026-12-30T08:16:28+00:00",
@@ -14589,14 +15926,15 @@
     "openverse:b6f9c336-bf86-4e94-8fc9-61b94e32fdea": {
       "creator": "Anna Craig",
       "first_seen_at": "2026-12-30T08:16:28+00:00",
-      "last_seen_at": "2026-12-30T08:16:28+00:00",
+      "last_seen_at": "2026-12-30T22:35:09+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=777271&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=777271",
       "page_url": "https://www.jamendo.com/track/777271",
       "page_url_normalized": "https://www.jamendo.com/track/777271",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=2"
+        "tags=female vocal:page=2",
+        "tags=english vocals:page=8"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -14775,6 +16113,25 @@
       "title": "Taxi",
       "title_creator_key": "taxi|disco bolt"
     },
+    "openverse:b941a422-c2ef-4164-84b9-c1d1e48fb128": {
+      "creator": "SONGO 21",
+      "first_seen_at": "2026-12-30T22:35:02+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=9084&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=9084",
+      "page_url": "https://www.jamendo.com/track/9084",
+      "page_url_normalized": "https://www.jamendo.com/track/9084",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=5"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "b941a422-c2ef-4164-84b9-c1d1e48fb128",
+      "status": "rejected",
+      "title": "Opening para SONGO 21",
+      "title_creator_key": "opening para songo 21|songo 21"
+    },
     "openverse:b99d70cf-9d86-464a-8f17-70e9f77e509e": {
       "creator": "LG",
       "first_seen_at": "2026-12-29T19:09:10+00:00",
@@ -14811,6 +16168,25 @@
       "status": "seen",
       "title": "Singing Birds 2 - (Kouri Forest - Salonika) 22.05.12 18:27",
       "title_creator_key": "singing birds 2 kouri forest salonika 22 05 12 18 27|ali k"
+    },
+    "openverse:ba2d105e-9f17-4d7c-884c-c84d5a8081c5": {
+      "creator": "Confusion Is Next",
+      "first_seen_at": "2026-12-30T22:35:02+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=177294&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=177294",
+      "page_url": "https://www.jamendo.com/track/177294",
+      "page_url_normalized": "https://www.jamendo.com/track/177294",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=5"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "ba2d105e-9f17-4d7c-884c-c84d5a8081c5",
+      "status": "rejected",
+      "title": "Furiously Indie",
+      "title_creator_key": "furiously indie|confusion is next"
     },
     "openverse:bb071e40-4749-441a-bb4f-72990b5302f0": {
       "creator": "pyro13djt",
@@ -14870,14 +16246,15 @@
     "openverse:bbccdac4-1eb3-4766-a0c7-9818681cd1ac": {
       "creator": "Mike Falzone",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=708495&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=708495",
       "page_url": "https://www.jamendo.com/track/708495",
       "page_url_normalized": "https://www.jamendo.com/track/708495",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -14926,14 +16303,15 @@
     "openverse:bdc2fff4-f34b-4731-98d0-2cef33436fa3": {
       "creator": "Diablo Swing Orchestra",
       "first_seen_at": "2026-12-30T08:16:30+00:00",
-      "last_seen_at": "2026-12-30T08:16:30+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=391005&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=391005",
       "page_url": "https://www.jamendo.com/track/391005",
       "page_url_normalized": "https://www.jamendo.com/track/391005",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=male vocal:page=1"
+        "tags=male vocal:page=1",
+        "tags=english vocals:page=3"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -15334,14 +16712,15 @@
     "openverse:c587320d-90b6-40a1-9a3b-e486207d925a": {
       "creator": "Diablo Swing Orchestra",
       "first_seen_at": "2026-12-30T08:16:08+00:00",
-      "last_seen_at": "2026-12-30T08:16:08+00:00",
+      "last_seen_at": "2026-12-30T22:34:53+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=391003&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=391003",
       "page_url": "https://www.jamendo.com/track/391003",
       "page_url_normalized": "https://www.jamendo.com/track/391003",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -15404,6 +16783,44 @@
       "status": "seen",
       "title": "Scottish soldier street singer",
       "title_creator_key": "scottish soldier street singer|auroch_media"
+    },
+    "openverse:c6a9edd4-8a1f-469d-a50c-42712edf808a": {
+      "creator": "TriFace",
+      "first_seen_at": "2026-12-30T22:35:04+00:00",
+      "last_seen_at": "2026-12-30T22:35:04+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=168&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=168",
+      "page_url": "https://www.jamendo.com/track/168",
+      "page_url_normalized": "https://www.jamendo.com/track/168",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "c6a9edd4-8a1f-469d-a50c-42712edf808a",
+      "status": "rejected",
+      "title": "J'm'e FPM",
+      "title_creator_key": "j m e fpm|triface"
+    },
+    "openverse:c7214ead-2222-47e0-8807-ef134f24c408": {
+      "creator": "amélie",
+      "first_seen_at": "2026-12-30T22:34:59+00:00",
+      "last_seen_at": "2026-12-30T22:34:59+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=35350&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=35350",
+      "page_url": "https://www.jamendo.com/track/35350",
+      "page_url_normalized": "https://www.jamendo.com/track/35350",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "c7214ead-2222-47e0-8807-ef134f24c408",
+      "status": "rejected",
+      "title": "slow",
+      "title_creator_key": "slow|amélie"
     },
     "openverse:c7b1ee26-7bf0-43a2-9abc-590890f033d6": {
       "creator": "Robinhood76",
@@ -15632,6 +17049,25 @@
       "title": "wide_open_whisper.wav",
       "title_creator_key": "wide_open_whisper wav|tim kahn"
     },
+    "openverse:cb68200b-5f9b-4ed0-9797-29b3fea8623a": {
+      "creator": "entheos",
+      "first_seen_at": "2026-12-30T22:35:04+00:00",
+      "last_seen_at": "2026-12-30T22:35:04+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=437795&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=437795",
+      "page_url": "https://www.jamendo.com/track/437795",
+      "page_url_normalized": "https://www.jamendo.com/track/437795",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "cb68200b-5f9b-4ed0-9797-29b3fea8623a",
+      "status": "rejected",
+      "title": "Everything_m",
+      "title_creator_key": "everything_m|entheos"
+    },
     "openverse:cbc26c1c-d43d-4577-971c-94a1e8455671": {
       "creator": "aslamshoev",
       "first_seen_at": "2026-12-29T18:42:28+00:00",
@@ -15739,6 +17175,25 @@
       "status": "seen",
       "title": "Hard Female Footstep (3)",
       "title_creator_key": "hard female footstep 3|owlstorm"
+    },
+    "openverse:cdf7b93d-4cd7-4982-973e-8dff3d906fe6": {
+      "creator": "Camilo Artigas",
+      "first_seen_at": "2026-12-30T22:35:08+00:00",
+      "last_seen_at": "2026-12-30T22:35:08+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=321052&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=321052",
+      "page_url": "https://www.jamendo.com/track/321052",
+      "page_url_normalized": "https://www.jamendo.com/track/321052",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "cdf7b93d-4cd7-4982-973e-8dff3d906fe6",
+      "status": "rejected",
+      "title": "Canción a Prieto",
+      "title_creator_key": "canción a prieto|camilo artigas"
     },
     "openverse:cec1a9cd-675a-42f1-83c6-d73da4680537": {
       "creator": "juskiddink",
@@ -15851,6 +17306,63 @@
       "title": "Guagua Band Live - Presentación La Guagua - Dorada en Vivo 2009",
       "title_creator_key": "guagua band live presentación la guagua dorada en vivo 2009|guagua band dorada en vivo 2009"
     },
+    "openverse:d0eac760-9631-4c58-ab94-d4f36c3c167f": {
+      "creator": "Atomic Horsebox",
+      "first_seen_at": "2026-12-30T22:35:07+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=443979&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=443979",
+      "page_url": "https://www.jamendo.com/track/443979",
+      "page_url_normalized": "https://www.jamendo.com/track/443979",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "d0eac760-9631-4c58-ab94-d4f36c3c167f",
+      "status": "rejected",
+      "title": "Calvita",
+      "title_creator_key": "calvita|atomic horsebox"
+    },
+    "openverse:d1cc03fa-9c2e-4944-b313-248117434026": {
+      "creator": "Gunther Brown",
+      "first_seen_at": "2026-12-30T22:35:05+00:00",
+      "last_seen_at": "2026-12-30T22:35:05+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=732323&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=732323",
+      "page_url": "https://www.jamendo.com/track/732323",
+      "page_url_normalized": "https://www.jamendo.com/track/732323",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "d1cc03fa-9c2e-4944-b313-248117434026",
+      "status": "rejected",
+      "title": "Maryanne",
+      "title_creator_key": "maryanne|gunther brown"
+    },
+    "openverse:d20574ee-00fb-4259-b105-43792345d6b3": {
+      "creator": "Circa Vitae",
+      "first_seen_at": "2026-12-30T22:35:10+00:00",
+      "last_seen_at": "2026-12-30T22:35:10+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=1013123&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1013123",
+      "page_url": "https://www.jamendo.com/track/1013123",
+      "page_url_normalized": "https://www.jamendo.com/track/1013123",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "d20574ee-00fb-4259-b105-43792345d6b3",
+      "status": "rejected",
+      "title": "I am sorry",
+      "title_creator_key": "i am sorry|circa vitae"
+    },
     "openverse:d21d0b4e-e373-43e4-a922-7c884f81f502": {
       "creator": "Professor Kliq",
       "first_seen_at": "2026-12-29T18:51:53+00:00",
@@ -15929,14 +17441,15 @@
     "openverse:d2b8ce05-b6f3-4da1-8255-11d7948ef555": {
       "creator": "Exit Roméo",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:55+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=48684&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=48684",
       "page_url": "https://www.jamendo.com/track/48684",
       "page_url_normalized": "https://www.jamendo.com/track/48684",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -15999,6 +17512,25 @@
       "status": "rejected",
       "title": "Team Masaka - Victory Scream",
       "title_creator_key": "team masaka victory scream|teammasaka"
+    },
+    "openverse:d44b4c4c-50a5-46f2-9007-05bc6fbfeeda": {
+      "creator": "Brad Sucks",
+      "first_seen_at": "2026-12-30T22:35:02+00:00",
+      "last_seen_at": "2026-12-30T22:35:03+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=30058&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=30058",
+      "page_url": "https://www.jamendo.com/track/30058",
+      "page_url_normalized": "https://www.jamendo.com/track/30058",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=5"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "d44b4c4c-50a5-46f2-9007-05bc6fbfeeda",
+      "status": "rejected",
+      "title": "Making Me Nervous",
+      "title_creator_key": "making me nervous|brad sucks"
     },
     "openverse:d49021f9-b0c5-4404-8027-c7bd2fd9c72b": {
       "creator": "John Russell Band",
@@ -16093,6 +17625,25 @@
       "title": "Lately",
       "title_creator_key": "lately|metryx"
     },
+    "openverse:d79f0307-54a6-4626-9948-19d7f08eb41d": {
+      "creator": "Stellar Art Wars",
+      "first_seen_at": "2026-12-30T22:35:02+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=385913&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=385913",
+      "page_url": "https://www.jamendo.com/track/385913",
+      "page_url_normalized": "https://www.jamendo.com/track/385913",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=5"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "d79f0307-54a6-4626-9948-19d7f08eb41d",
+      "status": "rejected",
+      "title": "Someone.mp3",
+      "title_creator_key": "someone mp3|stellar art wars"
+    },
     "openverse:d7a93e2e-7be9-43ac-b046-9029e40dbb12": {
       "creator": "Speaker: DSwissK Recorder: DSwissK",
       "first_seen_at": "2026-12-29T18:42:27+00:00",
@@ -16166,6 +17717,25 @@
       "title": "8bit vocal synth",
       "title_creator_key": "8bit vocal synth|theonlypkmnmaster"
     },
+    "openverse:da0f7a22-94f6-43bc-976a-80b2d5264bcd": {
+      "creator": "The Old Dada Weatherman",
+      "first_seen_at": "2026-12-30T22:34:59+00:00",
+      "last_seen_at": "2026-12-30T22:35:00+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=43990&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=43990",
+      "page_url": "https://www.jamendo.com/track/43990",
+      "page_url_normalized": "https://www.jamendo.com/track/43990",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "da0f7a22-94f6-43bc-976a-80b2d5264bcd",
+      "status": "rejected",
+      "title": "Snow",
+      "title_creator_key": "snow|the old dada weatherman"
+    },
     "openverse:da461bc7-a3ac-4f40-bb06-b5ed12ebe709": {
       "creator": "ymaaela",
       "first_seen_at": "2026-12-29T18:51:53+00:00",
@@ -16187,14 +17757,15 @@
     "openverse:daf3ca38-00b5-4078-a6e6-d3c09258ebf1": {
       "creator": "Hynek Čáp",
       "first_seen_at": "2026-12-30T08:16:28+00:00",
-      "last_seen_at": "2026-12-30T08:16:28+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=208541&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=208541",
       "page_url": "https://www.jamendo.com/track/208541",
       "page_url_normalized": "https://www.jamendo.com/track/208541",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=2"
+        "tags=female vocal:page=2",
+        "tags=english vocals:page=7"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -16372,14 +17943,15 @@
     "openverse:df940f7a-ea8d-444e-90cb-6915195506a3": {
       "creator": "MOPI",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:55+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=389936&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=389936",
       "page_url": "https://www.jamendo.com/track/389936",
       "page_url_normalized": "https://www.jamendo.com/track/389936",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -16391,14 +17963,15 @@
     "openverse:df956e99-c416-42a6-8b3c-f1803e9e40e5": {
       "creator": "A.b.d.E.L",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=582083&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=582083",
       "page_url": "https://www.jamendo.com/track/582083",
       "page_url_normalized": "https://www.jamendo.com/track/582083",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -16443,6 +18016,25 @@
       "status": "rejected",
       "title": "Football-crowd-Cheer+Jeers.wav",
       "title_creator_key": "football crowd cheer jeers wav|paulw2k"
+    },
+    "openverse:e13df369-00ea-48ce-a296-ffd71529b164": {
+      "creator": "The Easton Ellises",
+      "first_seen_at": "2026-12-30T22:35:08+00:00",
+      "last_seen_at": "2026-12-30T22:35:08+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=802677&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=802677",
+      "page_url": "https://www.jamendo.com/track/802677",
+      "page_url_normalized": "https://www.jamendo.com/track/802677",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=7"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "e13df369-00ea-48ce-a296-ffd71529b164",
+      "status": "rejected",
+      "title": "Endorphin",
+      "title_creator_key": "endorphin|the easton ellises"
     },
     "openverse:e16f0f8a-7b4e-4683-bd36-68ca4d9a023b": {
       "creator": "pbrechler",
@@ -16523,14 +18115,15 @@
     "openverse:e2670300-1b8d-4bb8-922e-3d7902598321": {
       "creator": "Malika Rai",
       "first_seen_at": "2026-12-30T08:16:28+00:00",
-      "last_seen_at": "2026-12-30T08:16:28+00:00",
+      "last_seen_at": "2026-12-30T22:35:09+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=644675&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=644675",
       "page_url": "https://www.jamendo.com/track/644675",
       "page_url_normalized": "https://www.jamendo.com/track/644675",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=2"
+        "tags=female vocal:page=2",
+        "tags=english vocals:page=8"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -16542,14 +18135,15 @@
     "openverse:e2ab0d22-92d1-4417-8749-0d5f8345b3cb": {
       "creator": "Brad Sucks",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:55+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=210907&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=210907",
       "page_url": "https://www.jamendo.com/track/210907",
       "page_url_normalized": "https://www.jamendo.com/track/210907",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -16561,14 +18155,15 @@
     "openverse:e2b4bcd5-c9f2-4faf-986f-1ecdab0c8d01": {
       "creator": "Felixjd",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=367016&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=367016",
       "page_url": "https://www.jamendo.com/track/367016",
       "page_url_normalized": "https://www.jamendo.com/track/367016",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "Unsupported audio filetype: mp32",
       "source": "openverse",
@@ -16580,14 +18175,15 @@
     "openverse:e2f3dfbf-ded1-4844-a1b4-68821f007fd7": {
       "creator": "Bryyn",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:55+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=338907&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=338907",
       "page_url": "https://www.jamendo.com/track/338907",
       "page_url_normalized": "https://www.jamendo.com/track/338907",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -16599,14 +18195,15 @@
     "openverse:e3b4d7fe-22e7-4581-9e1e-883ec02d74aa": {
       "creator": "Mezzamo",
       "first_seen_at": "2026-12-30T08:16:26+00:00",
-      "last_seen_at": "2026-12-30T08:16:26+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=502937&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=502937",
       "page_url": "https://www.jamendo.com/track/502937",
       "page_url_normalized": "https://www.jamendo.com/track/502937",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=5"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -16633,6 +18230,44 @@
       "status": "rejected",
       "title": "Country intro.aiff",
       "title_creator_key": "country intro aiff|robcro6010"
+    },
+    "openverse:e46440af-33ac-4f8f-9aef-96a46a30d2b3": {
+      "creator": "Fabrizio Ciccarelli",
+      "first_seen_at": "2026-12-30T22:35:10+00:00",
+      "last_seen_at": "2026-12-30T22:35:10+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=856526&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=856526",
+      "page_url": "https://www.jamendo.com/track/856526",
+      "page_url_normalized": "https://www.jamendo.com/track/856526",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "e46440af-33ac-4f8f-9aef-96a46a30d2b3",
+      "status": "rejected",
+      "title": "Musica",
+      "title_creator_key": "musica|fabrizio ciccarelli"
+    },
+    "openverse:e4787e26-212a-4375-b737-9f9b9e4abed2": {
+      "creator": "Josh Woodward",
+      "first_seen_at": "2026-12-30T22:34:57+00:00",
+      "last_seen_at": "2026-12-30T22:34:57+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=215753&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=215753",
+      "page_url": "https://www.jamendo.com/track/215753",
+      "page_url_normalized": "https://www.jamendo.com/track/215753",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=3"
+      ],
+      "reason": "Unsupported audio filetype: mp32",
+      "source": "openverse",
+      "source_id": "e4787e26-212a-4375-b737-9f9b9e4abed2",
+      "status": "rejected",
+      "title": "House in My Head",
+      "title_creator_key": "house in my head|josh woodward"
     },
     "openverse:e4a56609-d7c5-4573-b1c1-efacb009cd67": {
       "creator": "buggly",
@@ -16675,14 +18310,15 @@
     "openverse:e4c9e512-c05c-42b7-9289-692df44cd420": {
       "creator": "Lubok",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:55+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=897781&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=897781",
       "page_url": "https://www.jamendo.com/track/897781",
       "page_url_normalized": "https://www.jamendo.com/track/897781",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -16876,14 +18512,15 @@
     "openverse:e727685f-f111-4927-8747-242d3c104ebb": {
       "creator": "Ground &amp; Leaves",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:55+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1225296&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1225296",
       "page_url": "https://www.jamendo.com/track/1225296",
       "page_url_normalized": "https://www.jamendo.com/track/1225296",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -16967,6 +18604,25 @@
       "title": "Tawny Owl - Male",
       "title_creator_key": "tawny owl male|sean townsend"
     },
+    "openverse:e8125ed8-64ee-4874-8805-3243d9db3ee9": {
+      "creator": "The House of the Old Boat",
+      "first_seen_at": "2026-12-30T22:35:09+00:00",
+      "last_seen_at": "2026-12-30T22:35:09+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=711955&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=711955",
+      "page_url": "https://www.jamendo.com/track/711955",
+      "page_url_normalized": "https://www.jamendo.com/track/711955",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "e8125ed8-64ee-4874-8805-3243d9db3ee9",
+      "status": "rejected",
+      "title": "Everything not anything",
+      "title_creator_key": "everything not anything|the house of the old boat"
+    },
     "openverse:e86c2683-2dab-4275-9ead-08b834690a2c": {
       "creator": "Speaker: Vealhurl Recorder: Vealhurl",
       "first_seen_at": "2026-12-29T18:52:02+00:00",
@@ -17023,6 +18679,25 @@
       "status": "rejected",
       "title": "horror_background_atmosphere.flac",
       "title_creator_key": "horror_background_atmosphere flac|trebblofang"
+    },
+    "openverse:e9001fdf-42b7-4b6f-bb12-ee9ede90bc8d": {
+      "creator": "Not From Georgia",
+      "first_seen_at": "2026-12-30T22:35:09+00:00",
+      "last_seen_at": "2026-12-30T22:35:09+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=778177&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=778177",
+      "page_url": "https://www.jamendo.com/track/778177",
+      "page_url_normalized": "https://www.jamendo.com/track/778177",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "e9001fdf-42b7-4b6f-bb12-ee9ede90bc8d",
+      "status": "rejected",
+      "title": "Confidence Song",
+      "title_creator_key": "confidence song|not from georgia"
     },
     "openverse:e9307a0f-fb22-45a1-8805-0fe707c2f2f8": {
       "creator": "Radijojo.de",
@@ -17760,14 +19435,15 @@
     "openverse:f3a33719-291a-4b67-9c2a-b115c05acf7b": {
       "creator": "Great White Buffalo",
       "first_seen_at": "2026-12-30T08:16:08+00:00",
-      "last_seen_at": "2026-12-30T08:16:08+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1198381&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1198381",
       "page_url": "https://www.jamendo.com/track/1198381",
       "page_url_normalized": "https://www.jamendo.com/track/1198381",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -17816,14 +19492,15 @@
     "openverse:f4151720-303d-436c-9d25-04106a3af599": {
       "creator": "Backnbloom",
       "first_seen_at": "2026-12-30T08:16:28+00:00",
-      "last_seen_at": "2026-12-30T08:16:28+00:00",
+      "last_seen_at": "2026-12-30T22:35:07+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1071007&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1071007",
       "page_url": "https://www.jamendo.com/track/1071007",
       "page_url_normalized": "https://www.jamendo.com/track/1071007",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=2"
+        "tags=female vocal:page=2",
+        "tags=english vocals:page=7"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -17908,14 +19585,15 @@
     "openverse:f5aa95ad-0b93-4583-9143-64d940efcfef": {
       "creator": "Tryad",
       "first_seen_at": "2026-12-30T08:16:25+00:00",
-      "last_seen_at": "2026-12-30T08:16:25+00:00",
+      "last_seen_at": "2026-12-30T22:35:02+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=26745&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=26745",
       "page_url": "https://www.jamendo.com/track/26745",
       "page_url_normalized": "https://www.jamendo.com/track/26745",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=female vocal:page=1"
+        "tags=female vocal:page=1",
+        "tags=english vocals:page=5"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -17961,6 +19639,25 @@
       "status": "seen",
       "title": "21 Hit the Button ( Female House Mix )",
       "title_creator_key": "21 hit the button female house mix|hasenchat"
+    },
+    "openverse:f62e46ad-191c-4aa0-96fa-a591641b1660": {
+      "creator": "Andre Rodriguez",
+      "first_seen_at": "2026-12-30T22:35:09+00:00",
+      "last_seen_at": "2026-12-30T22:35:09+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=740100&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=740100",
+      "page_url": "https://www.jamendo.com/track/740100",
+      "page_url_normalized": "https://www.jamendo.com/track/740100",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=8"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "f62e46ad-191c-4aa0-96fa-a591641b1660",
+      "status": "rejected",
+      "title": "To the Death",
+      "title_creator_key": "to the death|andre rodriguez"
     },
     "openverse:f6382ed2-6cf9-4240-9aad-92370ff6947f": {
       "creator": "Bansemer",
@@ -18171,14 +19868,15 @@
     "openverse:f8d4b4da-1ec9-4cee-8644-a24335e042be": {
       "creator": "DON VALDES",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:54+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=617342&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=617342",
       "page_url": "https://www.jamendo.com/track/617342",
       "page_url_normalized": "https://www.jamendo.com/track/617342",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -18209,14 +19907,15 @@
     "openverse:f91bd6cb-b725-4b2d-8853-6b1f91f5412d": {
       "creator": "Babypaul",
       "first_seen_at": "2026-12-30T08:16:10+00:00",
-      "last_seen_at": "2026-12-30T08:16:10+00:00",
+      "last_seen_at": "2026-12-30T22:34:55+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=11216&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=11216",
       "page_url": "https://www.jamendo.com/track/11216",
       "page_url_normalized": "https://www.jamendo.com/track/11216",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=2"
+        "tags=vocal:page=2",
+        "tags=english vocals:page=2"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -18323,14 +20022,15 @@
     "openverse:faf77a74-7153-498c-8a98-449f626ffaa3": {
       "creator": "Salvatore",
       "first_seen_at": "2026-12-30T08:16:07+00:00",
-      "last_seen_at": "2026-12-30T08:16:07+00:00",
+      "last_seen_at": "2026-12-30T22:34:50+00:00",
       "media_url": "https://prod-1.storage.jamendo.com/?trackid=1452538&format=mp32",
       "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=1452538",
       "page_url": "https://www.jamendo.com/track/1452538",
       "page_url_normalized": "https://www.jamendo.com/track/1452538",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags=vocal:page=1"
+        "tags=vocal:page=1",
+        "tags=english vocals:page=1"
       ],
       "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
@@ -18338,6 +20038,25 @@
       "status": "rejected",
       "title": "On The Run To Fly Away",
       "title_creator_key": "on the run to fly away|salvatore"
+    },
+    "openverse:fbdc7fd9-5b80-4dcf-b9f2-642b61544ea0": {
+      "creator": "coran",
+      "first_seen_at": "2026-12-30T22:35:04+00:00",
+      "last_seen_at": "2026-12-30T22:35:04+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=553431&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=553431",
+      "page_url": "https://www.jamendo.com/track/553431",
+      "page_url_normalized": "https://www.jamendo.com/track/553431",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=6"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "fbdc7fd9-5b80-4dcf-b9f2-642b61544ea0",
+      "status": "rejected",
+      "title": "Noms d'Allah",
+      "title_creator_key": "noms d allah|coran"
     },
     "openverse:fc233d60-dcd5-4bce-aee4-b3602fb478bf": {
       "creator": "FOXAPET",
@@ -18376,6 +20095,25 @@
       "status": "rejected",
       "title": "Toilet Flush, English, A.wav",
       "title_creator_key": "toilet flush english a wav|inspectorj"
+    },
+    "openverse:fc9cdbb5-8e95-4b70-a082-d3a58b4392dc": {
+      "creator": "Jediah",
+      "first_seen_at": "2026-12-30T22:34:59+00:00",
+      "last_seen_at": "2026-12-30T22:34:59+00:00",
+      "media_url": "https://prod-1.storage.jamendo.com/?trackid=121463&format=mp32",
+      "media_url_normalized": "https://prod-1.storage.jamendo.com?format=mp32&trackid=121463",
+      "page_url": "https://www.jamendo.com/track/121463",
+      "page_url_normalized": "https://www.jamendo.com/track/121463",
+      "policy_version": 3,
+      "queries": [
+        "tags=english vocals:page=4"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "fc9cdbb5-8e95-4b70-a082-d3a58b4392dc",
+      "status": "rejected",
+      "title": "As We Were",
+      "title_creator_key": "as we were|jediah"
     },
     "openverse:fcaa6a47-3331-430f-8022-4f0b84123080": {
       "creator": "Nikita Malov",
@@ -19294,7 +21032,7 @@
       "creator": "Studi01",
       "duplicate_of": "wikimedia_commons:143294407",
       "first_seen_at": "2026-12-29T19:37:51+00:00",
-      "last_seen_at": "2026-12-30T21:18:40+00:00",
+      "last_seen_at": "2026-12-30T22:37:22+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Boykisser_song.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/4/45/Boykisser_song.wav",
       "page_url": "https://commons.wikimedia.org/wiki/File:Boykisser_song.wav",
@@ -19952,7 +21690,7 @@
       "creator": "Kildwyke",
       "duplicate_of": "wikimedia_commons:18393001",
       "first_seen_at": "2026-12-29T19:37:50+00:00",
-      "last_seen_at": "2026-12-30T10:22:26+00:00",
+      "last_seen_at": "2026-12-30T22:37:19+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Ilkley_Moor_Bar_T%27at.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Ilkley_Moor_Bar_T%27at.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Ilkley_Moor_Bar_T%27at.ogg",
@@ -19967,14 +21705,14 @@
       "source": "wikimedia_commons",
       "source_id": "18393001",
       "status": "candidate",
-      "title": "Ilkley Moor Bar T'at.ogg",
-      "title_creator_key": "ilkley moor bar t at ogg|kildwyke"
+      "title": "Ilkley Moor Bar T'at",
+      "title_creator_key": "ilkley moor bar t at|kildwyke"
     },
     "wikimedia_commons:18410669": {
       "creator": "John Hoopie",
       "duplicate_of": "wikimedia_commons:18410669",
       "first_seen_at": "2026-12-29T19:37:50+00:00",
-      "last_seen_at": "2026-12-30T10:22:49+00:00",
+      "last_seen_at": "2026-12-30T22:37:20+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/John_Hoopie_-_Don%27t_You_Know.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/2/26/John_Hoopie_-_Don%27t_You_Know.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:John_Hoopie_-_Don%27t_You_Know.ogg",
@@ -19988,8 +21726,8 @@
       "source": "wikimedia_commons",
       "source_id": "18410669",
       "status": "candidate",
-      "title": "John Hoopie - Don't You Know.ogg",
-      "title_creator_key": "john hoopie don t you know ogg|john hoopie"
+      "title": "John Hoopie - Don't You Know",
+      "title_creator_key": "john hoopie don t you know|john hoopie"
     },
     "wikimedia_commons:18423415": {
       "creator": "Rmweylandt",
@@ -22217,7 +23955,7 @@
       "creator": "Sweetandy",
       "duplicate_of": "wikimedia_commons:4213528",
       "first_seen_at": "2026-12-29T19:37:50+00:00",
-      "last_seen_at": "2026-12-30T14:58:51+00:00",
+      "last_seen_at": "2026-12-30T22:37:15+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Gotyourcopy.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Gotyourcopy.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Gotyourcopy.ogg",
@@ -22950,7 +24688,7 @@
       "creator": "Karel Schmiedberger ml., (Koza nozdra, http://kozanozdra.kinosal.cz)",
       "duplicate_of": "wikimedia_commons:4972019",
       "first_seen_at": "2026-12-29T19:37:27+00:00",
-      "last_seen_at": "2026-12-30T14:58:39+00:00",
+      "last_seen_at": "2026-12-30T22:37:23+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/08-rock-n-roll.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/4/4d/08-rock-n-roll.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:08-rock-n-roll.ogg",
@@ -25030,7 +26768,7 @@
       "creator": "Grantyny",
       "duplicate_of": "wikimedia_commons:7756334",
       "first_seen_at": "2026-12-29T19:37:50+00:00",
-      "last_seen_at": "2026-12-30T10:22:48+00:00",
+      "last_seen_at": "2026-12-30T22:37:16+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Over_The_River_And_Through_The_Wood.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/7/74/Over_The_River_And_Through_The_Wood.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Over_The_River_And_Through_The_Wood.ogg",
@@ -25044,14 +26782,14 @@
       "source": "wikimedia_commons",
       "source_id": "7756334",
       "status": "candidate",
-      "title": "Over The River And Through The Wood.ogg",
-      "title_creator_key": "over the river and through the wood ogg|grantyny"
+      "title": "Over The River And Through The Wood",
+      "title_creator_key": "over the river and through the wood|grantyny"
     },
     "wikimedia_commons:7756582": {
       "creator": "Grantyny",
       "duplicate_of": "wikimedia_commons:7756582",
       "first_seen_at": "2026-12-29T19:37:50+00:00",
-      "last_seen_at": "2026-12-30T10:22:49+00:00",
+      "last_seen_at": "2026-12-30T22:37:18+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Harvest_Hymn.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Harvest_Hymn.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Harvest_Hymn.ogg",
@@ -25065,8 +26803,8 @@
       "source": "wikimedia_commons",
       "source_id": "7756582",
       "status": "candidate",
-      "title": "Harvest Hymn.ogg",
-      "title_creator_key": "harvest hymn ogg|grantyny"
+      "title": "Harvest Hymn",
+      "title_creator_key": "harvest hymn|grantyny"
     },
     "wikimedia_commons:7757301": {
       "creator": "Grantyny",
@@ -25129,7 +26867,7 @@
       "creator": "Borys Kozielski",
       "duplicate_of": "wikimedia_commons:78769035",
       "first_seen_at": "2026-12-29T19:37:28+00:00",
-      "last_seen_at": "2026-12-30T21:18:42+00:00",
+      "last_seen_at": "2026-12-30T22:37:25+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/02-Od-francyji.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/9/9e/02-Od-francyji.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:02-Od-francyji.mp3",
@@ -25150,7 +26888,7 @@
       "creator": "Borys Kozielski",
       "duplicate_of": "wikimedia_commons:78769036",
       "first_seen_at": "2026-12-29T19:37:35+00:00",
-      "last_seen_at": "2026-12-30T21:18:44+00:00",
+      "last_seen_at": "2026-12-30T22:37:26+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/01-Moja-mamuliczko.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/1/1d/01-Moja-mamuliczko.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:01-Moja-mamuliczko.mp3",
@@ -25171,7 +26909,7 @@
       "creator": "Borys Kozielski",
       "duplicate_of": "wikimedia_commons:78769037",
       "first_seen_at": "2026-12-29T19:37:37+00:00",
-      "last_seen_at": "2026-12-30T21:18:45+00:00",
+      "last_seen_at": "2026-12-30T22:37:27+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/5/52/03-Nieszczesliwa-ta-wojenka.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/5/52/03-Nieszczesliwa-ta-wojenka.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:03-Nieszczesliwa-ta-wojenka.mp3",
@@ -25192,7 +26930,7 @@
       "creator": "Borys Kozielski",
       "duplicate_of": "wikimedia_commons:78769038",
       "first_seen_at": "2026-12-29T19:37:40+00:00",
-      "last_seen_at": "2026-12-30T21:18:46+00:00",
+      "last_seen_at": "2026-12-30T22:37:29+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/06-Snilo-sie-Marysi.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/a/a2/06-Snilo-sie-Marysi.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:06-Snilo-sie-Marysi.mp3",
@@ -25213,7 +26951,7 @@
       "creator": "Borys Kozielski",
       "duplicate_of": "wikimedia_commons:78769039",
       "first_seen_at": "2026-12-29T19:37:42+00:00",
-      "last_seen_at": "2026-12-30T21:18:48+00:00",
+      "last_seen_at": "2026-12-30T22:37:30+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/04-Wedle-Dunaju.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/a/a4/04-Wedle-Dunaju.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:04-Wedle-Dunaju.mp3",
