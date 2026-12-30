@@ -29,6 +29,9 @@ class WikimediaDiscoveryTests(unittest.TestCase):
         self.assertNotIn("Audio files of a cappella music", CATEGORIES)
         self.assertNotIn("Audio files of singing synthesizers", CATEGORIES)
 
+    def test_english_song_category_is_searched_first(self):
+        self.assertEqual(CATEGORIES[0], "Audio files of songs in English")
+
     def test_cc_by_and_cc0_are_allowed_but_restrictive_licenses_are_not(self):
         self.assertTrue(allowed_license(
             "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"

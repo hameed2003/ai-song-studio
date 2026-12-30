@@ -46,6 +46,7 @@ DISCOVERY_POLICY_VERSION = 3
 AUDIO_EXTENSIONS = {".ogg", ".oga", ".mp3", ".wav", ".flac", ".m4a", ".aac"}
 
 CATEGORIES = [
+    "Audio files of songs in English",
     "Audio files of songs",
     "Audio files of vocal music",
     "Audio files of male singing",
@@ -55,7 +56,6 @@ CATEGORIES = [
     "Audio files of folk music",
     "Audio files of traditional music",
     "Audio files of choral music",
-    "Audio files of songs in English",
 ]
 BLOCK_TERMS = (
     "podcast", "podcaster", "voice intro", "voice sample", "spoken word",
