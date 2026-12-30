@@ -20,6 +20,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 from discovery_history import DiscoveryHistory
+from candidate_evidence import evaluate_candidate_metadata
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -537,7 +538,7 @@ def main() -> None:
                 }
 
             safe_title = title or Path(filename).stem
-            manifest[target.name] = {
+            candidate = {
                 "title": safe_title,
                 "artist": artist,
                 "performer_verified": False,
@@ -558,6 +559,8 @@ def main() -> None:
                 "reference_matching": "content_type_only; no genre, tempo, rhythm, language, singer or arrangement matching",
                 "approval_status": "UNREVIEWED - DO NOT PUBLISH",
             }
+            candidate["metadata_evidence"] = evaluate_candidate_metadata(candidate)
+            manifest[target.name] = candidate
             seen_hashes.add(digest)
             history.remember(
                 "ccmixter", upload_id, title=safe_title, creator=artist,
