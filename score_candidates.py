@@ -172,6 +172,32 @@ def _atomic_json(path: Path, payload: Any) -> None:
         raise
 
 
+def _install_soundfile_torchaudio_loader() -> None:
+    """Provide a reliable WAV decoder for AudioBox on minimal CPU runners.
+
+    torchaudio 2.8 may route load() through TorchCodec and fail when its
+    FFmpeg backend is unavailable. SoundFile/librosa's libsndfile wheel can
+    decode the normalized PCM WAV without relying on that backend.
+    """
+    import soundfile as sf
+    import torch
+    import torchaudio
+
+    def load_with_soundfile(uri, frame_offset=0, num_frames=-1, normalize=True,
+                            channels_first=True, format=None, buffer_size=4096,
+                            backend=None):
+        audio, sample_rate = sf.read(
+            str(uri), start=int(frame_offset), frames=int(num_frames),
+            dtype="float32", always_2d=True,
+        )
+        waveform = torch.from_numpy(audio.copy())
+        if channels_first:
+            waveform = waveform.transpose(0, 1).contiguous()
+        return waveform, int(sample_rate)
+
+    torchaudio.load = load_with_soundfile
+
+
 def _convert_to_audiobox_wav(source: Path, destination: Path) -> None:
     """Decode any FFmpeg-supported source format to a stable PCM WAV for AudioBox."""
     command = [
@@ -258,6 +284,7 @@ def score_queue(root: Path, manifest_path: Path, candidate_dir: Path,
             with tempfile.TemporaryDirectory(prefix="audiobox-") as temp_dir:
                 normalized = Path(temp_dir) / "normalized.wav"
                 _convert_to_audiobox_wav(path, normalized)
+                _install_soundfile_torchaudio_loader()
                 batch = [
                     {"path": str(normalized), "start_time": start, "end_time": end}
                     for start, end in windows
