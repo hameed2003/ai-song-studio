@@ -6,7 +6,7 @@ A free-first workflow for discovering existing music, reviewing candidates, and 
 
 - `.github/workflows/`: production builds, automated tests, source discovery, and source snapshots.
 - `fetch_*.py`: source-specific discovery and owner-approved import adapters.
-- `audio_screening.py`: optional YAMNet pre-screen; never a replacement for listening.
+- `audio_screening.py`: retained for offline diagnostics only; YAMNet is not used to accept or reject discovery candidates.
 - `playlist_intelligence.py`: approved-manifest validation, in-playlist duplicate prevention, and playlist selection.
 - `discovery_history.py`: permanent source-ID, URL, title/creator, and SHA-256 history shared by discovery sources.
 - `main.py`: normalization, video rendering, track credits, and final MP4 validation.
@@ -14,27 +14,24 @@ A free-first workflow for discovering existing music, reviewing candidates, and 
 - `tests/`: offline regression tests, including a synthetic media-render smoke test.
 - `docs/`: architecture and operational notes.
 
-Production builds and discovery are separate workflows. Discovery only starts when `.discovery-request` changes on `chatgpt/feature-kit`; this keeps searches out of ordinary code pushes. Runs are serialized and commit `discovery_history.json` back to the same branch, so Actions runners do not forget earlier searches.
+Production builds and discovery are separate workflows. Discovery starts when `.discovery-request` changes on either `chatgpt/feature-kit` or `claude/feature-kit`. Each branch has its own concurrency lock, persistent history, and quarantined-candidate artifact; a branch never writes to the other branch.
 
 ## Safety: search results are not approved songs
 
 The first discovery version made a serious classification mistake: it treated membership in a broad Commons category such as "Audio files of songs", a supported audio extension, a duration range, and a CC license as enough to call a file a song. That does not prove the recording has instrumental backing. It also copied the Commons `Artist` field as the performer, although it may identify the uploader/metadata creator.
 
-The repository contains discovery adapters for Wikimedia Commons, Internet Archive, ccMixter and Openverse, plus an optional Jamendo adapter. The current manual discovery workflow invokes Openverse, Internet Archive, ccMixter and Wikimedia Commons. Jamendo is present but safely skipped unless the owner sets an explicit commercial-API authorization flag and supplies a developer client ID:
-- keeps search results quarantined and records the source page, license, tags, exact media URL and SHA-256;
-- ccMixter searches multiple vocal/genre routes with offset pagination; Openverse searches openly licensed audio with page pagination and local license, category, duration, filetype and vocal/instrument-tag checks;
-- every result ID is recorded before filtering, including rejected results, so the same source item is not repeatedly rechecked on later runs; source APIs still return result pages, but known records are skipped locally before metadata lookup, download, or audio screening;
-- the persistent ledger is seeded from the existing approved library and then enriched with candidate IDs, source-page/media URLs, audio SHA-256 values, and normalized title/creator identities;
-- cross-source exact audio duplicates are skipped by SHA-256, and stable URL or title/creator matches are also skipped when reliable metadata exists;
-- malformed history fails closed rather than silently resetting and rediscovering old tracks;
-- accepts varied genres, tempos, rhythms, languages, singers and arrangements; the approved reference song defines only “singing with instrumental accompaniment”, not a style to imitate;
-- uses YAMNet (AudioSet) as a triage signal to look for singing and identifiable instruments occurring together in the recording;
-- rejects only clear non-song cases from source metadata before downloading; YAMNet results are recorded as triage evidence and do not automatically discard downloaded candidates;
-- records the model's singing, instrument, overlap, and speech evidence;
-- labels the Commons creator separately from the unverified performer;
-- keeps every candidate marked **UNREVIEWED - DO NOT PUBLISH** until listening and rights checks are completed.
+The repository contains source adapters for Openverse, ccMixter and Wikimedia Commons. Internet Archive remains in the codebase for research but is disabled in the automatic workflow because uploader provenance and recording-level rights could not be verified reliably from its search metadata. Jamendo remains disabled unless the owner receives explicit commercial API permission:
+- every discovered file remains quarantined; its source page, creator/uploader, license URL, direct media URL, duration, search route and SHA-256 are recorded;
+- Openverse uses field-specific single-tag searches, then locally validates music category, approved license, file type, duration and vocal metadata; the original source page still must be checked;
+- ccMixter searches multiple vocal/song routes with offset pagination, parses recording-page tags, and accepts only plain CC BY licenses for the current publishing workflow;
+- Wikimedia searches song/vocal recording categories, validates upload URLs, supported audio MIME types, duration and CC BY/CC0 license metadata, and keeps uploader separate from unverified performer;
+- every result ID is recorded before filtering; normalized URLs, title/creator identities and SHA-256 prevent repeat downloads across sources and runs;
+- the shared quarantine manifest is restored from the previous branch artifact before a new search, so candidates stay available across separate Actions runners;
+- malformed manifests fail closed; candidate-history persistence retries safe merges if the branch changes during a workflow;
+- queries target only the content requirement “human singing with instrumental backing”; genre, tempo, rhythm, language and arrangement are not matched to a reference song;
+- every candidate remains **UNREVIEWED - DO NOT PUBLISH** until someone listens to the full recording and verifies the exact recording/composition rights.
 
-YAMNet is a 521-class sound-event model, not a perfect music-production judge. It can miss audible vocals, so candidates from ccMixter, Openverse, Wikimedia Commons and Internet Archive remain in quarantine even when YAMNet rejects or cannot screen them. The Wikimedia adapter merges into the shared candidate manifest and never clears other sources' downloaded files. Interrupted records marked as seen are eligible for a safe retry; candidates, approved records and duplicates remain terminal. The user's approved example is a positive reference for the content type only; it does not retrain YAMNet. Metadata and tags do not certify the presence of accompaniment or prove copyright ownership. Manual content and rights review remains required before a new track can enter the publishing playlist. Openverse is an index and its license metadata must be checked on the original source page.
+**Automated vocal classifier: disabled.** YAMNet rejected all seven owner-approved positive-control tracks in the calibration run (0/7 passed), so it is not used in the discovery workflow and cannot reject candidates. No replacement classifier is enabled until it proves adequate performance on known approved and negative examples. The review page explicitly marks automated screening as not run. Human listening and rights review remain mandatory. Openverse is an index rather than a rights certifier; license metadata must be checked on the original source page.
 
 Jamendo's API terms state that API access is free for non-commercial uses; commercial use, including use directed toward advertising revenue, requires separate permission from Jamendo. Individual track Creative Commons licenses do not override those API terms. Therefore the Jamendo adapter is disabled by default and must not be enabled for monetized publishing without explicit commercial API permission. See the [official Jamendo API terms](https://devportal.jamendo.com/api_terms_of_use).
 
@@ -58,7 +55,7 @@ Before adding a track, verify the exact recording and composition rights, commer
 ## Feature kit / roadmap (free-only)
 
 1. **Better source discovery:** multi-query search, category-aware filtering, license metadata, persistent deduplication, and a quarantine/review queue. Sources must permit commercial use and compilation redistribution; API terms are checked separately from track-level licenses.
-2. **Song quality gate:** YAMNet now provides a conservative singing/instrument co-occurrence pre-screen. Its thresholds still need calibration against confirmed positive and negative recordings; human listening and rights review remain mandatory.
+2. **Song quality gate:** source metadata may prioritize likely vocal recordings, but human listening decides whether a full song has vocals with instrumental backing. Automated classification stays disabled until a model passes positive-control validation.
 3. **Playlist intelligence:** artist/source diversity, duplicate detection, duration planning, loudness consistency, transitions, and no excessive repetition.
 4. **Video packaging:** reusable visual templates, tracklist/timestamps, complete credits, and quality checks for final MP4/audio duration.
 5. **Retti-inspired AI Retention & Growth Engine:** connect the channel's YouTube Analytics data (with user authorization), identify retention dips and strong segments, review titles/thumbnails/hooks, and generate actionable editing recommendations. It must not invent retention data when Analytics is not connected.
@@ -66,7 +63,7 @@ Before adding a track, verify the exact recording and composition rights, commer
 
 ## Run
 
-Open GitHub Actions → AI Song Studio → Run workflow to build from already approved songs. To request music discovery, edit `.discovery-request` on `chatgpt/feature-kit` and commit the change. The discovery workflow then checks `discovery_history.json`, pages past known results, and persists the updated ledger. Discovery never adds candidates to production automatically. If 20 minutes or less of reviewed music are available, the build correctly fails and no MP4 artifact is published.
+Open GitHub Actions → AI Song Studio → Run workflow to build from already approved songs. To request music discovery, edit `.discovery-request` on the branch you are working on (`chatgpt/feature-kit` or `claude/feature-kit`) and commit the change. Each branch restores its own previous quarantine artifact, checks its persistent `discovery_history.json`, pages past known results, and saves the updated ledger to that same branch. Discovery never adds candidates to production automatically. If 20 minutes or less of reviewed music are available, the build correctly fails and no MP4 artifact is published.
 
 The schedule is 16:00 UTC (19:00 Iraq time); GitHub may delay scheduled runs. Actions has usage limits and is not guaranteed to support unlimited daily rendering.
 
