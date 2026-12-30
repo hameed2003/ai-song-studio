@@ -1,0 +1,2 @@
+request_id=2026-12-30-audiobox-rescore-diagnostics-v1
+Re-score saved candidate recordings and print each failure reason; do not rediscover, approve, publish, or modify used-track history.

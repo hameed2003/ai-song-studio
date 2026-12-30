@@ -232,6 +232,7 @@ def score_queue(root: Path, manifest_path: Path, candidate_dir: Path,
     ranking = []
     scored = 0
     failed = 0
+    failure_reasons: list[dict[str, str]] = []
     for name, item in selected:
         path = (candidate_dir / name).resolve()
         try:
@@ -257,12 +258,15 @@ def score_queue(root: Path, manifest_path: Path, candidate_dir: Path,
             scored += 1
         except Exception as exc:
             failed += 1
+            reason = f"{type(exc).__name__}: {exc}"
             item["audio_quality"] = {
                 "status": "error", "model": MODEL_ID,
-                "reason": f"{type(exc).__name__}: {exc}",
+                "reason": reason,
                 "human_listening_required": True,
                 "approval_status": "UNREVIEWED - DO NOT PUBLISH",
             }
+            failure_reasons.append({"file": name, "reason": reason})
+            print(f"AUDIOBOX_SCORE_ERROR {name}: {reason}", flush=True)
         # Persist after each recording so a cancelled Actions job does not lose scores.
         _atomic_json(manifest_path, manifest)
 
@@ -273,6 +277,7 @@ def score_queue(root: Path, manifest_path: Path, candidate_dir: Path,
         "created_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "candidate_limit": limit, "selected_count": len(selected),
         "scored_count": scored, "failed_count": failed,
+        "failure_reasons": failure_reasons,
         "ranking": ranking, "human_listening_required": True,
         "rights_review_required": True, "automatic_approval": False,
     }

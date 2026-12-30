@@ -1,0 +1,107 @@
+name: AudioBox Candidate Rescore
+
+on:
+  push:
+    branches: [chatgpt/production-hardening]
+    paths: [".rescore-request"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: audiobox-rescore-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rescore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Checkout hardening branch
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Restore existing candidate quarantine from discovery run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p songs/candidates
+          gh run download 52764379720 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name open-music-discovery-candidates \
+            --dir songs/candidates
+          test -s songs/candidates/candidate_manifest.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("songs/candidates/candidate_manifest.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          print(f"{len(data)} candidate records")
+          PY
+
+      - name: Prepare isolated CPU AudioBox environment
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv .venv-audiobox
+          .venv-audiobox/bin/python -m pip install --upgrade pip
+          .venv-audiobox/bin/python -m pip install \
+            --index-url https://download.pytorch.org/whl/cpu \
+            "torch==2.8.0+cpu" "torchaudio==2.8.0+cpu"
+          .venv-audiobox/bin/python -m pip install \
+            -r requirements.txt -r requirements-audiobox.txt
+
+      - name: Score saved candidates and print per-file errors
+        timeout-minutes: 25
+        shell: bash
+        run: |
+          set -euo pipefail
+          .venv-audiobox/bin/python -u score_candidates.py \
+            --max-candidates 20 --samples 4 --window-seconds 10
+
+      - name: Summarize score report and sample failures
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("output/music_quality_report.json")
+          if not p.is_file():
+              print("No score report was produced.")
+              raise SystemExit(0)
+          report = json.loads(p.read_text(encoding="utf-8"))
+          print(json.dumps({
+              "status": report.get("status"),
+              "selected_count": report.get("selected_count"),
+              "scored_count": report.get("scored_count"),
+              "failed_count": report.get("failed_count"),
+              "failure_reasons": report.get("failure_reasons", [])[:10],
+              "ranking_top_10": report.get("ranking", [])[:10],
+          }, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Upload rescored candidate review package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audiobox-rescore-review
+          path: |
+            songs/candidates/
+            output/music_quality_report.json
+          if-no-files-found: ignore
+          retention-days: 30
