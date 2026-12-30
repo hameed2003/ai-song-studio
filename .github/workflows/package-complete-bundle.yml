@@ -116,4 +116,5 @@ jobs:
           name: AI-Song-Studio-Complete-Bundle
           path: bundle-output/
           if-no-files-found: error
+          include-hidden-files: true
           retention-days: 30
