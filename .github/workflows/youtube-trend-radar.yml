@@ -56,7 +56,7 @@ jobs:
             echo "YOUTUBE_API_KEY is not configured; the trend radar was skipped."
           fi
 
-      - name: Fetch one Music-category chart (metadata only)
+      - name: Fetch the selected-region Music-category chart (metadata only)
         if: steps.key.outputs.available == 'true'
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
