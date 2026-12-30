@@ -34,7 +34,12 @@ class YouTubeTrendRadarTests(unittest.TestCase):
                             "title": "Official Song Video",
                             "channelTitle": "Artist Channel",
                             "publishedAt": "2026-12-20T12:00:00Z",
+                            "defaultAudioLanguage": "en-US",
+                            "defaultLanguage": "en",
+                            "categoryId": "10",
+                            "tags": ["official music video", "pop"],
                         },
+                        "contentDetails": {"duration": "PT3M20S"},
                         "statistics": {"viewCount": "123456", "likeCount": "7000"},
                     },
                     {
@@ -55,10 +60,18 @@ class YouTubeTrendRadarTests(unittest.TestCase):
         self.assertEqual(query["regionCode"], ["US"])
         self.assertEqual(query["videoCategoryId"], ["10"])
         self.assertEqual(query["maxResults"], ["50"])
+        self.assertIn("contentDetails", query["part"][0])
         self.assertEqual(report["items"][0]["video_id"], "video-one")
         self.assertEqual(report["items"][1]["chart_position"], 2)
         self.assertEqual(report["items"][0]["view_count"], "123456")
+        self.assertEqual(report["items"][0]["default_audio_language"], "en-US")
+        self.assertEqual(report["items"][0]["video_language"], "en")
+        self.assertTrue(report["items"][0]["english_language_metadata_signal"])
+        self.assertEqual(report["items"][0]["tags"], ["official music video", "pop"])
+        self.assertEqual(report["items"][0]["duration"], "PT3M20S")
         self.assertEqual(report["items"][1]["like_count"], None)
+        self.assertFalse(report["items"][1]["english_language_metadata_signal"])
+        self.assertIsNone(report["items"][1]["default_audio_language"])
         self.assertFalse("audio_url" in report["items"][0])
         self.assertEqual(report["retrieved_results"], 2)
 
@@ -84,6 +97,7 @@ class YouTubeTrendRadarTests(unittest.TestCase):
         self.assertNotIn("popularity_score", report["items"][0])
         self.assertNotIn("audio_quality_score", report["items"][0])
         self.assertIn("does not grant music reuse rights", report["important_notice"])
+        self.assertIn("lyrics still need listening confirmation", report["important_notice"])
 
 
 if __name__ == "__main__":

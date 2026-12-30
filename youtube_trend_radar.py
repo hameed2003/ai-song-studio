@@ -40,7 +40,7 @@ def fetch_chart(
         raise ValueError("max_results must be between 1 and 50")
 
     params = {
-        "part": "snippet,statistics",
+        "part": "snippet,statistics,contentDetails",
         "chart": "mostPopular",
         "regionCode": region,
         "videoCategoryId": MUSIC_CATEGORY_ID,
@@ -71,13 +71,28 @@ def fetch_chart(
             continue
         snippet = row.get("snippet")
         stats = row.get("statistics")
+        content_details = row.get("contentDetails")
         if not isinstance(snippet, dict):
             continue
         video_id = str(row.get("id", "")).strip()
         if not video_id:
             continue
         stats = stats if isinstance(stats, dict) else {}
-        # Keep API values as returned. Do not compute a custom popularity score.
+        content_details = content_details if isinstance(content_details, dict) else {}
+        default_audio_language = snippet.get("defaultAudioLanguage")
+        video_language = snippet.get("defaultLanguage")
+        language_candidates = [
+            str(value).strip().lower()
+            for value in (default_audio_language, video_language)
+            if value
+        ]
+        english_language_metadata = any(
+            value == "en" or value.startswith("en-")
+            for value in language_candidates
+        )
+        tags = snippet.get("tags")
+        tags = tags if isinstance(tags, list) else []
+        # Keep API values as returned. Metadata language is only a clue, not lyric proof.
         items.append({
             "chart_position": position,
             "video_id": video_id,
@@ -85,6 +100,12 @@ def fetch_chart(
             "video_title": str(snippet.get("title", "")),
             "channel_title": str(snippet.get("channelTitle", "")),
             "published_at": str(snippet.get("publishedAt", "")),
+            "category_id": snippet.get("categoryId"),
+            "default_audio_language": default_audio_language,
+            "video_language": video_language,
+            "english_language_metadata_signal": english_language_metadata,
+            "tags": tags,
+            "duration": content_details.get("duration"),
             "view_count": stats.get("viewCount"),
             "like_count": stats.get("likeCount"),
             "comment_count": stats.get("commentCount"),
@@ -102,7 +123,7 @@ def fetch_chart(
         "important_notice": (
             "Trend leads only. A chart position or video listing does not grant music "
             "reuse rights, prove English lyrics, or indicate monetization eligibility. "
-            "No audio is downloaded. This report is stored only as a short-lived artifact."
+            "English language fields are metadata clues only; lyrics still need listening confirmation. ""No audio is downloaded. This report is stored only as a short-lived artifact."
         ),
     }
 

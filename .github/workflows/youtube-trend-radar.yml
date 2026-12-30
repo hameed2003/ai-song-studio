@@ -2,6 +2,24 @@ name: YouTube Music Trend Radar
 
 on:
   workflow_dispatch:
+    inputs:
+      region:
+        description: English-language music market for this single chart run
+        type: choice
+        required: true
+        default: US
+        options:
+          - US
+          - GB
+          - CA
+          - AU
+          - NZ
+          - IE
+  push:
+    branches: [main]
+    paths:
+      - "youtube_trend_radar.py"
+      - ".github/workflows/youtube-trend-radar.yml"
   schedule:
     - cron: "17 14 * * *"
 
@@ -28,7 +46,7 @@ jobs:
       - name: Check whether the API key is configured
         id: key
         env:
-          YOUTUBE_API_KEY: \${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         shell: bash
         run: |
           if [ -n "$YOUTUBE_API_KEY" ]; then
@@ -38,12 +56,12 @@ jobs:
             echo "YOUTUBE_API_KEY is not configured; the trend radar was skipped."
           fi
 
-      - name: Fetch the US Music-category chart (metadata only)
+      - name: Fetch one Music-category chart (metadata only)
         if: steps.key.outputs.available == 'true'
         env:
-          YOUTUBE_API_KEY: \${{ secrets.YOUTUBE_API_KEY }}
-          YOUTUBE_TREND_REGION: US
-        run: python youtube_trend_radar.py --region US --max-results 50 --output output/youtube_music_trend_leads.json
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_TREND_REGION: ${{ inputs.region || 'US' }}
+        run: python youtube_trend_radar.py --region "$YOUTUBE_TREND_REGION" --max-results 50 --output output/youtube_music_trend_leads.json
 
       - name: Explain how to enable the radar
         if: steps.key.outputs.available != 'true'
