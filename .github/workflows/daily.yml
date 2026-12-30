@@ -10,6 +10,8 @@ on:
       - "fetch_human_tracks.py"
       - "approved.json"
       - "review_page.py"
+      - "visuals.py"
+      - "used_tracks.py"
       - "requirements.txt"
       - ".github/workflows/daily.yml"
   workflow_dispatch:

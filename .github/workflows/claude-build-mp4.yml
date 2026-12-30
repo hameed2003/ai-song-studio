@@ -3,10 +3,14 @@ name: Claude branch MP4 build
 on:
   push:
     branches: [claude/feature-kit]
-    paths: [".build-request", ".github/workflows/claude-build-mp4.yml"]
+    paths: [".build-request", "approved.json"]
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: claude-build
 
 jobs:
   build:

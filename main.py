@@ -18,6 +18,7 @@ from typing import Any
 from PIL import Image, ImageDraw, ImageFont
 
 import used_tracks
+import visuals
 from playlist_intelligence import build_playlist_report
 
 ROOT = Path(__file__).resolve().parent
@@ -262,27 +263,54 @@ def render_video(tracks: list[dict[str, Any]], target_seconds: int, exact: bool 
         total_seconds = float(target_seconds)
         fade = ["-af", f"afade=t=out:st={target_seconds - FADE_SECONDS}:d={FADE_SECONDS}"]
 
-    cover = make_cover(normalized, total_seconds)
+    make_cover(normalized, total_seconds)
     concat_path = write_concat_file(normalized)
-    filter_graph = (
-        "[1:a]showwaves=s=1500x190:mode=cline:rate=25:colors=0x65c7f7,"
-        "format=rgba,colorkey=0x000000:0.01:0.0[wave];"
-        "[0:v][wave]overlay=(W-w)/2:650:shortest=1[v]"
-    )
+    segments = render_scenes(normalized, total_seconds)
+    scene_list = TEMP_DIR / "scenes.txt"
+    scene_list.write_text("".join(f"file '{path.name}'\n" for path in segments), encoding="utf-8")
+    # The limiter keeps AAC peaks below full scale.
+    audio_filter = ",".join(["alimiter=limit=0.84:level=false", *fade])
     run([
-        "ffmpeg", "-hide_banner", "-y",
-        "-loop", "1", "-framerate", str(FPS), "-i", str(cover),
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+        "-f", "concat", "-safe", "0", "-i", str(scene_list),
         "-f", "concat", "-safe", "0", "-i", str(concat_path),
-        "-filter_complex", filter_graph,
-        "-map", "[v]", "-map", "1:a", *fade,
-        "-t", f"{total_seconds:.3f}",
-        "-r", str(FPS),
-        "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage",
-        "-pix_fmt", "yuv420p",
+        "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+        "-af", audio_filter, "-t", f"{total_seconds:.3f}",
         "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
         "-movflags", "+faststart", str(output),
     ])
     return output
+
+
+def render_scenes(tracks: list[dict[str, Any]], total_seconds: float) -> list[Path]:
+    """One faded scene per song; frame boundaries are cumulative so nothing drifts."""
+    segments: list[Path] = []
+    elapsed, done = 0.0, 0
+    for index, track in enumerate(tracks, start=1):
+        elapsed += float(track["duration_seconds"])
+        end = round(min(elapsed, total_seconds) * FPS)
+        frames, done = end - done, end
+        image = TEMP_DIR / f"scene_{index:03d}.png"
+        segment = TEMP_DIR / f"scene_{index:03d}.mp4"
+        wave = visuals.scene(track, index, len(tracks), image)
+        fade_length = min(1.0, frames / FPS / 4)
+        graph = (
+            f"[1:a]showwaves=s=1640x230:mode=cline:rate={FPS}:colors={wave},"
+            "format=rgba,colorkey=0x000000:0.01:0.0[wave];"
+            "[0:v][wave]overlay=(W-w)/2:660,"
+            f"fade=t=in:st=0:d={fade_length:.2f},"
+            f"fade=t=out:st={frames / FPS - fade_length:.2f}:d={fade_length:.2f},"
+            "format=yuv420p[v]"
+        )
+        run([
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            "-loop", "1", "-framerate", str(FPS), "-i", str(image),
+            "-i", str(track["normalized_path"]),
+            "-filter_complex", graph, "-map", "[v]", "-frames:v", str(frames),
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", str(segment),
+        ])
+        segments.append(segment)
+    return segments
 
 
 def write_tracklist(tracks: list[dict[str, Any]]) -> None:
@@ -365,7 +393,8 @@ def main(argv: list[str] | None = None) -> int:
     if report.status != "ready":
         for issue in report.rejected:
             print(f"- {issue.get('track_id', '*')}: {issue.get('reason', 'Rejected')}")
-        print("No MP4 was produced. Review and approve enough real songs first.")
+        missing = max(0.0, report.target_seconds - report.selected_duration_seconds) / 60
+        print(f"No MP4 was produced. Approve at least {missing:.1f} more minutes of new songs.")
         return 1
     if args.preflight_only:
         print("Preflight passed. Rendering was not requested.")
@@ -388,6 +417,8 @@ def main(argv: list[str] | None = None) -> int:
             raise RuntimeError(f"Duration is {validation['duration_seconds']:.2f}s, not {args.exact_seconds}s.")
         write_tracklist(normalized_for_credits)
         write_description(normalized_for_credits, validation)
+        visuals.publish_files(OUT_DIR, normalized_for_credits, validation["duration_seconds"])
+        shutil.copyfile(ASSET_DIR / "compilation_cover.png", OUT_DIR / "compilation_cover.png")
         if args.record_used:
             used_tracks.record(ROOT, normalized_for_credits, args.record_used)
         (OUT_DIR / "validation.json").write_text(
