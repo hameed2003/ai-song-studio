@@ -136,6 +136,10 @@ def _validate_one(root: Path, record: dict, probe) -> Track:
         raise ValueError("Track has not been manually reviewed")
     if record.get("rights_verified") is not True:
         raise ValueError("Recording/composition rights are not marked verified")
+    if record.get("rights_reviewed") is not True:
+        raise ValueError("Recording/composition rights have not been explicitly reviewed")
+    if not str(record.get("rights_review_basis", "")).strip():
+        raise ValueError("A written recording/composition rights-review basis is required")
     if record.get("commercial_use_allowed") is not True:
         raise ValueError("Commercial-use permission is not confirmed")
     if record.get("compilation_redistribution_allowed") is not True:

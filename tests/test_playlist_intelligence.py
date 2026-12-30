@@ -34,6 +34,8 @@ class PlaylistIntelligenceTests(unittest.TestCase):
             "approved": True,
             "human_reviewed": True,
             "rights_verified": True,
+            "rights_reviewed": True,
+            "rights_review_basis": "Test fixture: owner reviewed source recording and composition rights.",
             "commercial_use_allowed": True,
             "compilation_redistribution_allowed": True,
             "content_type": "vocal_with_instrumental",
@@ -120,6 +122,15 @@ class PlaylistIntelligenceTests(unittest.TestCase):
         report = build_playlist_report(self.root, target_seconds=30, probe=self.fake_probe)
         self.assertEqual(report.status, "insufficient_music")
         self.assertTrue(any("manually reviewed" in item["reason"] for item in report.rejected))
+
+    def test_missing_written_rights_review_is_rejected(self):
+        track = self.add_track("rights-not-reviewed.mp3")
+        track["rights_reviewed"] = False
+        track["rights_review_basis"] = ""
+        self.write_manifest([track])
+        report = build_playlist_report(self.root, target_seconds=30, probe=self.fake_probe)
+        self.assertEqual(report.status, "insufficient_music")
+        self.assertIn("explicitly reviewed", report.rejected[0]["reason"])
 
     def test_noncommercial_or_sharealike_licence_is_rejected(self):
         track = self.add_track("restricted-license.mp3")
