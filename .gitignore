@@ -1,1 +1,11 @@
-output/*\n!output/.gitkeep\n__pycache__/\n*.pyc\n
+output/*
+!output/.gitkeep
+__pycache__/
+*.pyc
+.venv-audiobox/
+songs/candidates/
+songs/human/*
+!songs/human/.gitkeep
+!songs/human/README.txt
+songs/approved_tracks.json
+assets/compilation_cover.png

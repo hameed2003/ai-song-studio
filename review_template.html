@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Song Studio — Candidate Review</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { max-width: 920px; margin: 0 auto; padding: 24px; background: #0b1020; color: #e8eef8; }
+    h1 { margin-bottom: 8px; }
+    .notice { padding: 14px; border: 1px solid #c58b36; border-radius: 12px; background: #241d12; line-height: 1.5; }
+    .track { margin: 18px 0; padding: 18px; border: 1px solid #33415f; border-radius: 12px; background: #121a2d; }
+    .meta { color: #aebbd0; line-height: 1.5; }
+    audio { width: 100%; margin: 12px 0; }
+    label { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; line-height: 1.45; }
+    input { margin-top: 4px; }
+    a { color: #8dc8ff; }
+    button { margin: 16px 0; padding: 12px 18px; border: 0; border-radius: 9px; background: #2476bc; color: white; font-size: 16px; cursor: pointer; }
+    small { color: #aebbd0; }
+  </style>
+</head>
+<body>
+  <h1>AI Song Studio — مراجعة الأغاني</h1>
+  <p>اسمع كل مقطع، وخصوصاً بدايته ووسطه ونهايته، قبل الموافقة عليه. تظهر المرشحات ذات دليل الغناء الأقوى في البداية.</p>
+  <p class="meta">ترتيب الدليل مبني على وسوم/تصنيفات المصدر فقط؛ لا يثبت أن التسجيل يحتوي غناءً مع مرافقة موسيقية. القرار النهائي للاستماع البشري والتحقق من الحقوق.</p>
+  <div class="notice">
+    <strong>لا توافق على الملف</strong> إذا كان أكابيلا (صوت بشري بدون مرافقة موسيقية)، أو موسيقى فقط،
+    أو كلاماً/بودكاست، أو تسجيلاً ناقصاً. المطلوب غناء واضح مع آلات/إيقاع/لحن مسموع.
+    وافق فقط عندما تتحقق أيضاً من حقوق الاستخدام التجاري وإعادة النشر ضمن تجميعة.
+  </div>
+  <p id="summary"></p>
+  <main id="list"></main>
+  <button id="save" type="button">تنزيل approved.json للأغاني المستوفية</button>
+  <p><small>لن يتم اعتماد الملف إلا بعد الاستماع، وتحديد جميع خانات التحقق، وكتابة أساس مراجعة الحقوق. درجة الذكاء الاصطناعي للترتيب فقط ولا تثبت الحقوق أو الذوق.</small></p>
+<script>
+const data = __DATA__;
+const existing = __APPROVED__;
+const performers = new Map();
+const rightsNotes = new Map();
+function importable(item) {
+  try {
+    const d = new URL(item.direct_url), p = new URL(item.page_url);
+    if (d.protocol !== "https:" || p.protocol !== "https:") return false;
+    const jamendo = h => h === "jamendo.com" || h.endsWith(".jamendo.com");
+    return (d.hostname === "upload.wikimedia.org" ||
+            (d.hostname === "ccmixter.org" && d.pathname.startsWith("/content/")) ||
+            (jamendo(d.hostname) && d.pathname.startsWith("/download/track/"))) &&
+           (p.hostname === "commons.wikimedia.org" ||
+            (p.hostname === "ccmixter.org" && p.pathname.startsWith("/files/")) ||
+            (p.hostname === "www.jamendo.com" && p.pathname.startsWith("/track/")));
+  } catch (error) { return false; }
+}
+const list = document.getElementById("list");
+const count = Object.keys(data).length;
+document.getElementById("summary").textContent = "عدد الملفات المرشحة: " + count;
+const controls = new Map();
+const priorityRank = {high: 1, medium: 2, low: 3};
+const orderedEntries = Object.entries(data).sort((a, b) => {
+  const qa = a[1].audio_quality?.status === "scored";
+  const qb = b[1].audio_quality?.status === "scored";
+  if (qa !== qb) return qa ? -1 : 1;
+  if (qa && qb) {
+    const scoreDiff = Number(b[1].audio_quality.rank_score_100 || 0) -
+      Number(a[1].audio_quality.rank_score_100 || 0);
+    if (scoreDiff) return scoreDiff;
+  }
+  const left = priorityRank[a[1].metadata_evidence?.vocal_metadata_level] || 9;
+  const right = priorityRank[b[1].metadata_evidence?.vocal_metadata_level] || 9;
+  return left - right || String(a[1].title || a[0]).localeCompare(String(b[1].title || b[0]));
+});
+const levels = Object.values(data).reduce((counts, item) => {
+  const level = item.metadata_evidence?.vocal_metadata_level || "unrated";
+  counts[level] = (counts[level] || 0) + 1;
+  return counts;
+}, {});
+const scoredCount = Object.values(data).filter(item => item.audio_quality?.status === "scored").length;
+document.getElementById("summary").textContent =
+  "عدد الملفات المرشحة: " + count +
+  " · تقييم صوتي مكتمل: " + scoredCount +
+  " · دليل قوي: " + (levels.high || 0) +
+  " · متوسط: " + (levels.medium || 0) +
+  " · ضعيف: " + (levels.low || 0);
+
+function addCheck(parent, key, text) {
+  const label = document.createElement("label");
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  label.append(input, document.createTextNode(text));
+  parent.append(label);
+  controls.get(parent.dataset.file)[key] = input;
+}
+
+for (const [name, track] of orderedEntries) {
+  const card = document.createElement("section");
+  card.className = "track";
+  card.dataset.file = name;
+  controls.set(name, {});
+
+  const title = document.createElement("h3");
+  title.textContent = track.title || name;
+  card.append(title);
+
+  const meta = document.createElement("p");
+  meta.className = "meta";
+  meta.textContent =
+    (track.artist || "Performer not verified") + " · " +
+    (track.attributed_creator ? "Metadata creator: " + track.attributed_creator + " · " : "") +
+    (track.license || "License unknown") + " · " +
+    Math.round(track.duration_seconds || 0) + " seconds";
+  card.append(meta);
+
+  const evidence = track.metadata_evidence;
+  if (evidence) {
+    const evidenceLine = document.createElement("p");
+    evidenceLine.className = "meta";
+    const level = evidence.vocal_metadata_level || "unrated";
+    evidenceLine.textContent =
+      "قوة دليل الغناء في بيانات المصدر: " + level.toUpperCase() +
+      " · " + (evidence.signals || []).join("؛ ") +
+      ((evidence.warnings || []).length ? " · تنبيه: " + evidence.warnings.join("؛ ") : "");
+    card.append(evidenceLine);
+  }
+
+  if (track.audio_quality) {
+    const quality = document.createElement("p");
+    quality.className = "meta";
+    if (track.audio_quality.status === "scored") {
+      const axes = track.audio_quality.axes_mean || {};
+      quality.textContent =
+        "تقييم Meta AudioBox للترتيب فقط: " +
+        Math.round(track.audio_quality.rank_score_100 || 0) + "/100" +
+        " · الاستمتاع " + (axes.CE ?? "n/a") + "/10" +
+        " · جودة الإنتاج " + (axes.PQ ?? "n/a") + "/10" +
+        " · عينات من " + (track.audio_quality.sample_count || 0) + " مقاطع" +
+        " · لا يغني عن الاستماع الشخصي.";
+    } else {
+      quality.textContent = "تقييم الصوت: " +
+        (track.audio_quality.reason || track.audio_quality.status || "لم يكتمل") +
+        " · يجب الاستماع يدوياً.";
+    }
+    card.append(quality);
+  }
+
+  if (track.audio_screening) {
+    const screen = document.createElement("p");
+    screen.className = "meta";
+    if (track.audio_screening.status === "not_run") {
+      screen.textContent = track.audio_screening.reason ||
+        "Automated audio screening is disabled; human listening is required.";
+    } else {
+      screen.textContent = "Legacy audio pre-screen (" + track.audio_screening.model + "): " +
+        track.audio_screening.status +
+        " · singing " + (track.audio_screening.singing_coverage ?? "n/a") +
+        " · instruments " + (track.audio_screening.instrument_coverage ?? "n/a") +
+        " · overlap " + (track.audio_screening.cooccurrence_coverage ?? "n/a") +
+        " · advisory only; human listening decides.";
+    }
+    card.append(screen);
+  }
+
+  const source = document.createElement("a");
+  source.href = track.page_url;
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  source.textContent = "فتح صفحة المصدر والترخيص";
+  card.append(source);
+
+  const audio = document.createElement("audio");
+  audio.controls = true;
+  audio.preload = "none";
+  audio.src = encodeURIComponent(name);
+  card.append(audio);
+
+  addCheck(card, "human_reviewed", "استمعت للتسجيل وتأكدت أنه تسجيل كامل وليس عينة أو كلاماً.");
+  addCheck(card, "vocal_with_instrumental", "يوجد غناء بشري مع مرافقة موسيقية واضحة (ليس أكابيلا وليس موسيقى فقط).");
+  addCheck(card, "commercial_use_allowed", "تحققت أن الترخيص يسمح بالاستخدام التجاري.");
+  addCheck(card, "compilation_redistribution_allowed", "تحققت أن الترخيص يسمح بإعادة النشر ضمن تجميعة موسيقية.");
+  addCheck(card, "rights_reviewed", "راجعت حقوق التسجيل والتأليف وأذونات العينات/المقاطع المستخدمة إن وجدت.");
+  const rightsLabel = document.createElement("label");
+  const rightsBasis = document.createElement("textarea");
+  rightsBasis.rows = 3;
+  rightsBasis.style.width = "100%";
+  rightsBasis.placeholder = "اكتب أساس مراجعة الحقوق: صفحة الترخيص، اسم صاحب الحقوق، وأي أذونات عينات أو تسجيلات مشتقة تحققت منها.";
+  rightsLabel.append(document.createTextNode("ملخص مراجعة الحقوق (مطلوب): "), rightsBasis);
+  card.append(rightsLabel);
+  rightsNotes.set(name, rightsBasis);
+  const performerLabel = document.createElement("label");
+  const performer = document.createElement("input");
+  performer.type = "text";
+  performer.value = track.performer_confirmed ||
+    (track.artist && track.artist !== "Performer not verified" ? track.artist : "");
+  performerLabel.append(document.createTextNode("اسم المؤدي كما يُذكر في النسبة (مطلوب): "), performer);
+  card.append(performerLabel);
+  performers.set(name, performer);
+
+  if (!importable(track)) {
+    const blocked = document.createElement("p");
+    blocked.className = "meta";
+    blocked.textContent = "لا يمكن اعتماد هذا الملف: مصدر التنزيل غير مدعوم في الإنتاج.";
+    card.append(blocked);
+    Object.values(controls.get(name)).forEach(input => { input.disabled = true; });
+  }
+  list.append(card);
+}
+
+document.getElementById("save").addEventListener("click", () => {
+  const approved = {};
+  const unnamed = [];
+  const missingRightsBasis = [];
+  for (const [name, item] of Object.entries(data)) {
+    const checks = controls.get(name);
+    if (Object.values(checks).every(input => input.checked && !input.disabled)) {
+      const performer = performers.get(name).value.trim();
+      const rightsBasis = rightsNotes.get(name).value.trim();
+      if (!performer) { unnamed.push(item.title || name); continue; }
+      if (!rightsBasis) { missingRightsBasis.push(item.title || name); continue; }
+      approved[name] = {
+        ...item,
+        performer_confirmed: performer,
+        approval_status: "APPROVED BY OWNER",
+        approved: true,
+        human_reviewed: true,
+        rights_verified: true,
+        rights_reviewed: true,
+        rights_review_basis: rightsBasis,
+        commercial_use_allowed: true,
+        compilation_redistribution_allowed: true,
+        content_type: "vocal_with_instrumental"
+      };
+    }
+  }
+  if (unnamed.length) {
+    alert("اكتب اسم المؤدي قبل الحفظ: " + unnamed.join("، "));
+    return;
+  }
+  if (missingRightsBasis.length) {
+    alert("اكتب أساس مراجعة الحقوق لكل أغنية وافقت عليها: " + missingRightsBasis.join("، "));
+    return;
+  }
+  if (!Object.keys(approved).length) {
+    alert("لم توافق على أي ملف. لم يتم تنزيل ملف اعتماد.");
+    return;
+  }
+  const blob = new Blob([JSON.stringify({...existing, ...approved}, null, 2)], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "approved.json";
+  link.click();
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>

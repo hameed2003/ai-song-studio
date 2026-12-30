@@ -1,30 +1,61 @@
 # AI Song Studio
 
-A free-first workflow for researching licensed music candidates and assembling reviewed tracks into a 30-minute video.
+A free-first workflow for discovering existing music, reviewing candidates, and assembling approved recordings into a 15+ minute video. It does not generate music.
+
+## Project structure
+
+- `.github/workflows/`: production builds, automated tests, source discovery, and source snapshots.
+- `fetch_*.py`: source-specific discovery and owner-approved import adapters.
+- `audio_screening.py`: retained for offline diagnostics only; YAMNet is not used to accept or reject discovery candidates.
+- `playlist_intelligence.py`: approved-manifest validation, in-playlist duplicate prevention, and playlist selection.
+- `discovery_history.py`: permanent source-ID, URL, title/creator, and SHA-256 history shared by discovery sources.
+- `main.py`: normalization, video rendering, track credits, and final MP4 validation.
+- `songs/human/`: the only production music library; discovered candidates remain quarantined until reviewed.
+- `tests/`: offline regression tests, including a synthetic media-render smoke test.
+- `docs/`: architecture and operational notes.
+
+Production builds and discovery are separate workflows. Discovery starts when `.discovery-request` changes on either `chatgpt/feature-kit` or `claude/feature-kit`. Each branch has its own concurrency lock, persistent history, and quarantined-candidate artifact; a branch never writes to the other branch.
 
 ## Safety: search results are not approved songs
 
-The Wikimedia Commons search step is improved to:
-- search several song/music-specific phrases rather than broad voice terms;
-- inspect file categories and metadata;
-- reject obvious podcast, speech, interview, voice-intro, and audiobook candidates;
-- accept only CC BY or CC0 metadata at the discovery stage;
-- place downloads in `songs/candidates/` with an explicit **UNREVIEWED - DO NOT PUBLISH** status.
+The first discovery version made a serious classification mistake: it treated membership in a broad Commons category such as "Audio files of songs", a supported audio extension, a duration range, and a CC license as enough to call a file a song. That does not prove the recording has instrumental backing. It also copied the Commons `Artist` field as the performer, although it may identify the uploader/metadata creator.
 
-These filters improve discovery but cannot reliably determine whether a recording is actually a song. A person must listen to every candidate. Move only confirmed songs into `songs/human/` and keep the source/license information. The known false-positive `VIP-Teresa-Drozda.wav` is explicitly excluded.
+The repository contains source adapters for Openverse, ccMixter and Wikimedia Commons. Internet Archive remains in the codebase for research but is disabled in the automatic workflow because uploader provenance and recording-level rights could not be verified reliably from its search metadata. Jamendo remains disabled unless the owner receives explicit commercial API permission:
+- every discovered file remains quarantined; its source page, creator/uploader, license URL, direct media URL, duration, search route and SHA-256 are recorded;
+- Openverse uses field-specific single-tag searches, then locally validates music category, approved license, file type, duration and vocal metadata; the original source page still must be checked;
+- ccMixter searches multiple vocal/song routes with offset pagination, parses recording-page tags, and accepts only plain CC BY licenses for the current publishing workflow; it rejects explicit a-cappella/isolated-stem declarations found in API or recording-page tags, while generic `instrumental` tags alone are not treated as a disqualifier;
+- Wikimedia searches song/vocal recording categories, validates upload URLs, supported audio MIME types, duration and CC BY/CC0 license metadata, and keeps uploader separate from unverified performer;
+- every result ID is recorded before filtering; normalized URLs, title/creator identities and SHA-256 prevent repeat downloads across sources and runs;
+- the shared quarantine manifest is restored from the previous branch artifact before a new search, so candidates stay available across separate Actions runners;
+- malformed manifests fail closed; candidate-history persistence retries safe merges if the branch changes during a workflow;
+- queries target only the content requirement “human singing with instrumental backing”; genre, tempo, rhythm, language and arrangement are not matched to a reference song;
+- candidate cards are sorted by a transparent metadata-only vocal-evidence tier (high/medium/low); this is a review priority, not an audio verdict, and weak/ambiguous entries are not silently promoted;
+- every candidate remains **UNREVIEWED - DO NOT PUBLISH** until someone listens to the full recording and verifies the exact recording/composition rights.
+
+**Automated vocal classifier: disabled.** YAMNet rejected all seven owner-approved positive-control tracks in the calibration run (0/7 passed), so it is not used in the discovery workflow and cannot reject candidates. No replacement classifier is enabled until it proves adequate performance on known approved and negative examples. The review page explicitly marks automated screening as not run. Human listening and rights review remain mandatory. Openverse is an index rather than a rights certifier; license metadata must be checked on the original source page.
+
+Jamendo's API terms state that API access is free for non-commercial uses; commercial use, including use directed toward advertising revenue, requires separate permission from Jamendo. Individual track Creative Commons licenses do not override those API terms. Therefore the Jamendo adapter is disabled by default and must not be enabled for monetized publishing without explicit commercial API permission. See the [official Jamendo API terms](https://devportal.jamendo.com/api_terms_of_use).
 
 ## Build safeguards
 
-- The builder uses only approved files in `songs/human/` and `songs/ai/`.
+- The builder uses only manually approved existing recordings in `songs/human/`.
 - Candidate files are never used automatically.
-- The builder requires at least 30 minutes of unique audio. It will fail instead of repeating one short clip to fake a 30-minute compilation.
-- Each track can be played at most twice if a future playlist policy needs a small top-up; the current 30-minute unique-audio requirement normally makes that unnecessary.
+- The builder requires at least 15 minutes of unique audio. It will fail instead of repeating one short clip to fake a 15+ minute compilation.
+- No track is looped or repeated to reach the target.
 - The old Actions cache for `songs/human` has been removed so the previously cached false-positive cannot silently return.
+
+## Exact-duration build
+
+`python main.py --exact-seconds 1361` is optional and trims the last track with a fade-out. The default build keeps every selected track complete and only requires at least 15 minutes. On `claude/feature-kit`, edit `.build-request` to run it in GitHub Actions.
+
+## No repeated songs
+
+`used_tracks.json` lists every song already in a video. The build skips them and fails when fewer than 15 minutes of unused approved audio remain.
 
 ## Add approved tracks
 
-- Real songs: `songs/human/`
-- AI-generated songs: `songs/ai/`
+- Existing songs with vocals and instrumental backing: `songs/human/`
+- AI-generated music is deliberately outside this project: no AI song generation, AI-song import folder, or AI-generated track path is supported. AI may still assist with audio screening, metadata checks, and playlist analysis.
 
 Supported formats: MP3, WAV, M4A, OGG, FLAC.
 
@@ -32,8 +63,8 @@ Before adding a track, verify the exact recording and composition rights, commer
 
 ## Feature kit / roadmap (free-only)
 
-1. **Better source discovery:** multi-query search, category-aware filtering, license metadata, deduplication, and a quarantine/review queue. Future sources must be genuinely free, require no card/subscription, and explicitly permit commercial use and compilation redistribution.
-2. **Song quality gate:** add a tested open-source audio classifier only after validating it against real songs and speech samples. Until then, listening review is mandatory; no fake AI verification.
+1. **Better source discovery:** multi-query search, category-aware filtering, license metadata, persistent deduplication, and a quarantine/review queue. Sources must permit commercial use and compilation redistribution; API terms are checked separately from track-level licenses.
+2. **Song quality gate:** source metadata may prioritize likely vocal recordings, but human listening decides whether a full song has vocals with instrumental backing. Automated classification stays disabled until a model passes positive-control validation.
 3. **Playlist intelligence:** artist/source diversity, duplicate detection, duration planning, loudness consistency, transitions, and no excessive repetition.
 4. **Video packaging:** reusable visual templates, tracklist/timestamps, complete credits, and quality checks for final MP4/audio duration.
 5. **Retti-inspired AI Retention & Growth Engine:** connect the channel's YouTube Analytics data (with user authorization), identify retention dips and strong segments, review titles/thumbnails/hooks, and generate actionable editing recommendations. It must not invent retention data when Analytics is not connected.
@@ -41,10 +72,30 @@ Before adding a track, verify the exact recording and composition rights, commer
 
 ## Run
 
-Open GitHub Actions → AI Song Studio → Run workflow. The workflow searches for candidates and then builds from approved songs only. If fewer than 30 minutes of reviewed music are available, the build correctly fails and no MP4 artifact is published.
+Open GitHub Actions → AI Song Studio → Run workflow to build from already approved songs. To request music discovery, edit `.discovery-request` on the branch you are working on (`chatgpt/feature-kit` or `claude/feature-kit`) and commit the change. Each branch restores its own previous quarantine artifact, checks its persistent `discovery_history.json`, pages past known results, and saves the updated ledger to that same branch. Discovery never adds candidates to production automatically. If less than 15 minutes of reviewed music are available, the build correctly fails and no MP4 artifact is published.
 
 The schedule is 16:00 UTC (19:00 Iraq time); GitHub may delay scheduled runs. Actions has usage limits and is not guaranteed to support unlimited daily rendering.
 
 ## YouTube monetization
 
 A compilation can still be considered reused or repetitive content even when every track is licensed. Add meaningful original value and check YouTube's current monetization policies. No monetization outcome is guaranteed.
+
+
+## Production-hardening update
+
+- Discovery scans up to 12 pages for each of 10 Openverse query routes, up to 4 pages for each ccMixter route, and up to 4 pages in each of 10 Wikimedia Commons categories. At 20/30/50 results per page respectively, that is a theoretical ceiling of about 5,680 indexed result slots per full run, not a promise that all results exist, are unique, or can be downloaded. Source rate limits, run budgets, duplicate history and per-source candidate caps remain in force.
+- Downloaded files remain in candidate quarantine. Metadata evidence (high/medium/low) only prioritizes listening review; it is not an audio-quality verdict. "Beautiful" is subjective, and the previous YAMNet calibration rejected all seven known-positive reference tracks, so the model remains disabled. A person must listen to the whole recording and confirm it is a complete vocal song with instrumental backing.
+- Production requires explicit owner approval, human listening, a written recording/composition rights review, a supported HTTPS commercial-use licence (plain CC BY 2.0/2.5/3.0/4.0, CC0 1.0 or Public Domain Mark 1.0), and compilation-redistribution permission. A metadata licence field alone is never treated as proof of rights.
+- The unattended candidate shortlist cannot copy files into songs/human or write a production approval manifest. Discovery and production are separate Actions workflows.
+- Duplicate checks now include prior SHA-256 and source URL compatibility, normalized title/performer identity, and Chromaprint fingerprints when fpcalc is installed. This is stronger cross-video protection, but no fingerprint system can guarantee detection of every alternate recording, remix or differently performed cover.
+- The MP4 builder renders to a pending file, checks streams, codecs, 15+ minute duration, audio level and full FFmpeg decode, then atomically promotes the new MP4. A failed render or QA check does not delete the previous final MP4.
+- No music is looped to fill a video. Production stops unless at least 15 minutes of unique, reviewed and rights-approved audio are available. Technical MP4 QA does not replace a final full listen or YouTube Content ID review.
+
+
+## Audio aesthetics scoring and production capacity
+
+- Candidate audio is ranked using Meta AudioBox Aesthetics. The model reports Content Enjoyment (CE), Production Quality (PQ), Production Complexity (PC), and Content Usefulness (CU). This project uses CE as the main signal and PQ as a secondary signal, sampling four 10-second windows spread across each recording. The result is a relative review-priority score, not an objective guarantee of beauty or listener preference. Human listening and recording/composition rights verification remain mandatory. The model card is CC-BY 4.0; the repository says most code is CC-BY 4.0 and some portions are MIT. See https://github.com/facebookresearch/audiobox-aesthetics and https://huggingface.co/facebook/audiobox-aesthetics.
+- The scorer considers eligible quarantined files with an allowed source licence and real local audio. It never approves a track or copies it into the production library. Candidates are shown in descending score order in the review page.
+- The production-capacity report separates unused, already-approved minutes from potential candidate minutes. Quarantined audio never counts as approved production time. A build still requires at least 1,201 seconds of new, unique, owner-reviewed audio.
+- A prior GitHub Actions run rendered and fully decoded a real 1,265.6-second (21-minute) 1080p MP4. That video used five songs. The two unused approved songs represent only about 6 minutes 57 seconds, so the next build correctly stopped. The solution is to replenish the reviewed catalogue, not loop or reuse the five recordings.
+- AudioBox inference runs in a CPU-only virtual environment with model caching. If the model cannot be installed or loaded, discovery continues and records that scoring was unavailable; it never fabricates a score.

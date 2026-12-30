@@ -1,0 +1,264 @@
+name: Free Music Discovery
+
+on:
+  push:
+    branches: [chatgpt/feature-kit, claude/feature-kit, chatgpt/production-hardening]
+    paths:
+      - ".discovery-request"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+# Separate locks: ChatGPT and Claude can run their own discovery pipelines independently.
+concurrency:
+  group: free-music-discovery-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout selected feature branch
+        id: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 1
+          persist-credentials: true
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache AudioBox packages and model weights
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface/hub
+          key: audiobox-${{ runner.os }}-${{ hashFiles('requirements-audiobox.txt') }}
+          restore-keys: |
+            audiobox-${{ runner.os }}-
+      - name: Install discovery dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate discovery scripts
+        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py candidate_evidence.py discovery_history.py score_candidates.py production_capacity.py merge_discovery_history.py prune_candidate_sources.py review_page.py reconcile_history.py audit_candidates.py used_tracks.py
+
+      # Recover the previous quarantine bundle so older candidate files remain
+      # available across separate GitHub Actions runners. A one-time request can
+      # pin a specific failed run whose history push needs recovery.
+      - name: Restore previous candidate quarantine and history
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          CURRENT_RUN_ID: ${{ github.run_id }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          REQUIRED=false
+          if [ -f .history-recovery-request ]; then
+            RUN_ID="$(head -n1 .history-recovery-request | tr -d '[:space:]')"
+            REQUIRED=true
+            echo "Recovering explicit previous run: $RUN_ID"
+          else
+            # Newest completed run that still has a candidate bundle.
+            RUN_ID=""
+            for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch "$BRANCH_NAME" --limit 20 --json databaseId,status --jq ".[] | select(.databaseId != $CURRENT_RUN_ID and .status == \"completed\") | .databaseId"); do
+              count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select(.name == "open-music-discovery-candidates" and (.expired | not))] | length')"
+              if [ "$count" != "0" ]; then RUN_ID="$id"; break; fi
+            done
+            if [ -z "$RUN_ID" ]; then
+              echo "No earlier discovery artifact exists on this branch; starting an empty quarantine."
+              python reconcile_history.py
+              exit 0
+            fi
+            echo "Restoring latest previous discovery bundle from run: $RUN_ID"
+          fi
+
+          mkdir -p /tmp/previous-history songs/candidates
+          if ! gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name open-music-discovery-candidates --dir songs/candidates; then
+            if [ "$REQUIRED" = "true" ]; then
+              echo "The explicitly requested previous candidate artifact could not be downloaded."
+              exit 1
+            fi
+            echo "Previous candidate artifact unavailable; continuing without it."
+          fi
+
+          if gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name discovery-history-backup --dir /tmp/previous-history; then
+            if [ -f /tmp/previous-history/discovery_history.json ]; then
+              python merge_discovery_history.py discovery_history.json /tmp/previous-history/discovery_history.json --output /tmp/merged-discovery-history.json --disable-source internet_archive
+              mv /tmp/merged-discovery-history.json discovery_history.json
+            fi
+          elif [ "$REQUIRED" = "true" ]; then
+            echo "The explicitly requested previous history backup could not be downloaded."
+            exit 1
+          fi
+
+          # Further lines of the recovery request name extra bundles to fold in.
+          if [ "$REQUIRED" = "true" ]; then
+            for extra in $(tail -n +2 .history-recovery-request); do
+              gh run download "$extra" --repo "$GITHUB_REPOSITORY" --name open-music-discovery-candidates --dir "/tmp/extra-$extra"
+              python merge_queues.py "/tmp/extra-$extra" songs/candidates
+            done
+          fi
+
+          if [ -f songs/candidates/candidate_manifest.json ]; then
+            python prune_candidate_sources.py --directory songs/candidates --review-template review_template.html --history discovery_history.json --disable-source "Internet Archive"
+          fi
+          python reconcile_history.py
+
+      - name: Discover vocal music in Openverse (up to 12 pages per query)
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          OPENVERSE_MAX_PAGES_PER_QUERY: "12"
+        run: python -u fetch_openverse.py
+
+      # Jamendo's API is not used for monetized publishing without separate written
+      # commercial API permission. The adapter remains optional and safely gated.
+      - name: Optional Jamendo discovery (commercial API authorization required)
+        timeout-minutes: 8
+        continue-on-error: true
+        env:
+          JAMENDO_CLIENT_ID: ${{ secrets.JAMENDO_CLIENT_ID }}
+          JAMENDO_COMMERCIAL_API_AUTHORIZED: ${{ vars.JAMENDO_COMMERCIAL_API_AUTHORIZED }}
+        run: python -u fetch_jamendo.py
+
+      - name: Discover varied CC BY vocal songs from ccMixter (up to 4 pages per route)
+        timeout-minutes: 12
+        continue-on-error: true
+        env:
+          CCMIXTER_SEARCH_PAGES_PER_ROUTE: "4"
+        run: python -u fetch_ccmixter.py
+
+      - name: Discover licensed song recordings from Wikimedia Commons
+        timeout-minutes: 10
+        continue-on-error: true
+        run: python -u fetch_human_tracks.py
+
+      - name: Prepare isolated CPU AudioBox environment
+        timeout-minutes: 18
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv .venv-audiobox
+          .venv-audiobox/bin/python -m pip install --upgrade pip
+          .venv-audiobox/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.8.0+cpu" "torchaudio==2.8.0+cpu"
+          .venv-audiobox/bin/python -m pip install -r requirements.txt -r requirements-audiobox.txt
+
+      - name: Score candidate audio quality across four song sections
+        timeout-minutes: 20
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHON_BIN=python
+          if [ -x .venv-audiobox/bin/python ]; then
+            PYTHON_BIN=.venv-audiobox/bin/python
+          fi
+          "$PYTHON_BIN" -u score_candidates.py --max-candidates 20 --samples 4 --window-seconds 10
+
+      - name: Calculate approved unused minutes and remaining gap
+        if: always()
+        continue-on-error: true
+        run: python -u production_capacity.py --target-seconds 900
+
+      - name: Rebuild the review page from every source
+        if: always()
+        run: python review_page.py
+
+      - name: Audit the candidate queue
+        if: always()
+        run: python audit_candidates.py
+
+      - name: Upload accumulated quarantined music candidates for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-music-discovery-candidates
+          path: |
+            songs/candidates/
+            output/music_quality_report.json
+            output/production_capacity.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      # Merge, rather than blind-push, because a normal code commit may happen
+      # while the runner is searching. Retry a non-fast-forward race safely.
+      - name: Persist merged discovery history to this feature branch
+        if: always() && steps.checkout.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f discovery_history.json ]; then
+            echo "No discovery history was created."
+            exit 0
+          fi
+
+          cp discovery_history.json /tmp/runner-discovery-history.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3 4; do
+            git fetch origin "$BRANCH_NAME"
+            git reset --hard "origin/$BRANCH_NAME"
+
+            python merge_discovery_history.py discovery_history.json /tmp/runner-discovery-history.json --output /tmp/merged-discovery-history.json --disable-source internet_archive
+            mv /tmp/merged-discovery-history.json discovery_history.json
+
+            if [ -f .history-recovery-request ]; then
+              git rm -f .history-recovery-request
+            fi
+            git add discovery_history.json
+            if git diff --cached --quiet; then
+              echo "Discovery history is already current."
+              exit 0
+            fi
+
+            git commit -m "Persist music discovery history [skip ci]"
+            if git push origin "HEAD:$BRANCH_NAME"; then
+              echo "Discovery history safely merged and saved to $BRANCH_NAME."
+              exit 0
+            fi
+
+            echo "Concurrent branch update detected; retry $attempt/4."
+            sleep $((attempt * 2))
+          done
+
+          echo "Could not persist discovery history after four merge attempts."
+          exit 1
+
+      - name: Upload discovery history backup
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: discovery-history-backup
+          path: discovery_history.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      # Small review bundle: scores and review page without the large audio quarantine.
+      - name: Upload compact scored review bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-music-review
+          path: |
+            songs/candidates/review.html
+            output/music_quality_report.json
+            output/production_capacity.json
+          if-no-files-found: error
+          retention-days: 30

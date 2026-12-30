@@ -1,44 +1,100 @@
-"""Find openly licensed song candidates on Wikimedia Commons.
-Candidates are quarantined. A human must listen to and approve each track.
+"""Discover licensed song candidates and import only owner-approved tracks.
+
+Search results remain quarantined in songs/candidates. A separate approval file
+is required before a candidate is downloaded into songs/human and exposed to
+the production playlist planner.
 """
-from pathlib import Path
+from __future__ import annotations
+
 from html import unescape
+from pathlib import Path
 import hashlib
 import json
 import re
 import subprocess
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
+from urllib.parse import urlparse
 
-ROOT = Path(__file__).parent
+from discovery_history import DiscoveryHistory
+from candidate_evidence import evaluate_candidate_metadata
+from review_page import render as render_review
+
+ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
+REVIEW_TEMPLATE = ROOT / "review_template.html"
+REVIEW_PAGE = DEST / "review.html"
+APPROVED_INPUT = ROOT / "approved.json"
+HUMAN_DIR = ROOT / "songs" / "human"
+APPROVED_OUTPUT = ROOT / "songs" / "approved_tracks.json"
+
 API = "https://commons.wikimedia.org/w/api.php"
-USER_AGENT = "AI-Song-Studio/1.3 (https://github.com/hameed2003/ai-song-studio; open-source music research)"
-MAX_TRACKS = 20
+USER_AGENT = (
+    "AI-Song-Studio/1.4 "
+    "(https://github.com/hameed2003/ai-song-studio; open-source music research)"
+)
+MAX_TRACKS = 12
+MAX_PER_CATEGORY = 6
+MAX_PAGES = 4
 MAX_BYTES = 50 * 1024 * 1024
-MIN_DURATION_SECONDS = 45
+MIN_DURATION_SECONDS = 60
 MAX_DURATION_SECONDS = 900
+DISCOVERY_POLICY_VERSION = 3
+AUDIO_EXTENSIONS = {".ogg", ".oga", ".mp3", ".wav", ".flac", ".m4a", ".aac"}
+
 CATEGORIES = [
     "Audio files of songs",
-    "Audio files of songs in English",
     "Audio files of vocal music",
     "Audio files of male singing",
     "Audio files of female singing",
+    "Audio files of male vocalists",
+    "Audio files of female vocalists",
+    "Audio files of folk music",
+    "Audio files of traditional music",
+    "Audio files of choral music",
+    "Audio files of songs in English",
 ]
-AUDIO_EXTENSIONS = {".ogg", ".oga", ".mp3", ".wav", ".flac", ".m4a", ".aac"}
 BLOCK_TERMS = (
     "podcast", "podcaster", "voice intro", "voice sample", "spoken word",
     "interview", "speech", "radio programme", "radio program", "audiobook",
     "oral history", "conversation", "lecture", "pronunciation", "telephone",
     "voicemail", "test recording", "sound check", "announcement",
+    "a cappella", "acapella", "without accompaniment", "solo voice",
 )
 
-def plain(value):
+
+def plain(value: str) -> str:
     return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", value or ""))).strip()
 
-def api(params):
+
+def supported_audio_mime(mime: str, suffix: str) -> bool:
+    normalized = plain(mime).lower()
+    extension = str(suffix or "").lower()
+    return normalized != "audio/midi" and (
+        normalized.startswith("audio/")
+        or (
+            normalized in {"application/ogg", "application/x-ogg"}
+            and extension in {".ogg", ".oga"}
+        )
+    )
+
+
+def allowed_license(short_name: str, license_url: str) -> bool:
+    short = plain(short_name).lower()
+    url = plain(license_url).lower()
+    if short == "cc0" or "creativecommons.org/publicdomain/zero/" in url:
+        return True
+    # Commons says "CC BY 4.0"; Openverse records say "by 4.0".
+    return bool(
+        re.match(r"(cc )?by \d", short)
+        and re.search(r"creativecommons\.org/licenses/by/\d", url)
+    )
+
+
+def api(params: dict) -> dict:
     last_error = None
     for attempt in range(5):
         query = urllib.parse.urlencode({
@@ -52,11 +108,13 @@ def api(params):
             with urllib.request.urlopen(request, timeout=45) as response:
                 payload = json.loads(response.read().decode("utf-8"))
             if "error" in payload:
-                info = payload["error"].get("info", "Wikimedia API error")
-                code = payload["error"].get("code", "")
+                error = payload["error"]
+                code = error.get("code", "")
+                info = error.get("info", "Wikimedia API error")
                 if code not in ("maxlag", "ratelimited"):
                     raise RuntimeError(info)
                 last_error = RuntimeError(info)
+                wait = 15 * (2 ** attempt)
             else:
                 return payload
         except urllib.error.HTTPError as exc:
@@ -76,26 +134,65 @@ def api(params):
             time.sleep(wait)
     raise last_error or RuntimeError("Wikimedia API failed after retries")
 
-def allowed_license(metadata):
-    short = plain(metadata.get("LicenseShortName", {}).get("value", "")).lower()
-    url = plain(metadata.get("LicenseUrl", {}).get("value", "")).lower()
-    if short == "cc0" or "creativecommons.org/publicdomain/zero/" in url:
-        return True
-    return (
-        short.startswith("cc by ")
-        and "creativecommons.org/licenses/by/" in url
-        and "/by-sa/" not in url
-    )
 
-def duration_seconds(path):
+def duration_seconds(path: Path) -> float:
     result = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
          "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
-        capture_output=True, text=True, check=True,
+        capture_output=True, text=True, check=True, timeout=20,
     )
-    return float(result.stdout.strip())
+    duration = float(result.stdout.strip())
+    if duration <= 0:
+        raise ValueError(f"Invalid audio duration: {path.name}")
+    return duration
 
-def download(url, target):
+
+def screening_deferred() -> dict:
+    """Do not use a model that failed all seven owner-approved positive controls."""
+    return {
+        "model": "YAMNet retired from automated discovery",
+        "status": "not_run",
+        "reason": "Positive-control calibration was 0/7; content classification is deferred to human listening.",
+        "human_review_still_required": True,
+    }
+
+
+def allowed_download_redirect(source_url: str, redirected_url: str) -> bool:
+    """Allow only HTTPS redirects within the already-validated source domain."""
+    source = urlparse(source_url)
+    redirected = urlparse(redirected_url)
+    if source.scheme != "https" or redirected.scheme != "https":
+        return False
+    source_host = (source.hostname or "").lower()
+    target_host = (redirected.hostname or "").lower()
+
+    def is_ccmixter(host: str) -> bool:
+        return host == "ccmixter.org" or host.endswith(".ccmixter.org")
+
+    def is_jamendo(host: str) -> bool:
+        return host == "jamendo.com" or host.endswith(".jamendo.com")
+
+    if source_host == "upload.wikimedia.org":
+        return target_host == "upload.wikimedia.org"
+    if is_ccmixter(source_host):
+        return is_ccmixter(target_host)
+    if is_jamendo(source_host):
+        return is_jamendo(target_host)
+    return False
+
+
+def download(url: str, target: Path, referer: str | None = None) -> None:
+    parsed = urlparse(url)
+    if parsed.scheme != "https":
+        raise ValueError("Audio download URL must use HTTPS")
+    if not (
+        parsed.hostname == "upload.wikimedia.org"
+        or parsed.hostname == "ccmixter.org"
+        or (parsed.hostname and parsed.hostname.endswith(".ccmixter.org"))
+        or parsed.hostname == "jamendo.com"
+        or (parsed.hostname and parsed.hostname.endswith(".jamendo.com"))
+    ):
+        raise ValueError("Audio download URL host is not an approved source")
     last_error = None
     for attempt in range(4):
         request = urllib.request.Request(
@@ -103,16 +200,25 @@ def download(url, target):
             headers={
                 "User-Agent": USER_AGENT,
                 "Accept": "audio/*,*/*;q=0.8",
-                "Referer": "https://commons.wikimedia.org/",
+                "Referer": referer or "https://commons.wikimedia.org/",
             },
         )
         try:
+            total = 0
             with urllib.request.urlopen(request, timeout=120) as response, target.open("wb") as output:
+                final_url = response.geturl()
+                if not allowed_download_redirect(url, final_url):
+                    raise ValueError("Audio redirect left the approved source domain")
                 while True:
                     chunk = response.read(256 * 1024)
                     if not chunk:
                         break
+                    total += len(chunk)
+                    if total > MAX_BYTES:
+                        raise ValueError(f"Audio file exceeds {MAX_BYTES} bytes")
                     output.write(chunk)
+            if total == 0:
+                raise ValueError("Downloaded file is empty")
             return
         except urllib.error.HTTPError as exc:
             last_error = exc
@@ -133,112 +239,471 @@ def download(url, target):
             raise
     raise last_error or RuntimeError("Download failed after retries")
 
-def candidate_pages(category):
-    payload = api({
-        "action": "query",
-        "generator": "categorymembers",
-        "gcmtitle": "Category:" + category.replace(" ", "_"),
-        "gcmtype": "file",
-        "gcmnamespace": 6,
-        "gcmlimit": 50,
-        "prop": "imageinfo|categories",
-        "cllimit": 50,
-        "iiprop": "url|size|mime|extmetadata",
-    })
-    return payload.get("query", {}).get("pages", [])
 
-def main():
-    DEST.mkdir(parents=True, exist_ok=True)
-    # Never reuse a previous candidate cache; all files here are unreviewed.
-    for old in DEST.iterdir():
-        if old.is_file():
-            old.unlink()
+def candidate_pages(category: str):
+    cursor = {}
+    for _ in range(MAX_PAGES):
+        payload = api({
+            **cursor,
+            "action": "query",
+            "generator": "categorymembers",
+            "gcmtitle": "Category:" + category.replace(" ", "_"),
+            "gcmtype": "file",
+            "gcmnamespace": 6,
+            "gcmlimit": 50,
+            "prop": "imageinfo|categories",
+            "cllimit": 50,
+            "iiprop": "url|size|mime|extmetadata",
+        })
+        yield from payload.get("query", {}).get("pages", [])
+        cursor = payload.get("continue") or {}
+        if not cursor:
+            return
 
-    manifest = {}
-    seen_titles = set()
+
+def load_approved_input() -> dict:
+    if not APPROVED_INPUT.exists():
+        APPROVED_INPUT.write_text("{}\n", encoding="utf-8")
+        return {}
+    try:
+        payload = json.loads(APPROVED_INPUT.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"approved.json is invalid JSON: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise RuntimeError("approved.json must be an object keyed by candidate filename")
+    return payload
+
+
+class UnsupportedSource(ValueError):
+    """The recording is hosted somewhere production cannot import from."""
+
+
+def validate_approval(name: str, item: dict) -> None:
+    if Path(name).name != name or name in ("", ".", ".."):
+        raise ValueError("Unsafe candidate filename")
+    if Path(name).suffix.lower() not in AUDIO_EXTENSIONS:
+        raise ValueError("Unsupported approved audio extension")
+    if item.get("approval_status") != "APPROVED BY OWNER":
+        raise ValueError("Owner approval status is missing")
+    for field in (
+        "approved", "human_reviewed", "rights_verified",
+        "commercial_use_allowed", "compilation_redistribution_allowed",
+        "rights_reviewed",
+    ):
+        if item.get(field) is not True:
+            raise ValueError(f"Required owner confirmation is missing: {field}")
+    if not str(item.get("rights_review_basis", "")).strip():
+        raise ValueError("A written recording/composition rights-review basis is required")
+    if item.get("content_type") != "vocal_with_instrumental":
+        raise ValueError("Only vocal songs with instrumental backing are accepted")
+
+    direct_url = urlparse(str(item.get("direct_url", "")))
+    page_url = urlparse(str(item.get("page_url", "")))
+
+    # Keep source-specific URL allowlists strict for every supported adapter.
+    valid_wikimedia_download = (
+        direct_url.scheme == "https"
+        and direct_url.hostname == "upload.wikimedia.org"
+    )
+    valid_ccmixter_download = (
+        direct_url.scheme == "https"
+        and direct_url.hostname == "ccmixter.org"
+        and direct_url.path.startswith("/content/")
+    )
+    valid_jamendo_download = (
+        direct_url.scheme == "https"
+        and direct_url.hostname is not None
+        and (direct_url.hostname == "jamendo.com" or direct_url.hostname.endswith(".jamendo.com"))
+        and direct_url.path.startswith("/download/track/")
+    )
+    valid_wikimedia_page = (
+        page_url.scheme == "https"
+        and page_url.hostname == "commons.wikimedia.org"
+    )
+    valid_ccmixter_page = (
+        page_url.scheme == "https"
+        and page_url.hostname == "ccmixter.org"
+        and page_url.path.startswith("/files/")
+    )
+    valid_jamendo_page = (
+        page_url.scheme == "https"
+        and page_url.hostname == "www.jamendo.com"
+        and page_url.path.startswith("/track/")
+    )
+    if not (valid_wikimedia_download or valid_ccmixter_download or valid_jamendo_download):
+        raise UnsupportedSource("Direct audio URL is not an approved Wikimedia, ccMixter or Jamendo audio URL")
+    if not (valid_wikimedia_page or valid_ccmixter_page or valid_jamendo_page):
+        raise UnsupportedSource("Source page is not an approved Wikimedia Commons, ccMixter or Jamendo page")
+
+    expected_hash = str(item.get("sha256", "")).lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
+        raise ValueError("Missing or invalid SHA-256 from the review manifest")
+    if not allowed_license(str(item.get("license", "")), str(item.get("license_url", ""))):
+        raise ValueError("The recording does not have an allowed CC0/CC BY license")
+    for field in ("title", "artist", "license_url"):
+        if not str(item.get(field, "")).strip():
+            raise ValueError(f"Missing approval metadata: {field}")
+
+
+def production_approval_entries(entries: dict) -> dict:
+    """Exclude content-type reference examples that were not approved as production songs."""
+    if not isinstance(entries, dict):
+        raise RuntimeError("approved.json must be an object keyed by candidate filename")
+    return {
+        name: item
+        for name, item in entries.items()
+        if not (
+            isinstance(item, dict)
+            and item.get("user_approved_example") is True
+            and item.get("user_confirmed_content_type") is not True
+        )
+    }
+
+
+def fetch_approved() -> list[dict]:
+    all_entries = load_approved_input()
+    entries = production_approval_entries(all_entries)
+    skipped_examples = len(all_entries) - len(entries)
+    if skipped_examples:
+        print(f"Reference-only examples excluded from production: {skipped_examples}")
+    HUMAN_DIR.mkdir(parents=True, exist_ok=True)
+
+    human_records = []
     seen_hashes = set()
-    for category in CATEGORIES:
-        if len(manifest) >= MAX_TRACKS:
-            break
+    for name, item in entries.items():
+        if not isinstance(item, dict):
+            raise RuntimeError(f"Approval entry must be an object: {name}")
         try:
-            pages = candidate_pages(category)
-            print(f"{category}: {len(pages)} file entries returned")
+            validate_approval(name, item)
+        except UnsupportedSource as exc:
+            print(f"WARNING: skipped {name}: {exc}", flush=True)
+            continue
+        expected_hash = item["sha256"].lower()
+        if expected_hash in seen_hashes:
+            raise RuntimeError(f"Duplicate approved recording in approved.json: {name}")
+        seen_hashes.add(expected_hash)
+
+        target = HUMAN_DIR / name
+        if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() == expected_hash:
+            print(f"Approved recording already verified: {name}")
+        else:
+            target.unlink(missing_ok=True)
+            download(item["direct_url"], target, referer=item["page_url"])
+
+        actual_hash = hashlib.sha256(target.read_bytes()).hexdigest()
+        if actual_hash != expected_hash:
+            target.unlink(missing_ok=True)
+            raise RuntimeError(f"Approved file changed since review: {name}")
+
+        duration = duration_seconds(target)
+        if not MIN_DURATION_SECONDS <= duration <= MAX_DURATION_SECONDS:
+            raise RuntimeError(f"Approved audio duration is outside limits: {name}")
+
+        human_records.append({
+            "id": expected_hash[:16],
+            "path": f"songs/human/{name}",
+            "title": item["title"],
+            "artist": item.get("performer_confirmed", "") or item.get("artist", "") or "Performer not verified",
+            "attributed_creator": item.get("artist", ""),
+            "source_url": item["page_url"],
+            "license": item["license"],
+            "license_url": item["license_url"],
+            "approved": True,
+            "human_reviewed": item.get("human_reviewed") is True,
+            "source_curated_song_category": item.get("source_curated_song_category") is True,
+            "source_category": item.get("source_category", ""),
+            "source_category_url": item.get("source_category_url", ""),
+            "rights_verified": item.get("rights_verified") is True,
+            "commercial_use_allowed": item.get("commercial_use_allowed") is True,
+            "compilation_redistribution_allowed": item.get("compilation_redistribution_allowed") is True,
+            "rights_reviewed": item.get("rights_reviewed") is True,
+            "rights_review_basis": item.get("rights_review_basis", ""),
+            "content_type": "vocal_with_instrumental",
+            "user_approved_example": item.get("user_approved_example") is True,
+            "user_confirmed_content_type": item.get("user_confirmed_content_type") is True,
+            "human_feedback": item.get("human_feedback", ""),
+            "reference_scope": item.get("reference_scope", "content_type_only"),
+            "style_matching": item.get("style_matching") is True,
+            "rights_reviewed": item.get("rights_reviewed") is True,
+            "rights_review_basis": item.get("rights_review_basis", ""),
+            "audio_screening": item.get("audio_screening", {}),
+            "audio_screening_override": item.get("audio_screening_override", {}),
+            "attribution_text": item.get("attribution_text", ""),
+        })
+        time.sleep(1)
+
+    APPROVED_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    APPROVED_OUTPUT.write_text(
+        json.dumps({"schema_version": 1, "tracks": human_records}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"Approved existing recordings imported for production: {len(human_records)}")
+    return human_records
+
+
+def write_review_page(manifest: dict) -> None:
+    if not REVIEW_TEMPLATE.exists():
+        raise FileNotFoundError(f"Missing review template: {REVIEW_TEMPLATE}")
+    render_review(manifest, REVIEW_TEMPLATE, REVIEW_PAGE, APPROVED_INPUT)
+
+
+def load_candidate_manifest() -> dict:
+    """Load the shared candidate queue without removing entries from other sources."""
+    if not MANIFEST.exists():
+        return {}
+    try:
+        value = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Candidate manifest is unreadable; refusing to overwrite it: {exc}") from exc
+    if not isinstance(value, dict):
+        raise RuntimeError("Candidate manifest must be an object; refusing to overwrite it")
+    return value
+
+
+def main() -> None:
+    DEST.mkdir(parents=True, exist_ok=True)
+    fetch_approved()
+
+    # Preserve candidates produced by every other discovery source.
+    manifest = load_candidate_manifest()
+    history = DiscoveryHistory(ROOT / "discovery_history.json")
+    seeded = history.seed_approved_manifest(APPROVED_INPUT)
+    if seeded:
+        print(f"Seeded {seeded} owner-approved recordings into discovery history.", flush=True)
+    history.save()
+
+    seen_titles = set()
+    seen_hashes = {
+        str(item.get("sha256", "")).lower()
+        for item in manifest.values() if isinstance(item, dict)
+    }
+    seen_hashes.update(
+        str(item.get("sha256", "")).lower()
+        for item in load_approved_input().values() if isinstance(item, dict)
+    )
+    added = 0
+    checks = 0
+    started = time.monotonic()
+    deadline = started + 9 * 60
+
+    def remember(page_id, title, creator, page_url, media_url, category, status, reason, sha256=""):
+        history.remember(
+            "wikimedia_commons", page_id, title=title, creator=creator,
+            page_url=page_url, media_url=media_url, sha256=sha256,
+            query=category, status=status, reason=reason,
+            policy_version=DISCOVERY_POLICY_VERSION,
+        )
+        history.save()
+
+    print(
+        "Wikimedia Commons discovery started. Shared candidate files are preserved; "
+        "Automated vocal classification is disabled; every candidate requires human listening.",
+        flush=True,
+    )
+
+    for category in CATEGORIES:
+        if added >= MAX_TRACKS or time.monotonic() >= deadline:
+            break
+        category_count = 0
+        try:
+            for page in candidate_pages(category):
+                if added >= MAX_TRACKS or category_count >= MAX_PER_CATEGORY or time.monotonic() >= deadline:
+                    break
+
+                raw_title = str(page.get("title") or "")
+                title = raw_title.removeprefix("File:")
+                if not title or title in seen_titles:
+                    continue
+                seen_titles.add(title)
+                page_id = str(page.get("pageid") or raw_title).strip()
+
+                info = (page.get("imageinfo") or [{}])[0]
+                metadata = info.get("extmetadata") or {}
+                categories = [
+                    item.get("title", "").removeprefix("Category:")
+                    for item in page.get("categories", []) if isinstance(item, dict)
+                ]
+                creator = plain(metadata.get("Artist", {}).get("value", "")) or "Creator not listed"
+                page_url = "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(
+                    raw_title.replace(" ", "_"), safe=":/"
+                )
+                media_url = str(info.get("url") or "").strip()
+
+                known = history.find_match(
+                    "wikimedia_commons", page_id, title=title, creator=creator,
+                    page_url=page_url, media_url=media_url,
+                    policy_version=DISCOVERY_POLICY_VERSION,
+                )
+                if known:
+                    continue
+
+                checks += 1
+                remember(
+                    page_id, title, creator, page_url, media_url, category,
+                    "processing", "Commons file indexed; metadata, license and audio checked next",
+                )
+
+                searchable = " ".join([title, *categories]).casefold()
+                if any(term in searchable for term in BLOCK_TERMS):
+                    remember(
+                        page_id, title, creator, page_url, media_url, category,
+                        "rejected", "Title/category indicates speech, a cappella or isolated voice",
+                    )
+                    continue
+
+                mime = str(info.get("mime") or "").lower()
+                try:
+                    size = int(info.get("size") or 0)
+                except (TypeError, ValueError):
+                    size = 0
+                suffix = Path(title).suffix.lower()
+
+                if not media_url.startswith("https://upload.wikimedia.org/"):
+                    remember(page_id, title, creator, page_url, media_url, category,
+                             "rejected", "Missing or non-HTTPS Wikimedia upload URL")
+                    continue
+                if not supported_audio_mime(mime, suffix):
+                    remember(page_id, title, creator, page_url, media_url, category,
+                             "rejected", f"Unsupported media MIME type: {mime or 'missing'}")
+                    continue
+                if suffix not in AUDIO_EXTENSIONS:
+                    remember(page_id, title, creator, page_url, media_url, category,
+                             "rejected", f"Unsupported audio extension: {suffix or 'missing'}")
+                    continue
+                if size <= 0 or size > MAX_BYTES:
+                    remember(page_id, title, creator, page_url, media_url, category,
+                             "rejected", f"Missing or excessive source file size: {size}")
+                    continue
+
+                license_name = plain(metadata.get("LicenseShortName", {}).get("value", ""))
+                license_url = plain(metadata.get("LicenseUrl", {}).get("value", ""))
+                if not allowed_license(license_name, license_url):
+                    remember(page_id, title, creator, page_url, media_url, category,
+                             "rejected", f"License is not an allowed CC BY/CC0 variant: {license_url or 'missing'}")
+                    continue
+
+                safe_stem = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(title).stem).strip("._")[:70]
+                target = DEST / f"wikimedia_{page_id}_{safe_stem or 'song'}{suffix}"
+                if target.exists():
+                    remember(page_id, title, creator, page_url, media_url, category,
+                             "retryable", "Target filename already exists but is not tracked in the shared manifest")
+                    continue
+
+                try:
+                    download(media_url, target, referer=page_url)
+                    seconds = duration_seconds(target)
+                    if not MIN_DURATION_SECONDS <= seconds <= MAX_DURATION_SECONDS:
+                        target.unlink(missing_ok=True)
+                        remember(
+                            page_id, title, creator, page_url, media_url, category,
+                            "rejected", f"Downloaded duration outside {MIN_DURATION_SECONDS}-{MAX_DURATION_SECONDS}s: {seconds:.1f}s",
+                        )
+                        continue
+
+                    digest = hashlib.sha256(target.read_bytes()).hexdigest()
+                    duplicate = history.find_match(sha256=digest)
+                    if duplicate or digest in seen_hashes:
+                        target.unlink(missing_ok=True)
+                        history.remember(
+                            "wikimedia_commons", page_id, title=title, creator=creator,
+                            page_url=page_url, media_url=media_url, sha256=digest,
+                            query=category, status="duplicate",
+                            reason=f"Audio hash already exists in discovery history ({duplicate or 'shared manifest'})",
+                            duplicate_of=duplicate or "shared_manifest",
+                            policy_version=DISCOVERY_POLICY_VERSION,
+                        )
+                        history.save()
+                        continue
+
+                    try:
+                        screening = screening_deferred()
+                    except Exception as exc:
+                        screening = {
+                            "model": "Google YAMNet / AudioSet",
+                            "status": "screening_error",
+                            "error": f"{type(exc).__name__}: {exc}",
+                            "human_review_still_required": True,
+                        }
+
+                except (urllib.error.URLError, TimeoutError, OSError, subprocess.TimeoutExpired) as exc:
+                    target.unlink(missing_ok=True)
+                    remember(
+                        page_id, title, creator, page_url, media_url, category,
+                        "retryable", f"Temporary download/processing failure: {type(exc).__name__}: {exc}",
+                    )
+                    print(f"Retryable Wikimedia failure for {title}: {exc}", flush=True)
+                    continue
+                except Exception as exc:
+                    target.unlink(missing_ok=True)
+                    remember(
+                        page_id, title, creator, page_url, media_url, category,
+                        "rejected", f"Audio processing failed: {type(exc).__name__}: {exc}",
+                    )
+                    print(f"Rejected Wikimedia file {title}: {type(exc).__name__}: {exc}", flush=True)
+                    continue
+
+                display_title = plain(metadata.get("ObjectName", {}).get("value", "")) or Path(title).stem
+                candidate = {
+                    "title": display_title,
+                    "artist": "Performer not verified",
+                    "performer_verified": False,
+                    "attributed_creator": creator,
+                    "discovery_source": "Wikimedia Commons",
+                    "discovery_query": category,
+                    "discovery_category": category,
+                    "audio_screening": screening,
+                    "screening_role": "triage_only_not_an_approval_decision",
+                    "human_listening_required": True,
+                    "page_url": page_url,
+                    "direct_url": media_url,
+                    "license": license_name,
+                    "license_url": license_url,
+                    "duration_seconds": round(seconds, 2),
+                    "categories": categories,
+                    "sha256": digest,
+                    "approval_status": "UNREVIEWED - DO NOT PUBLISH",
+                }
+                candidate["metadata_evidence"] = evaluate_candidate_metadata(candidate)
+                manifest[target.name] = candidate
+                # Persist now so a timeout cannot orphan an already-ledgered file.
+                MANIFEST.write_text(
+                    json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+                    encoding="utf-8",
+                )
+                seen_hashes.add(digest)
+                remember(
+                    page_id, display_title, creator, page_url, media_url, category,
+                    "candidate", "Downloaded and quarantined; listening and rights review required",
+                    sha256=digest,
+                )
+                category_count += 1
+                added += 1
+                print(
+                    f"Quarantined Wikimedia candidate {added}/{MAX_TRACKS}: "
+                    f"{display_title} ({seconds:.0f}s; audio-check={screening.get('status')}).",
+                    flush=True,
+                )
+                time.sleep(1)
+
+            print(f"{category}: {category_count} new candidates added", flush=True)
         except Exception as exc:
-            print(f"Category lookup failed ({category}): {exc}")
+            print(f"Wikimedia category route failed ({category}): {type(exc).__name__}: {exc}", flush=True)
             continue
 
-        for page in pages:
-            if len(manifest) >= MAX_TRACKS:
-                break
-            title = page.get("title", "").removeprefix("File:")
-            if not title or title in seen_titles:
-                continue
-            seen_titles.add(title)
+    MANIFEST.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    write_review_page(manifest)
+    history.save()
+    print(
+        f"Wikimedia discovery finished: {added} candidates quarantined from {checks} "
+        f"new page checks; shared manifest now has {len(manifest)} items and persistent "
+        f"history stores {len(history.records)} source records.",
+        flush=True,
+    )
+    print("YAMNet was disabled after 0/7 positive controls passed; listening and rights review remain mandatory.", flush=True)
 
-            info = (page.get("imageinfo") or [{}])[0]
-            metadata = info.get("extmetadata") or {}
-            categories = [
-                item.get("title", "").removeprefix("Category:")
-                for item in page.get("categories", [])
-            ]
-            searchable = " ".join([title, *categories]).lower()
-            if any(term in searchable for term in BLOCK_TERMS):
-                print(f"Rejected obvious speech/podcast candidate: {title}")
-                continue
-
-            url = info.get("url", "")
-            mime = info.get("mime", "")
-            size = info.get("size", MAX_BYTES + 1)
-            suffix = Path(title).suffix.lower()
-            if not url or not mime.startswith("audio/") or mime == "audio/midi":
-                continue
-            if suffix not in AUDIO_EXTENSIONS or size > MAX_BYTES:
-                continue
-            if not allowed_license(metadata):
-                continue
-
-            stem = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(title).stem).strip("._")[:90]
-            target = DEST / ((stem or f"candidate_{len(manifest)+1}") + suffix)
-            if target.exists():
-                target = DEST / f"{stem}_{len(manifest)+1}{suffix}"
-
-            try:
-                download(url, target)
-                seconds = duration_seconds(target)
-                if seconds < MIN_DURATION_SECONDS or seconds > MAX_DURATION_SECONDS:
-                    target.unlink(missing_ok=True)
-                    continue
-                digest = hashlib.sha256(target.read_bytes()).hexdigest()
-                if digest in seen_hashes:
-                    target.unlink(missing_ok=True)
-                    continue
-                seen_hashes.add(digest)
-            except Exception as exc:
-                target.unlink(missing_ok=True)
-                print(f"Skipped {title}: {exc}")
-                continue
-
-            page_url = "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(
-                page.get("title", "").replace(" ", "_")
-            )
-            manifest[target.name] = {
-                "title": plain(metadata.get("ObjectName", {}).get("value", "")) or Path(title).stem,
-                "artist": plain(metadata.get("Artist", {}).get("value", "")) or "Artist not listed",
-                "page_url": page_url,
-                "direct_url": url,
-                "license": plain(metadata.get("LicenseShortName", {}).get("value", "")),
-                "license_url": plain(metadata.get("LicenseUrl", {}).get("value", "")),
-                "duration_seconds": round(seconds, 2),
-                "categories": categories,
-                "sha256": digest,
-                "approval_status": "UNREVIEWED - DO NOT PUBLISH",
-            }
-            print(f"Candidate quarantined for listening review: {target.name} ({seconds:.0f}s)")
-            time.sleep(3)
-
-    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Unreviewed music candidates found: {len(manifest)}")
-    print("Category membership is not proof of song content. Listen to every candidate before approval.")
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,63 @@
+name: Claude branch MP4 build
+
+on:
+  push:
+    branches: [claude/feature-kit, chatgpt/production-hardening]
+    paths: [".build-request", "approved.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: song-build-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libchromaprint-tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q
+      - run: python -u import_approved_tracks.py
+      - name: Report unused approved duration before rendering
+        run: python -u production_capacity.py --target-seconds 900
+      - run: python -u main.py --record-used "run-${{ github.run_id }}"
+      - name: Full decode check and report
+        run: |
+          ffmpeg -v error -xerror -i output/song_compilation_20min.mp4 -f null -
+          ffprobe -v error -show_format -show_streams -of json output/song_compilation_20min.mp4 > output/ffprobe.json
+          cat output/validation.json output/tracklist.txt
+          stat -c %s output/song_compilation_20min.mp4
+          sha256sum output/song_compilation_20min.mp4
+      - name: Upload production diagnostics even when rendering is blocked
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: song-compilation-diagnostics
+          path: |
+            output/playlist_preflight.json
+            output/production_capacity.json
+            output/validation.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: song-compilation-full-tracks
+          path: output/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Remember the songs used in this video
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add used_tracks.json
+          git commit -m "Record songs used in a published video [skip ci]"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

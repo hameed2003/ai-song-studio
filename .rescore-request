@@ -1,0 +1,2 @@
+request_id=2026-12-30-audiobox-rescore-diagnostics-v2
+Restore the prior candidate artifact by locating candidate_manifest.json anywhere inside the downloaded ZIP, then score existing files and print each failure reason.

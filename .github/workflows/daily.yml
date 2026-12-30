@@ -3,12 +3,23 @@ name: AI Song Studio
 on:
   push:
     branches: [main]
+    paths:
+      - "main.py"
+      - "playlist_intelligence.py"
+      - "import_approved_tracks.py"
+      - "fetch_human_tracks.py"
+      - "approved.json"
+      - "review_page.py"
+      - "visuals.py"
+      - "used_tracks.py"
+      - "requirements.txt"
+      - ".github/workflows/daily.yml"
   workflow_dispatch:
   schedule:
     - cron: "0 16 * * *"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ai-song-studio-${{ github.ref }}
@@ -16,35 +27,45 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Install FFmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libchromaprint-tools
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies
+      - name: Install build dependencies
         run: pip install -r requirements.txt
-      - name: Search for openly licensed music candidates (quarantine only)
-        run: python fetch_human_tracks.py
-      - name: Build from reviewed songs only
-        run: python main.py
-      - name: Upload unreviewed music candidates for manual listening
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: music-candidates-unreviewed
-          path: songs/candidates/
-          if-no-files-found: ignore
-          retention-days: 7
-      - name: Upload video artifact
+      - name: Download and verify owner-approved tracks only
+        run: python -u import_approved_tracks.py
+      - name: Build unique approved-song compilation
+        run: python -u main.py --record-used "run-${{ github.run_id }}"
+      - name: Upload validated video and publication credits
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: song-compilation
           path: output/
-          retention-days: 3
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remember the songs used in this video
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add used_tracks.json
+          git commit -m "Record songs used in a published video [skip ci]"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: Upload build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: song-compilation-diagnostics
+          path: output/
+          if-no-files-found: ignore
+          retention-days: 7
