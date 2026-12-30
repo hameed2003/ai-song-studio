@@ -1,2 +1,2 @@
-request_id=2026-12-30-audiobox-quality-and-capacity-v1
-Score existing quarantine candidates, preserve all approvals/history, and report unique approved minutes before any production build.
+request_id=2026-12-30-audiobox-requests-fix-v2
+Re-run scoring on the preserved quarantine; retain existing history, candidate files, approvals, and used-track ledger.

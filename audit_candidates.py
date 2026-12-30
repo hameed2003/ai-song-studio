@@ -42,7 +42,13 @@ def audit(root: Path, directory: Path) -> dict:
             found.append("licence_not_allowed")
         # Simulated approval only, to learn whether production could import it.
         trial = {**item, "approval_status": "APPROVED BY OWNER", "approved": True,
-                 "human_reviewed": True, "rights_verified": True, "commercial_use_allowed": True,
+                 "human_reviewed": True, "rights_verified": True,
+                 "rights_reviewed": True,
+                 "rights_review_basis": (
+                     "AUDIT SIMULATION ONLY: placeholder used to test source URL and file importability; "
+                     "this is not a real recording/composition rights review."
+                 ),
+                 "commercial_use_allowed": True,
                  "compilation_redistribution_allowed": True, "content_type": "vocal_with_instrumental"}
         try:
             validate_approval(name, trial)
