@@ -14,7 +14,7 @@ class CcMixterApprovalTests(unittest.TestCase):
             "rights_verified": True,
             "rights_reviewed": True,
             "rights_review_basis": "Test fixture represents explicit owner rights review.",
-            "commercial_use_allowed": True
+            "commercial_use_allowed": True,
             "compilation_redistribution_allowed": True,
             "content_type": "vocal_with_instrumental",
             "title": "Traveling Lights",
