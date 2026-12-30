@@ -77,6 +77,33 @@ class DiscoveryHistoryMergeTests(unittest.TestCase):
         self.assertEqual(merged["last_seen_at"], "2026-12-29T12:00:00+00:00")
         self.assertEqual(merged["queries"], ["singer", "folk", "rock"])
 
+    def test_disabled_source_candidates_are_rejected_but_approvals_are_preserved(self):
+        base = {
+            "schema_version": 1,
+            "records": {
+                "internet_archive:old-candidate": {
+                    "source": "internet_archive",
+                    "status": "candidate",
+                    "reason": "Downloaded and quarantined",
+                },
+                "internet_archive:approved": {
+                    "source": "internet_archive",
+                    "status": "approved",
+                    "reason": "Owner approved",
+                },
+                "ccmixter:candidate": {
+                    "source": "ccmixter",
+                    "status": "candidate",
+                },
+            },
+        }
+        merged = merge_ledgers(base, {"schema_version": 1, "records": {}},
+                               disabled_sources={"internet_archive"})
+        self.assertEqual(merged["records"]["internet_archive:old-candidate"]["status"], "rejected")
+        self.assertIn("Source disabled", merged["records"]["internet_archive:old-candidate"]["reason"])
+        self.assertEqual(merged["records"]["internet_archive:approved"]["status"], "approved")
+        self.assertEqual(merged["records"]["ccmixter:candidate"]["status"], "candidate")
+
     def test_ledger_union_recalculates_record_count_and_keeps_both_sources(self):
         base = {
             "schema_version": 1,
