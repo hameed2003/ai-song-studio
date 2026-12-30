@@ -39,6 +39,33 @@ class OpenverseDiscoveryTests(unittest.TestCase):
                 self.assertEqual(allowed_license(item), expected)
 
     @patch("fetch_openverse.request_json")
+    def test_search_results_can_fall_back_to_local_category_validation(self, request_json):
+        request_json.return_value = {
+            "result_count": 3,
+            "page_count": 1,
+            "results": [{"id": "song-1"}],
+        }
+        _, _, results = fetch_openverse.search_results(
+            "vocal", page=1, search_field="tags", category_music=False
+        )
+        self.assertEqual(results[0]["id"], "song-1")
+        params = request_json.call_args.args[0]
+        self.assertEqual(params["tags"], "vocal")
+        self.assertNotIn("category", params)
+
+    @patch("fetch_openverse.request_json")
+    def test_general_query_route_uses_q_without_tag_field(self, request_json):
+        request_json.return_value = {
+            "result_count": 2,
+            "page_count": 1,
+            "results": [{"id": "song-2"}],
+        }
+        fetch_openverse.search_results("singing", search_field="q")
+        params = request_json.call_args.args[0]
+        self.assertEqual(params["q"], "singing")
+        self.assertNotIn("tags", params)
+
+    @patch("fetch_openverse.request_json")
     def test_search_results_supports_page_offsets(self, request_json):
         request_json.return_value = {
             "result_count": 61,
@@ -51,12 +78,12 @@ class OpenverseDiscoveryTests(unittest.TestCase):
         self.assertEqual(results[0]["id"], "recording-21")
         self.assertEqual(request_json.call_args.args[0]["page"], "2")
         params = request_json.call_args.args[0]
+        self.assertEqual(params["tags"], "singing")
         self.assertEqual(params["category"], "music")
-        self.assertEqual(params["license"], "by,cc0,pdm")
-        self.assertEqual(
-            params["extension"], "mp3,ogg,oga,flac,wav,m4a,aac"
-        )
-        self.assertEqual(params["length"], "medium,long")
+        self.assertNotIn("q", params)
+        self.assertNotIn("license", params)
+        self.assertNotIn("extension", params)
+        self.assertNotIn("length", params)
 
     @patch("fetch_openverse.time.sleep")
     @patch("fetch_openverse.request_bytes")
