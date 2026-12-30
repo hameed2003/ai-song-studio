@@ -1,10 +1,11 @@
-request_id=2026-12-30-phase-two-final-quality-review-v8
-# Restore the latest candidate quarantine and persistent history from this branch.
-# Prune only explicit a-cappella/isolated-stem and disabled-source entries; preserve owner approvals.
-# Persist structured source-policy rejections and preserve them across future history merges.
-# Attach metadata-only vocal evidence tiers (high/medium/low) to every candidate; never use them as audio verdicts.
-# Prioritize stronger metadata evidence in the review page; keep all candidates unapproved until full human listening.
-# Openverse uses field-specific vocal searches; ccMixter rejects explicit stems and keeps only plain CC BY.
+request_id=2026-12-30-phase-two-final-quality-review-v9
+# Restore the latest branch quarantine and persistent history.
+# Prune only explicit a-cappella/isolated-stem and disabled-source files; preserve all owner approvals.
+# Persist structured source-policy rejections and preserve them across all future history merges.
+# Canonicalize restored and newly discovered ccMixter licences to official HTTPS CC BY version labels.
+# Attach metadata-only vocal evidence tiers (high/medium/low) to each candidate; never treat these as audio verdicts.
+# Prioritize stronger vocal metadata evidence in the review page; all candidates stay unapproved until human listening.
+# Openverse uses field-specific vocal searches; ccMixter uses paginated search and rejects explicit stems; accept plain CC BY only.
 # Wikimedia searches vocal, singing, vocalist, song, folk, traditional and choral categories with transparent evidence levels.
-# YAMNet stays disabled after 0/7 owner-approved positive controls; human listening remains mandatory.
+# YAMNet remains disabled after 0/7 owner-approved positive controls; human listening remains mandatory.
 # Internet Archive remains disabled; Jamendo remains gated behind explicit written commercial API permission.
