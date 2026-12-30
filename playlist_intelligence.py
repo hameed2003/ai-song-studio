@@ -11,10 +11,11 @@ import hashlib
 import json
 import subprocess
 import sys
+import unicodedata
 from collections import Counter
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlsplit, urlunsplit
 
 SUPPORTED_AUDIO_EXTENSIONS = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".oga", ".flac"}
 DEFAULT_TARGET_SECONDS = 20 * 60 + 1
@@ -79,8 +80,34 @@ def probe_audio(path: Path, ffprobe: str = "ffprobe") -> dict:
 
 
 def _source_group(source_url: str, track_id: str) -> str:
-    host = (urlparse(source_url).hostname or "").lower()
+    host = (urlsplit(source_url).hostname or "").lower()
     return host or f"unidentified-source:{track_id}"
+
+
+def _canonical_source_url(value: str) -> str:
+    """Normalize a source page URL so tracking/query variants cannot bypass dedupe."""
+    parts = urlsplit(str(value or "").strip())
+    if not parts.scheme or not parts.hostname:
+        return ""
+    host = parts.hostname.lower()
+    port = parts.port
+    netloc = host if port is None or (parts.scheme.lower(), port) in {("http", 80), ("https", 443)} else f"{host}:{port}"
+    path = parts.path.rstrip("/") or "/"
+    return urlunsplit((parts.scheme.lower(), netloc, path, "", ""))
+
+
+def _identity_text(value: str) -> str:
+    """Normalize human-entered title/performer strings for conservative dedupe."""
+    normalized = unicodedata.normalize("NFKC", str(value or "")).casefold()
+    return " ".join("".join(char if char.isalnum() else " " for char in normalized).split())
+
+
+def _recording_identity(title: str, artist: str) -> tuple[str, str] | None:
+    normalized_title = _identity_text(title)
+    normalized_artist = _identity_text(artist)
+    if not normalized_title or not normalized_artist:
+        return None
+    return normalized_title, normalized_artist
 
 
 def _inside(path: Path, parent: Path) -> bool:
@@ -223,6 +250,8 @@ def build_playlist_report(
     approved: list[Track] = []
     rejected: list[dict] = []
     seen_hashes: dict[str, str] = {}
+    seen_source_pages: dict[str, str] = {}
+    seen_recording_identities: dict[tuple[str, str], str] = {}
     seen_paths: set[str] = set()
     seen_ids: set[str] = set()
     for record in manifest["tracks"]:
@@ -238,9 +267,28 @@ def build_playlist_report(
                 raise ValueError(f"Duplicate path already listed ({track.path})")
             if track.sha256 in seen_hashes:
                 raise ValueError(f"Duplicate audio content matches track {seen_hashes[track.sha256]}")
+
+            source_identity = _canonical_source_url(track.source_url)
+            if source_identity and source_identity in seen_source_pages:
+                raise ValueError(
+                    "Duplicate source recording page matches track "
+                    f"{seen_source_pages[source_identity]}"
+                )
+
+            recording_identity = _recording_identity(track.title, track.artist)
+            if recording_identity and recording_identity in seen_recording_identities:
+                raise ValueError(
+                    "Duplicate song title and performer identity matches track "
+                    f"{seen_recording_identities[recording_identity]}"
+                )
+
             seen_ids.add(track.track_id)
             seen_paths.add(track.path)
             seen_hashes[track.sha256] = track.track_id
+            if source_identity:
+                seen_source_pages[source_identity] = track.track_id
+            if recording_identity:
+                seen_recording_identities[recording_identity] = track.track_id
             approved.append(track)
         except Exception as exc:
             rejected.append({"track_id": track_id, "reason": str(exc)})
@@ -269,7 +317,7 @@ def build_playlist_report(
         selected=[asdict(track) for track in selected],
         rejected=rejected,
         notes=[
-            "Each selected track is unique by SHA-256.",
+            "Each selected track is unique by file SHA-256, normalized source page, and normalized title/performer identity.",
             "Artist and source diversity are used as playlist preferences, not as proof of song quality.",
             "Human approval and declared rights are required; technical checks cannot prove that audio is a song.",
         ],
