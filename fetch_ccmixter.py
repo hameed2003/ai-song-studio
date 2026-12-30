@@ -133,6 +133,22 @@ def allowed_commercial_license(url: str, name: str) -> bool:
     )
 
 
+def normalize_commercial_license(url: str, name: str) -> tuple[str, str] | None:
+    """Return canonical HTTPS CC BY metadata for an explicitly supported licence URL."""
+    if not allowed_commercial_license(url, name):
+        return None
+    parsed = urlparse((url or "").strip())
+    if parsed.scheme not in {"http", "https"}:
+        return None
+    if (parsed.hostname or "").lower() not in {"creativecommons.org", "www.creativecommons.org"}:
+        return None
+    match = re.fullmatch(r"/licenses/by/(2\\.0|2\\.5|3\\.0|4\\.0)/?", parsed.path.lower())
+    if not match or parsed.query or parsed.fragment:
+        return None
+    version = match.group(1)
+    return f"CC BY {version}", f"https://creativecommons.org/licenses/by/{version}/"
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -407,18 +423,20 @@ def main() -> None:
             title = clean(info.get("upload_name") or info.get("title") or fallback_title)
             user = clean(info.get("user_name") or fallback_user)
             artist = clean(info.get("user_real_name") or user) or "Performer not verified"
-            license_url = clean(info.get("license_url") or row.get("license_url"))
-            license_name = clean(info.get("license_name") or row.get("license_name") or "CC BY")
-            if not allowed_commercial_license(license_url, license_name):
+            raw_license_url = clean(info.get("license_url") or row.get("license_url"))
+            raw_license_name = clean(info.get("license_name") or row.get("license_name") or "CC BY")
+            normalized_license = normalize_commercial_license(raw_license_url, raw_license_name)
+            if not normalized_license:
                 history.remember(
                     "ccmixter", upload_id, title=title, creator=artist,
                     page_url=page_url, status="rejected",
-                    reason=f"Incompatible or unverified license: {license_url or 'missing'}",
+                    reason=f"Incompatible or unverified license: {raw_license_url or 'missing'}",
                     policy_version=DISCOVERY_POLICY_VERSION,
                 )
                 history.save()
-                print(f"Skipped {upload_id}: incompatible license {license_url}", flush=True)
+                print(f"Skipped {upload_id}: incompatible license {raw_license_url}", flush=True)
                 continue
+            license_name, license_url = normalized_license
 
             if user:
                 page_url = f"https://ccmixter.org/files/{urllib.parse.quote(user)}/{upload_id}"
