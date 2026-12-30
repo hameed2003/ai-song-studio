@@ -76,30 +76,43 @@ def merge_record(left: dict, right: dict) -> dict:
 
     # Owner approval outranks a candidate, and a candidate outranks a duplicate.
     # These states are terminal: an older runner must never downgrade them.
-    terminal = [
+    explicit_rejections = [
         record for record in (left, right)
-        if record.get("status") in {"approved", "candidate", "duplicate"}
-    ]
-    if terminal:
-        preferred_status = max(
-            (record.get("status") for record in terminal),
-            key=lambda status: STATUS_PRIORITY.get(str(status), 0),
+        if record.get("status") == "rejected"
+        and str(record.get("reason", "")).startswith(
+            ("Rejected from quarantine because", "Source disabled:")
         )
-        status_records = [
-            record for record in terminal
-            if record.get("status") == preferred_status
-        ]
-        selected = newest_record(status_records)
-        merged["status"] = preferred_status
+    ]
+    if explicit_rejections:
+        # A verified content-policy rejection (e.g. an explicitly tagged a cappella
+        # stem) must override an earlier generic candidate quarantine.
+        selected = newest_record(explicit_rejections)
+        merged["status"] = "rejected"
     else:
-        # For non-terminal states, newer policy/timestamp wins. This prevents an
-        # old rejection from suppressing a newer retryable or processing state.
-        selected = winner
-        if not selected.get("status"):
-            other = right if winner is left else left
-            selected = other if other.get("status") else selected
-        if selected.get("status"):
-            merged["status"] = selected["status"]
+        terminal = [
+            record for record in (left, right)
+            if record.get("status") in {"approved", "candidate", "duplicate"}
+        ]
+        if terminal:
+            preferred_status = max(
+                (record.get("status") for record in terminal),
+                key=lambda status: STATUS_PRIORITY.get(str(status), 0),
+            )
+            status_records = [
+                record for record in terminal
+                if record.get("status") == preferred_status
+            ]
+            selected = newest_record(status_records)
+            merged["status"] = preferred_status
+        else:
+            # For non-terminal states, newer policy/timestamp wins. This prevents an
+            # old rejection from suppressing a newer retryable or processing state.
+            selected = winner
+            if not selected.get("status"):
+                other = right if winner is left else left
+                selected = other if other.get("status") else selected
+            if selected.get("status"):
+                merged["status"] = selected["status"]
 
     if selected.get("reason"):
         merged["reason"] = selected["reason"]
