@@ -2,7 +2,7 @@
 
 The only required content property is audible singing with instrumental backing.
 Genre, tempo, rhythm, language, singer and arrangement are intentionally NOT
-matched to the user's reference song. YAMNet is triage-only: it never decides
+matched to the user's reference song. YAMNet is disabled after failed positive-control calibration: it never decides
 whether a candidate is a song and never deletes a validly licensed download.
 """
 from __future__ import annotations
@@ -10,7 +10,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import signal
 import subprocess
 import time
 import urllib.error
@@ -20,7 +19,6 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
-from audio_screening import screen_audio
 from discovery_history import DiscoveryHistory
 
 ROOT = Path(__file__).resolve().parent
@@ -156,16 +154,14 @@ def duration_seconds(path: Path) -> float:
     return seconds
 
 
-def screen_with_timeout(path: Path) -> dict:
-    def expired(_signum, _frame):
-        raise TimeoutError(f"YAMNet triage exceeded {SCREEN_TIMEOUT_SECONDS}s")
-    previous = signal.signal(signal.SIGALRM, expired)
-    signal.alarm(SCREEN_TIMEOUT_SECONDS)
-    try:
-        return screen_audio(path)
-    finally:
-        signal.alarm(0)
-        signal.signal(signal.SIGALRM, previous)
+def screening_deferred() -> dict:
+    """Do not use a model that failed all seven owner-approved positive controls."""
+    return {
+        "model": "YAMNet retired from automated discovery",
+        "status": "not_run",
+        "reason": "Positive-control calibration was 0/7; content classification is deferred to human listening.",
+        "human_review_still_required": True,
+    }
 
 
 def search_uploads(kind: str, term: str, offset: int = 0) -> list[dict]:
@@ -504,7 +500,7 @@ def main() -> None:
                 continue
 
             try:
-                screening = screen_with_timeout(target)
+                screening = screening_deferred()
             except Exception as exc:
                 screening = {
                     "model": "Google YAMNet / AudioSet",
@@ -547,7 +543,7 @@ def main() -> None:
             added += 1
             print(
                 f"Quarantined {added}/{MAX_NEW_CANDIDATES}: {safe_title} "
-                f"({seconds / 60:.2f} min; YAMNet={screening.get('status')}).",
+                f"({seconds / 60:.2f} min; audio-check={screening.get('status')}).",
                 flush=True,
             )
         except Exception as exc:
