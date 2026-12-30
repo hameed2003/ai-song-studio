@@ -1,9 +1,9 @@
-name: Claude branch MP4 build
+name: Approved Song MP4 Build
 
 on:
   push:
-    branches: [claude/feature-kit, chatgpt/production-hardening]
-    paths: [".build-request", "approved.json"]
+    branches: [main]
+    paths: [".build-request"]
   workflow_dispatch:
 
 permissions:
