@@ -20,6 +20,7 @@ import urllib.request
 from urllib.parse import urlparse
 
 from discovery_history import DiscoveryHistory
+from candidate_evidence import evaluate_candidate_metadata
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -631,7 +632,7 @@ def main() -> None:
                     continue
 
                 display_title = plain(metadata.get("ObjectName", {}).get("value", "")) or Path(title).stem
-                manifest[target.name] = {
+                candidate = {
                     "title": display_title,
                     "artist": "Performer not verified",
                     "performer_verified": False,
@@ -651,6 +652,8 @@ def main() -> None:
                     "sha256": digest,
                     "approval_status": "UNREVIEWED - DO NOT PUBLISH",
                 }
+                candidate["metadata_evidence"] = evaluate_candidate_metadata(candidate)
+                manifest[target.name] = candidate
                 seen_hashes.add(digest)
                 remember(
                     page_id, display_title, creator, page_url, media_url, category,
