@@ -34,6 +34,21 @@
   <p><small>لن يتم اعتماد الملف إلا إذا علّمت جميع خانات التأكيد الأربع. التأشير إقرار منك بعد الاستماع والتحقق، وليس فحصاً آلياً.</small></p>
 <script>
 const data = __DATA__;
+const existing = __APPROVED__;
+const performers = new Map();
+function importable(item) {
+  try {
+    const d = new URL(item.direct_url), p = new URL(item.page_url);
+    if (d.protocol !== "https:" || p.protocol !== "https:") return false;
+    const jamendo = h => h === "jamendo.com" || h.endsWith(".jamendo.com");
+    return (d.hostname === "upload.wikimedia.org" ||
+            (d.hostname === "ccmixter.org" && d.pathname.startsWith("/content/")) ||
+            (jamendo(d.hostname) && d.pathname.startsWith("/download/track/"))) &&
+           (p.hostname === "commons.wikimedia.org" ||
+            (p.hostname === "ccmixter.org" && p.pathname.startsWith("/files/")) ||
+            (p.hostname === "www.jamendo.com" && p.pathname.startsWith("/track/")));
+  } catch (error) { return false; }
+}
 const list = document.getElementById("list");
 const count = Object.keys(data).length;
 document.getElementById("summary").textContent = "عدد الملفات المرشحة: " + count;
@@ -129,16 +144,36 @@ for (const [name, track] of orderedEntries) {
   addCheck(card, "vocal_with_instrumental", "يوجد غناء بشري مع مرافقة موسيقية واضحة (ليس أكابيلا وليس موسيقى فقط).");
   addCheck(card, "commercial_use_allowed", "تحققت أن الترخيص يسمح بالاستخدام التجاري.");
   addCheck(card, "compilation_redistribution_allowed", "تحققت أن الترخيص يسمح بإعادة النشر ضمن تجميعة موسيقية.");
+  const performerLabel = document.createElement("label");
+  const performer = document.createElement("input");
+  performer.type = "text";
+  performer.value = track.performer_confirmed ||
+    (track.artist && track.artist !== "Performer not verified" ? track.artist : "");
+  performerLabel.append(document.createTextNode("اسم المؤدي كما يُذكر في النسبة (مطلوب): "), performer);
+  card.append(performerLabel);
+  performers.set(name, performer);
+
+  if (!importable(track)) {
+    const blocked = document.createElement("p");
+    blocked.className = "meta";
+    blocked.textContent = "لا يمكن اعتماد هذا الملف: مصدر التنزيل غير مدعوم في الإنتاج.";
+    card.append(blocked);
+    Object.values(controls.get(name)).forEach(input => { input.disabled = true; });
+  }
   list.append(card);
 }
 
 document.getElementById("save").addEventListener("click", () => {
   const approved = {};
+  const unnamed = [];
   for (const [name, item] of Object.entries(data)) {
     const checks = controls.get(name);
-    if (Object.values(checks).every(input => input.checked)) {
+    if (Object.values(checks).every(input => input.checked && !input.disabled)) {
+      const performer = performers.get(name).value.trim();
+      if (!performer) { unnamed.push(item.title || name); continue; }
       approved[name] = {
         ...item,
+        performer_confirmed: performer,
         approval_status: "APPROVED BY OWNER",
         approved: true,
         human_reviewed: true,
@@ -149,11 +184,15 @@ document.getElementById("save").addEventListener("click", () => {
       };
     }
   }
+  if (unnamed.length) {
+    alert("اكتب اسم المؤدي قبل الحفظ: " + unnamed.join("، "));
+    return;
+  }
   if (!Object.keys(approved).length) {
     alert("لم توافق على أي ملف. لم يتم تنزيل ملف اعتماد.");
     return;
   }
-  const blob = new Blob([JSON.stringify(approved, null, 2)], {type: "application/json"});
+  const blob = new Blob([JSON.stringify({...existing, ...approved}, null, 2)], {type: "application/json"});
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;

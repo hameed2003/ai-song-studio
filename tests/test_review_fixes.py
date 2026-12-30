@@ -1,0 +1,43 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from discovery_history import DiscoveryHistory
+from fetch_ccmixter import explicit_non_song_reason
+from fetch_human_tracks import allowed_license
+from main import closest_fit
+from reconcile_history import reconcile
+from review_page import render
+
+
+class ReviewFixTests(unittest.TestCase):
+    def test_review_page_carries_existing_approvals(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "t.html").write_text("const data = __DATA__; const existing = __APPROVED__;")
+            (root / "a.json").write_text(json.dumps({"old.mp3": {"title": "__DATA__"}}))
+            render({}, root / "t.html", root / "r.html", root / "a.json")
+            self.assertIn('"old.mp3": {"title": "__DATA__"}', (root / "r.html").read_text())
+
+    def test_openverse_licence_label(self):
+        self.assertTrue(allowed_license("by 4.0", "https://creativecommons.org/licenses/by/4.0/"))
+        self.assertFalse(allowed_license("by-nc 4.0", "https://creativecommons.org/licenses/by-nc/4.0/"))
+
+    def test_stems_rejected_at_discovery(self):
+        self.assertIsNotNone(explicit_non_song_reason("Song", "stems", [], "a.mp3"))
+
+    def test_lost_candidate_is_reopened(self):
+        with tempfile.TemporaryDirectory() as directory:
+            history = DiscoveryHistory(Path(directory) / "h.json")
+            history.remember("ccmixter", "1", sha256="ab", status="candidate")
+            self.assertEqual(reconcile(history, {}), 1)
+            self.assertIsNone(history.find_match("ccmixter", "1"))
+
+    def test_closest_fit(self):
+        tracks = [{"duration_seconds": value} for value in (100, 200, 300)]
+        self.assertEqual(sum(t["duration_seconds"] for t in closest_fit(tracks, 350)), 400)
+
+
+if __name__ == "__main__":
+    unittest.main()

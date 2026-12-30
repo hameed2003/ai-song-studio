@@ -6,6 +6,7 @@ be listed in songs/approved_tracks.json and pass playlist_intelligence checks.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import re
 import shutil
@@ -221,7 +222,25 @@ def validate_video(path: Path, minimum_seconds: int) -> dict[str, Any]:
         ),
     }
 
-def render_video(tracks: list[dict[str, Any]], target_seconds: int) -> Path:
+FADE_SECONDS = 5
+
+
+def closest_fit(tracks: list[dict[str, Any]], target_seconds: int) -> list[dict[str, Any]]:
+    """Smallest set of whole tracks reaching the target, so the final trim is minimal."""
+    if len(tracks) > 20:
+        raise ValueError("closest_fit is exhaustive and limited to 20 tracks")
+    sets = (
+        combo for size in range(1, len(tracks) + 1)
+        for combo in itertools.combinations(tracks, size)
+    )
+    # Half a second of headroom covers measurement differences after re-encoding.
+    fitting = [c for c in sets if sum(t["duration_seconds"] for t in c) >= target_seconds + 0.5]
+    if not fitting:
+        raise ValueError("Not enough approved audio for the exact target duration")
+    return list(min(fitting, key=lambda c: sum(t["duration_seconds"] for t in c)))
+
+
+def render_video(tracks: list[dict[str, Any]], target_seconds: int, exact: bool = False) -> Path:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     output = OUT_DIR / "song_compilation_20min.mp4"
     output.unlink(missing_ok=True)
@@ -233,6 +252,14 @@ def render_video(tracks: list[dict[str, Any]], target_seconds: int) -> Path:
             f"Only {total_seconds / 60:.2f} minutes remain after normalization; "
             f"{target_seconds / 60:.2f} minutes are required. No looping is allowed."
         )
+
+    fade: list[str] = []
+    if exact:
+        last_start = total_seconds - float(normalized[-1]["duration_seconds"])
+        if last_start >= target_seconds:
+            raise RuntimeError("Trimming would drop a credited track entirely.")
+        total_seconds = float(target_seconds)
+        fade = ["-af", f"afade=t=out:st={target_seconds - FADE_SECONDS}:d={FADE_SECONDS}"]
 
     cover = make_cover(normalized, total_seconds)
     concat_path = write_concat_file(normalized)
@@ -246,7 +273,7 @@ def render_video(tracks: list[dict[str, Any]], target_seconds: int) -> Path:
         "-loop", "1", "-framerate", str(FPS), "-i", str(cover),
         "-f", "concat", "-safe", "0", "-i", str(concat_path),
         "-filter_complex", filter_graph,
-        "-map", "[v]", "-map", "1:a",
+        "-map", "[v]", "-map", "1:a", *fade,
         "-t", f"{total_seconds:.3f}",
         "-r", str(FPS),
         "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage",
@@ -289,6 +316,10 @@ def write_description(tracks: list[dict[str, Any]], validation: dict[str, Any]) 
         if attribution:
             lines.append(f"  Attribution: {attribution}")
         cursor += float(track["duration_seconds"])
+    if cursor > validation["duration_seconds"] + 0.5:
+        lines.append("Changes: loudness normalized; the final track is shortened with a fade-out.")
+    else:
+        lines.append("Changes: loudness normalized.")
     lines += [
         "",
         "Tracks were selected from a human-reviewed approval manifest.",
@@ -302,7 +333,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build a reviewed music compilation.")
     parser.add_argument("--target-seconds", type=int, default=DEFAULT_TARGET_SECONDS)
     parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument("--exact-seconds", type=int, default=None,
+                        help="Produce exactly this duration, fading out the last track.")
     args = parser.parse_args(argv)
+    if args.exact_seconds is not None:
+        args.target_seconds = args.exact_seconds
     if args.target_seconds <= 0:
         parser.error("--target-seconds must be greater than zero")
 
@@ -335,13 +370,19 @@ def main(argv: list[str] | None = None) -> int:
 
     tracks = report.selected
     try:
-        video = render_video(tracks, args.target_seconds)
+        exact = args.exact_seconds is not None
+        if exact:
+            available = build_playlist_report(ROOT, target_seconds=10**9).selected
+            tracks = closest_fit(available, args.exact_seconds)
+        video = render_video(tracks, args.target_seconds, exact)
         normalized_for_credits = []
         for index, item in enumerate(tracks, start=1):
             target = TEMP_DIR / f"track_{index:03d}.mp3"
             duration = probe_media(target)["duration_seconds"]
             normalized_for_credits.append({**item, "duration_seconds": duration})
         validation = validate_video(video, args.target_seconds)
+        if exact and abs(validation["duration_seconds"] - args.exact_seconds) > 0.5:
+            raise RuntimeError(f"Duration is {validation['duration_seconds']:.2f}s, not {args.exact_seconds}s.")
         write_tracklist(normalized_for_credits)
         write_description(normalized_for_credits, validation)
         (OUT_DIR / "validation.json").write_text(

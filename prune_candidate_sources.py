@@ -13,6 +13,7 @@ from pathlib import Path
 
 from candidate_evidence import evaluate_candidate_metadata
 from fetch_ccmixter import normalize_commercial_license
+from review_page import render as render_review
 
 
 SCREENING_NOTE = (
@@ -122,11 +123,7 @@ def write_json_atomic(path: Path, value: dict) -> None:
 
 
 def render_review_page(manifest: dict, template_path: Path, review_path: Path) -> None:
-    template = template_path.read_text(encoding="utf-8")
-    data = json.dumps(manifest, ensure_ascii=False).replace("<", "\\u003c")
-    if "__DATA__" not in template:
-        raise ValueError("Review template is missing its __DATA__ placeholder")
-    review_path.write_text(template.replace("__DATA__", data), encoding="utf-8")
+    render_review(manifest, template_path, review_path)
 
 
 def prune_directory(

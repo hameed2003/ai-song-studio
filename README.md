@@ -44,6 +44,10 @@ Jamendo's API terms state that API access is free for non-commercial uses; comme
 - No track is looped or repeated to reach the target.
 - The old Actions cache for `songs/human` has been removed so the previously cached false-positive cannot silently return.
 
+## Exact-duration build
+
+`python main.py --exact-seconds 1361` produces exactly 22:41 from whole approved tracks and fades out the end of the last one. On `claude/feature-kit`, edit `.build-request` to run it in GitHub Actions.
+
 ## Add approved tracks
 
 - Existing songs with vocals and instrumental backing: `songs/human/`

@@ -1,0 +1,37 @@
+name: Claude branch MP4 build
+
+on:
+  push:
+    branches: [claude/feature-kit]
+    paths: [".build-request", ".github/workflows/claude-build-mp4.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q
+      - run: python -u import_approved_tracks.py
+      - run: python -u main.py --exact-seconds 1361
+      - name: Full decode check and report
+        run: |
+          ffmpeg -v error -xerror -i output/song_compilation_20min.mp4 -f null -
+          ffprobe -v error -show_format -show_streams -of json output/song_compilation_20min.mp4 > output/ffprobe.json
+          cat output/validation.json output/tracklist.txt
+          stat -c %s output/song_compilation_20min.mp4
+          sha256sum output/song_compilation_20min.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: song-compilation-22m41s
+          path: output/
+          if-no-files-found: error
+          retention-days: 30

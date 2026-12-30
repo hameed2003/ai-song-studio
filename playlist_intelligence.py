@@ -33,6 +33,7 @@ class Track:
     content_type: str
     duration_seconds: float
     sha256: str
+    attribution_text: str = ""
 
 
 @dataclass
@@ -149,6 +150,7 @@ def _validate_one(root: Path, record: dict, probe) -> Track:
         content_type=content_type,
         duration_seconds=duration,
         sha256=sha256_file(path),
+        attribution_text=str(record.get("attribution_text", "")).strip(),
     )
 
 

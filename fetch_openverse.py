@@ -175,7 +175,6 @@ def request_json(params: dict) -> dict:
 
 def allowed_license(item: dict) -> bool:
     code = clean(item.get("license")).lower()
-    version = clean(item.get("license_version")).lower()
     url = clean(item.get("license_url")).lower().rstrip("/")
     if code == "cc0":
         return "creativecommons.org/publicdomain/zero/1.0" in url
@@ -615,6 +614,7 @@ def main() -> None:
                     }
                     candidate["metadata_evidence"] = evaluate_candidate_metadata(candidate)
                     manifest[target.name] = candidate
+                    save_manifest(manifest)
                     seen_hashes.add(digest)
                     history.remember(
                         "openverse", identifier, title=title, creator=creator,

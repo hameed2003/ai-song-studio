@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from html import unescape
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlparse
 
 from discovery_history import DiscoveryHistory
 from candidate_evidence import evaluate_candidate_metadata
@@ -246,6 +246,7 @@ def explicit_non_song_reason(title: str, api_tags: str, page_tags: list[str], fi
         "a cappella", "a capella", "acapella", "acappella",
         "ccplus stem", "vocal stem", "isolated vocal", "isolated vocals",
         "instrumental only", "instrumental-only", "backing track", "karaoke",
+        "full stems", "full stem", "stems", "stem",
     )
     for term in explicit_terms:
         if re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", combined):
@@ -579,6 +580,7 @@ def main() -> None:
             }
             candidate["metadata_evidence"] = evaluate_candidate_metadata(candidate)
             manifest[target.name] = candidate
+            save_manifest(manifest)
             seen_hashes.add(digest)
             history.remember(
                 "ccmixter", upload_id, title=safe_title, creator=artist,

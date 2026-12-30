@@ -41,7 +41,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Validate discovery scripts
-        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py candidate_evidence.py discovery_history.py merge_discovery_history.py prune_candidate_sources.py
+        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py candidate_evidence.py discovery_history.py merge_discovery_history.py prune_candidate_sources.py review_page.py reconcile_history.py
 
       # Recover the previous quarantine bundle so older candidate files remain
       # available across separate GitHub Actions runners. A one-time request can
@@ -61,9 +61,15 @@ jobs:
             REQUIRED=true
             echo "Recovering explicit previous run: $RUN_ID"
           else
-            RUN_ID="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch "$BRANCH_NAME" --limit 20 --json databaseId,status --jq "[.[] | select(.databaseId != $CURRENT_RUN_ID and .status == \"completed\")][0].databaseId")"
-            if [ "$RUN_ID" = "null" ] || [ -z "$RUN_ID" ]; then
+            # Newest completed run that still has a candidate bundle.
+            RUN_ID=""
+            for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch "$BRANCH_NAME" --limit 20 --json databaseId,status --jq ".[] | select(.databaseId != $CURRENT_RUN_ID and .status == \"completed\") | .databaseId"); do
+              count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select(.name == "open-music-discovery-candidates" and (.expired | not))] | length')"
+              if [ "$count" != "0" ]; then RUN_ID="$id"; break; fi
+            done
+            if [ -z "$RUN_ID" ]; then
               echo "No earlier discovery artifact exists on this branch; starting an empty quarantine."
+              python reconcile_history.py
               exit 0
             fi
             echo "Restoring latest previous discovery bundle from run: $RUN_ID"
@@ -91,6 +97,7 @@ jobs:
           if [ -f songs/candidates/candidate_manifest.json ]; then
             python prune_candidate_sources.py --directory songs/candidates --review-template review_template.html --history discovery_history.json --disable-source "Internet Archive"
           fi
+          python reconcile_history.py
 
       - name: Discover vocal music in Openverse
         timeout-minutes: 10
@@ -116,6 +123,10 @@ jobs:
         timeout-minutes: 10
         continue-on-error: true
         run: python -u fetch_human_tracks.py
+
+      - name: Rebuild the review page from every source
+        if: always()
+        run: python review_page.py
 
       - name: Upload accumulated quarantined music candidates for review
         if: always()

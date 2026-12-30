@@ -8,7 +8,6 @@ from __future__ import annotations
 
 from html import unescape
 from pathlib import Path
-from html import escape as html_escape
 import hashlib
 import json
 import re
@@ -21,6 +20,7 @@ from urllib.parse import urlparse
 
 from discovery_history import DiscoveryHistory
 from candidate_evidence import evaluate_candidate_metadata
+from review_page import render as render_review
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -87,10 +87,10 @@ def allowed_license(short_name: str, license_url: str) -> bool:
     url = plain(license_url).lower()
     if short == "cc0" or "creativecommons.org/publicdomain/zero/" in url:
         return True
-    return (
-        short.startswith("cc by ")
-        and "creativecommons.org/licenses/by/" in url
-        and "/by-sa/" not in url
+    # Commons says "CC BY 4.0"; Openverse records say "by 4.0".
+    return bool(
+        re.match(r"(cc )?by \d", short)
+        and re.search(r"creativecommons\.org/licenses/by/\d", url)
     )
 
 
@@ -274,6 +274,10 @@ def load_approved_input() -> dict:
     return payload
 
 
+class UnsupportedSource(ValueError):
+    """The recording is hosted somewhere production cannot import from."""
+
+
 def validate_approval(name: str, item: dict) -> None:
     if Path(name).name != name or name in ("", ".", ".."):
         raise ValueError("Unsafe candidate filename")
@@ -324,9 +328,9 @@ def validate_approval(name: str, item: dict) -> None:
         and page_url.path.startswith("/track/")
     )
     if not (valid_wikimedia_download or valid_ccmixter_download or valid_jamendo_download):
-        raise ValueError("Direct audio URL is not an approved Wikimedia, ccMixter or Jamendo audio URL")
+        raise UnsupportedSource("Direct audio URL is not an approved Wikimedia, ccMixter or Jamendo audio URL")
     if not (valid_wikimedia_page or valid_ccmixter_page or valid_jamendo_page):
-        raise ValueError("Source page is not an approved Wikimedia Commons, ccMixter or Jamendo page")
+        raise UnsupportedSource("Source page is not an approved Wikimedia Commons, ccMixter or Jamendo page")
 
     expected_hash = str(item.get("sha256", "")).lower()
     if not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
@@ -366,7 +370,11 @@ def fetch_approved() -> list[dict]:
     for name, item in entries.items():
         if not isinstance(item, dict):
             raise RuntimeError(f"Approval entry must be an object: {name}")
-        validate_approval(name, item)
+        try:
+            validate_approval(name, item)
+        except UnsupportedSource as exc:
+            print(f"WARNING: skipped {name}: {exc}", flush=True)
+            continue
         expected_hash = item["sha256"].lower()
         if expected_hash in seen_hashes:
             raise RuntimeError(f"Duplicate approved recording in approved.json: {name}")
@@ -392,7 +400,7 @@ def fetch_approved() -> list[dict]:
             "id": expected_hash[:16],
             "path": f"songs/human/{name}",
             "title": item["title"],
-            "artist": item.get("performer_confirmed", "") or "Performer not verified",
+            "artist": item.get("performer_confirmed", "") or item.get("artist", "") or "Performer not verified",
             "attributed_creator": item.get("artist", ""),
             "source_url": item["page_url"],
             "license": item["license"],
@@ -431,9 +439,7 @@ def fetch_approved() -> list[dict]:
 def write_review_page(manifest: dict) -> None:
     if not REVIEW_TEMPLATE.exists():
         raise FileNotFoundError(f"Missing review template: {REVIEW_TEMPLATE}")
-    data = json.dumps(manifest, ensure_ascii=False).replace("<", "\\u003c")
-    page = REVIEW_TEMPLATE.read_text(encoding="utf-8")
-    REVIEW_PAGE.write_text(page.replace("__DATA__", data), encoding="utf-8")
+    render_review(manifest, REVIEW_TEMPLATE, REVIEW_PAGE, APPROVED_INPUT)
 
 
 def load_candidate_manifest() -> dict:
@@ -654,6 +660,11 @@ def main() -> None:
                 }
                 candidate["metadata_evidence"] = evaluate_candidate_metadata(candidate)
                 manifest[target.name] = candidate
+                # Persist now so a timeout cannot orphan an already-ledgered file.
+                MANIFEST.write_text(
+                    json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+                    encoding="utf-8",
+                )
                 seen_hashes.add(digest)
                 remember(
                     page_id, display_title, creator, page_url, media_url, category,
