@@ -27,11 +27,11 @@ DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
 API = "https://api.openverse.org/v1/audio/"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
-MAX_NEW_CANDIDATES = 8
-MAX_SEARCHES = 4
+MAX_NEW_CANDIDATES = 16
+MAX_SEARCHES = 10
 MAX_PAGES_PER_QUERY = 2
 MAX_DUPLICATE_STREAK = 10
-MAX_EMPTY_QUERIES = 2
+MAX_EMPTY_QUERIES = 4
 MAX_BYTES = 50 * 1024 * 1024
 MIN_SECONDS = 60
 MAX_SECONDS = 900
@@ -42,12 +42,20 @@ SCREEN_TIMEOUT_SECONDS = 45
 DISCOVERY_POLICY_VERSION = 2
 SUPPORTED_FORMATS = {"mp3", "ogg", "oga", "flac", "wav", "m4a", "aac"}
 
-# One-word queries avoid requiring every word to be present in the indexed title/tags.
-# Style diversity comes from separate routes, not from matching the reference song.
-SEARCH_QUERIES = [
-    "vocal music", "live band", "singer songwriter", "female singing",
-    "male singing", "rock vocals", "pop vocals", "folk song",
-    "soul singer", "jazz vocal", "reggae song", "indie band",
+# Openverse supports separate field search for tags/title/creator; q must not
+# be combined with those fields. Single-tag routes reduce false-empty searches.
+# Queries describe content type only, never the user's preferred genre or style.
+SEARCH_ROUTES = [
+    ("tags", "vocal"),
+    ("tags", "vocals"),
+    ("tags", "singing"),
+    ("tags", "singer"),
+    ("tags", "female vocal"),
+    ("tags", "male vocal"),
+    ("tags", "choir"),
+    ("q", "vocal"),
+    ("q", "singing"),
+    ("q", "song"),
 ]
 
 VOCAL_TAGS = {
@@ -276,20 +284,27 @@ def save_manifest(manifest: dict) -> None:
     temporary.replace(MANIFEST)
 
 
-def search_results(query: str, page: int = 1) -> tuple[int, int, list[dict]]:
-    # Ask the API for genuinely musical, commercially compatible records first.
-    # Original-source license validation and local file/type checks still run afterwards.
-    payload = request_json({
-        "q": query,
-        "category": "music",
-        "license": "by,cc0,pdm",
-        "extension": "mp3,ogg,oga,flac,wav,m4a,aac",
-        "length": "medium,long",
+def search_results(
+    query: str,
+    page: int = 1,
+    search_field: str = "tags",
+    category_music: bool = True,
+) -> tuple[int, int, list[dict]]:
+    """Search a dedicated field (tags/title/creator) or general q, without mixing modes."""
+    if search_field not in {"tags", "title", "creator", "q"}:
+        raise ValueError(f"Unsupported Openverse search field: {search_field}")
+
+    params = {
         "filter_dead": "true",
         "mature": "false",
         "page_size": "20",
         "page": str(max(1, int(page))),
-    })
+    }
+    params[search_field] = query
+    if category_music:
+        params["category"] = "music"
+
+    payload = request_json(params)
     results = payload.get("results", [])
     items = [item for item in results if isinstance(item, dict)]
     return (
@@ -326,14 +341,25 @@ def main() -> None:
     )
     empty_queries = 0
 
-    for query in SEARCH_QUERIES[:MAX_SEARCHES]:
+    for search_field, query in SEARCH_ROUTES[:MAX_SEARCHES]:
         if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline:
             break
         try:
-            total_count, page_count, first_page = search_results(query, page=1)
+            category_music = True
+            total_count, page_count, first_page = search_results(
+                query, page=1, search_field=search_field, category_music=True
+            )
+            if not first_page:
+                # Some providers have incomplete category metadata. Fall back to a
+                # broader field search, but still enforce category='music' locally.
+                total_count, page_count, first_page = search_results(
+                    query, page=1, search_field=search_field, category_music=False
+                )
+                category_music = False
             print(
-                f"Openverse search '{query}' returned {len(first_page)} of "
-                f"{total_count} indexed results across {page_count} pages.",
+                f"Openverse {search_field} search '{query}' returned {len(first_page)} of "
+                f"{total_count} indexed results across {page_count} pages "
+                f"(category filter={'on' if category_music else 'local-only'}).",
                 flush=True,
             )
         except Exception as exc:
@@ -356,7 +382,7 @@ def main() -> None:
                 results = first_page
             else:
                 try:
-                    _, _, results = search_results(query, page=page)
+                    _, _, results = search_results(query, page=page, search_field=search_field, category_music=category_music)
                     print(f"Openverse search '{query}' page {page} returned {len(results)} records.", flush=True)
                 except Exception as exc:
                     print(f"Openverse search '{query}' page {page} failed: {type(exc).__name__}: {exc}", flush=True)
@@ -390,7 +416,7 @@ def main() -> None:
                 creator = clean(item.get("creator")) or "Creator not listed"
                 landing_url = clean(item.get("foreign_landing_url"))
                 direct_url = clean(item.get("url"))
-                query_label = f"{query}:page={page}"
+                query_label = f"{search_field}={query}:page={page}"
                 match = history.find_match(
                     "openverse", identifier, title=title, creator=creator,
                     page_url=landing_url, media_url=direct_url,
@@ -412,7 +438,7 @@ def main() -> None:
                     print(f"Skipped previously-seen Openverse result {identifier} (matched {match}; duplicate streak {duplicate_streak}/{MAX_DUPLICATE_STREAK}).", flush=True)
                     if duplicate_streak >= MAX_DUPLICATE_STREAK:
                         print(
-                            f"Openverse query '{query}' hit {MAX_DUPLICATE_STREAK} "
+                            f"Openverse {search_field} route '{query}' hit {MAX_DUPLICATE_STREAK} "
                             "consecutive previously-seen results; stopping this query.",
                             flush=True,
                         )
@@ -630,7 +656,7 @@ def main() -> None:
         if new_in_query == 0:
             empty_queries += 1
             print(
-                f"Openverse query '{query}' produced no unseen IDs "
+                f"Openverse {search_field} route '{query}' produced no unseen IDs "
                 f"({empty_queries}/{MAX_EMPTY_QUERIES} empty queries in a row).",
                 flush=True,
             )
