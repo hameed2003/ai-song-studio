@@ -63,6 +63,29 @@ class CandidateEvidenceTests(unittest.TestCase):
         self.assertEqual(result["automated_audio_verdict"], "not_performed")
         self.assertTrue(result["human_listening_required"])
 
+    def test_openverse_vocal_and_instrument_tags_receive_high_priority(self):
+        result = evaluate_candidate_metadata({
+            "discovery_source": "Openverse",
+            "discovery_tags": ["female vocals", "guitar", "drums"],
+        })
+        self.assertEqual(result["vocal_metadata_level"], "high")
+        self.assertIn("Openverse instrument tag: guitar", result["signals"])
+
+    def test_openverse_vocal_without_instrument_tag_is_medium_priority(self):
+        result = evaluate_candidate_metadata({
+            "discovery_source": "Openverse",
+            "discovery_tags": ["singing", "female vocal"],
+        })
+        self.assertEqual(result["vocal_metadata_level"], "medium")
+        self.assertTrue(any("no clear instrument" in warning for warning in result["warnings"]))
+
+    def test_openverse_instrumental_only_tags_receive_low_priority(self):
+        result = evaluate_candidate_metadata({
+            "discovery_source": "Openverse",
+            "discovery_tags": ["guitar", "piano", "drums"],
+        })
+        self.assertEqual(result["vocal_metadata_level"], "low")
+
 
 if __name__ == "__main__":
     unittest.main()
