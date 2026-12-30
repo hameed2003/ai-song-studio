@@ -171,7 +171,7 @@ jobs:
       - name: Calculate approved unused minutes and remaining gap
         if: always()
         continue-on-error: true
-        run: python -u production_capacity.py --target-seconds 1201
+        run: python -u production_capacity.py --target-seconds 900
 
       - name: Rebuild the review page from every source
         if: always()
