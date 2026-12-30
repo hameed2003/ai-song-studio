@@ -41,7 +41,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Validate discovery scripts
-        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py candidate_evidence.py discovery_history.py merge_discovery_history.py prune_candidate_sources.py
+        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py candidate_evidence.py candidate_manifest.py discovery_history.py merge_discovery_history.py prune_candidate_sources.py
 
       # Recover the previous quarantine bundle so older candidate files remain
       # available across separate GitHub Actions runners. A one-time request can
@@ -91,6 +91,10 @@ jobs:
           if [ -f songs/candidates/candidate_manifest.json ]; then
             python prune_candidate_sources.py --directory songs/candidates --review-template review_template.html --history discovery_history.json --disable-source "Internet Archive"
           fi
+
+      - name: Reconcile missing quarantined candidates
+        run: |
+          python -c "from pathlib import Path; from candidate_manifest import reconcile_missing_candidate_history; result = reconcile_missing_candidate_history(Path('discovery_history.json'), Path('songs/candidates/candidate_manifest.json')); print('Candidate recovery:', result)"
 
       - name: Discover vocal music in Openverse
         timeout-minutes: 10
