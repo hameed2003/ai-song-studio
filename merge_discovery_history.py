@@ -45,6 +45,21 @@ def newest_record(records: list[dict]) -> dict:
     )
 
 
+def is_explicit_policy_rejection(record: dict) -> bool:
+    if record.get("status") != "rejected":
+        return False
+    if record.get("policy_decision") in {"explicit_source_rejection", "source_disabled"}:
+        return True
+    reason = str(record.get("reason", ""))
+    return reason.startswith((
+        "Rejected from quarantine because",
+        "Source disabled:",
+        "Explicit source metadata identifies",
+        "Title, API tags or filename explicitly identifies",
+        "Title/category indicates speech, a cappella or isolated voice",
+    ))
+
+
 def merge_record(left: dict, right: dict) -> dict:
     if not isinstance(left, dict) or not isinstance(right, dict):
         raise ValueError("Discovery records must be JSON objects")
@@ -82,10 +97,7 @@ def merge_record(left: dict, right: dict) -> dict:
     # candidate, but never outrank an owner-approved recording.
     explicit_rejections = [
         record for record in (left, right)
-        if record.get("status") == "rejected"
-        and str(record.get("reason", "")).startswith(
-            ("Rejected from quarantine because", "Source disabled:")
-        )
+        if is_explicit_policy_rejection(record)
     ]
     if approved_records:
         selected = newest_record(approved_records)
@@ -157,6 +169,7 @@ def merge_ledgers(base: dict, incoming: dict, disabled_sources: set[str] | None 
         source = str(record.get("source", "")).strip().casefold().replace(" ", "_")
         if source in disabled and record.get("status") in {"candidate", "seen", "processing", "retryable"}:
             record["status"] = "rejected"
+            record["policy_decision"] = "source_disabled"
             record["reason"] = (
                 "Source disabled: uploader provenance and recording-level rights "
                 "could not be verified reliably by automated discovery."
