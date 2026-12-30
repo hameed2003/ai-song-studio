@@ -1,7 +1,10 @@
-request_id=2026-12-30-phase-two-final-quality-check-v7
-# Restore last candidate artifact, prune all explicit a cappella/isolated-stem ccMixter entries,
-# persist their rejection reasons in discovery_history.json, and keep approved/duplicate states protected.
-# Openverse uses field-specific vocal search; ccMixter rejects clear page/API stem tags;
-# Wikimedia searches additional vocal, folk, traditional, male/female vocalist and choral categories.
-# No automated vocal classifier; YAMNet remains disabled after 0/7 positive controls.
-# Internet Archive is disabled; Jamendo remains gated behind written commercial API permission.
+request_id=2026-12-30-phase-two-final-quality-review-v8
+# Restore the latest candidate quarantine and persistent history from this branch.
+# Prune only explicit a-cappella/isolated-stem and disabled-source entries; preserve owner approvals.
+# Persist structured source-policy rejections and preserve them across future history merges.
+# Attach metadata-only vocal evidence tiers (high/medium/low) to every candidate; never use them as audio verdicts.
+# Prioritize stronger metadata evidence in the review page; keep all candidates unapproved until full human listening.
+# Openverse uses field-specific vocal searches; ccMixter rejects explicit stems and keeps only plain CC BY.
+# Wikimedia searches vocal, singing, vocalist, song, folk, traditional and choral categories with transparent evidence levels.
+# YAMNet stays disabled after 0/7 owner-approved positive controls; human listening remains mandatory.
+# Internet Archive remains disabled; Jamendo remains gated behind explicit written commercial API permission.
