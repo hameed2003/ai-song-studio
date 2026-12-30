@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 import time
@@ -27,7 +28,7 @@ DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
 API = "https://ccmixter.org/api/query"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
-MAX_NEW_CANDIDATES = 12
+MAX_NEW_CANDIDATES = int(os.environ.get("DISCOVERY_MAX") or 12)
 MAX_TRACK_CHECKS = 40
 SEARCH_PAGES_PER_ROUTE = 2
 MAX_BYTES = 40 * 1024 * 1024

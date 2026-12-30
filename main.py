@@ -351,7 +351,10 @@ def write_description(tracks: list[dict[str, Any]], validation: dict[str, Any]) 
         lines.append("Changes: loudness normalized.")
     lines += [
         "",
-        "Tracks were selected from a human-reviewed approval manifest.",
+        ("Tracks were selected automatically from source licence metadata; no person has "
+         "listened to them or verified the rights."
+         if any(track.get("approval_mode") for track in tracks)
+         else "Tracks were selected from a human-reviewed approval manifest."),
         "Verify the exact recording and composition rights and Content ID status before publishing.",
         f"Technical output duration: {validation['duration_seconds']:.1f} seconds.",
     ]

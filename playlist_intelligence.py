@@ -36,6 +36,7 @@ class Track:
     duration_seconds: float
     sha256: str
     attribution_text: str = ""
+    approval_mode: str = ""
 
 
 @dataclass
@@ -112,9 +113,12 @@ def _validate_one(root: Path, record: dict, probe) -> Track:
 
     if record.get("approved") is not True:
         raise ValueError("Track is not explicitly approved")
-    if record.get("human_reviewed") is not True:
+    # The owner's automatic mode skips the two human checks and says so honestly;
+    # only auto_pipeline.py writes this marker.
+    automatic = record.get("approval_mode") == "automatic_owner_policy"
+    if not automatic and record.get("human_reviewed") is not True:
         raise ValueError("Track has not been manually reviewed")
-    if record.get("rights_verified") is not True:
+    if not automatic and record.get("rights_verified") is not True:
         raise ValueError("Recording/composition rights are not marked verified")
     if record.get("commercial_use_allowed") is not True:
         raise ValueError("Commercial-use permission is not confirmed")
@@ -153,6 +157,7 @@ def _validate_one(root: Path, record: dict, probe) -> Track:
         duration_seconds=duration,
         sha256=sha256_file(path),
         attribution_text=str(record.get("attribution_text", "")).strip(),
+        approval_mode=str(record.get("approval_mode", "")),
     )
 
 
