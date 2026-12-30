@@ -2,7 +2,7 @@ name: AudioBox Candidate Rescore
 
 on:
   push:
-    branches: [chatgpt/production-hardening]
+    branches: [main]
     paths: [".rescore-request"]
   workflow_dispatch:
 
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
-      - name: Checkout hardening branch
+      - name: Checkout canonical main branch
         uses: actions/checkout@v4
 
       - name: Install FFmpeg
@@ -39,7 +39,13 @@ jobs:
           set -euo pipefail
           rm -rf /tmp/restored-candidates
           mkdir -p /tmp/restored-candidates songs/candidates
-          gh run download 52764379720 \
+          RUN_ID="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch "$GITHUB_REF_NAME" --status completed --limit 20 --json databaseId,conclusion --jq '[.[] | select(.conclusion == "success")][0].databaseId // empty')"
+          if [ -z "$RUN_ID" ]; then
+            echo "No successful discovery run with candidate artifacts exists on main."
+            exit 1
+          fi
+          echo "Restoring candidate bundle from latest successful discovery run: $RUN_ID"
+          gh run download "$RUN_ID" \
             --repo "$GITHUB_REPOSITORY" \
             --name open-music-discovery-candidates \
             --dir /tmp/restored-candidates
