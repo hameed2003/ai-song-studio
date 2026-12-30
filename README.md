@@ -1,6 +1,6 @@
 # AI Song Studio
 
-A free-first workflow for discovering existing music, reviewing candidates, and assembling approved recordings into a 20+ minute video. It does not generate music.
+A free-first workflow for discovering existing music, reviewing candidates, and assembling approved recordings into a 15+ minute video. It does not generate music.
 
 ## Project structure
 
@@ -40,17 +40,17 @@ Jamendo's API terms state that API access is free for non-commercial uses; comme
 
 - The builder uses only manually approved existing recordings in `songs/human/`.
 - Candidate files are never used automatically.
-- The builder requires more than 20 minutes of unique audio. It will fail instead of repeating one short clip to fake a 20+ minute compilation.
+- The builder requires at least 15 minutes of unique audio. It will fail instead of repeating one short clip to fake a 15+ minute compilation.
 - No track is looped or repeated to reach the target.
 - The old Actions cache for `songs/human` has been removed so the previously cached false-positive cannot silently return.
 
 ## Exact-duration build
 
-`python main.py --exact-seconds 1361` is optional and trims the last track with a fade-out. The default build keeps every selected track complete and only requires more than 20 minutes. On `claude/feature-kit`, edit `.build-request` to run it in GitHub Actions.
+`python main.py --exact-seconds 1361` is optional and trims the last track with a fade-out. The default build keeps every selected track complete and only requires at least 15 minutes. On `claude/feature-kit`, edit `.build-request` to run it in GitHub Actions.
 
 ## No repeated songs
 
-`used_tracks.json` lists every song already in a video. The build skips them and fails when fewer than 20 minutes of unused approved audio remain.
+`used_tracks.json` lists every song already in a video. The build skips them and fails when fewer than 15 minutes of unused approved audio remain.
 
 ## Add approved tracks
 
@@ -72,7 +72,7 @@ Before adding a track, verify the exact recording and composition rights, commer
 
 ## Run
 
-Open GitHub Actions → AI Song Studio → Run workflow to build from already approved songs. To request music discovery, edit `.discovery-request` on the branch you are working on (`chatgpt/feature-kit` or `claude/feature-kit`) and commit the change. Each branch restores its own previous quarantine artifact, checks its persistent `discovery_history.json`, pages past known results, and saves the updated ledger to that same branch. Discovery never adds candidates to production automatically. If 20 minutes or less of reviewed music are available, the build correctly fails and no MP4 artifact is published.
+Open GitHub Actions → AI Song Studio → Run workflow to build from already approved songs. To request music discovery, edit `.discovery-request` on the branch you are working on (`chatgpt/feature-kit` or `claude/feature-kit`) and commit the change. Each branch restores its own previous quarantine artifact, checks its persistent `discovery_history.json`, pages past known results, and saves the updated ledger to that same branch. Discovery never adds candidates to production automatically. If less than 15 minutes of reviewed music are available, the build correctly fails and no MP4 artifact is published.
 
 The schedule is 16:00 UTC (19:00 Iraq time); GitHub may delay scheduled runs. Actions has usage limits and is not guaranteed to support unlimited daily rendering.
 
@@ -88,8 +88,8 @@ A compilation can still be considered reused or repetitive content even when eve
 - Production requires explicit owner approval, human listening, a written recording/composition rights review, a supported HTTPS commercial-use licence (plain CC BY 2.0/2.5/3.0/4.0, CC0 1.0 or Public Domain Mark 1.0), and compilation-redistribution permission. A metadata licence field alone is never treated as proof of rights.
 - The unattended candidate shortlist cannot copy files into songs/human or write a production approval manifest. Discovery and production are separate Actions workflows.
 - Duplicate checks now include prior SHA-256 and source URL compatibility, normalized title/performer identity, and Chromaprint fingerprints when fpcalc is installed. This is stronger cross-video protection, but no fingerprint system can guarantee detection of every alternate recording, remix or differently performed cover.
-- The MP4 builder renders to a pending file, checks streams, codecs, 20+ minute duration, audio level and full FFmpeg decode, then atomically promotes the new MP4. A failed render or QA check does not delete the previous final MP4.
-- No music is looped to fill a video. Production stops unless more than 20 minutes of unique, reviewed and rights-approved audio are available. Technical MP4 QA does not replace a final full listen or YouTube Content ID review.
+- The MP4 builder renders to a pending file, checks streams, codecs, 15+ minute duration, audio level and full FFmpeg decode, then atomically promotes the new MP4. A failed render or QA check does not delete the previous final MP4.
+- No music is looped to fill a video. Production stops unless at least 15 minutes of unique, reviewed and rights-approved audio are available. Technical MP4 QA does not replace a final full listen or YouTube Content ID review.
 
 
 ## Audio aesthetics scoring and production capacity
