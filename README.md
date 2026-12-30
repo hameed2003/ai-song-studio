@@ -29,6 +29,7 @@ The repository contains source adapters for Openverse, ccMixter and Wikimedia Co
 - the shared quarantine manifest is restored from the previous branch artifact before a new search, so candidates stay available across separate Actions runners;
 - malformed manifests fail closed; candidate-history persistence retries safe merges if the branch changes during a workflow;
 - queries target only the content requirement “human singing with instrumental backing”; genre, tempo, rhythm, language and arrangement are not matched to a reference song;
+- candidate cards are sorted by a transparent metadata-only vocal-evidence tier (high/medium/low); this is a review priority, not an audio verdict, and weak/ambiguous entries are not silently promoted;
 - every candidate remains **UNREVIEWED - DO NOT PUBLISH** until someone listens to the full recording and verifies the exact recording/composition rights.
 
 **Automated vocal classifier: disabled.** YAMNet rejected all seven owner-approved positive-control tracks in the calibration run (0/7 passed), so it is not used in the discovery workflow and cannot reject candidates. No replacement classifier is enabled until it proves adequate performance on known approved and negative examples. The review page explicitly marks automated screening as not run. Human listening and rights review remain mandatory. Openverse is an index rather than a rights certifier; license metadata must be checked on the original source page.
