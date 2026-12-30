@@ -48,6 +48,28 @@ class DiscoveryHistoryMergeTests(unittest.TestCase):
                 merged = merge_record(approved, self.record(status, version=99))
                 self.assertEqual(merged["status"], "approved")
 
+    def test_explicit_a_cappella_rejection_overrides_an_unreviewed_candidate(self):
+        candidate = self.record("candidate", reason="Downloaded and quarantined")
+        rejected = self.record(
+            "rejected", version=2,
+            seen="2026-12-30T08:00:00+00:00",
+            reason="Rejected from quarantine because ccMixter source metadata explicitly identifies a cappella/isolated-stem content: acappella",
+        )
+        merged = merge_record(candidate, rejected)
+        self.assertEqual(merged["status"], "rejected")
+        self.assertIn("a cappella", merged["reason"])
+
+    def test_owner_approval_is_never_overridden_by_explicit_rejection(self):
+        approved = self.record("approved", reason="Owner confirmed full song")
+        rejected = self.record(
+            "rejected", version=99,
+            seen="2026-12-30T12:00:00+00:00",
+            reason="Rejected from quarantine because ccMixter source metadata explicitly identifies a cappella/isolated-stem content: acappella",
+        )
+        merged = merge_record(approved, rejected)
+        self.assertEqual(merged["status"], "approved")
+        self.assertEqual(merged["reason"], "Owner confirmed full song")
+
     def test_candidate_outweighs_duplicate(self):
         merged = merge_record(
             self.record("candidate", reason="candidate"),
