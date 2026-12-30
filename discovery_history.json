@@ -13,11 +13,10 @@
       "queries": [
         "search:singing:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "00582f6cf3e2efddad0c29d8c87ffde8b55cdc5d69a2370aa9a93ae15308564a",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "14514",
-      "status": "candidate",
+      "status": "retryable",
       "title": "My waltz with Ophelia",
       "title_creator_key": "my waltz with ophelia|mullion"
     },
@@ -25,7 +24,7 @@
       "creator": "MC Jack in the Box",
       "duplicate_of": "ccmixter:15478",
       "first_seen_at": "2026-12-29T18:42:08+00:00",
-      "last_seen_at": "2026-12-30T10:26:08+00:00",
+      "last_seen_at": "2026-12-30T13:19:28+00:00",
       "media_url": "https://ccmixter.org/content/mcjackinthebox/mcjackinthebox_-_Unplugged_and_Out_of_It.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mcjackinthebox/mcjackinthebox_-_Unplugged_and_Out_of_It.mp3",
       "page_url": "https://ccmixter.org/files/mcjackinthebox/15478",
@@ -46,7 +45,7 @@
       "creator": "duckett",
       "duplicate_of": "ccmixter:15556",
       "first_seen_at": "2026-12-29T19:10:07+00:00",
-      "last_seen_at": "2026-12-30T10:20:34+00:00",
+      "last_seen_at": "2026-12-30T13:21:02+00:00",
       "media_url": "https://ccmixter.org/content/duckett/duckett_-_THIS_IS_OUR_MUSIC_(Thruewiddit_mix).mp3",
       "media_url_normalized": "https://ccmixter.org/content/duckett/duckett_-_THIS_IS_OUR_MUSIC_(Thruewiddit_mix).mp3",
       "page_url": "https://ccmixter.org/files/duckett/15556",
@@ -75,11 +74,10 @@
       "queries": [
         "tags:vocals rock:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "b4883ecae8198300c3a91f78ff0c6f365014cac0e3368f495ed361798e2efcb5",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "15574",
-      "status": "candidate",
+      "status": "retryable",
       "title": "not strong enough",
       "title_creator_key": "not strong enough|billsals"
     },
@@ -87,7 +85,7 @@
       "creator": "grapes",
       "duplicate_of": "ccmixter:16626",
       "first_seen_at": "2026-12-29T18:42:13+00:00",
-      "last_seen_at": "2026-12-30T10:17:54+00:00",
+      "last_seen_at": "2026-12-30T13:19:33+00:00",
       "media_url": "https://ccmixter.org/content/grapes/grapes_-_I_dunno.mp3",
       "media_url_normalized": "https://ccmixter.org/content/grapes/grapes_-_I_dunno.mp3",
       "page_url": "https://ccmixter.org/files/grapes/16626",
@@ -116,11 +114,10 @@
       "queries": [
         "search:song vocals:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "b2e80c909936ed4ddd96afcc24b19dc1646303632abf9207832a6f9312ff5195",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "17432",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Silence Await",
       "title_creator_key": "silence await|cdk"
     },
@@ -128,7 +125,7 @@
       "creator": "slowdownproductions",
       "duplicate_of": "ccmixter:18274",
       "first_seen_at": "2026-12-29T18:51:02+00:00",
-      "last_seen_at": "2026-12-30T10:26:12+00:00",
+      "last_seen_at": "2026-12-30T13:19:53+00:00",
       "media_url": "https://ccmixter.org/content/slowdownproductions/slowdownproductions_-_Slow_Down_Productions.mp3",
       "media_url_normalized": "https://ccmixter.org/content/slowdownproductions/slowdownproductions_-_Slow_Down_Productions.mp3",
       "page_url": "https://ccmixter.org/files/slowdownproductions/18274",
@@ -149,7 +146,7 @@
       "creator": "Ivan Chew",
       "duplicate_of": "ccmixter:18674",
       "first_seen_at": "2026-12-29T18:51:13+00:00",
-      "last_seen_at": "2026-12-30T10:26:15+00:00",
+      "last_seen_at": "2026-12-30T13:20:02+00:00",
       "media_url": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_Lady_of_Shalott_(Down_to_Camelot).mp3",
       "media_url_normalized": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_Lady_of_Shalott_(Down_to_Camelot).mp3",
       "page_url": "https://ccmixter.org/files/ramblinglibrarian/18674",
@@ -170,7 +167,7 @@
       "creator": "gmz",
       "duplicate_of": "ccmixter:19367",
       "first_seen_at": "2026-12-29T18:42:18+00:00",
-      "last_seen_at": "2026-12-30T10:18:04+00:00",
+      "last_seen_at": "2026-12-30T13:19:37+00:00",
       "media_url": "https://ccmixter.org/content/gmz/gmz_-_Parametaphoriquement.mp3",
       "media_url_normalized": "https://ccmixter.org/content/gmz/gmz_-_Parametaphoriquement.mp3",
       "page_url": "https://ccmixter.org/files/gmz/19367",
@@ -218,11 +215,10 @@
       "queries": [
         "search:singing:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "40c7f5884fc9cc315577e79e7d61f851be69494358bf03f4feea65ff29593cb5",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "20579",
-      "status": "candidate",
+      "status": "retryable",
       "title": "24 Ton Elephant (ft The.Spirit.Of.Light)",
       "title_creator_key": "24 ton elephant ft the spirit of light|kaer trouz"
     },
@@ -230,7 +226,7 @@
       "creator": "wellman",
       "duplicate_of": "ccmixter:21636",
       "first_seen_at": "2026-12-29T18:51:17+00:00",
-      "last_seen_at": "2026-12-30T10:26:19+00:00",
+      "last_seen_at": "2026-12-30T13:20:06+00:00",
       "media_url": "https://ccmixter.org/content/wellman/wellman_-_On_Your_Grave.mp3",
       "media_url_normalized": "https://ccmixter.org/content/wellman/wellman_-_On_Your_Grave.mp3",
       "page_url": "https://ccmixter.org/files/wellman/21636",
@@ -243,7 +239,7 @@
       "sha256": "5bdb2f9bf8887353bed5bfc962f9ea629bb9d255db1548b1e512f8dc88efd114",
       "source": "ccmixter",
       "source_id": "21636",
-      "status": "candidate",
+      "status": "approved",
       "title": "On Your Grave",
       "title_creator_key": "on your grave|wellman"
     },
@@ -271,7 +267,7 @@
       "creator": "J.Lang",
       "duplicate_of": "ccmixter:23846",
       "first_seen_at": "2026-12-29T18:51:28+00:00",
-      "last_seen_at": "2026-12-30T10:26:26+00:00",
+      "last_seen_at": "2026-12-30T13:20:17+00:00",
       "media_url": "https://ccmixter.org/content/djlang59/djlang59_-_Put_You_Hands_Up-_Rude_Boy_Remix.mp3",
       "media_url_normalized": "https://ccmixter.org/content/djlang59/djlang59_-_Put_You_Hands_Up-_Rude_Boy_Remix.mp3",
       "page_url": "https://ccmixter.org/files/djlang59/23846",
@@ -292,7 +288,7 @@
       "creator": "SackJo22",
       "duplicate_of": "ccmixter:24177",
       "first_seen_at": "2026-12-29T18:51:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:22+00:00",
+      "last_seen_at": "2026-12-30T13:20:09+00:00",
       "media_url": "https://ccmixter.org/content/SackJo22/SackJo22_-_White_Out_(Shade_of_the_Moon_Mix).mp3",
       "media_url_normalized": "https://ccmixter.org/content/SackJo22/SackJo22_-_White_Out_(Shade_of_the_Moon_Mix).mp3",
       "page_url": "https://ccmixter.org/files/SackJo22/24177",
@@ -342,11 +338,10 @@
       "queries": [
         "tags:male_vocals:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "9328c934826667bf039c7a19a1f183f557939ad7e6f004eb29e9e79b2ad1c196",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "24711",
-      "status": "candidate",
+      "status": "retryable",
       "title": "These Are The Moments",
       "title_creator_key": "these are the moments|omni vista"
     },
@@ -354,7 +349,7 @@
       "creator": "wellman",
       "duplicate_of": "ccmixter:24847",
       "first_seen_at": "2026-12-29T18:41:40+00:00",
-      "last_seen_at": "2026-12-30T10:25:47+00:00",
+      "last_seen_at": "2026-12-30T13:19:04+00:00",
       "media_url": "https://ccmixter.org/content/wellman/wellman_-_Harmony.mp3",
       "media_url_normalized": "https://ccmixter.org/content/wellman/wellman_-_Harmony.mp3",
       "page_url": "https://ccmixter.org/files/wellman/24847",
@@ -383,11 +378,10 @@
       "queries": [
         "tags:male_vocals:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "a3d2dc6a332541a4af603c1e4213069fde10e72119a6fa2c3469865c3c5ce120",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "25909",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Eyes Trying To Shout- Late Night Club Mix",
       "title_creator_key": "eyes trying to shout late night club mix|j lang"
     },
@@ -403,11 +397,10 @@
       "queries": [
         "tags:male_vocals:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "26a25a2004879c21fa7857cfdeabfc60971b8181f7eeba19d4bdded322833f26",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "26157",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Heart On Redial",
       "title_creator_key": "heart on redial|loveshadow"
     },
@@ -423,11 +416,10 @@
       "queries": [
         "search:song vocals:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "c3d49a8117b0f0848be654ae9454903258eb4a9e35f8d14b439dd21478409465",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "27099",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Tell Somebody",
       "title_creator_key": "tell somebody|alex"
     },
@@ -559,11 +551,10 @@
       "queries": [
         "search:song vocals:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "cd7f04d923758cf8a3927f71ace9a3da19939d8a317203b1ce62cd924c2d0e45",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "28088",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Down In Your Heart",
       "title_creator_key": "down in your heart|alex"
     },
@@ -571,7 +562,7 @@
       "creator": "MC Jack in the Box",
       "duplicate_of": "ccmixter:28160",
       "first_seen_at": "2026-12-29T19:10:01+00:00",
-      "last_seen_at": "2026-12-30T10:20:09+00:00",
+      "last_seen_at": "2026-12-30T13:20:50+00:00",
       "media_url": "https://ccmixter.org/content/mcjackinthebox/mcjackinthebox_-_Mr._Williams_Blues.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mcjackinthebox/mcjackinthebox_-_Mr._Williams_Blues.mp3",
       "page_url": "https://ccmixter.org/files/mcjackinthebox/28160",
@@ -600,11 +591,10 @@
       "queries": [
         "search:vocal band:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "b81598cfe71e231a9269aecb5f66cc91636599579c3afbe04e7692762d5643c3",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "28274",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Put the Needle Down",
       "title_creator_key": "put the needle down|madam snowflake"
     },
@@ -620,11 +610,10 @@
       "queries": [
         "tags:vocals electronic:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "7df1568150fa4d83c6526e67c6e0ed0a8e267fad03f39acb023777b9e458fd32",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "28350",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Forever (strech mix)",
       "title_creator_key": "forever strech mix|cdk"
     },
@@ -632,7 +621,7 @@
       "creator": "coruscate",
       "duplicate_of": "ccmixter:28558",
       "first_seen_at": "2026-12-29T19:09:41+00:00",
-      "last_seen_at": "2026-12-30T10:19:35+00:00",
+      "last_seen_at": "2026-12-30T13:20:42+00:00",
       "media_url": "https://ccmixter.org/content/Coruscate/Coruscate_-_The_Jabberwocky_(Ft._Vocals_by_PorchCat).mp3",
       "media_url_normalized": "https://ccmixter.org/content/Coruscate/Coruscate_-_The_Jabberwocky_(Ft._Vocals_by_PorchCat).mp3",
       "page_url": "https://ccmixter.org/files/Coruscate/28558",
@@ -700,11 +689,10 @@
       "queries": [
         "search:vocal band:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "ac85892df398374adbefc29c585dbf0f02a09efb97eb41add41cf9548d48ad66",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "29186",
-      "status": "candidate",
+      "status": "retryable",
       "title": "260809 Funky Nurykabe",
       "title_creator_key": "260809 funky nurykabe|spinningmerkaba"
     },
@@ -749,7 +737,7 @@
     "ccmixter:29560": {
       "creator": "Gonzo feat. Madam Snowflake",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:18:34+00:00",
       "media_url": "https://ccmixter.org/content/Gonzo/Gonzo_-_I_miss_u.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Gonzo/Gonzo_-_I_miss_u.mp3",
       "page_url": "https://ccmixter.org/files/Gonzo/29560",
@@ -789,7 +777,7 @@
       "creator": "SackJo22",
       "duplicate_of": "ccmixter:30285",
       "first_seen_at": "2026-12-29T19:10:02+00:00",
-      "last_seen_at": "2026-12-30T10:20:19+00:00",
+      "last_seen_at": "2026-12-30T13:20:54+00:00",
       "media_url": "https://ccmixter.org/content/SackJo22/SackJo22_-_Come_Up_For_Air.mp3",
       "media_url_normalized": "https://ccmixter.org/content/SackJo22/SackJo22_-_Come_Up_For_Air.mp3",
       "page_url": "https://ccmixter.org/files/SackJo22/30285",
@@ -819,11 +807,10 @@
       "queries": [
         "tags:vocals electronic:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "ff466271c98aa98835825c69f739babfafba76a1ba15bec2b67de12f55d27356",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "30380",
-      "status": "candidate",
+      "status": "retryable",
       "title": "ART IS BORN",
       "title_creator_key": "art is born|tomas phusion"
     },
@@ -831,7 +818,7 @@
       "creator": "medicisoundsystem",
       "duplicate_of": "ccmixter:30506",
       "first_seen_at": "2026-12-29T18:51:36+00:00",
-      "last_seen_at": "2026-12-30T10:19:11+00:00",
+      "last_seen_at": "2026-12-30T13:20:25+00:00",
       "media_url": "https://ccmixter.org/content/medicisoundsystem/medicisoundsystem_-_Stay-For_This_Moment_(TMS_Expounding_Remix).mp3",
       "media_url_normalized": "https://ccmixter.org/content/medicisoundsystem/medicisoundsystem_-_Stay-For_This_Moment_(TMS_Expounding_Remix).mp3",
       "page_url": "https://ccmixter.org/files/medicisoundsystem/30506",
@@ -860,18 +847,17 @@
       "queries": [
         "tags:female_vocals:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "32f808e9005191aa07c44fa21aecf8f0c3483a2e1d7429fe2252e00901413225",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "31670",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Start Again",
       "title_creator_key": "start again|alex"
     },
     "ccmixter:32556": {
       "creator": "Hans Atom feat. Adisa McKenzie",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:18:34+00:00",
       "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_Rich.mp3",
       "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_Rich.mp3",
       "page_url": "https://ccmixter.org/files/hansatom/32556",
@@ -911,7 +897,7 @@
       "creator": "CSoul",
       "duplicate_of": "ccmixter:32913",
       "first_seen_at": "2026-12-29T19:09:44+00:00",
-      "last_seen_at": "2026-12-30T10:19:40+00:00",
+      "last_seen_at": "2026-12-30T13:20:46+00:00",
       "media_url": "https://ccmixter.org/content/CSoul/CSoul_-_Somebody_Help_Me.mp3",
       "media_url_normalized": "https://ccmixter.org/content/CSoul/CSoul_-_Somebody_Help_Me.mp3",
       "page_url": "https://ccmixter.org/files/CSoul/32913",
@@ -924,7 +910,7 @@
       "sha256": "c470b788b514c3e3f09b5ca46c37dff9003bfd5316663a2772bac41e3bc2fb1e",
       "source": "ccmixter",
       "source_id": "32913",
-      "status": "candidate",
+      "status": "approved",
       "title": "Somebody Help Me",
       "title_creator_key": "somebody help me|csoul"
     },
@@ -979,11 +965,10 @@
       "queries": [
         "search:singing:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "612ea24d30b6ca63c3e1f17d218f05ca0689fb840da0300a0bb2bc9f05edf12a",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "33440",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Lamadio Tiado",
       "title_creator_key": "lamadio tiado|sackjo22"
     },
@@ -999,11 +984,10 @@
       "queries": [
         "tags:male_vocals:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "1bc0b7110974b7e1d20cda1132beee340dfd13e4f04a9c40712efabdc3127cb2",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "33579",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Orc March",
       "title_creator_key": "orc march|basematic"
     },
@@ -1039,11 +1023,10 @@
       "queries": [
         "tags:female_vocals:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "b98fb108a478513a56090bdc4447d994b0385b90e26cbde412f27a585602833d",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "33696",
-      "status": "candidate",
+      "status": "retryable",
       "title": "In Peace, The Love & Happiness Mix",
       "title_creator_key": "in peace the love happiness mix|j lang"
     },
@@ -1078,11 +1061,10 @@
       "queries": [
         "tags:vocals electronic:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "f59e91591adde0db0363023c1f6c7a0f89bf44c47f8024675511217ce495146a",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "34020",
-      "status": "candidate",
+      "status": "retryable",
       "title": "If You Can't- Rush Remix",
       "title_creator_key": "if you can t rush remix|snowfield"
     },
@@ -1098,11 +1080,10 @@
       "queries": [
         "tags:male_vocals:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "0cd56babc5ebfe9461c7fd2d63cb3a3069817a88b9167020fb5ae7ef046cc800",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "34222",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Stop (One More Time Remix 2011)",
       "title_creator_key": "stop one more time remix 2011|ghost_k ghost kollective"
     },
@@ -1118,11 +1099,10 @@
       "queries": [
         "tags:vocals electronic:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "e31eed72efbb19bf5567885b2e759629383ec61861fceda45882ff6869eaa4c7",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "34377",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Snowflake - Longing (Base Mode Chillout Mix)",
       "title_creator_key": "snowflake longing base mode chillout mix|base mode"
     },
@@ -1138,11 +1118,10 @@
       "queries": [
         "tags:male_vocals:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "c1cec5dcbde4aee1c346cae71766cc9cabcbf54155e79084e9f1eb4a49e8dd79",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "34402",
-      "status": "candidate",
+      "status": "retryable",
       "title": "There's A Better WAY !",
       "title_creator_key": "there s a better way|loveshadow"
     },
@@ -1158,11 +1137,10 @@
       "queries": [
         "tags:male_vocals:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "bf7406f79a781a2861ac4ae357ea78def2078be5497908e54945e5c95a540c45",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "34409",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Ave",
       "title_creator_key": "ave|alex"
     },
@@ -1178,11 +1156,10 @@
       "queries": [
         "tags:vocals jazz:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "666669b30ead5f248b8dfcb5177d340aff4815a62e46a2b56f09b76b4930bc0e",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "34622",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Indelible Choices Ft. SackJo22, Tom Ena & Klaus Neumaier",
       "title_creator_key": "indelible choices ft sackjo22 tom ena klaus neumaier|coruscate"
     },
@@ -1217,11 +1194,10 @@
       "queries": [
         "tags:vocals hip_hop:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "21e42f81397b5943e4a0d7672096f87d6fc864b4a207b10732be6f6367a6c912",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "34925",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Me Robo El Show Ft. Farina",
       "title_creator_key": "me robo el show ft farina|coruscate"
     },
@@ -1371,18 +1347,17 @@
       "queries": [
         "tags:vocals electronic:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "c103b938e6651b7f2baba70b9ca285e15bbec2e3aea488716bd19c51a758f1c4",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "37766",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Contemporary (Happy) Time",
       "title_creator_key": "contemporary happy time|reusenoise"
     },
     "ccmixter:37848": {
       "creator": "Nethis feat. Ivan Chew (source vocals)",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:18:34+00:00",
       "media_url": "https://ccmixter.org/content/Nethis/Nethis_-_Like_A_Child.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Nethis/Nethis_-_Like_A_Child.mp3",
       "page_url": "https://ccmixter.org/files/Nethis/37848",
@@ -1448,11 +1423,10 @@
       "queries": [
         "tags:male_vocals:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "a5a7c0aa82a0257f28c52585e3a1e8be7d1e28b912ac1a2b56c4288fd6c840cb",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "38156",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Free Music and Free Beer?",
       "title_creator_key": "free music and free beer|unreal_dm"
     },
@@ -1526,11 +1500,10 @@
       "queries": [
         "tags:vocals hip_hop:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "37e7f8854cefe0ad3832f27990686bbcc68a3d3f5e7690eccd4d79b16e6bce42",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "39304",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Free Hearts",
       "title_creator_key": "free hearts|da rippa"
     },
@@ -1625,11 +1598,10 @@
       "queries": [
         "search:singing:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "f5cf9989e8f914bbddf6a97a50e43950e328e3760e9dbf706aab890d8dcf80cf",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "40622",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Auld Lang Syne",
       "title_creator_key": "auld lang syne|jeris"
     },
@@ -1665,11 +1637,10 @@
       "queries": [
         "tags:vocals electronic:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "dd55eb765d9220f83195014690e4f546a1bd0e447b1d9c249a78951083bbcaf3",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "41137",
-      "status": "candidate",
+      "status": "retryable",
       "title": "I miss you",
       "title_creator_key": "i miss you|davchill"
     },
@@ -1705,11 +1676,10 @@
       "queries": [
         "tags:vocals hip_hop:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "f005dc4e6e3d324171a989fa3430f76ead3b75352f54bf789f284646610f7e6a",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "41593",
-      "status": "candidate",
+      "status": "retryable",
       "title": "L4M feat. Cris Supra - La Playa",
       "title_creator_key": "l4m feat cris supra la playa|l4m"
     },
@@ -1725,11 +1695,10 @@
       "queries": [
         "search:singing:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "2ebd874a590318e9ef20edcc5948ac44312f74ecc05b591eddb0582d72cb4901",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "42282",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Black Shadow",
       "title_creator_key": "black shadow|hans atom"
     },
@@ -1764,11 +1733,10 @@
       "queries": [
         "tags:vocals hip_hop:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "46349415925c59ecc7284189b748a415276801c85d7ee9378e6387b222e19f95",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "42821",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Strangers To Ourselves (ft Grapes & Gurdonark)",
       "title_creator_key": "strangers to ourselves ft grapes gurdonark|donnie ozone"
     },
@@ -1905,7 +1873,7 @@
       "creator": "Mark Neumann",
       "duplicate_of": "ccmixter:45377",
       "first_seen_at": "2026-12-29T19:09:40+00:00",
-      "last_seen_at": "2026-12-30T10:19:30+00:00",
+      "last_seen_at": "2026-12-30T13:20:38+00:00",
       "media_url": "https://ccmixter.org/content/Tigoolio/Tigoolio_-_Fatality.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Tigoolio/Tigoolio_-_Fatality.mp3",
       "page_url": "https://ccmixter.org/files/Tigoolio/45377",
@@ -1934,11 +1902,10 @@
       "queries": [
         "tags:vocals pop:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "f1723be13a1feb93ddfaabae50b639ef3bf04ea9e60ce35d89b74891b99fa8cc",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "45681",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Sunshine (feat Andres Franco)",
       "title_creator_key": "sunshine feat andres franco|funnywico"
     },
@@ -1954,11 +1921,10 @@
       "queries": [
         "tags:vocals pop:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "e1641909022501507b6cca4d9dfab05b21236b1218845dfacc000bea4f29342c",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "45845",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Ahi Vienen (Country Version)",
       "title_creator_key": "ahi vienen country version|funnywico"
     },
@@ -1985,7 +1951,7 @@
       "creator": "Madam Snowflake",
       "duplicate_of": "ccmixter:46164",
       "first_seen_at": "2026-12-29T18:51:12+00:00",
-      "last_seen_at": "2026-12-30T10:18:33+00:00",
+      "last_seen_at": "2026-12-30T13:19:57+00:00",
       "media_url": "https://ccmixter.org/content/snowflake/snowflake_-_A_Foolish_Game.mp3",
       "media_url_normalized": "https://ccmixter.org/content/snowflake/snowflake_-_A_Foolish_Game.mp3",
       "page_url": "https://ccmixter.org/files/snowflake/46164",
@@ -2052,11 +2018,10 @@
       "queries": [
         "tags:vocals jazz:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "49f05e8830f976fbab65c58eacc48b5784e3e681ca193d215136f634cc5bdb0f",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "47182",
-      "status": "candidate",
+      "status": "retryable",
       "title": "City life [Deep mix]",
       "title_creator_key": "city life deep mix|naotko"
     },
@@ -2108,11 +2073,10 @@
       "queries": [
         "tags:vocals electronic:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "a56a22790b78a1e32d09b40793562db14bf348c899db4c7f4d7bcb0fb9abebcb",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "48604",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Maman Noël 2014",
       "title_creator_key": "maman noël 2014|bluemillenium"
     },
@@ -2146,11 +2110,10 @@
       "queries": [
         "search:singing:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "b787543a4ecbc7e6295ae6c95313178a534cb2e27ecbfe2b8fdd8aa26e27f3a4",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "49214",
-      "status": "candidate",
+      "status": "retryable",
       "title": "The Weather",
       "title_creator_key": "the weather|thevillain"
     },
@@ -2158,7 +2121,7 @@
       "creator": "coruscate",
       "duplicate_of": "ccmixter:49510",
       "first_seen_at": "2026-12-29T18:41:53+00:00",
-      "last_seen_at": "2026-12-30T10:25:54+00:00",
+      "last_seen_at": "2026-12-30T13:19:12+00:00",
       "media_url": "https://ccmixter.org/content/Coruscate/Coruscate_-_No_Sense_In_Wall_Street_Ft._Hip2BCube_Doxent_Zsigmond_and_Colin_Mutchler.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Coruscate/Coruscate_-_No_Sense_In_Wall_Street_Ft._Hip2BCube_Doxent_Zsigmond_and_Colin_Mutchler.mp3",
       "page_url": "https://ccmixter.org/files/Coruscate/49510",
@@ -2171,7 +2134,7 @@
       "sha256": "9b43770df7b8b888affa804ddfdc219e70a3cdf7b8b0a7a48f678c6fc83686b5",
       "source": "ccmixter",
       "source_id": "49510",
-      "status": "candidate",
+      "status": "approved",
       "title": "No Sense In Wall Street Ft. Hip2BCube, Doxent Zsigmond and Colin Mutchler",
       "title_creator_key": "no sense in wall street ft hip2bcube doxent zsigmond and colin mutchler|coruscate"
     },
@@ -2218,7 +2181,7 @@
       "creator": "Electronoob",
       "duplicate_of": "ccmixter:50334",
       "first_seen_at": "2026-12-29T18:42:00+00:00",
-      "last_seen_at": "2026-12-30T10:25:57+00:00",
+      "last_seen_at": "2026-12-30T13:19:16+00:00",
       "media_url": "https://ccmixter.org/content/Electronoob/Electronoob_-_Hans_Atom_ft._WolfFly_-_Where_You_Are_Now_(Electronoob_Remix).mp3",
       "media_url_normalized": "https://ccmixter.org/content/Electronoob/Electronoob_-_Hans_Atom_ft._WolfFly_-_Where_You_Are_Now_(Electronoob_Remix).mp3",
       "page_url": "https://ccmixter.org/files/Electronoob/50334",
@@ -2231,7 +2194,7 @@
       "sha256": "b133e43fc38110b7ba0066034b35901c7b6130528446b3b94379e7b52e651cd2",
       "source": "ccmixter",
       "source_id": "50334",
-      "status": "candidate",
+      "status": "approved",
       "title": "Hans Atom ft. WolfFly - Where You Are Now (Electronoob Remix)",
       "title_creator_key": "hans atom ft wolffly where you are now electronoob remix|electronoob"
     },
@@ -2239,7 +2202,7 @@
       "creator": "Hans Atom",
       "duplicate_of": "ccmixter:50718",
       "first_seen_at": "2026-12-29T18:51:25+00:00",
-      "last_seen_at": "2026-12-30T10:18:54+00:00",
+      "last_seen_at": "2026-12-30T13:20:13+00:00",
       "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_Paint_the_Sky.mp3",
       "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_Paint_the_Sky.mp3",
       "page_url": "https://ccmixter.org/files/hansatom/50718",
@@ -2260,7 +2223,7 @@
       "creator": "Bluemillenium",
       "duplicate_of": "ccmixter:51690",
       "first_seen_at": "2026-12-29T18:42:06+00:00",
-      "last_seen_at": "2026-12-30T10:26:05+00:00",
+      "last_seen_at": "2026-12-30T13:19:24+00:00",
       "media_url": "https://ccmixter.org/content/Bluemillenium/Bluemillenium_-_Tell_me_again.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Bluemillenium/Bluemillenium_-_Tell_me_again.mp3",
       "page_url": "https://ccmixter.org/files/Bluemillenium/51690",
@@ -2325,11 +2288,10 @@
       "queries": [
         "tags:vocals reggae:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "604395408753f97bc3b2f1d43324b0e8b3714896657465f8253d06cc22eb4c29",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "51905",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Beat down Babylon",
       "title_creator_key": "beat down babylon|reiswerk"
     },
@@ -2345,11 +2307,10 @@
       "queries": [
         "tags:vocals electronic:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "dcdf7ebbcdbee2d7f4e4bbd90f7b2e213b0d986b4994791188d4b76b1e6eec9f",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "52990",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Destination Unknown",
       "title_creator_key": "destination unknown|devenus"
     },
@@ -2365,11 +2326,10 @@
       "queries": [
         "tags:vocals electronic:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "c3976c9cd15097325fa4626fc027204a7ba87a0a36ceda5c841692ead7903edd",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "53053",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Take It In, my Litany (Remixe)",
       "title_creator_key": "take it in my litany remixe|bluemillenium"
     },
@@ -2404,11 +2364,10 @@
       "queries": [
         "tags:female_vocals:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "44102dcc018db89f9f49ae7030043416ddc83d284fc8b6cfecdec16043ec2684",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "54335",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Hanging Eleven",
       "title_creator_key": "hanging eleven|kara square"
     },
@@ -2424,11 +2383,10 @@
       "queries": [
         "search:singing:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "2ff5445adea77c0636545c75ba5b430eb8bf6826d0a3cb78524c20b24fa5874f",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "54422",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Living Nightmare",
       "title_creator_key": "living nightmare|madam snowflake"
     },
@@ -2455,7 +2413,7 @@
       "creator": "Hans Atom",
       "duplicate_of": "ccmixter:55486",
       "first_seen_at": "2026-12-29T18:42:20+00:00",
-      "last_seen_at": "2026-12-30T10:18:12+00:00",
+      "last_seen_at": "2026-12-30T13:19:41+00:00",
       "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_Who_We_Are.mp3",
       "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_Who_We_Are.mp3",
       "page_url": "https://ccmixter.org/files/hansatom/55486",
@@ -2650,7 +2608,7 @@
     "ccmixter:57918": {
       "creator": "mykleanthony feat. Airtone",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:18:34+00:00",
       "media_url": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_I_m_Not_Sure.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_I_m_Not_Sure.mp3",
       "page_url": "https://ccmixter.org/files/mykleanthony/57918",
@@ -2678,11 +2636,10 @@
       "queries": [
         "search:singer songwriter:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "8de70a5aed676ab7496d98e2c094cc5335a5add3c01829847f19f43827a9031f",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "58322",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Singer Bait (Apoxode Mix)",
       "title_creator_key": "singer bait apoxode mix|apoxode"
     },
@@ -2698,11 +2655,10 @@
       "queries": [
         "search:singer songwriter:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "a342f2f52672a62fd514c627563987cba917c2273393534d0d5409757a5052d9",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "58464",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Singer Bait 2 (Blues Shuffle in A)",
       "title_creator_key": "singer bait 2 blues shuffle in a|admiral bob"
     },
@@ -2718,11 +2674,10 @@
       "queries": [
         "tags:vocals electronic:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "939e48513f253d54468219caeecf12e89d709761062ba3badfd62532a7be0b7c",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "58508",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Failling",
       "title_creator_key": "failling|bluemillenium"
     },
@@ -2749,7 +2704,7 @@
       "creator": "Bluemillenium",
       "duplicate_of": "ccmixter:58583",
       "first_seen_at": "2026-12-29T18:50:58+00:00",
-      "last_seen_at": "2026-12-30T10:18:18+00:00",
+      "last_seen_at": "2026-12-30T13:19:45+00:00",
       "media_url": "https://ccmixter.org/content/Bluemillenium/Bluemillenium_-_Taken_by_angels.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Bluemillenium/Bluemillenium_-_Taken_by_angels.mp3",
       "page_url": "https://ccmixter.org/files/Bluemillenium/58583",
@@ -2778,18 +2733,17 @@
       "queries": [
         "search:singer songwriter:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "3885a3d5fc58eda4bc82978689bc1c93d43dd6f1acd34c329b2ebc811bf36809",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "58742",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Happy Giftday",
       "title_creator_key": "happy giftday|apoxode"
     },
     "ccmixter:58898": {
       "creator": "Kara Square feat. Mr. Yesterday (vocals) and Tobias Weber (guitar)",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:18:34+00:00",
       "media_url": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Top_of_the_Mountain_1.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Top_of_the_Mountain_1.mp3",
       "page_url": "https://ccmixter.org/files/mindmapthat/58898",
@@ -2835,11 +2789,10 @@
       "queries": [
         "tags:vocals jazz:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "be067dbb62f33fd1481b9d4940189e62ffda02f556a866e1d73f8cbc22b9157a",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "59244",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Dirtbag",
       "title_creator_key": "dirtbag|robbero"
     },
@@ -2923,7 +2876,7 @@
     "ccmixter:60052": {
       "creator": "Zep Hurme feat. i_rebel",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:18:34+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Leaving_Babylon.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Leaving_Babylon.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/60052",
@@ -2960,7 +2913,7 @@
       "creator": "Hans Atom",
       "duplicate_of": "ccmixter:60364",
       "first_seen_at": "2026-12-29T18:51:01+00:00",
-      "last_seen_at": "2026-12-30T10:18:24+00:00",
+      "last_seen_at": "2026-12-30T13:19:49+00:00",
       "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_Tiny_Spaceships_1.mp3",
       "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_Tiny_Spaceships_1.mp3",
       "page_url": "https://ccmixter.org/files/hansatom/60364",
@@ -2989,11 +2942,10 @@
       "queries": [
         "search:singer songwriter:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "bdb57acf891905a0c0ece441d83e1e0ac9f53a04b0647b8ed1020c4c03e69315",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "60660",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Black to the Night (1000 Ways Mix)",
       "title_creator_key": "black to the night 1000 ways mix|sackjo22"
     },
@@ -3018,7 +2970,7 @@
       "creator": "J.Lang",
       "duplicate_of": "ccmixter:61786",
       "first_seen_at": "2026-12-29T18:42:03+00:00",
-      "last_seen_at": "2026-12-30T10:26:01+00:00",
+      "last_seen_at": "2026-12-30T13:19:20+00:00",
       "media_url": "https://ccmixter.org/content/djlang59/djlang59_-_Breathe_-_BLM_Mix.mp3",
       "media_url_normalized": "https://ccmixter.org/content/djlang59/djlang59_-_Breathe_-_BLM_Mix.mp3",
       "page_url": "https://ccmixter.org/files/djlang59/61786",
@@ -3047,11 +2999,10 @@
       "queries": [
         "search:singer songwriter:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "4d2b1aa680dd3bf10d19f931e40f61d213e119ccb4fc74e25178891af0b6752f",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "62202",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Wanderer (Take 2)",
       "title_creator_key": "wanderer take 2|admiral bob"
     },
@@ -3059,7 +3010,7 @@
       "creator": "Kara Square",
       "duplicate_of": "ccmixter:62227",
       "first_seen_at": "2026-12-29T19:10:06+00:00",
-      "last_seen_at": "2026-12-30T10:20:28+00:00",
+      "last_seen_at": "2026-12-30T13:20:58+00:00",
       "media_url": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Where_the_Moon_Shines_Bright_1.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Where_the_Moon_Shines_Bright_1.mp3",
       "page_url": "https://ccmixter.org/files/mindmapthat/62227",
@@ -3080,7 +3031,7 @@
       "creator": "KimeraMusical.com",
       "duplicate_of": "ccmixter:63368",
       "first_seen_at": "2026-12-29T18:51:32+00:00",
-      "last_seen_at": "2026-12-30T10:19:05+00:00",
+      "last_seen_at": "2026-12-30T13:20:21+00:00",
       "media_url": "https://ccmixter.org/content/KimeraMusical/KimeraMusical_-_Strike_the_Root_Produced_by_KimeraMusical.com.mp3",
       "media_url_normalized": "https://ccmixter.org/content/KimeraMusical/KimeraMusical_-_Strike_the_Root_Produced_by_KimeraMusical.com.mp3",
       "page_url": "https://ccmixter.org/files/KimeraMusical/63368",
@@ -3129,18 +3080,17 @@
       "queries": [
         "tags:vocals rock:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "178ad145cb7f1628cbe94e757686a8652961831980f1027696502994d22f12a3",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "63518",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Sackjo22_Indelible Choices Choices May Change II",
       "title_creator_key": "sackjo22_indelible choices choices may change ii|malredeszik"
     },
     "ccmixter:64191": {
       "creator": "Zep Hurme feat. Lisa DeBenedictis",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:18:34+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/64191",
@@ -3179,7 +3129,7 @@
       "creator": "Rataxes",
       "duplicate_of": "ccmixter:65705",
       "first_seen_at": "2026-12-29T18:51:37+00:00",
-      "last_seen_at": "2026-12-30T10:19:18+00:00",
+      "last_seen_at": "2026-12-30T13:20:30+00:00",
       "media_url": "https://ccmixter.org/content/Rataxes/Rataxes_-_Trancemutate.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Rataxes/Rataxes_-_Trancemutate.mp3",
       "page_url": "https://ccmixter.org/files/Rataxes/65705",
@@ -3208,11 +3158,10 @@
       "queries": [
         "search:singer songwriter:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "8592134f8a3220a5cabe6cffadc3362495f6e67946f9237dad23550ec3a38bcb",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "65897",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Vocalist Sting Operation",
       "title_creator_key": "vocalist sting operation|admiral bob"
     },
@@ -3228,11 +3177,10 @@
       "queries": [
         "tags:vocals jazz:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "d6adc173a3f0d0c49bdfc868dd8895b8b67413839cff048d3ecda8cbc8146a31",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "65997",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Wack Biz (frippertronics mix)",
       "title_creator_key": "wack biz frippertronics mix|zenboy1955"
     },
@@ -3267,18 +3215,17 @@
       "queries": [
         "search:singing:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "83efb4395f73f9aa3ce89b1be138902d13362b077d7efecc7e6ab646ae75c4fa",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "66403",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Pulse",
       "title_creator_key": "pulse|radioontheshelf"
     },
     "ccmixter:66421": {
       "creator": "Bocrew feat. THEDEEPR",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T10:26:41+00:00",
+      "last_seen_at": "2026-12-30T13:18:34+00:00",
       "media_url": "https://ccmixter.org/content/BOCrew/BOCrew_-_R_ves_et_Perspectives_album_Promo.mp3",
       "media_url_normalized": "https://ccmixter.org/content/BOCrew/BOCrew_-_R_ves_et_Perspectives_album_Promo.mp3",
       "page_url": "https://ccmixter.org/files/BOCrew/66421",
@@ -3298,7 +3245,7 @@
       "creator": "Klaus_N",
       "duplicate_of": "ccmixter:6647",
       "first_seen_at": "2026-12-29T18:51:44+00:00",
-      "last_seen_at": "2026-12-30T10:19:23+00:00",
+      "last_seen_at": "2026-12-30T13:20:34+00:00",
       "media_url": "https://ccmixter.org/content/Klaus_Neumaier/Klaus_Neumaier_-_Ophelia_s_Song.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Klaus_Neumaier/Klaus_Neumaier_-_Ophelia_s_Song.mp3",
       "page_url": "https://ccmixter.org/files/Klaus_Neumaier/6647",
@@ -3327,11 +3274,10 @@
       "queries": [
         "search:singing:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "a4846177317c92e3f05504203156c106eb3fef2311bc3ab4ecc2c16e0a0348e1",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "66902",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Monks On Mead",
       "title_creator_key": "monks on mead|radioontheshelf"
     },
@@ -3347,11 +3293,10 @@
       "queries": [
         "tags:male_vocals:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "3ca995fb0e6c6e9c55eaa6d889150186e161fab8bc7ed936a652b86bf4a8a98a",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "6855",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Time to Take Out the Trash (bill berry mix)",
       "title_creator_key": "time to take out the trash bill berry mix|william berry"
     },
@@ -3386,11 +3331,10 @@
       "queries": [
         "search:song vocals:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "8ce8688edfd2e0b82e610d75d962b1a0f08fa0430d5104667fbf98f057b6b01d",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "7785",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Awel",
       "title_creator_key": "awel|stefsax"
     },
@@ -3415,7 +3359,7 @@
       "creator": "Ghost_k (Ghost Kollective)",
       "duplicate_of": "ccmixter:8721",
       "first_seen_at": "2026-12-29T18:41:50+00:00",
-      "last_seen_at": "2026-12-30T10:25:50+00:00",
+      "last_seen_at": "2026-12-30T13:19:08+00:00",
       "media_url": "https://ccmixter.org/content/Ghost_k/Ghost_k_-_Stop_(blue_mix).mp3",
       "media_url_normalized": "https://ccmixter.org/content/Ghost_k/Ghost_k_-_Stop_(blue_mix).mp3",
       "page_url": "https://ccmixter.org/files/Ghost_k/8721",
@@ -3444,11 +3388,10 @@
       "queries": [
         "tags:vocals rock:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
-      "sha256": "466cf440e817fd41eab802e16e6575616344f4f6859f22f28d429d3ede1bb8d2",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "ccmixter",
       "source_id": "8859",
-      "status": "candidate",
+      "status": "retryable",
       "title": "U_F_O Remix \" Fixing My Brain \"",
       "title_creator_key": "u_f_o remix fixing my brain|u_f_o"
     },
@@ -17375,11 +17318,10 @@
       "queries": [
         "Audio files of traditional music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "a665206c4f0343f9b5a509b6e89ed48e14a6a94a15fd05fdae5efcab42f1cd83",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "114034162",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Dongdaemun nori.wav",
       "title_creator_key": "dongdaemun nori wav|한국저작권위원회"
     },
@@ -17546,11 +17488,10 @@
       "queries": [
         "Audio files of vocal music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "827cf92e0ae0b45535f3331390df77c4378ff1cc69373ed3f2cf7665565ba105",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "12681699",
-      "status": "candidate",
+      "status": "retryable",
       "title": "6 quant ce vendra.ogg",
       "title_creator_key": "6 quant ce vendra ogg|antoine busnois ca 1430 1492 composer asteria recorder and uploader"
     },
@@ -17585,11 +17526,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "f96e34e7d1e0c7bf9be29689301820448aa9e64031ade3288010b89f634b1024",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "127735210",
-      "status": "candidate",
+      "status": "retryable",
       "title": "IMSLP206803-WIMA.9799-BWV2 I Sco",
       "title_creator_key": "imslp206803 wima 9799 bwv2 i sco|michel rondeau"
     },
@@ -17605,11 +17545,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "dacd9ec108c36162442f13f3b422441b0aa99e898638c3445f23053b18463053",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "127735213",
-      "status": "candidate",
+      "status": "retryable",
       "title": "IMSLP206808-WIMA.318c-BWV2 VI Sco",
       "title_creator_key": "imslp206808 wima 318c bwv2 vi sco|michel rondeau"
     },
@@ -17626,11 +17565,10 @@
       "queries": [
         "Audio files of female vocalists"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "1b0fc133c260b35c2a29a979e1d14e54262fed11be2c861b5abeff20418482a0",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "128461485",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Our Great Virginia.ogg",
       "title_creator_key": "our great virginia ogg|dn anthems"
     },
@@ -17818,11 +17756,10 @@
       "queries": [
         "Audio files of songs in English"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "d984d0e1d684ff7106545905f53e37b743d27c8e6d0b807caabd7cf3fdcf0139",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "143294407",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Boykisser song",
       "title_creator_key": "boykisser song|studi01"
     },
@@ -17972,11 +17909,10 @@
       "queries": [
         "Audio files of vocal music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "b4870ac5cb96c20f318e8db25de926b23bf497aaa899295a1d54178d9dfbca73",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "150579721",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Abunbshmayo.ogg",
       "title_creator_key": "abunbshmayo ogg|paddymacconghaile"
     },
@@ -18145,11 +18081,10 @@
       "queries": [
         "Audio files of folk music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "12770202792f69d73bb9ca56dfd73f03582a7043041f87762bc64d35aadf9a3b",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "16347920",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Cinquefoil.ogg",
       "title_creator_key": "cinquefoil ogg|tony doré 1986"
     },
@@ -18166,11 +18101,10 @@
       "queries": [
         "Audio files of folk music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "fd664f10c46a9f6ba6d64ed131917841d894eb29b0bd21004c3cc24ba7fb69dd",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "16347922",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Breakdown.ogg",
       "title_creator_key": "breakdown ogg|tony doré 2005"
     },
@@ -18263,11 +18197,10 @@
       "queries": [
         "Audio files of songs in English"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "5c9587ee52b92a30df999217d0c54a0754a5b1a836dec422269815becb6adc53",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "171162561",
-      "status": "candidate",
+      "status": "retryable",
       "title": "People Posture Play Pretend (feat. ANRI) - official audio.ogg",
       "title_creator_key": "people posture play pretend feat anri official audio ogg|jamie paige jamiep"
     },
@@ -18284,11 +18217,10 @@
       "queries": [
         "Audio files of songs in English"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "c4cc276b3dbeb61d6786e09c8f4f442ca9f6b6b6e1068d61c5d2f19961a937a7",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "171163220",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Encore (feat. GUMI English) - official audio.ogg",
       "title_creator_key": "encore feat gumi english official audio ogg|jamie paige jamiep"
     },
@@ -18477,11 +18409,10 @@
         "Audio files of songs in English",
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "46388525b7075165c36c7db8c28331788cfa98ec67c4b6b06c8b7ad7a60eb637",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "18393001",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Ilkley Moor Bar T'at.ogg",
       "title_creator_key": "ilkley moor bar t at ogg|kildwyke"
     },
@@ -18498,11 +18429,10 @@
       "queries": [
         "Audio files of songs in English"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "8cdfa85fa2b81264445625f987e32554d169625200e9127aed901b12af80cb7a",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "18410669",
-      "status": "candidate",
+      "status": "retryable",
       "title": "John Hoopie - Don't You Know.ogg",
       "title_creator_key": "john hoopie don t you know ogg|john hoopie"
     },
@@ -18671,11 +18601,10 @@
       "queries": [
         "Audio files of male singing"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "04bd2ea16e0c11d1e0d8c33d1d257d2901a68ffb820f6b2d828c7d9ba69d501f",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "20694131",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Captaine Tobias Hume - Tobacco, No.3 The First Part of Ayres - The Musicall Humours1605.ogg",
       "title_creator_key": "captaine tobias hume tobacco no 3 the first part of ayres the musicall humours1605 ogg|dr phillip w serna"
     },
@@ -19110,11 +19039,10 @@
       "queries": [
         "Audio files of vocal music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "dd1571f089bf5a05ebe47722b3b2f59101907f2b5893778dba560b2d665c0743",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "2690148",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Franz Schubert - Ellens dritter Gesang.oga",
       "title_creator_key": "franz schubert ellens dritter gesang oga|composed by franz schubert"
     },
@@ -19868,11 +19796,10 @@
       "queries": [
         "Audio files of folk music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "93a8a189416ca8f793a4cea9afc37a3084e7336fbfb6c4f58537baa02abb77d5",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "3065918",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Dancing Willow - Demo-CD 2007 03 - The old grey goose.ogg",
       "title_creator_key": "dancing willow demo cd 2007 03 the old grey goose ogg|trad"
     },
@@ -20742,11 +20669,10 @@
         "Audio files of songs in English",
         "Audio files of male singing"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "df27df7ecbcd95570486c7ca41b1bda3d42595f0e223f238f475e2a2e01e4665",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "4213528",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Gotyourcopy.ogg",
       "title_creator_key": "gotyourcopy ogg|sweetandy"
     },
@@ -20763,11 +20689,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "1065276c54226e4f73b3eedd19ed98399725feb096fab1e3a9c4bcb1c2ffc7f1",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "42930687",
-      "status": "candidate",
+      "status": "retryable",
       "title": "IMSLP206675-WIMA 3f70-BWV1(VI)Sco.ogg",
       "title_creator_key": "imslp206675 wima 3f70 bwv1 vi sco ogg|michel rondeau part of the werner icking music collection"
     },
@@ -20784,11 +20709,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "3287261a38a976666c65bf6a0b3c75b3f8dcf42663adf1eca5d0579b33850399",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "42930692",
-      "status": "candidate",
+      "status": "retryable",
       "title": "IMSLP206670-WIMA b627-BWV1(I)Sco.ogg",
       "title_creator_key": "imslp206670 wima b627 bwv1 i sco ogg|michel rondeau part of the werner icking music collection"
     },
@@ -20805,11 +20729,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "6ce48703cc65c67b4ac121222f0131049d6eee238c754d2786bfd1c0abf7a601",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "42935319",
-      "status": "candidate",
+      "status": "retryable",
       "title": "IMSLP206808-WIMA.318c-BWV2(VI)Sco.ogg",
       "title_creator_key": "imslp206808 wima 318c bwv2 vi sco ogg|michel rondeau"
     },
@@ -20826,11 +20749,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "98abf2627f7446c85612feb64a908606d47deafb664f7b9a15b7a8a931316838",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "42935325",
-      "status": "candidate",
+      "status": "retryable",
       "title": "IMSLP206803-WIMA.9799-BWV2(I)Sco.ogg",
       "title_creator_key": "imslp206803 wima 9799 bwv2 i sco ogg|michel rondeau"
     },
@@ -21188,11 +21110,10 @@
       "queries": [
         "Audio files of folk music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "4fc9ef84184e63fa48e82560cdb02affc4fbb39dfac013c44736bea50bf94164",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "46955983",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Leis a Lurrighan.ogg",
       "title_creator_key": "leis a lurrighan ogg|ceili moss performer unknown author"
     },
@@ -21474,11 +21395,10 @@
       "queries": [
         "Audio files of songs"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "2ef56b3a843e05f7ae0e5cb4e7bbb7a3d3e8013996fa22037e329b152cef51c8",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "4972019",
-      "status": "candidate",
+      "status": "retryable",
       "title": "08-rock-n-roll.ogg",
       "title_creator_key": "08 rock n roll ogg|karel schmiedberger ml koza nozdra http kozanozdra kinosal cz"
     },
@@ -22228,11 +22148,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "5eaaccd0f0c14bb6c24091e4e391445916d50d7e22cbd95a70a88140606fda67",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "62008861",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Byrd 4-Part Mass - Agnus Dei.ogg",
       "title_creator_key": "byrd 4 part mass agnus dei ogg|performers ensemble morales composer william byrd c 1539 1623"
     },
@@ -22249,11 +22168,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "5a6057006c230800f70b0b4597989134c256121550ae5d13bc014fce92c4e205",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "62008862",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Byrd 4-Part Mass - Sanctus.ogg",
       "title_creator_key": "byrd 4 part mass sanctus ogg|performers ensemble morales composer william byrd c 1539 1623"
     },
@@ -22270,11 +22188,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "dc37995994f23456f5ac3fbe59fe23dce9917ed362569f1431020587b607ec82",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "62008863",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Byrd 4-Part Mass - Credo.ogg",
       "title_creator_key": "byrd 4 part mass credo ogg|performers ensemble morales composer william byrd c 1539 1623"
     },
@@ -22291,11 +22208,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "9b57135b041947f5a68bbe3da527b1db295476cfa90556e41fe49f741073fa97",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "62008865",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Byrd 4-Part Mass - Gloria.ogg",
       "title_creator_key": "byrd 4 part mass gloria ogg|performers ensemble morales composer william byrd c 1539 1623"
     },
@@ -22312,11 +22228,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "2052a6eca4db555d99b0262d97f48ce5fcc53f1a06a1335dc99a378248769191",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "62008866",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Byrd 4-Part Mass - Kyrie.ogg",
       "title_creator_key": "byrd 4 part mass kyrie ogg|performers ensemble morales composer william byrd c 1539 1623"
     },
@@ -22637,11 +22552,10 @@
       "queries": [
         "Audio files of folk music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "d495bc3428d9458d499a32ea1e5938c7db57a86c759409e22f83f9db965c0e94",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "64734994",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Fiddles McGinty (ISRC USUAN1400051).mp3",
       "title_creator_key": "fiddles mcginty isrc usuan1400051 mp3|kevin macleod"
     },
@@ -22752,11 +22666,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "49a22c0c97b0384076383e03da0c9e57dd4c75747395d5e9b38df58c6f97c5cb",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "6638225",
-      "status": "candidate",
+      "status": "retryable",
       "title": "7.Mnogaia Leta.ogg",
       "title_creator_key": "7 mnogaia leta ogg|композитор дмитрий бортнянски 1751 1825 продуцент д р емилиян станков изпълнение хор при православен храм света троица пловдив с диригент весела гелева"
     },
@@ -22773,11 +22686,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "8b12061d63b515878355ce9b9e06075ab6d3880a035c456b64f4d9cf2281c8bc",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "6638249",
-      "status": "candidate",
+      "status": "retryable",
       "title": "3.Otche Nach.ogg",
       "title_creator_key": "3 otche nach ogg|композитор дубенски продуцент д р емилиян станков изпълнение д р емилиян станков и хор при православен храм света троица пловдив с диригент весела гелева"
     },
@@ -23554,11 +23466,10 @@
       "queries": [
         "Audio files of songs in English"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "13ece373908fd9ab10f14e3e8fbc253febfb3520766dd868d3b8ce898c37292f",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "7756334",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Over The River And Through The Wood.ogg",
       "title_creator_key": "over the river and through the wood ogg|grantyny"
     },
@@ -23575,11 +23486,10 @@
       "queries": [
         "Audio files of songs in English"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "e85b6927408ed240d97820cb7c4e8e87a9032e5a0d2626f0d6a832af8f55caf3",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "7756582",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Harvest Hymn.ogg",
       "title_creator_key": "harvest hymn ogg|grantyny"
     },
@@ -23653,11 +23563,10 @@
       "queries": [
         "Audio files of songs"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "0a0673eaa0936cc67f501c3967db4fa5ba48c11130d20541e8fe2d57351315c4",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "78769035",
-      "status": "candidate",
+      "status": "retryable",
       "title": "02-Od-francyji",
       "title_creator_key": "02 od francyji|borys kozielski"
     },
@@ -23674,11 +23583,10 @@
       "queries": [
         "Audio files of songs"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "ac345dbc5c42aca2e7250f663bec59572c3c10c680a2a1ad3b94ce36635e6b67",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "78769036",
-      "status": "candidate",
+      "status": "retryable",
       "title": "01-Moja-mamuliczko",
       "title_creator_key": "01 moja mamuliczko|borys kozielski"
     },
@@ -23695,11 +23603,10 @@
       "queries": [
         "Audio files of songs"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "2eadbb998da9f727a0fb5ac803ea29a4a9b9fedf73f2065f524e59a80c9bc359",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "78769037",
-      "status": "candidate",
+      "status": "retryable",
       "title": "03-Nieszczesliwa-ta-wojenka",
       "title_creator_key": "03 nieszczesliwa ta wojenka|borys kozielski"
     },
@@ -23716,11 +23623,10 @@
       "queries": [
         "Audio files of songs"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "000f82dd4eb6a56a81ea62e250ac2dadf3aa06586045ad5e6375ded368e9e7bb",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "78769038",
-      "status": "candidate",
+      "status": "retryable",
       "title": "06-Snilo-sie-Marysi",
       "title_creator_key": "06 snilo sie marysi|borys kozielski"
     },
@@ -23737,11 +23643,10 @@
       "queries": [
         "Audio files of songs"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "f5106221edfa3f85ecf581a855ec80e2338e79f3088a5e3fa26973616cdf630b",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "78769039",
-      "status": "candidate",
+      "status": "retryable",
       "title": "04-Wedle-Dunaju",
       "title_creator_key": "04 wedle dunaju|borys kozielski"
     },
@@ -23758,11 +23663,10 @@
       "queries": [
         "Audio files of songs"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "12ae1f86e2dd1e68321b573cac245b3b7103c306f1de95493fd37ca28e50f5e6",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "78769040",
-      "status": "candidate",
+      "status": "retryable",
       "title": "05-Swiec-miesiaczku",
       "title_creator_key": "05 swiec miesiaczku|borys kozielski"
     },
@@ -23779,11 +23683,10 @@
       "queries": [
         "Audio files of songs"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "f3769266364b7b9cb60089f6f0bd17e7ce9f6d5122867dd459058ac11f44975c",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "78769041",
-      "status": "candidate",
+      "status": "retryable",
       "title": "07-Po-cieplym-deszczu.mp3",
       "title_creator_key": "07 po cieplym deszczu mp3|borys kozielski"
     },
@@ -23800,11 +23703,10 @@
       "queries": [
         "Audio files of songs"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "4393cc4d8d35e71b0a045fd2dd82ae20f199a1df71b80b76507ed8827906ee41",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "78769043",
-      "status": "candidate",
+      "status": "retryable",
       "title": "08-Czegos-taki-smutny.mp3",
       "title_creator_key": "08 czegos taki smutny mp3|borys kozielski"
     },
@@ -23821,11 +23723,10 @@
       "queries": [
         "Audio files of songs"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "38f3b0385ea13e97422e90ae50759b73f1087e4f9de2fa0d167d10c23237a7cd",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "78769045",
-      "status": "candidate",
+      "status": "retryable",
       "title": "09-Z-poniedzialku.mp3",
       "title_creator_key": "09 z poniedzialku mp3|borys kozielski"
     },
@@ -23842,11 +23743,10 @@
       "queries": [
         "Audio files of songs"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "f62637d4433add2ca70384793fd0ed4a9e2b21029a306a74a89ff113d29bff52",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "78769046",
-      "status": "candidate",
+      "status": "retryable",
       "title": "10-Na-laskowskiem-polu.mp3",
       "title_creator_key": "10 na laskowskiem polu mp3|borys kozielski"
     },
@@ -23882,11 +23782,10 @@
       "queries": [
         "Audio files of songs"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "828b843a21ecf3388a2024bf9297bb7d7432470d8179a20685bfcdf570958c79",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "78769048",
-      "status": "candidate",
+      "status": "retryable",
       "title": "11-Moja-mila-na-kierchowie.mp3",
       "title_creator_key": "11 moja mila na kierchowie mp3|borys kozielski"
     },
@@ -23997,11 +23896,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "48b2c095cc757bacf23def6ed09a3342f4de0be95e9783e2d6cf523e995dad50",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "82809098",
-      "status": "candidate",
+      "status": "retryable",
       "title": "Byrd - Ave Verum Corpus (Stile Antico).ogg",
       "title_creator_key": "byrd ave verum corpus stile antico ogg|stpaulsindy"
     },
@@ -24056,11 +23954,10 @@
       "queries": [
         "Audio files of choral music"
       ],
-      "reason": "Downloaded and quarantined; listening and rights review required",
-      "sha256": "0cf4528194ffd9ab96274d28c24e7ea1d49b54ef44a98a80ee726960096a8c1a",
+      "reason": "Quarantined file was lost; eligible for download again",
       "source": "wikimedia_commons",
       "source_id": "89346911",
-      "status": "candidate",
+      "status": "retryable",
       "title": "La Guerre by Clément Janequin.ogg",
       "title_creator_key": "la guerre by clément janequin ogg|struhs"
     },
