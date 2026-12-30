@@ -26,7 +26,7 @@ jobs:
       - run: python -m pytest -q
       - run: python -u import_approved_tracks.py
       - name: Report unused approved duration before rendering
-        run: python -u production_capacity.py --target-seconds 1201
+        run: python -u production_capacity.py --target-seconds 900
       - run: python -u main.py --record-used "run-${{ github.run_id }}"
       - name: Full decode check and report
         run: |
