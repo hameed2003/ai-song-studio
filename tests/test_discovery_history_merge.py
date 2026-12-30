@@ -146,6 +146,31 @@ class DiscoveryHistoryMergeTests(unittest.TestCase):
         self.assertEqual(set(merged["records"]), {"ccmixter:1", "wikimedia:2"})
         self.assertEqual(merged["records"]["ccmixter:1"]["status"], "candidate")
 
+    def test_legacy_explicit_source_rejection_reasons_override_unreviewed_candidates(self):
+        reasons = (
+            "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+            "Title, API tags or filename explicitly identifies a stem, a cappella or non-song file",
+            "Title/category indicates speech, a cappella or isolated voice",
+        )
+        candidate = self.record("candidate", reason="Downloaded and quarantined")
+        for reason in reasons:
+            with self.subTest(reason=reason):
+                rejected = self.record("rejected", version=1, reason=reason)
+                merged = merge_record(candidate, rejected)
+                self.assertEqual(merged["status"], "rejected")
+                self.assertEqual(merged["reason"], reason)
+
+    def test_structured_policy_rejection_overrides_candidate_but_not_approval(self):
+        candidate = self.record("candidate")
+        rejected = self.record(
+            "rejected",
+            reason="legacy reason",
+            policy_decision="explicit_source_rejection",
+        )
+        self.assertEqual(merge_record(candidate, rejected)["status"], "rejected")
+        approved = self.record("approved", reason="owner approval")
+        self.assertEqual(merge_record(approved, rejected)["status"], "approved")
+
 
 if __name__ == "__main__":
     unittest.main()
