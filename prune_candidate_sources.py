@@ -85,11 +85,15 @@ def prune_directory(
         raise RuntimeError(f"Candidate manifest is unreadable; refusing to prune: {exc}") from exc
 
     kept, removed = prune_manifest(manifest, disabled_sources)
-    removed_bytes = 0
+    targets = []
     for filename in removed:
         target = (directory / filename).resolve()
         if target.parent != directory:
             raise ValueError(f"Refusing to delete a path outside the candidate directory: {filename}")
+        targets.append(target)
+
+    removed_bytes = 0
+    for target in targets:
         if target.is_file():
             removed_bytes += target.stat().st_size
             target.unlink()
