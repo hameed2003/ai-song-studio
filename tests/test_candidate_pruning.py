@@ -26,13 +26,18 @@ class CandidatePruningTests(unittest.TestCase):
             "full-stems.mp3": {
                 "discovery_source": "ccMixter",
                 "title": "We The People (Full Stems)",
+                "source_page_tags": ["male vocals", "guitar"],
+            },
+            "tagged-stems.mp3": {
+                "discovery_source": "ccMixter",
+                "title": "Complete Vocal Song",
                 "source_page_tags": ["male vocals", "guitar", "stems"],
             },
             "commons_song.ogg": {"discovery_source": "Wikimedia Commons"},
         }
         kept, removed = prune_manifest(manifest, {"internet_archive"})
         self.assertEqual(set(removed), {"ia_song.mp3", "acapella.mp3", "ccplus-stem.mp3", "full-stems.mp3"})
-        self.assertEqual(set(kept), {"cc_song.mp3", "commons_song.ogg"})
+        self.assertEqual(set(kept), {"cc_song.mp3", "commons_song.ogg", "tagged-stems.mp3"})
         self.assertEqual(kept["cc_song.mp3"]["audio_screening"]["status"], "not_run")
         self.assertIn("positive controls", kept["cc_song.mp3"]["audio_screening"]["reason"])
         self.assertTrue(kept["cc_song.mp3"]["human_listening_required"])
