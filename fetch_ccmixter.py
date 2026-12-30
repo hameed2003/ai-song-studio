@@ -222,6 +222,20 @@ def is_obvious_non_song(title: str, tags: str, filenames: str) -> bool:
     )
 
 
+def explicit_non_song_reason(title: str, api_tags: str, page_tags: list[str], filename: str) -> str | None:
+    """Reject only unambiguous a-cappella or isolated-stem declarations."""
+    combined = " ".join((title, api_tags, " ".join(page_tags), filename)).casefold()
+    explicit_terms = (
+        "a cappella", "a capella", "acapella", "acappella",
+        "ccplus stem", "vocal stem", "isolated vocal", "isolated vocals",
+        "instrumental only", "instrumental-only", "backing track", "karaoke",
+    )
+    for term in explicit_terms:
+        if re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", combined):
+            return f"Explicit source metadata identifies a cappella/isolated-stem content: {term}"
+    return None
+
+
 def best_audio_file(files: list[dict]) -> tuple[str, str] | None:
     candidates = []
     for item in files:
@@ -438,10 +452,23 @@ def main() -> None:
             filename, direct_url = chosen
 
             api_tags = clean(info.get("usertags") or info.get("tags") or row.get("usertags") or row.get("tags"))
-            # Page-level tags are shown to the owner but not used as a hard
-            # rejection signal: unrelated upload-page tags caused false negatives.
+            # Page tags may be noisy, so reject only high-confidence explicit
+            # a-cappella/stem declarations there; broad spoken-word flags still
+            # use the API metadata path above.
             page_tags = fetch_page_tags(page_url)
             tags = " ".join(filter(None, [api_tags, " ".join(page_tags)]))
+            explicit_reason = explicit_non_song_reason(title, api_tags, page_tags, filename)
+            if explicit_reason:
+                history.remember(
+                    "ccmixter", upload_id, title=title, creator=artist,
+                    page_url=page_url, media_url=direct_url, query=term,
+                    status="rejected", reason=explicit_reason,
+                    policy_version=DISCOVERY_POLICY_VERSION,
+                )
+                history.save()
+                print(f"Skipped ccMixter upload {upload_id}: {explicit_reason}.", flush=True)
+                continue
+
             if is_obvious_non_song(title, api_tags, filename):
                 history.remember(
                     "ccmixter", upload_id, title=title, creator=artist,
