@@ -1471,7 +1471,7 @@
     "ccmixter:40506": {
       "creator": "Kamihamiha",
       "first_seen_at": "2026-12-30T09:21:52+00:00",
-      "last_seen_at": "2026-12-30T09:21:56+00:00",
+      "last_seen_at": "2026-12-30T09:25:14.576Z",
       "media_url": "https://ccmixter.org/content/Kamihamiha/Kamihamiha_-_Kamihamiha_-_We_The_People_Will_Not_Be_Chipped_(Full_Stems).mp3",
       "media_url_normalized": "https://ccmixter.org/content/Kamihamiha/Kamihamiha_-_Kamihamiha_-_We_The_People_Will_Not_Be_Chipped_(Full_Stems).mp3",
       "page_url": "https://ccmixter.org/files/Kamihamiha/40506",
@@ -1480,13 +1480,14 @@
       "queries": [
         "tags:vocals hip_hop:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
+      "reason": "Rejected during final audit: title explicitly identifies Full Stems; isolated stems are not accepted as complete songs.",
       "sha256": "4d01b5257fbd73a9621124e41d84166e4f60fe10447f73484f527f271b742a0d",
       "source": "ccmixter",
       "source_id": "40506",
-      "status": "candidate",
+      "status": "rejected",
       "title": "Kamihamiha! - We The People Will Not Be Chipped (Full Stems)",
-      "title_creator_key": "kamihamiha we the people will not be chipped full stems|kamihamiha"
+      "title_creator_key": "kamihamiha we the people will not be chipped full stems|kamihamiha",
+      "policy_decision": "explicit_source_rejection"
     },
     "ccmixter:40622": {
       "creator": "Jeris",
