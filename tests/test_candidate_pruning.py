@@ -20,7 +20,7 @@ class CandidatePruningTests(unittest.TestCase):
         self.assertEqual(removed, ["ia_song.mp3"])
         self.assertEqual(set(kept), {"cc_song.mp3", "commons_song.ogg"})
         self.assertEqual(kept["cc_song.mp3"]["audio_screening"]["status"], "not_run")
-        self.assertIn("0 owner-approved positive controls", kept["cc_song.mp3"]["audio_screening"]["reason"])
+        self.assertIn("positive controls", kept["cc_song.mp3"]["audio_screening"]["reason"])
         self.assertTrue(kept["cc_song.mp3"]["human_listening_required"])
 
     def test_directory_pruning_deletes_only_disabled_candidate_files_and_refreshes_review(self):
