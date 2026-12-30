@@ -249,3 +249,16 @@ jobs:
           path: discovery_history.json
           if-no-files-found: ignore
           retention-days: 30
+
+      # Small review bundle: scores and review page without the large audio quarantine.
+      - name: Upload compact scored review bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-music-review
+          path: |
+            songs/candidates/review.html
+            output/music_quality_report.json
+            output/production_capacity.json
+          if-no-files-found: error
+          retention-days: 30
