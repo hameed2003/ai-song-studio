@@ -41,7 +41,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Validate discovery scripts
-        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py discovery_history.py merge_discovery_history.py prune_candidate_sources.py
+        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py candidate_evidence.py discovery_history.py merge_discovery_history.py prune_candidate_sources.py
 
       # Recover the previous quarantine bundle so older candidate files remain
       # available across separate GitHub Actions runners. A one-time request can
