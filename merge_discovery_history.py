@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -37,7 +37,7 @@ def newest_record(records: list[dict]) -> dict:
         records,
         key=lambda record: (
             int(record.get("policy_version", 0) or 0),
-            parse_time(record.get("last_seen_at")) or datetime.min,
+            parse_time(record.get("last_seen_at")) or datetime.min.replace(tzinfo=timezone.utc),
         ),
     )
 
@@ -46,8 +46,9 @@ def merge_record(left: dict, right: dict) -> dict:
     if not isinstance(left, dict) or not isinstance(right, dict):
         raise ValueError("Discovery records must be JSON objects")
 
-    merged = dict(newest_record([left, right]))
-    older = left if merged is not left else right
+    winner = newest_record([left, right])
+    older = right if winner is left else left
+    merged = dict(winner)
     for key, value in older.items():
         if key not in merged or merged[key] in (None, "", [], {}):
             merged[key] = value
