@@ -122,6 +122,21 @@ class CandidatePruningTests(unittest.TestCase):
             self.assertTrue(outside.exists())
             self.assertTrue((root / "safe.mp3").exists())
 
+    def test_ccmixter_attribution_label_is_normalized_to_importable_https_cc_by(self):
+        manifest = {
+            "legacy_ccmixter.mp3": {
+                "discovery_source": "ccMixter",
+                "license": "Attribution (3.0)",
+                "license_url": "http://creativecommons.org/licenses/by/3.0/",
+                "discovery_tags": "male vocals guitar",
+            }
+        }
+        kept, removed = prune_manifest(manifest, set())
+        self.assertEqual(removed, [])
+        item = kept["legacy_ccmixter.mp3"]
+        self.assertEqual(item["license"], "CC BY 3.0")
+        self.assertEqual(item["license_url"], "https://creativecommons.org/licenses/by/3.0/")
+
 
 if __name__ == "__main__":
     unittest.main()
