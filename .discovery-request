@@ -1,4 +1,4 @@
-request_id=2026-12-30-phase-two-final-quality-review-v10
+request_id=2026-12-30-phase-two-final-quality-review-v11
 # Restore the latest branch quarantine and persistent history.
 # Prune only explicit a-cappella/isolated-stem and disabled-source files; preserve all owner approvals.
 # Persist structured source-policy rejections and preserve them across all future history merges.
