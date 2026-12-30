@@ -1,5 +1,5 @@
 {
-  "record_count": 1303,
+  "record_count": 1366,
   "records": {
     "ccmixter:14514": {
       "creator": "mullion",
@@ -249,14 +249,15 @@
       "creator": "wellman",
       "duplicate_of": "ccmixter:21636",
       "first_seen_at": "2026-12-29T18:51:17+00:00",
-      "last_seen_at": "2026-12-30T10:26:19+00:00",
+      "last_seen_at": "2026-12-30T21:17:27+00:00",
       "media_url": "https://ccmixter.org/content/wellman/wellman_-_On_Your_Grave.mp3",
       "media_url_normalized": "https://ccmixter.org/content/wellman/wellman_-_On_Your_Grave.mp3",
       "page_url": "https://ccmixter.org/files/wellman/21636",
       "page_url_normalized": "https://ccmixter.org/files/wellman/21636",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "search:vocal band:offset=30"
+        "search:vocal band:offset=30",
+        "search:english vocals:offset=30"
       ],
       "reason": "Downloaded and quarantined for owner listening review",
       "sha256": "5bdb2f9bf8887353bed5bfc962f9ea629bb9d255db1548b1e512f8dc88efd114",
@@ -269,14 +270,15 @@
     "ccmixter:22364": {
       "creator": "Madam Snowflake",
       "first_seen_at": "2026-12-29T18:41:38+00:00",
-      "last_seen_at": "2026-12-30T10:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:17:23+00:00",
       "media_url": "https://ccmixter.org/content/snowflake/snowflake_-_Persephone.mp3",
       "media_url_normalized": "https://ccmixter.org/content/snowflake/snowflake_-_Persephone.mp3",
       "page_url": "https://ccmixter.org/files/snowflake/22364",
       "page_url_normalized": "https://ccmixter.org/files/snowflake/22364",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags:female_vocals:offset=0"
+        "tags:female_vocals:offset=0",
+        "search:english vocals:offset=0"
       ],
       "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
       "sha256": "cef0c6487e8f0cdd22ffa3ebf37a40d88d129e633164479c07dbe512cdd2e7ac",
@@ -289,12 +291,12 @@
     "ccmixter:23719": {
       "creator": "J.Lang",
       "first_seen_at": "2026-12-30T13:51:32+00:00",
-      "last_seen_at": "2026-12-30T14:57:39+00:00",
+      "last_seen_at": "2026-12-30T21:18:08+00:00",
       "media_url": "https://ccmixter.org/content/djlang59/djlang59_-_The_White_Cube-_so_so_cold_treatmeant.mp3",
       "media_url_normalized": "https://ccmixter.org/content/djlang59/djlang59_-_The_White_Cube-_so_so_cold_treatmeant.mp3",
       "page_url": "https://ccmixter.org/files/djlang59/23719",
       "page_url_normalized": "https://ccmixter.org/files/djlang59/23719",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
         "tags:female_vocals:offset=60"
       ],
@@ -305,6 +307,26 @@
       "status": "candidate",
       "title": "The White Cube- so so cold treatmeant",
       "title_creator_key": "the white cube so so cold treatmeant|j lang"
+    },
+    "ccmixter:23748": {
+      "creator": "Tenny",
+      "first_seen_at": "2026-12-30T21:17:57+00:00",
+      "last_seen_at": "2026-12-30T21:18:00+00:00",
+      "media_url": "https://ccmixter.org/content/Tenny/Tenny_-_White_Cube_Beat_Boxing.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Tenny/Tenny_-_White_Cube_Beat_Boxing.mp3",
+      "page_url": "https://ccmixter.org/files/Tenny/23748",
+      "page_url_normalized": "https://ccmixter.org/files/Tenny/23748",
+      "policy_version": 3,
+      "queries": [
+        "search:english song:offset=60"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "8ac63023efd4e594e678de1e2fe0e7e34c2418dea093e083bdcf6d80138b6038",
+      "source": "ccmixter",
+      "source_id": "23748",
+      "status": "candidate",
+      "title": "White Cube Beat Boxing",
+      "title_creator_key": "white cube beat boxing|tenny"
     },
     "ccmixter:23846": {
       "creator": "J.Lang",
@@ -330,12 +352,12 @@
     "ccmixter:23890": {
       "creator": "Anchor",
       "first_seen_at": "2026-12-30T13:51:35+00:00",
-      "last_seen_at": "2026-12-30T14:57:43+00:00",
+      "last_seen_at": "2026-12-30T21:18:11+00:00",
       "media_url": "https://ccmixter.org/content/anchormejans/anchormejans_-_Seraphim_of_The_White_Cube.mp3",
       "media_url_normalized": "https://ccmixter.org/content/anchormejans/anchormejans_-_Seraphim_of_The_White_Cube.mp3",
       "page_url": "https://ccmixter.org/files/anchormejans/23890",
       "page_url_normalized": "https://ccmixter.org/files/anchormejans/23890",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
         "tags:female_vocals:offset=90"
       ],
@@ -411,16 +433,17 @@
     "ccmixter:24553": {
       "creator": "Madam Snowflake",
       "first_seen_at": "2026-12-29T18:51:24+00:00",
-      "last_seen_at": "2026-12-30T08:17:08+00:00",
+      "last_seen_at": "2026-12-30T21:17:37+00:00",
       "media_url": "https://ccmixter.org/content/snowflake/snowflake_-_Harmony.mp3",
       "media_url_normalized": "https://ccmixter.org/content/snowflake/snowflake_-_Harmony.mp3",
       "page_url": "https://ccmixter.org/files/snowflake/24553",
       "page_url_normalized": "https://ccmixter.org/files/snowflake/24553",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags:female_vocals:offset=0"
+        "tags:female_vocals:offset=0",
+        "search:english lyrics:offset=0"
       ],
-      "reason": "Rejected from quarantine because ccMixter source metadata explicitly identifies a cappella/isolated-stem content: acapella",
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acapella",
       "sha256": "433f0cb12eb354a7fc97c3dd7e0ffc176be6094ff59eb546589a2def615b2ac9",
       "source": "ccmixter",
       "source_id": "24553",
@@ -453,7 +476,7 @@
       "creator": "wellman feat. Snowflake (vocals) and Pitx (guitars)",
       "duplicate_of": "ccmixter:24847",
       "first_seen_at": "2026-12-29T18:41:40+00:00",
-      "last_seen_at": "2026-12-30T14:58:38+00:00",
+      "last_seen_at": "2026-12-30T21:18:39+00:00",
       "media_url": "https://ccmixter.org/content/wellman/wellman_-_Harmony.mp3",
       "media_url_normalized": "https://ccmixter.org/content/wellman/wellman_-_Harmony.mp3",
       "page_url": "https://ccmixter.org/files/wellman/24847",
@@ -470,6 +493,26 @@
       "status": "approved",
       "title": "Harmony",
       "title_creator_key": "harmony|wellman feat snowflake vocals and pitx guitars"
+    },
+    "ccmixter:24925": {
+      "creator": "DoKashiteru",
+      "first_seen_at": "2026-12-30T21:17:47+00:00",
+      "last_seen_at": "2026-12-30T21:17:51+00:00",
+      "media_url": "https://ccmixter.org/content/DoKashiteru/DoKashiteru_-_Watching_Seabirds_Soar_(Harmony).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/DoKashiteru/DoKashiteru_-_Watching_Seabirds_Soar_(Harmony).mp3",
+      "page_url": "https://ccmixter.org/files/DoKashiteru/24925",
+      "page_url_normalized": "https://ccmixter.org/files/DoKashiteru/24925",
+      "policy_version": 3,
+      "queries": [
+        "search:sung in english:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "c07345668fb8ae8b27c8551632e029febe411b8fb36516ce7edf0321e5512619",
+      "source": "ccmixter",
+      "source_id": "24925",
+      "status": "candidate",
+      "title": "Watching Seabirds Soar (Harmony)",
+      "title_creator_key": "watching seabirds soar harmony|dokashiteru"
     },
     "ccmixter:25909": {
       "creator": "J.Lang",
@@ -534,14 +577,15 @@
     "ccmixter:27808": {
       "creator": "loveshadow",
       "first_seen_at": "2026-12-29T19:09:58+00:00",
-      "last_seen_at": "2026-12-30T08:29:48+00:00",
+      "last_seen_at": "2026-12-30T21:17:57+00:00",
       "media_url": "https://ccmixter.org/content/Loveshadow/Loveshadow_-_Dear_Mr_Williams.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Loveshadow/Loveshadow_-_Dear_Mr_Williams.mp3",
       "page_url": "https://ccmixter.org/files/Loveshadow/27808",
       "page_url_normalized": "https://ccmixter.org/files/Loveshadow/27808",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "search:singer songwriter:offset=0"
+        "search:singer songwriter:offset=0",
+        "search:english song:offset=30"
       ],
       "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acapella",
       "source": "ccmixter",
@@ -849,7 +893,7 @@
     "ccmixter:29560": {
       "creator": "Gonzo feat. Madam Snowflake",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T14:58:38+00:00",
+      "last_seen_at": "2026-12-30T21:18:39+00:00",
       "media_url": "https://ccmixter.org/content/Gonzo/Gonzo_-_I_miss_u.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Gonzo/Gonzo_-_I_miss_u.mp3",
       "page_url": "https://ccmixter.org/files/Gonzo/29560",
@@ -884,6 +928,26 @@
       "status": "rejected",
       "title": "Hot Core (down below)",
       "title_creator_key": "hot core down below|madam snowflake"
+    },
+    "ccmixter:29885": {
+      "creator": "loveshadow",
+      "first_seen_at": "2026-12-30T21:17:31+00:00",
+      "last_seen_at": "2026-12-30T21:17:35+00:00",
+      "media_url": "https://ccmixter.org/content/Loveshadow/Loveshadow_-_Take_To_The_Sky_.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Loveshadow/Loveshadow_-_Take_To_The_Sky_.mp3",
+      "page_url": "https://ccmixter.org/files/Loveshadow/29885",
+      "page_url_normalized": "https://ccmixter.org/files/Loveshadow/29885",
+      "policy_version": 3,
+      "queries": [
+        "search:english vocals:offset=90"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "543933ecd96331ab4f737f249d63592cde5f39820eb643c6b2dad0a842f4cff5",
+      "source": "ccmixter",
+      "source_id": "29885",
+      "status": "candidate",
+      "title": "^!^Take To The Sky^!^",
+      "title_creator_key": "take to the sky|loveshadow"
     },
     "ccmixter:30285": {
       "creator": "SackJo22",
@@ -971,7 +1035,7 @@
     "ccmixter:32556": {
       "creator": "Hans Atom feat. Adisa McKenzie",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T14:58:38+00:00",
+      "last_seen_at": "2026-12-30T21:18:39+00:00",
       "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_Rich.mp3",
       "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_Rich.mp3",
       "page_url": "https://ccmixter.org/files/hansatom/32556",
@@ -1006,6 +1070,26 @@
       "status": "rejected",
       "title": "Sueños perdidos",
       "title_creator_key": "sueños perdidos|sanchezband"
+    },
+    "ccmixter:32880": {
+      "creator": "duckett",
+      "first_seen_at": "2026-12-30T21:17:43+00:00",
+      "last_seen_at": "2026-12-30T21:17:47+00:00",
+      "media_url": "https://ccmixter.org/content/duckett/duckett_-_Lest_We_Forget_(SnakeHandler_Mix).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/duckett/duckett_-_Lest_We_Forget_(SnakeHandler_Mix).mp3",
+      "page_url": "https://ccmixter.org/files/duckett/32880",
+      "page_url_normalized": "https://ccmixter.org/files/duckett/32880",
+      "policy_version": 3,
+      "queries": [
+        "search:english lyrics:offset=90"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "e8ca9381890bf7323842371b8d180867a8fe841af12c0a7a6572e18c50c9f7e8",
+      "source": "ccmixter",
+      "source_id": "32880",
+      "status": "candidate",
+      "title": "Lest We Forget (SnakeHandler Mix)",
+      "title_creator_key": "lest we forget snakehandler mix|duckett"
     },
     "ccmixter:32913": {
       "creator": "CSoul",
@@ -1286,6 +1370,26 @@
       "title": "Ave",
       "title_creator_key": "ave|alex"
     },
+    "ccmixter:34432": {
+      "creator": "Ivan Chew",
+      "first_seen_at": "2026-12-30T21:17:51+00:00",
+      "last_seen_at": "2026-12-30T21:17:54+00:00",
+      "media_url": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_How_Do_You_Feel_About_That_(guitar_instrumental).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_How_Do_You_Feel_About_That_(guitar_instrumental).mp3",
+      "page_url": "https://ccmixter.org/files/ramblinglibrarian/34432",
+      "page_url_normalized": "https://ccmixter.org/files/ramblinglibrarian/34432",
+      "policy_version": 3,
+      "queries": [
+        "search:sung in english:offset=90"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "60681954ec0d574d30ec61c23bd05e00653d85863d81b3432d8f2a921bf91cc2",
+      "source": "ccmixter",
+      "source_id": "34432",
+      "status": "candidate",
+      "title": "How Do You Feel About That? (guitar instrumental)",
+      "title_creator_key": "how do you feel about that guitar instrumental|ivan chew"
+    },
     "ccmixter:34622": {
       "creator": "coruscate",
       "first_seen_at": "2026-12-30T09:31:49+00:00",
@@ -1328,7 +1432,7 @@
     "ccmixter:34744": {
       "creator": "Zep Hurme feat. Andres Franco",
       "first_seen_at": "2026-12-30T13:51:39+00:00",
-      "last_seen_at": "2026-12-30T14:58:38+00:00",
+      "last_seen_at": "2026-12-30T21:18:39+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Keep_Your_Worries_Away.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Keep_Your_Worries_Away.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/34744",
@@ -1409,14 +1513,15 @@
     "ccmixter:36041": {
       "creator": "Donnie Ozone",
       "first_seen_at": "2026-12-30T09:02:42+00:00",
-      "last_seen_at": "2026-12-30T09:02:44+00:00",
+      "last_seen_at": "2026-12-30T21:17:20+00:00",
       "media_url": "https://ccmixter.org/content/donnieozone/donnieozone_-_Like_A_Rapper.mp3",
       "media_url_normalized": "https://ccmixter.org/content/donnieozone/donnieozone_-_Like_A_Rapper.mp3",
       "page_url": "https://ccmixter.org/files/donnieozone/36041",
       "page_url_normalized": "https://ccmixter.org/files/donnieozone/36041",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
-        "tags:vocals hip_hop:offset=0"
+        "tags:vocals hip_hop:offset=0",
+        "tags:english:offset=0"
       ],
       "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
       "source": "ccmixter",
@@ -1481,6 +1586,26 @@
       "title": "The Weekend",
       "title_creator_key": "the weekend|donnie ozone"
     },
+    "ccmixter:37699": {
+      "creator": "Platinum Butterfly",
+      "first_seen_at": "2026-12-30T21:17:27+00:00",
+      "last_seen_at": "2026-12-30T21:17:31+00:00",
+      "media_url": "https://ccmixter.org/content/F_Fact/F_Fact_-_The_Beach.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/F_Fact/F_Fact_-_The_Beach.mp3",
+      "page_url": "https://ccmixter.org/files/F_Fact/37699",
+      "page_url_normalized": "https://ccmixter.org/files/F_Fact/37699",
+      "policy_version": 3,
+      "queries": [
+        "search:english vocals:offset=60"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "4d6844ae9b2be10e4eec25cb354c3e48fb476d1f0ba499beb31e2443efb374cf",
+      "source": "ccmixter",
+      "source_id": "37699",
+      "status": "candidate",
+      "title": "The Beach",
+      "title_creator_key": "the beach|platinum butterfly"
+    },
     "ccmixter:37764": {
       "creator": "Madam Snowflake",
       "first_seen_at": "2026-12-30T08:52:51+00:00",
@@ -1523,7 +1648,7 @@
     "ccmixter:37848": {
       "creator": "Nethis feat. Ivan Chew (source vocals)",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T14:58:38+00:00",
+      "last_seen_at": "2026-12-30T21:18:39+00:00",
       "media_url": "https://ccmixter.org/content/Nethis/Nethis_-_Like_A_Child.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Nethis/Nethis_-_Like_A_Child.mp3",
       "page_url": "https://ccmixter.org/files/Nethis/37848",
@@ -1714,6 +1839,26 @@
       "status": "rejected",
       "title": "Forget It - Demo",
       "title_creator_key": "forget it demo|tom ray"
+    },
+    "ccmixter:40293": {
+      "creator": "SackJo22",
+      "first_seen_at": "2026-12-30T21:18:00+00:00",
+      "last_seen_at": "2026-12-30T21:18:04+00:00",
+      "media_url": "https://ccmixter.org/content/SackJo22/SackJo22_-_Twinkle_Twinkle_(ft_urmymuse).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/SackJo22/SackJo22_-_Twinkle_Twinkle_(ft_urmymuse).mp3",
+      "page_url": "https://ccmixter.org/files/SackJo22/40293",
+      "page_url_normalized": "https://ccmixter.org/files/SackJo22/40293",
+      "policy_version": 3,
+      "queries": [
+        "search:english song:offset=90"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "16d2ce99e43b1243a6cbcfe05487ee3686cd00bf45b8cb5461e645be0e72c9b2",
+      "source": "ccmixter",
+      "source_id": "40293",
+      "status": "candidate",
+      "title": "Twinkle Twinkle (ft urmymuse)",
+      "title_creator_key": "twinkle twinkle ft urmymuse|sackjo22"
     },
     "ccmixter:40493": {
       "creator": "Kamihamiha",
@@ -2811,7 +2956,7 @@
     "ccmixter:57918": {
       "creator": "mykleanthony feat. Airtone",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T14:58:38+00:00",
+      "last_seen_at": "2026-12-30T21:18:39+00:00",
       "media_url": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_I_m_Not_Sure.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_I_m_Not_Sure.mp3",
       "page_url": "https://ccmixter.org/files/mykleanthony/57918",
@@ -2970,7 +3115,7 @@
     "ccmixter:58898": {
       "creator": "Kara Square feat. Mr. Yesterday (vocals) and Tobias Weber (guitar)",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T14:58:38+00:00",
+      "last_seen_at": "2026-12-30T21:18:39+00:00",
       "media_url": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Top_of_the_Mountain_1.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Top_of_the_Mountain_1.mp3",
       "page_url": "https://ccmixter.org/files/mindmapthat/58898",
@@ -3027,7 +3172,7 @@
     "ccmixter:59729": {
       "creator": "J.Lang feat. Mr_Yesterday",
       "first_seen_at": "2026-12-30T13:51:43+00:00",
-      "last_seen_at": "2026-12-30T14:58:38+00:00",
+      "last_seen_at": "2026-12-30T21:18:39+00:00",
       "media_url": "https://ccmixter.org/content/djlang59/djlang59_-_Probably_Shouldn_t.mp3",
       "media_url_normalized": "https://ccmixter.org/content/djlang59/djlang59_-_Probably_Shouldn_t.mp3",
       "page_url": "https://ccmixter.org/files/djlang59/59729",
@@ -3125,7 +3270,7 @@
     "ccmixter:60052": {
       "creator": "Zep Hurme feat. i_rebel",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T14:58:38+00:00",
+      "last_seen_at": "2026-12-30T21:18:39+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Leaving_Babylon.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Leaving_Babylon.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/60052",
@@ -3342,7 +3487,7 @@
     "ccmixter:64191": {
       "creator": "Zep Hurme feat. Lisa DeBenedictis",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T14:58:38+00:00",
+      "last_seen_at": "2026-12-30T21:18:39+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/64191",
@@ -3357,6 +3502,26 @@
       "status": "approved",
       "title": "Traveling Lights",
       "title_creator_key": "traveling lights|zep hurme feat lisa debenedictis"
+    },
+    "ccmixter:6442": {
+      "creator": "Tomas PhUsIoN",
+      "first_seen_at": "2026-12-30T21:17:37+00:00",
+      "last_seen_at": "2026-12-30T21:17:41+00:00",
+      "media_url": "https://ccmixter.org/content/phusion/phusion_-_ophelias_symphony.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/phusion/phusion_-_ophelias_symphony.mp3",
+      "page_url": "https://ccmixter.org/files/phusion/6442",
+      "page_url_normalized": "https://ccmixter.org/files/phusion/6442",
+      "policy_version": 3,
+      "queries": [
+        "search:english lyrics:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "c044f5ee300177a2203e314248f0ec8ffb505bc5819d965420b84db67093149b",
+      "source": "ccmixter",
+      "source_id": "6442",
+      "status": "candidate",
+      "title": "ophelias symphony",
+      "title_creator_key": "ophelias symphony|tomas phusion"
     },
     "ccmixter:64700": {
       "creator": "MalreDeszik",
@@ -3520,7 +3685,7 @@
     "ccmixter:66421": {
       "creator": "Bocrew feat. THEDEEPR",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T14:58:38+00:00",
+      "last_seen_at": "2026-12-30T21:18:39+00:00",
       "media_url": "https://ccmixter.org/content/BOCrew/BOCrew_-_R_ves_et_Perspectives_album_Promo.mp3",
       "media_url_normalized": "https://ccmixter.org/content/BOCrew/BOCrew_-_R_ves_et_Perspectives_album_Promo.mp3",
       "page_url": "https://ccmixter.org/files/BOCrew/66421",
@@ -3596,6 +3761,25 @@
       "status": "candidate",
       "title": "Time to Take Out the Trash (bill berry mix)",
       "title_creator_key": "time to take out the trash bill berry mix|william berry"
+    },
+    "ccmixter:69026": {
+      "creator": "Colin Mutchler",
+      "first_seen_at": "2026-12-30T21:17:41+00:00",
+      "last_seen_at": "2026-12-30T21:17:43+00:00",
+      "media_url": "https://ccmixter.org/content/commonsplice/commonsplice_-_Gurd_to_Nark_Returns.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/commonsplice/commonsplice_-_Gurd_to_Nark_Returns.mp3",
+      "page_url": "https://ccmixter.org/files/commonsplice/69026",
+      "page_url_normalized": "https://ccmixter.org/files/commonsplice/69026",
+      "policy_version": 3,
+      "queries": [
+        "search:english lyrics:offset=60"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "69026",
+      "status": "rejected",
+      "title": "Gurd to Nark Returns",
+      "title_creator_key": "gurd to nark returns|colin mutchler"
     },
     "ccmixter:7682": {
       "creator": "NoiseCollector",
@@ -3677,12 +3861,12 @@
       "creator": "Ghost_k (Ghost Kollective)",
       "duplicate_of": "ccmixter:8721",
       "first_seen_at": "2026-12-29T18:41:50+00:00",
-      "last_seen_at": "2026-12-30T14:57:46+00:00",
+      "last_seen_at": "2026-12-30T21:18:15+00:00",
       "media_url": "https://ccmixter.org/content/Ghost_k/Ghost_k_-_Stop_(blue_mix).mp3",
       "media_url_normalized": "https://ccmixter.org/content/Ghost_k/Ghost_k_-_Stop_(blue_mix).mp3",
       "page_url": "https://ccmixter.org/files/Ghost_k/8721",
       "page_url_normalized": "https://ccmixter.org/files/Ghost_k/8721",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
         "tags:male_vocals:offset=0"
       ],
@@ -4360,6 +4544,25 @@
       "title": "female tonight.wav",
       "title_creator_key": "female tonight wav|noisecollector"
     },
+    "openverse:00bf55eb-821a-45e7-a87c-9cfeec707014": {
+      "creator": "AmeAngelofSin",
+      "first_seen_at": "2026-12-30T21:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:16:18+00:00",
+      "media_url": "https://cdn.freesound.org/previews/234/234042_2631614-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/234/234042_2631614-hq.mp3",
+      "page_url": "https://freesound.org/people/AmeAngelofSin/sounds/234042",
+      "page_url_normalized": "https://freesound.org/people/AmeAngelofSin/sounds/234042",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "00bf55eb-821a-45e7-a87c-9cfeec707014",
+      "status": "rejected",
+      "title": "happy: thanks",
+      "title_creator_key": "happy thanks|ameangelofsin"
+    },
     "openverse:012e80c7-b054-4d7d-8261-90fe9077d584": {
       "creator": "Manuzik",
       "first_seen_at": "2026-12-30T08:16:28+00:00",
@@ -4378,6 +4581,25 @@
       "status": "rejected",
       "title": "Yeah, Yeah, Yeah, Yeah",
       "title_creator_key": "yeah yeah yeah yeah|manuzik"
+    },
+    "openverse:01a32397-ffd0-4b9b-a116-0f6fe2157a7f": {
+      "creator": "Intimidated",
+      "first_seen_at": "2026-12-30T21:16:19+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
+      "media_url": "https://cdn.freesound.org/previews/61/61572_47306-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/61/61572_47306-hq.mp3",
+      "page_url": "https://freesound.org/people/Intimidated/sounds/61572",
+      "page_url_normalized": "https://freesound.org/people/Intimidated/sounds/61572",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "01a32397-ffd0-4b9b-a116-0f6fe2157a7f",
+      "status": "rejected",
+      "title": "goodbye.wav",
+      "title_creator_key": "goodbye wav|intimidated"
     },
     "openverse:01d42f6d-a5e6-41ae-be20-b5f439c74492": {
       "creator": "14ice_music",
@@ -4619,6 +4841,25 @@
       "title": "Alright! We did it! Female Cheer for games",
       "title_creator_key": "alright we did it female cheer for games|skyraevoicing"
     },
+    "openverse:0716fdda-0cdb-4fc7-bf8b-aaae392c476c": {
+      "creator": "MatteusNova",
+      "first_seen_at": "2026-12-30T21:16:16+00:00",
+      "last_seen_at": "2026-12-30T21:16:16+00:00",
+      "media_url": "https://cdn.freesound.org/previews/123/123346_495253-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/123/123346_495253-hq.mp3",
+      "page_url": "https://freesound.org/people/MatteusNova/sounds/123346",
+      "page_url_normalized": "https://freesound.org/people/MatteusNova/sounds/123346",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "0716fdda-0cdb-4fc7-bf8b-aaae392c476c",
+      "status": "rejected",
+      "title": "hello.wav",
+      "title_creator_key": "hello wav|matteusnova"
+    },
     "openverse:077a777b-4d79-41fc-9050-761239dc2cd3": {
       "creator": "AmeAngelofSin",
       "first_seen_at": "2026-12-29T18:42:27+00:00",
@@ -4730,6 +4971,25 @@
       "status": "seen",
       "title": "male cry.wav",
       "title_creator_key": "male cry wav|poochiegirl72"
+    },
+    "openverse:0946e6e3-da99-4257-956a-6b8925617ba8": {
+      "creator": "Bram",
+      "first_seen_at": "2026-12-30T21:16:15+00:00",
+      "last_seen_at": "2026-12-30T21:16:15+00:00",
+      "media_url": "https://cdn.freesound.org/previews/11/11683_2-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/11/11683_2-hq.mp3",
+      "page_url": "https://freesound.org/people/Bram/sounds/11683",
+      "page_url_normalized": "https://freesound.org/people/Bram/sounds/11683",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "0946e6e3-da99-4257-956a-6b8925617ba8",
+      "status": "rejected",
+      "title": "01-barcelona-bcn-airport-gate39-announcement.wav",
+      "title_creator_key": "01 barcelona bcn airport gate39 announcement wav|bram"
     },
     "openverse:09704d4f-0a65-4c04-a30f-677f5f1be744": {
       "creator": "Nectar",
@@ -4934,6 +5194,25 @@
       "title": "voicesintheattic7ohohoh.mp3",
       "title_creator_key": "voicesintheattic7ohohoh mp3|morgantj"
     },
+    "openverse:0c359ba2-0754-4278-a53d-ae1ba482ab20": {
+      "creator": "Spleencast",
+      "first_seen_at": "2026-12-30T21:16:15+00:00",
+      "last_seen_at": "2026-12-30T21:16:16+00:00",
+      "media_url": "https://cdn.freesound.org/previews/88/88112_1086669-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/88/88112_1086669-hq.mp3",
+      "page_url": "https://freesound.org/people/Spleencast/sounds/88112",
+      "page_url_normalized": "https://freesound.org/people/Spleencast/sounds/88112",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "0c359ba2-0754-4278-a53d-ae1ba482ab20",
+      "status": "rejected",
+      "title": "phone-1952-bakelite-2-looped.mp3",
+      "title_creator_key": "phone 1952 bakelite 2 looped mp3|spleencast"
+    },
     "openverse:0c4f76ea-b5b1-45d5-bb2d-876ed1ba7783": {
       "creator": "Mark Ibberson",
       "first_seen_at": "2026-12-30T08:16:21+00:00",
@@ -5006,6 +5285,25 @@
       "status": "seen",
       "title": "Bookbits - 2007-10-04 Dr. Abdallah Daar-Dr. Peter Singer-The Grandest Challenge.vorb",
       "title_creator_key": "bookbits 2007 10 04 dr abdallah daar dr peter singer the grandest challenge vorb|bookbits"
+    },
+    "openverse:0cefc27c-5e4e-439e-af0e-4a88f241bdfd": {
+      "creator": "cocamycola89",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/101/101324_1704596-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/101/101324_1704596-hq.mp3",
+      "page_url": "https://freesound.org/people/cocamycola89/sounds/101324",
+      "page_url_normalized": "https://freesound.org/people/cocamycola89/sounds/101324",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "0cefc27c-5e4e-439e-af0e-4a88f241bdfd",
+      "status": "rejected",
+      "title": "Fuck You All.wav",
+      "title_creator_key": "fuck you all wav|cocamycola89"
     },
     "openverse:0d1726e8-f9e6-452b-8bd3-6e24fc248360": {
       "creator": "nikirari",
@@ -5171,6 +5469,25 @@
       "status": "seen",
       "title": "human male scream scared pain.wav",
       "title_creator_key": "human male scream scared pain wav|natemarler"
+    },
+    "openverse:0fa08f57-5c44-4b06-a089-f3d92ffbdf86": {
+      "creator": "tim.kahn",
+      "first_seen_at": "2026-12-30T21:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:16:18+00:00",
+      "media_url": "https://cdn.freesound.org/previews/99/99471_7037-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/99/99471_7037-hq.mp3",
+      "page_url": "https://freesound.org/people/tim.kahn/sounds/99471",
+      "page_url_normalized": "https://freesound.org/people/tim.kahn/sounds/99471",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "0fa08f57-5c44-4b06-a089-f3d92ffbdf86",
+      "status": "rejected",
+      "title": "hello.wav",
+      "title_creator_key": "hello wav|tim kahn"
     },
     "openverse:1033c065-6315-4347-a1bc-474b28d3c9e5": {
       "creator": "GARCO",
@@ -5339,6 +5656,25 @@
       "status": "duplicate",
       "title": "Bad Singer (male) - Mal cantante (masculino)",
       "title_creator_key": "bad singer male mal cantante masculino|sergeeo"
+    },
+    "openverse:13a9effc-013d-4cfc-8212-a0489d748823": {
+      "creator": "AmeAngelofSin",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/234/234039_2631614-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/234/234039_2631614-hq.mp3",
+      "page_url": "https://freesound.org/people/AmeAngelofSin/sounds/234039",
+      "page_url_normalized": "https://freesound.org/people/AmeAngelofSin/sounds/234039",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "13a9effc-013d-4cfc-8212-a0489d748823",
+      "status": "rejected",
+      "title": "pain: ouch",
+      "title_creator_key": "pain ouch|ameangelofsin"
     },
     "openverse:140a86f3-36b8-411c-8b40-f694aed4e6b9": {
       "creator": "SoundEffectsPodcast_com",
@@ -5949,6 +6285,25 @@
       "title": "Guagua Band Live - Bailo sobre un Sombrero - Dorada en Vivo 2009",
       "title_creator_key": "guagua band live bailo sobre un sombrero dorada en vivo 2009|guagua band dorada en vivo 2009"
     },
+    "openverse:1fea4fc8-209e-45d5-a277-874c4407faa1": {
+      "creator": "Greg Baumont",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/90/90201_8238-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/90/90201_8238-hq.mp3",
+      "page_url": "https://freesound.org/people/Greg%20Baumont/sounds/90201",
+      "page_url_normalized": "https://freesound.org/people/Greg%20Baumont/sounds/90201",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "1fea4fc8-209e-45d5-a277-874c4407faa1",
+      "status": "rejected",
+      "title": "RestaurantInParisPart1.mp3",
+      "title_creator_key": "restaurantinparispart1 mp3|greg baumont"
+    },
     "openverse:205a7778-327d-4564-91f2-f165a953aa48": {
       "creator": "Page 54",
       "first_seen_at": "2026-12-30T08:16:17+00:00",
@@ -6117,6 +6472,25 @@
       "status": "seen",
       "title": "Hmm reflexion male voice thinking",
       "title_creator_key": "hmm reflexion male voice thinking|daalvinz"
+    },
+    "openverse:2374cece-6216-43c6-be46-6ef31d1ac22d": {
+      "creator": "tim.kahn",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/74/74889_7037-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/74/74889_7037-hq.mp3",
+      "page_url": "https://freesound.org/people/tim.kahn/sounds/74889",
+      "page_url_normalized": "https://freesound.org/people/tim.kahn/sounds/74889",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "2374cece-6216-43c6-be46-6ef31d1ac22d",
+      "status": "rejected",
+      "title": "always.wav",
+      "title_creator_key": "always wav|tim kahn"
     },
     "openverse:238eccf0-c8b2-46fe-84da-b4734ff07640": {
       "creator": "waterpistol",
@@ -6466,6 +6840,25 @@
       "status": "seen",
       "title": "LL-Q150 (fra)-LoquaxFR-singer",
       "title_creator_key": "ll q150 fra loquaxfr singer|speaker loquaxfr recorder loquaxfr"
+    },
+    "openverse:2b89d093-88cc-4cf9-b89b-2f28948b8621": {
+      "creator": "Reitanna",
+      "first_seen_at": "2026-12-30T21:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:16:18+00:00",
+      "media_url": "https://cdn.freesound.org/previews/242/242671_950925-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/242/242671_950925-hq.mp3",
+      "page_url": "https://freesound.org/people/Reitanna/sounds/242671",
+      "page_url_normalized": "https://freesound.org/people/Reitanna/sounds/242671",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "2b89d093-88cc-4cf9-b89b-2f28948b8621",
+      "status": "rejected",
+      "title": "tada!.wav",
+      "title_creator_key": "tada wav|reitanna"
     },
     "openverse:2bc72755-f273-44d2-9bed-b8a2bbad18b7": {
       "creator": "EIVISSA SALINAS feat. DJ HSERES",
@@ -7134,6 +7527,25 @@
       "title": "FEMALE VOCAL UNISONO E 02.wav",
       "title_creator_key": "female vocal unisono e 02 wav|sandyrb"
     },
+    "openverse:35ded01f-24cf-46c6-8dff-e530ef261c1e": {
+      "creator": "offtheline",
+      "first_seen_at": "2026-12-30T21:16:17+00:00",
+      "last_seen_at": "2026-12-30T21:16:17+00:00",
+      "media_url": "https://cdn.freesound.org/previews/31/31463_187849-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/31/31463_187849-hq.mp3",
+      "page_url": "https://freesound.org/people/offtheline/sounds/31463",
+      "page_url_normalized": "https://freesound.org/people/offtheline/sounds/31463",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "35ded01f-24cf-46c6-8dff-e530ef261c1e",
+      "status": "rejected",
+      "title": "I love you.wav",
+      "title_creator_key": "i love you wav|offtheline"
+    },
     "openverse:35f6e9de-115a-42aa-a5f7-af0934fec2b2": {
       "creator": "Leslie Hunt",
       "first_seen_at": "2026-12-30T08:16:26+00:00",
@@ -7543,6 +7955,25 @@
       "title": "Female sobbing",
       "title_creator_key": "female sobbing|madamvicious"
     },
+    "openverse:3c98bb5a-7b8a-4d84-a797-95b2383fe692": {
+      "creator": "Greg Baumont",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/90/90202_8238-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/90/90202_8238-hq.mp3",
+      "page_url": "https://freesound.org/people/Greg%20Baumont/sounds/90202",
+      "page_url_normalized": "https://freesound.org/people/Greg%20Baumont/sounds/90202",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "3c98bb5a-7b8a-4d84-a797-95b2383fe692",
+      "status": "rejected",
+      "title": "RestaurantInParisPart2.mp3",
+      "title_creator_key": "restaurantinparispart2 mp3|greg baumont"
+    },
     "openverse:3d630adf-f66c-4e8f-944e-06ef87528d67": {
       "creator": "PARTY CIVILE",
       "first_seen_at": "2026-12-29T19:09:03+00:00",
@@ -7768,6 +8199,25 @@
       "title": "Hello 2-female friendly.wav",
       "title_creator_key": "hello 2 female friendly wav|aderumoro"
     },
+    "openverse:42a4114e-6043-425b-91b7-40e0599fbbb0": {
+      "creator": "InspectorJ",
+      "first_seen_at": "2026-12-30T21:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:16:18+00:00",
+      "media_url": "https://cdn.freesound.org/previews/400/400909_5121236-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/400/400909_5121236-hq.mp3",
+      "page_url": "https://freesound.org/people/InspectorJ/sounds/400909",
+      "page_url_normalized": "https://freesound.org/people/InspectorJ/sounds/400909",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "42a4114e-6043-425b-91b7-40e0599fbbb0",
+      "status": "rejected",
+      "title": "Voice Request #25 - Where I Am.wav",
+      "title_creator_key": "voice request 25 where i am wav|inspectorj"
+    },
     "openverse:441bfbe4-160c-40e1-a34c-25323ad32b1c": {
       "creator": "natemarler",
       "first_seen_at": "2026-12-29T18:42:28+00:00",
@@ -7785,6 +8235,25 @@
       "status": "seen",
       "title": "human male yell.wav",
       "title_creator_key": "human male yell wav|natemarler"
+    },
+    "openverse:445add2c-3483-4d12-974c-9da3940ff76a": {
+      "creator": "MatteusNova",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/159/159539_495253-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/159/159539_495253-hq.mp3",
+      "page_url": "https://freesound.org/people/MatteusNova/sounds/159539",
+      "page_url_normalized": "https://freesound.org/people/MatteusNova/sounds/159539",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "445add2c-3483-4d12-974c-9da3940ff76a",
+      "status": "rejected",
+      "title": "Lucyfiles",
+      "title_creator_key": "lucyfiles|matteusnova"
     },
     "openverse:447f417c-c53e-4979-8400-7e7ff246da13": {
       "creator": "Albert Magique & The Crazy Drummer",
@@ -7821,6 +8290,25 @@
       "status": "seen",
       "title": "Far Away (vocal edit)",
       "title_creator_key": "far away vocal edit|dreamz"
+    },
+    "openverse:451d7ae9-7872-4a0c-81d1-74b4a206d5c3": {
+      "creator": "qubodup",
+      "first_seen_at": "2026-12-30T21:16:12+00:00",
+      "last_seen_at": "2026-12-30T21:16:12+00:00",
+      "media_url": "https://cdn.freesound.org/previews/160/160548_71257-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/160/160548_71257-hq.mp3",
+      "page_url": "https://freesound.org/people/qubodup/sounds/160548",
+      "page_url_normalized": "https://freesound.org/people/qubodup/sounds/160548",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "451d7ae9-7872-4a0c-81d1-74b4a206d5c3",
+      "status": "rejected",
+      "title": "Oh no!",
+      "title_creator_key": "oh no|qubodup"
     },
     "openverse:45e3c491-a5a8-4da0-a99f-4095a1368c1a": {
       "creator": "Solxis",
@@ -7876,6 +8364,25 @@
       "status": "seen",
       "title": "Female Zombie",
       "title_creator_key": "female zombie|madamvicious"
+    },
+    "openverse:46aba1d1-b515-4a42-adb6-c91d12095a48": {
+      "creator": "tim.kahn",
+      "first_seen_at": "2026-12-30T21:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:16:18+00:00",
+      "media_url": "https://cdn.freesound.org/previews/106/106478_7037-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/106/106478_7037-hq.mp3",
+      "page_url": "https://freesound.org/people/tim.kahn/sounds/106478",
+      "page_url_normalized": "https://freesound.org/people/tim.kahn/sounds/106478",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "46aba1d1-b515-4a42-adb6-c91d12095a48",
+      "status": "rejected",
+      "title": "god i love the sound of your voice.wav",
+      "title_creator_key": "god i love the sound of your voice wav|tim kahn"
     },
     "openverse:46d18528-e104-42bf-976c-bd8c9cfce1f5": {
       "creator": "kwahmah_02",
@@ -8193,18 +8700,20 @@
     "openverse:4cc183a4-67bf-4d18-b644-0a1c24f0c909": {
       "creator": "AmeAngelofSin",
       "first_seen_at": "2026-12-29T18:42:27+00:00",
-      "last_seen_at": "2026-12-29T18:42:27+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
       "media_url": "https://cdn.freesound.org/previews/326/326893_2631614-hq.mp3",
       "media_url_normalized": "https://cdn.freesound.org/previews/326/326893_2631614-hq.mp3",
       "page_url": "https://freesound.org/people/AmeAngelofSin/sounds/326893",
       "page_url_normalized": "https://freesound.org/people/AmeAngelofSin/sounds/326893",
+      "policy_version": 3,
       "queries": [
-        "female:page=1"
+        "female:page=1",
+        "tags=english:page=1"
       ],
-      "reason": "Search result recorded before metadata/audio screening",
+      "reason": "Indexed category is not music",
       "source": "openverse",
       "source_id": "4cc183a4-67bf-4d18-b644-0a1c24f0c909",
-      "status": "seen",
+      "status": "rejected",
       "title": "Female screaming for help",
       "title_creator_key": "female screaming for help|ameangelofsin"
     },
@@ -8432,6 +8941,25 @@
       "title": "Five4One - Music (Original Mix)",
       "title_creator_key": "five4one music original mix|five4one"
     },
+    "openverse:513217bd-3af9-4fa4-9d9d-e5965eafdc9d": {
+      "creator": "carmsie",
+      "first_seen_at": "2026-12-30T21:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
+      "media_url": "https://cdn.freesound.org/previews/263/263554_2878551-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/263/263554_2878551-hq.mp3",
+      "page_url": "https://freesound.org/people/carmsie/sounds/263554",
+      "page_url_normalized": "https://freesound.org/people/carmsie/sounds/263554",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "513217bd-3af9-4fa4-9d9d-e5965eafdc9d",
+      "status": "rejected",
+      "title": "Death is your only escape.wav",
+      "title_creator_key": "death is your only escape wav|carmsie"
+    },
     "openverse:514bd20c-9c65-4ed9-8cb2-0805b3aea83d": {
       "creator": "Yon Cuyan",
       "first_seen_at": "2026-12-29T19:09:03+00:00",
@@ -8473,18 +9001,20 @@
     "openverse:51b7716c-5e2a-459a-9dd9-2650de21e22e": {
       "creator": "AmeAngelofSin",
       "first_seen_at": "2026-12-29T18:52:08+00:00",
-      "last_seen_at": "2026-12-29T18:52:08+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
       "media_url": "https://cdn.freesound.org/previews/334/334468_2631614-hq.mp3",
       "media_url_normalized": "https://cdn.freesound.org/previews/334/334468_2631614-hq.mp3",
       "page_url": "https://freesound.org/people/AmeAngelofSin/sounds/334468",
       "page_url_normalized": "https://freesound.org/people/AmeAngelofSin/sounds/334468",
+      "policy_version": 3,
       "queries": [
-        "female:page=3"
+        "female:page=3",
+        "tags=english:page=3"
       ],
-      "reason": "Search result recorded before metadata/audio screening",
+      "reason": "Indexed category is not music",
       "source": "openverse",
       "source_id": "51b7716c-5e2a-459a-9dd9-2650de21e22e",
-      "status": "seen",
+      "status": "rejected",
       "title": "Get Out of My house female angry yelling",
       "title_creator_key": "get out of my house female angry yelling|ameangelofsin"
     },
@@ -8689,6 +9219,44 @@
       "status": "rejected",
       "title": "Janie Joelle accapella.wav",
       "title_creator_key": "janie joelle accapella wav|juskiddink"
+    },
+    "openverse:5582b909-5583-4c5f-945b-18f63bf59f9e": {
+      "creator": "AmeAngelofSin",
+      "first_seen_at": "2026-12-30T21:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:16:18+00:00",
+      "media_url": "https://cdn.freesound.org/previews/345/345045_2631614-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/345/345045_2631614-hq.mp3",
+      "page_url": "https://freesound.org/people/AmeAngelofSin/sounds/345045",
+      "page_url_normalized": "https://freesound.org/people/AmeAngelofSin/sounds/345045",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "5582b909-5583-4c5f-945b-18f63bf59f9e",
+      "status": "rejected",
+      "title": "Women being grabbed",
+      "title_creator_key": "women being grabbed|ameangelofsin"
+    },
+    "openverse:5798ae97-cf2f-46d4-8a67-20cfbd59d56f": {
+      "creator": "Speedenza",
+      "first_seen_at": "2026-12-30T21:16:17+00:00",
+      "last_seen_at": "2026-12-30T21:16:17+00:00",
+      "media_url": "https://cdn.freesound.org/previews/189/189467_2962530-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/189/189467_2962530-hq.mp3",
+      "page_url": "https://freesound.org/people/Speedenza/sounds/189467",
+      "page_url_normalized": "https://freesound.org/people/Speedenza/sounds/189467",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "5798ae97-cf2f-46d4-8a67-20cfbd59d56f",
+      "status": "rejected",
+      "title": "Poem: Darkness (Voice)",
+      "title_creator_key": "poem darkness voice|speedenza"
     },
     "openverse:57b5cdd2-c784-45b5-bd9a-38d78a488313": {
       "creator": "ccMixter & Jamendo",
@@ -9260,6 +9828,25 @@
       "title": "Cosmic Injection",
       "title_creator_key": "cosmic injection|gingertom"
     },
+    "openverse:611150c4-b171-4f21-ab23-2dcb46ce055a": {
+      "creator": "AmeAngelofSin",
+      "first_seen_at": "2026-12-30T21:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:16:18+00:00",
+      "media_url": "https://cdn.freesound.org/previews/326/326895_2631614-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/326/326895_2631614-hq.mp3",
+      "page_url": "https://freesound.org/people/AmeAngelofSin/sounds/326895",
+      "page_url_normalized": "https://freesound.org/people/AmeAngelofSin/sounds/326895",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "611150c4-b171-4f21-ab23-2dcb46ce055a",
+      "status": "rejected",
+      "title": "horror: whispers and heavy breathing",
+      "title_creator_key": "horror whispers and heavy breathing|ameangelofsin"
+    },
     "openverse:6187426a-0332-434a-ba3a-85f2006f3c1e": {
       "creator": "Alschoir92",
       "first_seen_at": "2026-12-29T18:42:26+00:00",
@@ -9796,6 +10383,25 @@
       "status": "seen",
       "title": "Never Be Alone [Vocal Mix Edition]",
       "title_creator_key": "never be alone vocal mix edition|café del chillia"
+    },
+    "openverse:6b2e1c8d-d317-4f0a-9b83-3b3e610ee6f0": {
+      "creator": "Tapepusher",
+      "first_seen_at": "2026-12-30T21:16:17+00:00",
+      "last_seen_at": "2026-12-30T21:16:17+00:00",
+      "media_url": "https://cdn.freesound.org/previews/266/266004_651383-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/266/266004_651383-hq.mp3",
+      "page_url": "https://freesound.org/people/Tapepusher/sounds/266004",
+      "page_url_normalized": "https://freesound.org/people/Tapepusher/sounds/266004",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "6b2e1c8d-d317-4f0a-9b83-3b3e610ee6f0",
+      "status": "rejected",
+      "title": "Trying to be Sexy.wav",
+      "title_creator_key": "trying to be sexy wav|tapepusher"
     },
     "openverse:6b49c1e5-15e2-4db2-be3f-b7345d83c37d": {
       "creator": "Yellow Omm",
@@ -10556,6 +11162,25 @@
       "title": "Nuns of Bhutan.wav",
       "title_creator_key": "nuns of bhutan wav|rtb45"
     },
+    "openverse:75fee474-8d0e-4849-b1e4-c84f09ca1d64": {
+      "creator": "tim.kahn",
+      "first_seen_at": "2026-12-30T21:16:15+00:00",
+      "last_seen_at": "2026-12-30T21:16:15+00:00",
+      "media_url": "https://cdn.freesound.org/previews/89/89335_7037-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/89/89335_7037-hq.mp3",
+      "page_url": "https://freesound.org/people/tim.kahn/sounds/89335",
+      "page_url_normalized": "https://freesound.org/people/tim.kahn/sounds/89335",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "75fee474-8d0e-4849-b1e4-c84f09ca1d64",
+      "status": "rejected",
+      "title": "i_miss_you.aiff",
+      "title_creator_key": "i_miss_you aiff|tim kahn"
+    },
     "openverse:76cdeede-9a4f-4478-80db-f640d350c9f2": {
       "creator": "Robinhood76",
       "first_seen_at": "2026-12-29T18:42:28+00:00",
@@ -10724,6 +11349,25 @@
       "title": "JamieP - Machine Love (Snippet, Vocals Only)",
       "title_creator_key": "jamiep machine love snippet vocals only|jamie jamiep paige"
     },
+    "openverse:7b004c9b-b619-4138-a65e-5324cda40994": {
+      "creator": "Spleencast",
+      "first_seen_at": "2026-12-30T21:16:19+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
+      "media_url": "https://cdn.freesound.org/previews/88/88021_1086669-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/88/88021_1086669-hq.mp3",
+      "page_url": "https://freesound.org/people/Spleencast/sounds/88021",
+      "page_url_normalized": "https://freesound.org/people/Spleencast/sounds/88021",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "7b004c9b-b619-4138-a65e-5324cda40994",
+      "status": "rejected",
+      "title": "phone-1952-bakelite-1.aif",
+      "title_creator_key": "phone 1952 bakelite 1 aif|spleencast"
+    },
     "openverse:7b7c4041-81b4-44c0-8dac-c342ce0b15ff": {
       "creator": "Speaker: Poemat Recorder: Poemat",
       "first_seen_at": "2026-12-29T18:52:02+00:00",
@@ -10889,6 +11533,25 @@
       "status": "rejected",
       "title": "ᴼᴬᵇᵉᵃᵗˢ - I Need U (Deep House Instrumental Vocal Deep Slap House Type Beat)",
       "title_creator_key": "oabeats i need u deep house instrumental vocal deep slap house type beat|oa beats"
+    },
+    "openverse:7f3b19f1-5454-4cfb-aea0-01f37836b785": {
+      "creator": "Reitanna",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/242/242664_950925-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/242/242664_950925-hq.mp3",
+      "page_url": "https://freesound.org/people/Reitanna/sounds/242664",
+      "page_url_normalized": "https://freesound.org/people/Reitanna/sounds/242664",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "7f3b19f1-5454-4cfb-aea0-01f37836b785",
+      "status": "rejected",
+      "title": "quack.wav",
+      "title_creator_key": "quack wav|reitanna"
     },
     "openverse:7f9841cf-08a8-4ac9-8cc7-7b8085ab58c9": {
       "creator": "Bálint.",
@@ -11165,6 +11828,25 @@
       "source_id": "83806d36-636c-4458-8055-c7956d6549a7",
       "status": "seen",
       "title": "<span class='fn'> Hen Ferchetan - Cynwrig Singers</span>"
+    },
+    "openverse:83aa5862-2e1b-4ece-b85c-48eee4584709": {
+      "creator": "jealoussiblingprison",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/367/367738_5994268-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/367/367738_5994268-hq.mp3",
+      "page_url": "https://freesound.org/people/jealoussiblingprison/sounds/367738",
+      "page_url_normalized": "https://freesound.org/people/jealoussiblingprison/sounds/367738",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "83aa5862-2e1b-4ece-b85c-48eee4584709",
+      "status": "rejected",
+      "title": "maniacal laugh.mp3",
+      "title_creator_key": "maniacal laugh mp3|jealoussiblingprison"
     },
     "openverse:83fc6085-0781-4763-a960-e343a1b7e7db": {
       "creator": "Collegium Vocale",
@@ -11750,6 +12432,25 @@
       "title": "Choir singing Christe adoramus te 140928_0418.wav",
       "title_creator_key": "choir singing christe adoramus te 140928_0418 wav|klankbeeld"
     },
+    "openverse:901812c3-3889-470a-b71e-3e5106af551b": {
+      "creator": "hauntedswkids",
+      "first_seen_at": "2026-12-30T21:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:16:18+00:00",
+      "media_url": "https://cdn.freesound.org/previews/253/253388_4667650-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/253/253388_4667650-hq.mp3",
+      "page_url": "https://freesound.org/people/hauntedswkids/sounds/253388",
+      "page_url_normalized": "https://freesound.org/people/hauntedswkids/sounds/253388",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "901812c3-3889-470a-b71e-3e5106af551b",
+      "status": "rejected",
+      "title": "Oh my God...",
+      "title_creator_key": "oh my god|hauntedswkids"
+    },
     "openverse:9057bcb4-b27f-4b95-877c-9b3333333124": {
       "creator": "Snapper4298",
       "first_seen_at": "2026-12-29T19:09:09+00:00",
@@ -11973,6 +12674,25 @@
       "title": "Roots Music - Nu-Jazz Club Vers",
       "title_creator_key": "roots music nu jazz club vers|cyberdread"
     },
+    "openverse:9350782e-829c-4201-9e01-85b43ea7f6a9": {
+      "creator": "AmeAngelofSin",
+      "first_seen_at": "2026-12-30T21:16:19+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
+      "media_url": "https://cdn.freesound.org/previews/326/326888_2631614-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/326/326888_2631614-hq.mp3",
+      "page_url": "https://freesound.org/people/AmeAngelofSin/sounds/326888",
+      "page_url_normalized": "https://freesound.org/people/AmeAngelofSin/sounds/326888",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "9350782e-829c-4201-9e01-85b43ea7f6a9",
+      "status": "rejected",
+      "title": "Karate chop fighting sounds",
+      "title_creator_key": "karate chop fighting sounds|ameangelofsin"
+    },
     "openverse:936310bc-754e-4ea7-ade1-bf8d3222b5f4": {
       "creator": "Zihris",
       "first_seen_at": "2026-12-29T19:09:07+00:00",
@@ -12178,6 +12898,25 @@
       "title": "03 - CHRIS - IL PUZZLE",
       "title_creator_key": "03 chris il puzzle|chris"
     },
+    "openverse:958e397c-1ae5-49c3-b4e6-bf7ac5a45cb9": {
+      "creator": "kernowrules",
+      "first_seen_at": "2026-12-30T21:16:12+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/242/242888_3692011-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/242/242888_3692011-hq.mp3",
+      "page_url": "https://freesound.org/people/kernowrules/sounds/242888",
+      "page_url_normalized": "https://freesound.org/people/kernowrules/sounds/242888",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "958e397c-1ae5-49c3-b4e6-bf7ac5a45cb9",
+      "status": "rejected",
+      "title": "Urban English Thunder Storm July 2014",
+      "title_creator_key": "urban english thunder storm july 2014|kernowrules"
+    },
     "openverse:967c00fe-01f8-464e-b846-efdf8bf454ad": {
       "creator": "Swear and Shake",
       "first_seen_at": "2026-12-30T08:16:25+00:00",
@@ -12346,6 +13085,25 @@
       "title": "From My Hands",
       "title_creator_key": "from my hands|john russell band"
     },
+    "openverse:998332b4-7d29-437f-8caa-28b24cf275c6": {
+      "creator": "Reitanna",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/242/242622_950925-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/242/242622_950925-hq.mp3",
+      "page_url": "https://freesound.org/people/Reitanna/sounds/242622",
+      "page_url_normalized": "https://freesound.org/people/Reitanna/sounds/242622",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "998332b4-7d29-437f-8caa-28b24cf275c6",
+      "status": "rejected",
+      "title": "grunt2.wav",
+      "title_creator_key": "grunt2 wav|reitanna"
+    },
     "openverse:9a314762-4478-43c0-9b9e-7835c77588ea": {
       "creator": "szayelb",
       "first_seen_at": "2026-12-29T18:52:13+00:00",
@@ -12400,6 +13158,25 @@
       "status": "seen",
       "title": "Female Evil Laugh",
       "title_creator_key": "female evil laugh|madamvicious"
+    },
+    "openverse:9b4ddcfa-be3b-47a2-943a-50ed7dfccf0e": {
+      "creator": "margo_heston",
+      "first_seen_at": "2026-12-30T21:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:16:18+00:00",
+      "media_url": "https://cdn.freesound.org/previews/193/193312_3597275-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/193/193312_3597275-hq.mp3",
+      "page_url": "https://freesound.org/people/margo_heston/sounds/193312",
+      "page_url_normalized": "https://freesound.org/people/margo_heston/sounds/193312",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "9b4ddcfa-be3b-47a2-943a-50ed7dfccf0e",
+      "status": "rejected",
+      "title": "Shh.wav",
+      "title_creator_key": "shh wav|margo_heston"
     },
     "openverse:9bda5683-0319-4fb3-b163-0b6905d5e699": {
       "creator": "Paul Glot",
@@ -12589,6 +13366,25 @@
       "title": "When Paris is Singing",
       "title_creator_key": "when paris is singing|dazie mae"
     },
+    "openverse:9f3b1113-5c41-43ce-9bfb-a575b530e273": {
+      "creator": "girlhurl",
+      "first_seen_at": "2026-12-30T21:16:16+00:00",
+      "last_seen_at": "2026-12-30T21:16:16+00:00",
+      "media_url": "https://cdn.freesound.org/previews/339/339157_5938465-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/339/339157_5938465-hq.mp3",
+      "page_url": "https://freesound.org/people/girlhurl/sounds/339157",
+      "page_url_normalized": "https://freesound.org/people/girlhurl/sounds/339157",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "9f3b1113-5c41-43ce-9bfb-a575b530e273",
+      "status": "rejected",
+      "title": "hello.wav",
+      "title_creator_key": "hello wav|girlhurl"
+    },
     "openverse:9f655fbd-4b19-42ff-9801-3cfee6123974": {
       "creator": "Nectar",
       "first_seen_at": "2026-12-29T19:09:02+00:00",
@@ -12611,18 +13407,20 @@
     "openverse:9fa8fa80-e0f0-4fbc-88a4-ffd169d54991": {
       "creator": "Hrusilov",
       "first_seen_at": "2026-12-29T18:52:08+00:00",
-      "last_seen_at": "2026-12-29T18:52:08+00:00",
+      "last_seen_at": "2026-12-30T21:16:18+00:00",
       "media_url": "https://cdn.freesound.org/previews/264/264383_3543558-hq.mp3",
       "media_url_normalized": "https://cdn.freesound.org/previews/264/264383_3543558-hq.mp3",
       "page_url": "https://freesound.org/people/Hrusilov/sounds/264383",
       "page_url_normalized": "https://freesound.org/people/Hrusilov/sounds/264383",
+      "policy_version": 3,
       "queries": [
-        "female:page=3"
+        "female:page=3",
+        "tags=english:page=2"
       ],
-      "reason": "Search result recorded before metadata/audio screening",
+      "reason": "Indexed category is not music",
       "source": "openverse",
       "source_id": "9fa8fa80-e0f0-4fbc-88a4-ffd169d54991",
-      "status": "seen",
+      "status": "rejected",
       "title": "Countdown female 5 to 1 + finishings",
       "title_creator_key": "countdown female 5 to 1 finishings|hrusilov"
     },
@@ -12973,6 +13771,25 @@
       "title": "Knowledge Is The Power (Acapella)",
       "title_creator_key": "knowledge is the power acapella|bryan art"
     },
+    "openverse:a8c6a79a-29a3-40cb-95cd-630bbd2675fb": {
+      "creator": "Timbre",
+      "first_seen_at": "2026-12-30T21:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:16:18+00:00",
+      "media_url": "https://cdn.freesound.org/previews/94/94195_1015240-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/94/94195_1015240-hq.mp3",
+      "page_url": "https://freesound.org/people/Timbre/sounds/94195",
+      "page_url_normalized": "https://freesound.org/people/Timbre/sounds/94195",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
+      "source": "openverse",
+      "source_id": "a8c6a79a-29a3-40cb-95cd-630bbd2675fb",
+      "status": "rejected",
+      "title": "71498_variant_shawshanl73 countdown from ten_effected # 2.wav",
+      "title_creator_key": "71498_variant_shawshanl73 countdown from ten_effected 2 wav|timbre"
+    },
     "openverse:a8fe7b6d-829f-4833-b1eb-c8096fb5231e": {
       "creator": "ryanconway",
       "first_seen_at": "2026-12-29T18:52:15+00:00",
@@ -13103,6 +13920,25 @@
       "title": "Brighter Sun",
       "title_creator_key": "brighter sun|hobotwang"
     },
+    "openverse:aad42a8f-6f91-4150-b375-cbd5e50cee9a": {
+      "creator": "paulw2k",
+      "first_seen_at": "2026-12-30T21:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:16:18+00:00",
+      "media_url": "https://cdn.freesound.org/previews/196/196464_755728-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/196/196464_755728-hq.mp3",
+      "page_url": "https://freesound.org/people/paulw2k/sounds/196464",
+      "page_url_normalized": "https://freesound.org/people/paulw2k/sounds/196464",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "aad42a8f-6f91-4150-b375-cbd5e50cee9a",
+      "status": "rejected",
+      "title": "Football-crowd-near-miss-from-freekick.wav",
+      "title_creator_key": "football crowd near miss from freekick wav|paulw2k"
+    },
     "openverse:ab03fa2c-2cc2-4c27-a8d8-d995438d2b60": {
       "creator": "Lorenzo's Music",
       "first_seen_at": "2026-12-29T19:09:03+00:00",
@@ -13196,6 +14032,25 @@
       "status": "rejected",
       "title": "Sisters voices.wav",
       "title_creator_key": "sisters voices wav|maurolupo"
+    },
+    "openverse:acc07b35-7933-415e-a962-3187d971a673": {
+      "creator": "TeamMasaka",
+      "first_seen_at": "2026-12-30T21:16:19+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
+      "media_url": "https://cdn.freesound.org/previews/197/197426_3671470-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/197/197426_3671470-hq.mp3",
+      "page_url": "https://freesound.org/people/TeamMasaka/sounds/197426",
+      "page_url_normalized": "https://freesound.org/people/TeamMasaka/sounds/197426",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "acc07b35-7933-415e-a962-3187d971a673",
+      "status": "rejected",
+      "title": "Robin - Scream",
+      "title_creator_key": "robin scream|teammasaka"
     },
     "openverse:acee64ad-8c3b-4575-9945-5dc4b18d0093": {
       "creator": "Katherine",
@@ -13750,6 +14605,25 @@
       "title": "The Secret",
       "title_creator_key": "the secret|anna craig"
     },
+    "openverse:b70fba6d-25d9-4ec2-b69f-bbb9a5963de5": {
+      "creator": "vedas",
+      "first_seen_at": "2026-12-30T21:16:19+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
+      "media_url": "https://cdn.freesound.org/previews/62/62840_828209-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/62/62840_828209-hq.mp3",
+      "page_url": "https://freesound.org/people/vedas/sounds/62840",
+      "page_url_normalized": "https://freesound.org/people/vedas/sounds/62840",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "b70fba6d-25d9-4ec2-b69f-bbb9a5963de5",
+      "status": "rejected",
+      "title": "street preacher 3.mp3",
+      "title_creator_key": "street preacher 3 mp3|vedas"
+    },
     "openverse:b7932bbc-0927-4cdf-b2d8-2dbeda3d9ba7": {
       "creator": "akcent",
       "duplicate_of": "openverse:b82d19dc-1b09-4344-a9d8-456e32200b60",
@@ -13938,6 +14812,25 @@
       "title": "Singing Birds 2 - (Kouri Forest - Salonika) 22.05.12 18:27",
       "title_creator_key": "singing birds 2 kouri forest salonika 22 05 12 18 27|ali k"
     },
+    "openverse:bb071e40-4749-441a-bb4f-72990b5302f0": {
+      "creator": "pyro13djt",
+      "first_seen_at": "2026-12-30T21:16:19+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
+      "media_url": "https://cdn.freesound.org/previews/332/332125_4316284-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/332/332125_4316284-hq.mp3",
+      "page_url": "https://freesound.org/people/pyro13djt/sounds/332125",
+      "page_url_normalized": "https://freesound.org/people/pyro13djt/sounds/332125",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "bb071e40-4749-441a-bb4f-72990b5302f0",
+      "status": "rejected",
+      "title": "Fuck Off.wav",
+      "title_creator_key": "fuck off wav|pyro13djt"
+    },
     "openverse:bb7f5dfd-5605-4993-8a20-0fa92b1bc7b3": {
       "creator": "Speaker: Jérémy-Günther-Heinz Jähnick Recorder: Jérémy-Günther-Heinz Jähnick",
       "first_seen_at": "2026-12-29T18:52:02+00:00",
@@ -14085,6 +14978,25 @@
       "title": "MALE LAUGH.wav",
       "title_creator_key": "male laugh wav|ch0cchi"
     },
+    "openverse:bfe978ed-4ae5-40c1-a751-d7e206986579": {
+      "creator": "qubodup",
+      "first_seen_at": "2026-12-30T21:16:19+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
+      "media_url": "https://cdn.freesound.org/previews/162/162263_71257-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/162/162263_71257-hq.mp3",
+      "page_url": "https://freesound.org/people/qubodup/sounds/162263",
+      "page_url_normalized": "https://freesound.org/people/qubodup/sounds/162263",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "bfe978ed-4ae5-40c1-a751-d7e206986579",
+      "status": "rejected",
+      "title": "Heavy Mortar Artillery System and 'FIRE!' voice commands",
+      "title_creator_key": "heavy mortar artillery system and fire voice commands|qubodup"
+    },
     "openverse:c01a6f51-c949-4efe-858f-ce153eab6dc5": {
       "creator": "SpliceSound",
       "first_seen_at": "2026-12-29T18:52:13+00:00",
@@ -14139,6 +15051,25 @@
       "status": "rejected",
       "title": "Aquanue",
       "title_creator_key": "aquanue|malika rai"
+    },
+    "openverse:c0adaa3c-e292-489e-bb40-9ba886b5da41": {
+      "creator": "tim.kahn",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/75/75066_7037-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/75/75066_7037-hq.mp3",
+      "page_url": "https://freesound.org/people/tim.kahn/sounds/75066",
+      "page_url_normalized": "https://freesound.org/people/tim.kahn/sounds/75066",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "c0adaa3c-e292-489e-bb40-9ba886b5da41",
+      "status": "rejected",
+      "title": "oh_yes.wav",
+      "title_creator_key": "oh_yes wav|tim kahn"
     },
     "openverse:c0b7d058-aa69-4ebf-8b85-1ed80b43f891": {
       "creator": "Cassa342",
@@ -14271,6 +15202,25 @@
       "title": "strange radio signal 2017-11-10T22_30_14Z_14575 kHz.wav",
       "title_creator_key": "strange radio signal 2017 11 10t22_30_14z_14575 khz wav|klankbeeld"
     },
+    "openverse:c2eaea6e-b478-4ab1-b8c6-7c8da7be38d6": {
+      "creator": "pyro13djt",
+      "first_seen_at": "2026-12-30T21:16:15+00:00",
+      "last_seen_at": "2026-12-30T21:16:15+00:00",
+      "media_url": "https://cdn.freesound.org/previews/331/331938_4316284-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/331/331938_4316284-hq.mp3",
+      "page_url": "https://freesound.org/people/pyro13djt/sounds/331938",
+      "page_url_normalized": "https://freesound.org/people/pyro13djt/sounds/331938",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "c2eaea6e-b478-4ab1-b8c6-7c8da7be38d6",
+      "status": "rejected",
+      "title": "Ouch.wav",
+      "title_creator_key": "ouch wav|pyro13djt"
+    },
     "openverse:c314d1bd-988e-49bc-adf4-bcc763954d40": {
       "creator": "Cosimo Bruno",
       "first_seen_at": "2026-12-29T18:42:26+00:00",
@@ -14324,6 +15274,25 @@
       "status": "seen",
       "title": "Nl-singer-songwritertjes",
       "title_creator_key": "nl singer songwritertjes|marcel coenders"
+    },
+    "openverse:c4e02d2d-e6d7-4548-8bb1-f34fc230f9cb": {
+      "creator": "pyro13djt",
+      "first_seen_at": "2026-12-30T21:16:19+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
+      "media_url": "https://cdn.freesound.org/previews/338/338223_4316284-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/338/338223_4316284-hq.mp3",
+      "page_url": "https://freesound.org/people/pyro13djt/sounds/338223",
+      "page_url_normalized": "https://freesound.org/people/pyro13djt/sounds/338223",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "c4e02d2d-e6d7-4548-8bb1-f34fc230f9cb",
+      "status": "rejected",
+      "title": "Random Video Game Vocals.wav",
+      "title_creator_key": "random video game vocals wav|pyro13djt"
     },
     "openverse:c50d20db-ad5d-492b-96bb-bca556b7948c": {
       "creator": "AudioRichter",
@@ -14644,6 +15613,25 @@
       "title": "Female breathing variation.wav",
       "title_creator_key": "female breathing variation wav|luzanne0"
     },
+    "openverse:cb4fc335-6315-43b8-a2c0-69a23f27dd03": {
+      "creator": "tim.kahn",
+      "first_seen_at": "2026-12-30T21:16:19+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
+      "media_url": "https://cdn.freesound.org/previews/93/93937_7037-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/93/93937_7037-hq.mp3",
+      "page_url": "https://freesound.org/people/tim.kahn/sounds/93937",
+      "page_url_normalized": "https://freesound.org/people/tim.kahn/sounds/93937",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "cb4fc335-6315-43b8-a2c0-69a23f27dd03",
+      "status": "rejected",
+      "title": "wide_open_whisper.wav",
+      "title_creator_key": "wide_open_whisper wav|tim kahn"
+    },
     "openverse:cbc26c1c-d43d-4577-971c-94a1e8455671": {
       "creator": "aslamshoev",
       "first_seen_at": "2026-12-29T18:42:28+00:00",
@@ -14900,6 +15888,26 @@
       "title": "Guagua Band Live - Hombre Perdido - Dorada en Vivo 2009",
       "title_creator_key": "guagua band live hombre perdido dorada en vivo 2009|guagua band dorada en vivo 2009"
     },
+    "openverse:d268b510-bcd9-4a32-97e9-3f94d7d81bf2": {
+      "creator": "tim.kahn",
+      "duplicate_of": "openverse:c0adaa3c-e292-489e-bb40-9ba886b5da41",
+      "first_seen_at": "2026-12-30T21:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:16:18+00:00",
+      "media_url": "https://cdn.freesound.org/previews/95/95239_7037-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/95/95239_7037-hq.mp3",
+      "page_url": "https://freesound.org/people/tim.kahn/sounds/95239",
+      "page_url_normalized": "https://freesound.org/people/tim.kahn/sounds/95239",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "Previously searched or matched to a known recording",
+      "source": "openverse",
+      "source_id": "d268b510-bcd9-4a32-97e9-3f94d7d81bf2",
+      "status": "duplicate",
+      "title": "oh_yes.wav",
+      "title_creator_key": "oh_yes wav|tim kahn"
+    },
     "openverse:d27c4779-13e2-4f3a-9a9e-0799bed20bfe": {
       "creator": "AMBIOSIS",
       "first_seen_at": "2026-12-29T18:52:13+00:00",
@@ -14972,6 +15980,25 @@
       "status": "seen",
       "title": "Screams - Male High Pitched",
       "title_creator_key": "screams male high pitched|yoh"
+    },
+    "openverse:d42d0fb9-2c3e-460e-87c0-1ddd1fa24c51": {
+      "creator": "TeamMasaka",
+      "first_seen_at": "2026-12-30T21:16:18+00:00",
+      "last_seen_at": "2026-12-30T21:16:18+00:00",
+      "media_url": "https://cdn.freesound.org/previews/197/197432_3671470-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/197/197432_3671470-hq.mp3",
+      "page_url": "https://freesound.org/people/TeamMasaka/sounds/197432",
+      "page_url_normalized": "https://freesound.org/people/TeamMasaka/sounds/197432",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "d42d0fb9-2c3e-460e-87c0-1ddd1fa24c51",
+      "status": "rejected",
+      "title": "Team Masaka - Victory Scream",
+      "title_creator_key": "team masaka victory scream|teammasaka"
     },
     "openverse:d49021f9-b0c5-4404-8027-c7bd2fd9c72b": {
       "creator": "John Russell Band",
@@ -15398,21 +16425,61 @@
       "title": "Hard Female Footstep (2)",
       "title_creator_key": "hard female footstep 2|owlstorm"
     },
+    "openverse:e1379507-3bae-4f69-a1fa-6467c8c37425": {
+      "creator": "paulw2k",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/196/196463_755728-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/196/196463_755728-hq.mp3",
+      "page_url": "https://freesound.org/people/paulw2k/sounds/196463",
+      "page_url_normalized": "https://freesound.org/people/paulw2k/sounds/196463",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "e1379507-3bae-4f69-a1fa-6467c8c37425",
+      "status": "rejected",
+      "title": "Football-crowd-Cheer+Jeers.wav",
+      "title_creator_key": "football crowd cheer jeers wav|paulw2k"
+    },
+    "openverse:e16f0f8a-7b4e-4683-bd36-68ca4d9a023b": {
+      "creator": "pbrechler",
+      "first_seen_at": "2026-12-30T21:16:16+00:00",
+      "last_seen_at": "2026-12-30T21:16:16+00:00",
+      "media_url": "https://cdn.freesound.org/previews/250/250098_1312860-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/250/250098_1312860-hq.mp3",
+      "page_url": "https://freesound.org/people/pbrechler/sounds/250098",
+      "page_url_normalized": "https://freesound.org/people/pbrechler/sounds/250098",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=2"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "e16f0f8a-7b4e-4683-bd36-68ca4d9a023b",
+      "status": "rejected",
+      "title": "I love you",
+      "title_creator_key": "i love you|pbrechler"
+    },
     "openverse:e17125e9-867d-4ea7-80a7-e0a5e2f18b51": {
       "creator": "theuncertainman",
       "first_seen_at": "2026-12-29T18:52:13+00:00",
-      "last_seen_at": "2026-12-29T18:52:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
       "media_url": "https://cdn.freesound.org/previews/417/417539_6492957-hq.mp3",
       "media_url_normalized": "https://cdn.freesound.org/previews/417/417539_6492957-hq.mp3",
       "page_url": "https://freesound.org/people/theuncertainman/sounds/417539",
       "page_url_normalized": "https://freesound.org/people/theuncertainman/sounds/417539",
+      "policy_version": 3,
       "queries": [
-        "male:page=3"
+        "male:page=3",
+        "tags=english:page=3"
       ],
-      "reason": "Search result recorded before metadata/audio screening",
+      "reason": "Indexed category is not music",
       "source": "openverse",
       "source_id": "e17125e9-867d-4ea7-80a7-e0a5e2f18b51",
-      "status": "seen",
+      "status": "rejected",
       "title": "Warrior Death Cry - British Male",
       "title_creator_key": "warrior death cry british male|theuncertainman"
     },
@@ -15865,18 +16932,20 @@
     "openverse:e7ea20fb-6042-4e65-b83c-febb6d727df8": {
       "creator": "Timbre",
       "first_seen_at": "2026-12-29T18:52:08+00:00",
-      "last_seen_at": "2026-12-29T18:52:08+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
       "media_url": "https://cdn.freesound.org/previews/92/92000_1015240-hq.mp3",
       "media_url_normalized": "https://cdn.freesound.org/previews/92/92000_1015240-hq.mp3",
       "page_url": "https://freesound.org/people/Timbre/sounds/92000",
       "page_url_normalized": "https://freesound.org/people/Timbre/sounds/92000",
+      "policy_version": 3,
       "queries": [
-        "female:page=3"
+        "female:page=3",
+        "tags=english:page=3"
       ],
-      "reason": "Search result recorded before metadata/audio screening",
+      "reason": "License is not an approved CC BY/CC0/PDM variant",
       "source": "openverse",
       "source_id": "e7ea20fb-6042-4e65-b83c-febb6d727df8",
-      "status": "seen",
+      "status": "rejected",
       "title": "Incoming transmission-download complete (Female Robot)2.wav",
       "title_creator_key": "incoming transmission download complete female robot 2 wav|timbre"
     },
@@ -16321,6 +17390,25 @@
       "title": "Sing You To Sleep",
       "title_creator_key": "sing you to sleep|tyler gelrud"
     },
+    "openverse:eedb1fe8-5a6b-4ebb-8ed4-3455c81e4933": {
+      "creator": "tim.kahn",
+      "first_seen_at": "2026-12-30T21:16:12+00:00",
+      "last_seen_at": "2026-12-30T21:16:12+00:00",
+      "media_url": "https://cdn.freesound.org/previews/95/95238_7037-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/95/95238_7037-hq.mp3",
+      "page_url": "https://freesound.org/people/tim.kahn/sounds/95238",
+      "page_url_normalized": "https://freesound.org/people/tim.kahn/sounds/95238",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "eedb1fe8-5a6b-4ebb-8ed4-3455c81e4933",
+      "status": "rejected",
+      "title": "oh_yeah.wav",
+      "title_creator_key": "oh_yeah wav|tim kahn"
+    },
     "openverse:ef67be74-e9e4-4ce3-91b8-04e68d2a6b33": {
       "creator": "heyim89yearsold",
       "first_seen_at": "2026-12-29T18:42:25+00:00",
@@ -16467,6 +17555,25 @@
       "title": "male pain sound effects.wav",
       "title_creator_key": "male pain sound effects wav|rockittt"
     },
+    "openverse:f076f1f2-908f-4900-956e-9cabc50bb6bd": {
+      "creator": "levinj",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/8/8323_19603-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/8/8323_19603-hq.mp3",
+      "page_url": "https://freesound.org/people/levinj/sounds/8323",
+      "page_url_normalized": "https://freesound.org/people/levinj/sounds/8323",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "f076f1f2-908f-4900-956e-9cabc50bb6bd",
+      "status": "rejected",
+      "title": "powerwords-english.wav",
+      "title_creator_key": "powerwords english wav|levinj"
+    },
     "openverse:f0e95872-bddb-485a-9862-e65061e6dab9": {
       "creator": "Lonji",
       "first_seen_at": "2026-12-29T19:09:03+00:00",
@@ -16504,6 +17611,25 @@
       "status": "rejected",
       "title": "Gun Version 2 without forward bolt",
       "title_creator_key": "gun version 2 without forward bolt|superphat"
+    },
+    "openverse:f17d6dbb-75a4-471f-849d-31fd02f27c4c": {
+      "creator": "Deathstardude",
+      "first_seen_at": "2026-12-30T21:16:19+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
+      "media_url": "https://cdn.freesound.org/previews/360/360851_6493643-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/360/360851_6493643-hq.mp3",
+      "page_url": "https://freesound.org/people/Deathstardude/sounds/360851",
+      "page_url_normalized": "https://freesound.org/people/Deathstardude/sounds/360851",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "f17d6dbb-75a4-471f-849d-31fd02f27c4c",
+      "status": "rejected",
+      "title": "help me.wav",
+      "title_creator_key": "help me wav|deathstardude"
     },
     "openverse:f1b06847-5735-46f0-a3eb-888280010ba0": {
       "creator": "14GPanskaMuzatko_Matej",
@@ -16966,21 +18092,42 @@
       "title": "Where The Party At (Vocal Edit)",
       "title_creator_key": "where the party at vocal edit|ades vapor"
     },
+    "openverse:f852de17-519f-4ce2-9740-8d074752e7f6": {
+      "creator": "klankbeeld",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/128/128472_1648170-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/128/128472_1648170-hq.mp3",
+      "page_url": "https://freesound.org/people/klankbeeld/sounds/128472",
+      "page_url_normalized": "https://freesound.org/people/klankbeeld/sounds/128472",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "f852de17-519f-4ce2-9740-8d074752e7f6",
+      "status": "rejected",
+      "title": "Royal Air Force radio 03.flac",
+      "title_creator_key": "royal air force radio 03 flac|klankbeeld"
+    },
     "openverse:f89304ed-8fd6-47af-9c2f-7ad2f7b40d44": {
       "creator": "jackieAZ",
       "first_seen_at": "2026-12-29T18:52:13+00:00",
-      "last_seen_at": "2026-12-29T18:52:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
       "media_url": "https://cdn.freesound.org/previews/395/395828_4385633-hq.mp3",
       "media_url_normalized": "https://cdn.freesound.org/previews/395/395828_4385633-hq.mp3",
       "page_url": "https://freesound.org/people/jackieAZ/sounds/395828",
       "page_url_normalized": "https://freesound.org/people/jackieAZ/sounds/395828",
+      "policy_version": 3,
       "queries": [
-        "male:page=3"
+        "male:page=3",
+        "tags=english:page=3"
       ],
-      "reason": "Search result recorded before metadata/audio screening",
+      "reason": "Indexed category is not music",
       "source": "openverse",
       "source_id": "f89304ed-8fd6-47af-9c2f-7ad2f7b40d44",
-      "status": "seen",
+      "status": "rejected",
       "title": "Oh Shit - Teen Male Voice Shouting",
       "title_creator_key": "oh shit teen male voice shouting|jackieaz"
     },
@@ -17211,6 +18358,25 @@
       "title": "MUSIC",
       "title_creator_key": "music|foxapet"
     },
+    "openverse:fc61636d-f550-4a3e-9fb1-a75caf766917": {
+      "creator": "InspectorJ",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/401/401744_5121236-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/401/401744_5121236-hq.mp3",
+      "page_url": "https://freesound.org/people/InspectorJ/sounds/401744",
+      "page_url_normalized": "https://freesound.org/people/InspectorJ/sounds/401744",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "fc61636d-f550-4a3e-9fb1-a75caf766917",
+      "status": "rejected",
+      "title": "Toilet Flush, English, A.wav",
+      "title_creator_key": "toilet flush english a wav|inspectorj"
+    },
     "openverse:fcaa6a47-3331-430f-8022-4f0b84123080": {
       "creator": "Nikita Malov",
       "first_seen_at": "2026-12-29T19:09:08+00:00",
@@ -17229,6 +18395,25 @@
       "status": "rejected",
       "title": "Hidden Tribe - Didgeridoo 1 Live",
       "title_creator_key": "hidden tribe didgeridoo 1 live|nikita malov"
+    },
+    "openverse:fcbe79be-85b3-4fb0-82d9-6cd3812e74dc": {
+      "creator": "GeorgeHopkins",
+      "first_seen_at": "2026-12-30T21:16:19+00:00",
+      "last_seen_at": "2026-12-30T21:16:19+00:00",
+      "media_url": "https://cdn.freesound.org/previews/537/537200_1920058-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/537/537200_1920058-hq.mp3",
+      "page_url": "https://freesound.org/people/GeorgeHopkins/sounds/537200",
+      "page_url_normalized": "https://freesound.org/people/GeorgeHopkins/sounds/537200",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=3"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "fcbe79be-85b3-4fb0-82d9-6cd3812e74dc",
+      "status": "rejected",
+      "title": "Ambience - English summer, birds, close bee flyby",
+      "title_creator_key": "ambience english summer birds close bee flyby|georgehopkins"
     },
     "openverse:fd2c77c5-83e7-42c5-8a99-94edb872e46b": {
       "creator": "ellenmentor",
@@ -17323,6 +18508,25 @@
       "title": "Vocal-Behavior-of-the-Elusive-Purple-Frog-of-India-(Nasikabatrachus-sahyadrensis)-a-Fossorial-pone.0084809.s001",
       "title_creator_key": "vocal behavior of the elusive purple frog of india nasikabatrachus sahyadrensis a fossorial pone 0084809 s001|thomas a suyesh r biju s bee m"
     },
+    "openverse:fecb217f-5726-44c5-b28b-af771937f882": {
+      "creator": "mattew",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/40/40847_307252-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/40/40847_307252-hq.mp3",
+      "page_url": "https://freesound.org/people/mattew/sounds/40847",
+      "page_url_normalized": "https://freesound.org/people/mattew/sounds/40847",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "fecb217f-5726-44c5-b28b-af771937f882",
+      "status": "rejected",
+      "title": "wedding bells.wav",
+      "title_creator_key": "wedding bells wav|mattew"
+    },
     "openverse:fee7da54-a69e-4726-90f3-7d3409396b95": {
       "creator": "zouliangqaz",
       "first_seen_at": "2026-12-29T18:51:58+00:00",
@@ -17377,6 +18581,25 @@
       "status": "rejected",
       "title": "Roxanne_remix",
       "title_creator_key": "roxanne_remix|gabri_madon"
+    },
+    "openverse:ffe4dc50-b049-43b2-86b2-c43a1ba90ff4": {
+      "creator": "levinj",
+      "first_seen_at": "2026-12-30T21:16:13+00:00",
+      "last_seen_at": "2026-12-30T21:16:13+00:00",
+      "media_url": "https://cdn.freesound.org/previews/8/8157_19603-hq.mp3",
+      "media_url_normalized": "https://cdn.freesound.org/previews/8/8157_19603-hq.mp3",
+      "page_url": "https://freesound.org/people/levinj/sounds/8157",
+      "page_url_normalized": "https://freesound.org/people/levinj/sounds/8157",
+      "policy_version": 3,
+      "queries": [
+        "tags=english:page=1"
+      ],
+      "reason": "Indexed category is not music",
+      "source": "openverse",
+      "source_id": "ffe4dc50-b049-43b2-86b2-c43a1ba90ff4",
+      "status": "rejected",
+      "title": "Jazzgiggle-10-8-05(9mo).mp3",
+      "title_creator_key": "jazzgiggle 10 8 05 9mo mp3|levinj"
     },
     "wikimedia_commons:10185329": {
       "creator": "folk",
@@ -18071,7 +19294,7 @@
       "creator": "Studi01",
       "duplicate_of": "wikimedia_commons:143294407",
       "first_seen_at": "2026-12-29T19:37:51+00:00",
-      "last_seen_at": "2026-12-30T10:26:54+00:00",
+      "last_seen_at": "2026-12-30T21:18:40+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Boykisser_song.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/4/45/Boykisser_song.wav",
       "page_url": "https://commons.wikimedia.org/wiki/File:Boykisser_song.wav",
@@ -23906,7 +25129,7 @@
       "creator": "Borys Kozielski",
       "duplicate_of": "wikimedia_commons:78769035",
       "first_seen_at": "2026-12-29T19:37:28+00:00",
-      "last_seen_at": "2026-12-30T14:58:40+00:00",
+      "last_seen_at": "2026-12-30T21:18:42+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/02-Od-francyji.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/9/9e/02-Od-francyji.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:02-Od-francyji.mp3",
@@ -23927,7 +25150,7 @@
       "creator": "Borys Kozielski",
       "duplicate_of": "wikimedia_commons:78769036",
       "first_seen_at": "2026-12-29T19:37:35+00:00",
-      "last_seen_at": "2026-12-30T14:58:41+00:00",
+      "last_seen_at": "2026-12-30T21:18:44+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/01-Moja-mamuliczko.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/1/1d/01-Moja-mamuliczko.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:01-Moja-mamuliczko.mp3",
@@ -23948,7 +25171,7 @@
       "creator": "Borys Kozielski",
       "duplicate_of": "wikimedia_commons:78769037",
       "first_seen_at": "2026-12-29T19:37:37+00:00",
-      "last_seen_at": "2026-12-30T14:58:42+00:00",
+      "last_seen_at": "2026-12-30T21:18:45+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/5/52/03-Nieszczesliwa-ta-wojenka.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/5/52/03-Nieszczesliwa-ta-wojenka.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:03-Nieszczesliwa-ta-wojenka.mp3",
@@ -23969,7 +25192,7 @@
       "creator": "Borys Kozielski",
       "duplicate_of": "wikimedia_commons:78769038",
       "first_seen_at": "2026-12-29T19:37:40+00:00",
-      "last_seen_at": "2026-12-30T14:58:44+00:00",
+      "last_seen_at": "2026-12-30T21:18:46+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/06-Snilo-sie-Marysi.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/a/a2/06-Snilo-sie-Marysi.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:06-Snilo-sie-Marysi.mp3",
@@ -23990,7 +25213,7 @@
       "creator": "Borys Kozielski",
       "duplicate_of": "wikimedia_commons:78769039",
       "first_seen_at": "2026-12-29T19:37:42+00:00",
-      "last_seen_at": "2026-12-30T14:58:45+00:00",
+      "last_seen_at": "2026-12-30T21:18:48+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/04-Wedle-Dunaju.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/a/a4/04-Wedle-Dunaju.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:04-Wedle-Dunaju.mp3",
@@ -24011,7 +25234,7 @@
       "creator": "Borys Kozielski",
       "duplicate_of": "wikimedia_commons:78769040",
       "first_seen_at": "2026-12-29T19:37:47+00:00",
-      "last_seen_at": "2026-12-30T10:26:48+00:00",
+      "last_seen_at": "2026-12-30T21:18:49+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/05-Swiec-miesiaczku.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/a/a6/05-Swiec-miesiaczku.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:05-Swiec-miesiaczku.mp3",
