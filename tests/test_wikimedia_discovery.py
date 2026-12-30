@@ -86,6 +86,7 @@ class WikimediaDiscoveryTests(unittest.TestCase):
             "commercial_use_allowed": True,
             "compilation_redistribution_allowed": True,
             "content_type": "vocal_with_instrumental",
+            "english_vocals_confirmed": True,
             "direct_url": "https://prod-1.storage.jamendo.com/download/track/12345/mp32/",
             "page_url": "https://www.jamendo.com/track/12345",
             "sha256": "a" * 64,
