@@ -233,7 +233,9 @@ for (const [name, track] of orderedEntries) {
   const audio = document.createElement("audio");
   audio.controls = true;
   audio.preload = "none";
-  audio.src = encodeURIComponent(name);
+  // Use the source audio URL so the compact review artifact works without bundling
+  // hundreds of megabytes of candidate files. Native audio playback needs no CORS fetch.
+  audio.src = track.direct_url || encodeURIComponent(name);
   card.append(audio);
 
   addCheck(card, "human_reviewed", "استمعت للتسجيل وتأكدت أنه تسجيل كامل وليس عينة أو كلاماً.");
