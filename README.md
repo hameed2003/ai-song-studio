@@ -100,3 +100,16 @@ A compilation can still be considered reused or repetitive content even when eve
 - The production-capacity report separates unused, already-approved minutes from potential candidate minutes. Quarantined audio never counts as approved production time. A build still requires at least 1,201 seconds of new, unique, owner-reviewed audio.
 - A prior GitHub Actions run rendered and fully decoded a real 1,265.6-second (21-minute) 1080p MP4. That video used five songs. The two unused approved songs represent only about 6 minutes 57 seconds, so the next build correctly stopped. The solution is to replenish the reviewed catalogue, not loop or reuse the five recordings.
 - AudioBox inference runs in a CPU-only virtual environment with model caching. If the model cannot be installed or loaded, discovery continues and records that scoring was unavailable; it never fabricates a score.
+
+
+## Balanced candidate ranking (phase 3)
+
+Each quarantined candidate can receive an advisory 0–100 review score after AudioBox sampling:
+- 40% listener-appeal proxy from AudioBox Content Enjoyment (CE).
+- 30% technical production proxy from AudioBox Production Quality (PQ).
+- 20% popularity/community evidence from counters actually returned by the source. When only ccMixter num_scores ordering is available, it is shown as a weak query-rank proxy, never as a play count.
+- 10% metadata-based diversity across genre tags, creator/artist metadata, and discovery sources.
+
+Missing components are not scored as zero: available component weights are renormalized, and the evidence coverage and confidence are shown. Genre/artist/source novelty is calculated relative to the current candidate pool and is not an objective measure of musical originality.
+
+English metadata remains a discovery clue, not proof of the sung language. Full human listening, confirmation of English vocals with instrumental backing, verification of the exact recording and composition rights, and compilation/monetization permission are still mandatory. The score never approves or publishes a song and is not a virality prediction.

@@ -56,6 +56,21 @@ document.getElementById("summary").textContent = "عدد الملفات المر
 const controls = new Map();
 const priorityRank = {high: 1, medium: 2, low: 3};
 const orderedEntries = Object.entries(data).sort((a, b) => {
+  const ba = a[1].balanced_score?.status === "scored";
+  const bb = b[1].balanced_score?.status === "scored";
+  if (ba !== bb) return ba ? -1 : 1;
+  if (ba && bb) {
+    const scoreDiff = Number(b[1].balanced_score.score_100 || 0) -
+      Number(a[1].balanced_score.score_100 || 0);
+    if (scoreDiff) return scoreDiff;
+    const coverageDiff = Number(b[1].balanced_score.coverage_percent || 0) -
+      Number(a[1].balanced_score.coverage_percent || 0);
+    if (coverageDiff) return coverageDiff;
+  }
+  const languagePriority = {high: 1, medium: 2, unknown: 3, low: 4};
+  const languageA = languagePriority[a[1].metadata_evidence?.language_evidence?.level] || 9;
+  const languageB = languagePriority[b[1].metadata_evidence?.language_evidence?.level] || 9;
+  if (languageA !== languageB) return languageA - languageB;
   const qa = a[1].audio_quality?.status === "scored";
   const qb = b[1].audio_quality?.status === "scored";
   if (qa !== qb) return qa ? -1 : 1;
@@ -149,6 +164,26 @@ for (const [name, track] of orderedEntries) {
       (rank ? " · ترتيب النتيجة ضمن بحثها: " + rank : "") +
       " · ترتيب num_scores ليس عدد الاستماعات.";
     card.append(engagement);
+  }
+
+  if (track.balanced_score?.status === "scored") {
+    const balanced = document.createElement("p");
+    balanced.className = "meta";
+    const score = track.balanced_score;
+    const components = score.components || {};
+    const fmt = value => value === undefined || value === null ? "غير متاح" : Math.round(value) + "/100";
+    const popularity = track.popularity_evidence || {};
+    balanced.textContent =
+      "الدرجة المتوازنة: " + fmt(score.score_100) +
+      " · التغطية: " + Math.round(score.coverage_percent || 0) + "%" +
+      " · الجاذبية 40%: " + fmt(components.appeal) +
+      " · جودة الإنتاج 30%: " + fmt(components.audio_quality) +
+      " · التفاعل 20%: " + fmt(components.popularity) +
+      " · التنوع 10%: " + fmt(components.diversity) +
+      " · أساس التفاعل: " + (popularity.basis || "غير متاح") +
+      " · الثقة: " + (score.confidence || "غير محددة") +
+      " · هذه الدرجة لترتيب المراجعة ولا تتنبأ بالانتشار.";
+    card.append(balanced);
   }
 
   if (track.audio_quality) {

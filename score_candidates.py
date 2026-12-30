@@ -18,6 +18,7 @@ import tempfile
 from typing import Any
 
 import used_tracks
+from ranking_intelligence import build_balanced_ranking, rank_manifest
 from fetch_human_tracks import allowed_license
 
 MODEL_ID = "facebook/audiobox-aesthetics"
@@ -235,12 +236,15 @@ def score_queue(root: Path, manifest_path: Path, candidate_dir: Path,
 
     selected = select_candidates(manifest, candidate_dir, used, approved, limit)
     if not selected:
+        rank_manifest(manifest)
+        _atomic_json(manifest_path, manifest)
         report = {
             "status": "no_eligible_unscored_candidates",
             "model": MODEL_ID,
             "selected_count": 0,
             "scored_count": 0,
             "ranking": [],
+            "balanced_ranking": build_balanced_ranking(manifest),
             "human_listening_required": True,
             "rights_review_required": True,
             "automatic_approval": False,
@@ -260,11 +264,13 @@ def score_queue(root: Path, manifest_path: Path, candidate_dir: Path,
                     "human_listening_required": True,
                     "approval_status": "UNREVIEWED - DO NOT PUBLISH",
                 }
+            rank_manifest(manifest)
             _atomic_json(manifest_path, manifest)
             report = {
                 "status": "scorer_unavailable", "model": MODEL_ID,
                 "selected_count": len(selected), "scored_count": 0,
                 "reason": reason, "ranking_is_advisory": True,
+                "balanced_ranking": build_balanced_ranking(manifest),
             }
             _atomic_json(root / "output" / "music_quality_report.json", report)
             return report
@@ -317,6 +323,7 @@ def score_queue(root: Path, manifest_path: Path, candidate_dir: Path,
         # Persist after each recording so a cancelled Actions job does not lose scores.
         _atomic_json(manifest_path, manifest)
 
+    rank_manifest(manifest)
     ranking.sort(key=lambda row: row["rank_score_100"], reverse=True)
     report = {
         "status": "completed" if scored else "no_candidates_scored",
@@ -325,7 +332,17 @@ def score_queue(root: Path, manifest_path: Path, candidate_dir: Path,
         "candidate_limit": limit, "selected_count": len(selected),
         "scored_count": scored, "failed_count": failed,
         "failure_reasons": failure_reasons,
-        "ranking": ranking, "human_listening_required": True,
+        "ranking": ranking,
+        "balanced_ranking": build_balanced_ranking(manifest),
+        "scoring_policy": {
+            "appeal": "40% AudioBox Content Enjoyment",
+            "audio_quality": "30% AudioBox Production Quality",
+            "popularity": "20% source-returned community counters; otherwise an explicitly weak ccMixter query-rank proxy",
+            "diversity": "10% candidate-pool genre/artist/source novelty",
+            "missing_data": "Unavailable components are omitted and remaining weights renormalized, never set to zero.",
+            "not_a_virality_prediction": True,
+        },
+        "human_listening_required": True,
         "rights_review_required": True, "automatic_approval": False,
     }
     _atomic_json(manifest_path, manifest)

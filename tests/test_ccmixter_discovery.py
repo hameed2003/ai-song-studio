@@ -40,6 +40,17 @@ class CcMixterDiscoveryTests(unittest.TestCase):
         self.assertFalse(evidence["play_count_available"])
         self.assertEqual(evidence["within_query_rank"], 2)
 
+
+    def test_community_engagement_applies_pagination_offset_to_rank(self):
+        evidence = community_engagement(
+            {"num_scores": "18"},
+            {},
+            query_rank=2,
+            search_route="search:english vocals:offset=30",
+        )
+        self.assertEqual(evidence["query_page_rank"], 2)
+        self.assertEqual(evidence["within_query_rank"], 32)
+
     def test_community_engagement_does_not_fabricate_missing_numbers(self):
         evidence = community_engagement({"upload_id": "123"}, {})
         self.assertEqual(evidence["metrics"], {})

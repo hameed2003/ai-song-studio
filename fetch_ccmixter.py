@@ -160,10 +160,17 @@ def community_engagement(
         if value is not None:
             metrics[output_name] = value
 
+    page_rank = query_rank if isinstance(query_rank, int) and query_rank > 0 else None
+    offset_match = re.search(r"(?:^|:)offset=(\d+)(?:$|:)", search_route)
+    absolute_rank = page_rank
+    if page_rank is not None and offset_match:
+        absolute_rank = page_rank + int(offset_match.group(1))
+
     return {
         "source": "ccMixter Query API",
         "ranking_method": "num_scores descending",
-        "within_query_rank": query_rank if isinstance(query_rank, int) and query_rank > 0 else None,
+        "query_page_rank": page_rank,
+        "within_query_rank": absolute_rank,
         "search_route": search_route,
         "metrics": metrics,
         "play_count_available": "play_count" in metrics,
