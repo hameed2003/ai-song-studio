@@ -40,6 +40,15 @@ class CcMixterApprovalTests(unittest.TestCase):
         record["license_url"] = "https://creativecommons.org/licenses/by/2.5/"
         validate_approval("traveling_lights.mp3", record)
 
+    def test_openverse_cc_by_4_and_pdm_are_accepted_when_source_urls_are_supported(self):
+        record = self.approved_record()
+        record["license"] = "CC BY 4.0"
+        record["license_url"] = "https://creativecommons.org/licenses/by/4.0/"
+        validate_approval("openverse_by4.mp3", record)
+        record["license"] = "PDM 1.0"
+        record["license_url"] = "https://creativecommons.org/publicdomain/mark/1.0/"
+        validate_approval("openverse_pdm.mp3", record)
+
     def test_only_seven_user_reviewed_songs_enter_production(self):
         root = Path(__file__).resolve().parents[1]
         payload = json.loads((root / "approved.json").read_text(encoding="utf-8"))
