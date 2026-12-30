@@ -1,6 +1,26 @@
 {
-  "record_count": 1181,
+  "record_count": 1216,
   "records": {
+    "ccmixter:14514": {
+      "creator": "mullion",
+      "first_seen_at": "2026-12-30T08:52:42+00:00",
+      "last_seen_at": "2026-12-30T08:52:45+00:00",
+      "media_url": "https://ccmixter.org/content/mullion/mullion_-_My_waltz_with_Ophelia.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/mullion/mullion_-_My_waltz_with_Ophelia.mp3",
+      "page_url": "https://ccmixter.org/files/mullion/14514",
+      "page_url_normalized": "https://ccmixter.org/files/mullion/14514",
+      "policy_version": 2,
+      "queries": [
+        "search:singing:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "00582f6cf3e2efddad0c29d8c87ffde8b55cdc5d69a2370aa9a93ae15308564a",
+      "source": "ccmixter",
+      "source_id": "14514",
+      "status": "candidate",
+      "title": "My waltz with Ophelia",
+      "title_creator_key": "my waltz with ophelia|mullion"
+    },
     "ccmixter:15478": {
       "creator": "MC Jack in the Box",
       "first_seen_at": "2026-12-29T18:42:08+00:00",
@@ -39,6 +59,26 @@
       "status": "candidate",
       "title": "THIS IS OUR MUSIC (Thruewiddit mix)",
       "title_creator_key": "this is our music thruewiddit mix|duckett"
+    },
+    "ccmixter:15574": {
+      "creator": "billsals",
+      "first_seen_at": "2026-12-30T08:53:09+00:00",
+      "last_seen_at": "2026-12-30T08:53:13+00:00",
+      "media_url": "https://ccmixter.org/content/billsals/billsals_-_not_strong_enough.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/billsals/billsals_-_not_strong_enough.mp3",
+      "page_url": "https://ccmixter.org/files/billsals/15574",
+      "page_url_normalized": "https://ccmixter.org/files/billsals/15574",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals rock:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "b4883ecae8198300c3a91f78ff0c6f365014cac0e3368f495ed361798e2efcb5",
+      "source": "ccmixter",
+      "source_id": "15574",
+      "status": "candidate",
+      "title": "not strong enough",
+      "title_creator_key": "not strong enough|billsals"
     },
     "ccmixter:16626": {
       "creator": "grapes",
@@ -137,6 +177,45 @@
       "status": "candidate",
       "title": "Parametaphoriquement",
       "title_creator_key": "parametaphoriquement|gmz"
+    },
+    "ccmixter:20487": {
+      "creator": "Dr. Emiliyan Stankov",
+      "first_seen_at": "2026-12-30T08:52:11+00:00",
+      "last_seen_at": "2026-12-30T08:52:13+00:00",
+      "media_url": "https://ccmixter.org/content/iestankov/iestankov_-_Lord_Have_Mercy_(Gospodi_pomiluj).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/iestankov/iestankov_-_Lord_Have_Mercy_(Gospodi_pomiluj).mp3",
+      "page_url": "https://ccmixter.org/files/iestankov/20487",
+      "page_url_normalized": "https://ccmixter.org/files/iestankov/20487",
+      "policy_version": 2,
+      "queries": [
+        "tags:male_vocals:offset=0"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "20487",
+      "status": "rejected",
+      "title": "Lord, Have Mercy (Gospodi, pomiluj)",
+      "title_creator_key": "lord have mercy gospodi pomiluj|dr emiliyan stankov"
+    },
+    "ccmixter:20579": {
+      "creator": "Kaer Trouz",
+      "first_seen_at": "2026-12-30T08:52:38+00:00",
+      "last_seen_at": "2026-12-30T08:52:42+00:00",
+      "media_url": "https://ccmixter.org/content/Kaer_Trouz/Kaer_Trouz_-_24_Ton_Elephant_(ft_The.Spirit.Of.Light).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Kaer_Trouz/Kaer_Trouz_-_24_Ton_Elephant_(ft_The.Spirit.Of.Light).mp3",
+      "page_url": "https://ccmixter.org/files/Kaer_Trouz/20579",
+      "page_url_normalized": "https://ccmixter.org/files/Kaer_Trouz/20579",
+      "policy_version": 2,
+      "queries": [
+        "search:singing:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "40c7f5884fc9cc315577e79e7d61f851be69494358bf03f4feea65ff29593cb5",
+      "source": "ccmixter",
+      "source_id": "20579",
+      "status": "candidate",
+      "title": "24 Ton Elephant (ft The.Spirit.Of.Light)",
+      "title_creator_key": "24 ton elephant ft the spirit of light|kaer trouz"
     },
     "ccmixter:21636": {
       "creator": "wellman",
@@ -274,6 +353,46 @@
       "title": "Harmony",
       "title_creator_key": "harmony|wellman"
     },
+    "ccmixter:25909": {
+      "creator": "J.Lang",
+      "first_seen_at": "2026-12-30T08:52:14+00:00",
+      "last_seen_at": "2026-12-30T08:52:17+00:00",
+      "media_url": "https://ccmixter.org/content/djlang59/djlang59_-_Eyes_Trying_To_Shout-_Late_Night_Club_Mix.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/djlang59/djlang59_-_Eyes_Trying_To_Shout-_Late_Night_Club_Mix.mp3",
+      "page_url": "https://ccmixter.org/files/djlang59/25909",
+      "page_url_normalized": "https://ccmixter.org/files/djlang59/25909",
+      "policy_version": 2,
+      "queries": [
+        "tags:male_vocals:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "a3d2dc6a332541a4af603c1e4213069fde10e72119a6fa2c3469865c3c5ce120",
+      "source": "ccmixter",
+      "source_id": "25909",
+      "status": "candidate",
+      "title": "Eyes Trying To Shout- Late Night Club Mix",
+      "title_creator_key": "eyes trying to shout late night club mix|j lang"
+    },
+    "ccmixter:26157": {
+      "creator": "loveshadow",
+      "first_seen_at": "2026-12-30T08:52:59+00:00",
+      "last_seen_at": "2026-12-30T08:53:03+00:00",
+      "media_url": "https://ccmixter.org/content/Loveshadow/Loveshadow_-_Heart_On_Redial.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Loveshadow/Loveshadow_-_Heart_On_Redial.mp3",
+      "page_url": "https://ccmixter.org/files/Loveshadow/26157",
+      "page_url_normalized": "https://ccmixter.org/files/Loveshadow/26157",
+      "policy_version": 2,
+      "queries": [
+        "tags:male_vocals:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "26a25a2004879c21fa7857cfdeabfc60971b8181f7eeba19d4bdded322833f26",
+      "source": "ccmixter",
+      "source_id": "26157",
+      "status": "candidate",
+      "title": "Heart On Redial",
+      "title_creator_key": "heart on redial|loveshadow"
+    },
     "ccmixter:27808": {
       "creator": "loveshadow",
       "first_seen_at": "2026-12-29T19:09:58+00:00",
@@ -292,6 +411,44 @@
       "status": "rejected",
       "title": "Dear Mr Williams",
       "title_creator_key": "dear mr williams|loveshadow"
+    },
+    "ccmixter:27821": {
+      "creator": "essesq",
+      "first_seen_at": "2026-12-30T08:52:09+00:00",
+      "last_seen_at": "2026-12-30T08:52:11+00:00",
+      "media_url": "https://ccmixter.org/content/essesq/essesq_-_We_Hold_These_Truths.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/essesq/essesq_-_We_Hold_These_Truths.mp3",
+      "page_url": "https://ccmixter.org/files/essesq/27821",
+      "page_url_normalized": "https://ccmixter.org/files/essesq/27821",
+      "policy_version": 2,
+      "queries": [
+        "tags:female_vocals:offset=30"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: a cappella",
+      "source": "ccmixter",
+      "source_id": "27821",
+      "status": "rejected",
+      "title": "We Hold These Truths",
+      "title_creator_key": "we hold these truths|essesq"
+    },
+    "ccmixter:27835": {
+      "creator": "SackJo22",
+      "first_seen_at": "2026-12-30T08:52:48+00:00",
+      "last_seen_at": "2026-12-30T08:52:51+00:00",
+      "media_url": "https://ccmixter.org/content/SackJo22/SackJo22_-_Freedom_in_my_Voice.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/SackJo22/SackJo22_-_Freedom_in_my_Voice.mp3",
+      "page_url": "https://ccmixter.org/files/SackJo22/27835",
+      "page_url_normalized": "https://ccmixter.org/files/SackJo22/27835",
+      "policy_version": 2,
+      "queries": [
+        "search:vocal band:offset=30"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: a cappella",
+      "source": "ccmixter",
+      "source_id": "27835",
+      "status": "rejected",
+      "title": "Freedom in my Voice",
+      "title_creator_key": "freedom in my voice|sackjo22"
     },
     "ccmixter:27917": {
       "creator": "Admiral Bob",
@@ -474,7 +631,7 @@
     "ccmixter:29560": {
       "creator": "Gonzo feat. Madam Snowflake",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T08:31:04+00:00",
+      "last_seen_at": "2026-12-30T08:53:33+00:00",
       "media_url": "https://ccmixter.org/content/Gonzo/Gonzo_-_I_miss_u.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Gonzo/Gonzo_-_I_miss_u.mp3",
       "page_url": "https://ccmixter.org/files/Gonzo/29560",
@@ -573,7 +730,7 @@
     "ccmixter:32556": {
       "creator": "Hans Atom feat. Adisa McKenzie",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T08:31:04+00:00",
+      "last_seen_at": "2026-12-30T08:53:33+00:00",
       "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_Rich.mp3",
       "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_Rich.mp3",
       "page_url": "https://ccmixter.org/files/hansatom/32556",
@@ -668,6 +825,65 @@
       "title": "In Peace",
       "title_creator_key": "in peace|madam snowflake"
     },
+    "ccmixter:33696": {
+      "creator": "J.Lang",
+      "first_seen_at": "2026-12-30T08:52:55+00:00",
+      "last_seen_at": "2026-12-30T08:52:59+00:00",
+      "media_url": "https://ccmixter.org/content/djlang59/djlang59_-_In_Peace_The_Love_Happiness_Mix.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/djlang59/djlang59_-_In_Peace_The_Love_Happiness_Mix.mp3",
+      "page_url": "https://ccmixter.org/files/djlang59/33696",
+      "page_url_normalized": "https://ccmixter.org/files/djlang59/33696",
+      "policy_version": 2,
+      "queries": [
+        "tags:female_vocals:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "b98fb108a478513a56090bdc4447d994b0385b90e26cbde412f27a585602833d",
+      "source": "ccmixter",
+      "source_id": "33696",
+      "status": "candidate",
+      "title": "In Peace, The Love & Happiness Mix",
+      "title_creator_key": "in peace the love happiness mix|j lang"
+    },
+    "ccmixter:33699": {
+      "creator": "SackJo22",
+      "first_seen_at": "2026-12-30T08:52:53+00:00",
+      "last_seen_at": "2026-12-30T08:52:55+00:00",
+      "media_url": "https://ccmixter.org/content/SackJo22/SackJo22_-_The_Right_Voice.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/SackJo22/SackJo22_-_The_Right_Voice.mp3",
+      "page_url": "https://ccmixter.org/files/SackJo22/33699",
+      "page_url_normalized": "https://ccmixter.org/files/SackJo22/33699",
+      "policy_version": 2,
+      "queries": [
+        "tags:female_vocals:offset=0"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acapella",
+      "source": "ccmixter",
+      "source_id": "33699",
+      "status": "rejected",
+      "title": "The Right Voice",
+      "title_creator_key": "the right voice|sackjo22"
+    },
+    "ccmixter:34222": {
+      "creator": "Ghost_k (Ghost Kollective)",
+      "first_seen_at": "2026-12-30T08:53:03+00:00",
+      "last_seen_at": "2026-12-30T08:53:07+00:00",
+      "media_url": "https://ccmixter.org/content/Ghost_k/Ghost_k_-_Stop_(One_More_Time_Remix_2011).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Ghost_k/Ghost_k_-_Stop_(One_More_Time_Remix_2011).mp3",
+      "page_url": "https://ccmixter.org/files/Ghost_k/34222",
+      "page_url_normalized": "https://ccmixter.org/files/Ghost_k/34222",
+      "policy_version": 2,
+      "queries": [
+        "tags:male_vocals:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "0cd56babc5ebfe9461c7fd2d63cb3a3069817a88b9167020fb5ae7ef046cc800",
+      "source": "ccmixter",
+      "source_id": "34222",
+      "status": "candidate",
+      "title": "Stop (One More Time Remix 2011)",
+      "title_creator_key": "stop one more time remix 2011|ghost_k ghost kollective"
+    },
     "ccmixter:35429": {
       "creator": "Ivan Chew",
       "first_seen_at": "2026-12-29T18:42:15+00:00",
@@ -745,10 +961,29 @@
       "title": "The Weekend",
       "title_creator_key": "the weekend|donnie ozone"
     },
+    "ccmixter:37764": {
+      "creator": "Madam Snowflake",
+      "first_seen_at": "2026-12-30T08:52:51+00:00",
+      "last_seen_at": "2026-12-30T08:52:53+00:00",
+      "media_url": "https://ccmixter.org/content/snowflake/snowflake_-_Like_A_Sycamore.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/snowflake/snowflake_-_Like_A_Sycamore.mp3",
+      "page_url": "https://ccmixter.org/files/snowflake/37764",
+      "page_url_normalized": "https://ccmixter.org/files/snowflake/37764",
+      "policy_version": 2,
+      "queries": [
+        "search:song vocals:offset=30"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "37764",
+      "status": "rejected",
+      "title": "Like A Sycamore",
+      "title_creator_key": "like a sycamore|madam snowflake"
+    },
     "ccmixter:37848": {
       "creator": "Nethis feat. Ivan Chew (source vocals)",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T08:31:04+00:00",
+      "last_seen_at": "2026-12-30T08:53:33+00:00",
       "media_url": "https://ccmixter.org/content/Nethis/Nethis_-_Like_A_Child.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Nethis/Nethis_-_Like_A_Child.mp3",
       "page_url": "https://ccmixter.org/files/Nethis/37848",
@@ -763,6 +998,25 @@
       "status": "approved",
       "title": "Like A Child",
       "title_creator_key": "like a child|nethis feat ivan chew source vocals"
+    },
+    "ccmixter:38231": {
+      "creator": "Anth Crunk",
+      "first_seen_at": "2026-12-30T08:52:23+00:00",
+      "last_seen_at": "2026-12-30T08:52:25+00:00",
+      "media_url": "https://ccmixter.org/content/Crunkster/Crunkster_-_PUT_U_HANDS_UP.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Crunkster/Crunkster_-_PUT_U_HANDS_UP.mp3",
+      "page_url": "https://ccmixter.org/files/Crunkster/38231",
+      "page_url_normalized": "https://ccmixter.org/files/Crunkster/38231",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals pop:offset=0"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "38231",
+      "status": "rejected",
+      "title": "PUT U HANDS UP",
+      "title_creator_key": "put u hands up|anth crunk"
     },
     "ccmixter:39205": {
       "creator": "Kara Square",
@@ -881,6 +1135,80 @@
       "status": "rejected",
       "title": "The Haunted Hotel",
       "title_creator_key": "the haunted hotel|sackjo22"
+    },
+    "ccmixter:44338": {
+      "creator": "Thespinwires",
+      "first_seen_at": "2026-12-30T08:52:17+00:00",
+      "last_seen_at": "2026-12-30T08:52:19+00:00",
+      "media_url": "https://ccmixter.org/content/Thespinwires/Thespinwires_-_Girls_Like_You_Vocal_Line.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Thespinwires/Thespinwires_-_Girls_Like_You_Vocal_Line.mp3",
+      "page_url": "https://ccmixter.org/files/Thespinwires/44338",
+      "page_url_normalized": "https://ccmixter.org/files/Thespinwires/44338",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals rock:offset=0"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "44338",
+      "status": "rejected",
+      "title": "Girls Like You Vocal Line",
+      "title_creator_key": "girls like you vocal line|thespinwires"
+    },
+    "ccmixter:45043": {
+      "creator": "i_rebel",
+      "first_seen_at": "2026-12-30T08:52:36+00:00",
+      "last_seen_at": "2026-12-30T08:52:36+00:00",
+      "page_url": "https://ccmixter.org/files/i_rebel/45043",
+      "page_url_normalized": "https://ccmixter.org/files/i_rebel/45043",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals reggae:offset=0"
+      ],
+      "reason": "Title or API search metadata identifies a stem, a cappella or non-song result",
+      "source": "ccmixter",
+      "source_id": "45043",
+      "status": "rejected",
+      "title": "more accap 156 bpm",
+      "title_creator_key": "more accap 156 bpm|i_rebel"
+    },
+    "ccmixter:45241": {
+      "creator": "Thespinwires",
+      "first_seen_at": "2026-12-30T08:53:13+00:00",
+      "last_seen_at": "2026-12-30T08:53:15+00:00",
+      "media_url": "https://ccmixter.org/content/Thespinwires/Thespinwires_-_Used_Me_Vocals.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Thespinwires/Thespinwires_-_Used_Me_Vocals.mp3",
+      "page_url": "https://ccmixter.org/files/Thespinwires/45241",
+      "page_url_normalized": "https://ccmixter.org/files/Thespinwires/45241",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals pop:offset=0"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "45241",
+      "status": "rejected",
+      "title": "Used Me Vocals",
+      "title_creator_key": "used me vocals|thespinwires"
+    },
+    "ccmixter:45242": {
+      "creator": "Thespinwires",
+      "first_seen_at": "2026-12-30T08:53:07+00:00",
+      "last_seen_at": "2026-12-30T08:53:09+00:00",
+      "media_url": "https://ccmixter.org/content/Thespinwires/Thespinwires_-_Dance_or_Die_Vocals.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Thespinwires/Thespinwires_-_Dance_or_Die_Vocals.mp3",
+      "page_url": "https://ccmixter.org/files/Thespinwires/45242",
+      "page_url_normalized": "https://ccmixter.org/files/Thespinwires/45242",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals rock:offset=0"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "45242",
+      "status": "rejected",
+      "title": "Dance or Die Vocals",
+      "title_creator_key": "dance or die vocals|thespinwires"
     },
     "ccmixter:45377": {
       "creator": "Mark Neumann",
@@ -1096,6 +1424,46 @@
       "title": "Beat down babylon ACCAP",
       "title_creator_key": "beat down babylon accap|i_rebel"
     },
+    "ccmixter:52990": {
+      "creator": "DeVenus",
+      "first_seen_at": "2026-12-30T08:52:28+00:00",
+      "last_seen_at": "2026-12-30T08:52:32+00:00",
+      "media_url": "https://ccmixter.org/content/DeVenus/DeVenus_-_Destination_Unknown.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/DeVenus/DeVenus_-_Destination_Unknown.mp3",
+      "page_url": "https://ccmixter.org/files/DeVenus/52990",
+      "page_url_normalized": "https://ccmixter.org/files/DeVenus/52990",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals electronic:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "dcdf7ebbcdbee2d7f4e4bbd90f7b2e213b0d986b4994791188d4b76b1e6eec9f",
+      "source": "ccmixter",
+      "source_id": "52990",
+      "status": "candidate",
+      "title": "Destination Unknown",
+      "title_creator_key": "destination unknown|devenus"
+    },
+    "ccmixter:53053": {
+      "creator": "Bluemillenium",
+      "first_seen_at": "2026-12-30T08:53:15+00:00",
+      "last_seen_at": "2026-12-30T08:53:19+00:00",
+      "media_url": "https://ccmixter.org/content/Bluemillenium/Bluemillenium_-_Take_It_In_my_Litany_(Remixe).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Bluemillenium/Bluemillenium_-_Take_It_In_my_Litany_(Remixe).mp3",
+      "page_url": "https://ccmixter.org/files/Bluemillenium/53053",
+      "page_url_normalized": "https://ccmixter.org/files/Bluemillenium/53053",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals electronic:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "c3976c9cd15097325fa4626fc027204a7ba87a0a36ceda5c841692ead7903edd",
+      "source": "ccmixter",
+      "source_id": "53053",
+      "status": "candidate",
+      "title": "Take It In, my Litany (Remixe)",
+      "title_creator_key": "take it in my litany remixe|bluemillenium"
+    },
     "ccmixter:54084": {
       "creator": "veezyn",
       "first_seen_at": "2026-12-29T19:09:59+00:00",
@@ -1175,6 +1543,44 @@
       "title": "The Golden Door SING-ALONG",
       "title_creator_key": "the golden door sing along|kara square"
     },
+    "ccmixter:56173": {
+      "creator": "Donnie Ozone",
+      "first_seen_at": "2026-12-30T08:52:36+00:00",
+      "last_seen_at": "2026-12-30T08:52:38+00:00",
+      "media_url": "https://ccmixter.org/content/donnieozone/donnieozone_-_Aware.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/donnieozone/donnieozone_-_Aware.mp3",
+      "page_url": "https://ccmixter.org/files/donnieozone/56173",
+      "page_url_normalized": "https://ccmixter.org/files/donnieozone/56173",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals hip_hop:offset=30"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "56173",
+      "status": "rejected",
+      "title": "Aware",
+      "title_creator_key": "aware|donnie ozone"
+    },
+    "ccmixter:56384": {
+      "creator": "Zutsuri",
+      "first_seen_at": "2026-12-30T08:52:25+00:00",
+      "last_seen_at": "2026-12-30T08:52:28+00:00",
+      "media_url": "https://ccmixter.org/content/Zutsuri/Zutsuri_-_Haze_1.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Zutsuri/Zutsuri_-_Haze_1.mp3",
+      "page_url": "https://ccmixter.org/files/Zutsuri/56384",
+      "page_url_normalized": "https://ccmixter.org/files/Zutsuri/56384",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals electronic:offset=0"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "56384",
+      "status": "rejected",
+      "title": "Haze",
+      "title_creator_key": "haze|zutsuri"
+    },
     "ccmixter:57286": {
       "creator": "Mr_Yesterday",
       "first_seen_at": "2026-12-29T18:50:59+00:00",
@@ -1218,7 +1624,7 @@
     "ccmixter:57918": {
       "creator": "mykleanthony feat. Airtone",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T08:31:04+00:00",
+      "last_seen_at": "2026-12-30T08:53:33+00:00",
       "media_url": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_I_m_Not_Sure.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_I_m_Not_Sure.mp3",
       "page_url": "https://ccmixter.org/files/mykleanthony/57918",
@@ -1233,6 +1639,26 @@
       "status": "approved",
       "title": "I'm Not Sure",
       "title_creator_key": "i m not sure|mykleanthony feat airtone"
+    },
+    "ccmixter:58322": {
+      "creator": "Apoxode",
+      "first_seen_at": "2026-12-30T08:52:45+00:00",
+      "last_seen_at": "2026-12-30T08:52:48+00:00",
+      "media_url": "https://ccmixter.org/content/Apoxode/Apoxode_-_Singer_Bait_(Apoxode_Mix)_1.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Apoxode/Apoxode_-_Singer_Bait_(Apoxode_Mix)_1.mp3",
+      "page_url": "https://ccmixter.org/files/Apoxode/58322",
+      "page_url_normalized": "https://ccmixter.org/files/Apoxode/58322",
+      "policy_version": 2,
+      "queries": [
+        "search:singer songwriter:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "8de70a5aed676ab7496d98e2c094cc5335a5add3c01829847f19f43827a9031f",
+      "source": "ccmixter",
+      "source_id": "58322",
+      "status": "candidate",
+      "title": "Singer Bait (Apoxode Mix)",
+      "title_creator_key": "singer bait apoxode mix|apoxode"
     },
     "ccmixter:58464": {
       "creator": "Admiral Bob",
@@ -1277,7 +1703,7 @@
     "ccmixter:58898": {
       "creator": "Kara Square feat. Mr. Yesterday (vocals) and Tobias Weber (guitar)",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T08:31:04+00:00",
+      "last_seen_at": "2026-12-30T08:53:33+00:00",
       "media_url": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Top_of_the_Mountain_1.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Top_of_the_Mountain_1.mp3",
       "page_url": "https://ccmixter.org/files/mindmapthat/58898",
@@ -1335,7 +1761,7 @@
     "ccmixter:60052": {
       "creator": "Zep Hurme feat. i_rebel",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T08:31:04+00:00",
+      "last_seen_at": "2026-12-30T08:53:33+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Leaving_Babylon.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Leaving_Babylon.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/60052",
@@ -1470,7 +1896,7 @@
     "ccmixter:64191": {
       "creator": "Zep Hurme feat. Lisa DeBenedictis",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T08:31:04+00:00",
+      "last_seen_at": "2026-12-30T08:53:33+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/64191",
@@ -1524,10 +1950,30 @@
       "title": "Trancemutate",
       "title_creator_key": "trancemutate|rataxes"
     },
+    "ccmixter:65997": {
+      "creator": "Zenboy1955",
+      "first_seen_at": "2026-12-30T08:52:32+00:00",
+      "last_seen_at": "2026-12-30T08:52:36+00:00",
+      "media_url": "https://ccmixter.org/content/Zenboy1955/Zenboy1955_-_Wack_Biz_(frippertronics_mix).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Zenboy1955/Zenboy1955_-_Wack_Biz_(frippertronics_mix).mp3",
+      "page_url": "https://ccmixter.org/files/Zenboy1955/65997",
+      "page_url_normalized": "https://ccmixter.org/files/Zenboy1955/65997",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals jazz:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "d6adc173a3f0d0c49bdfc868dd8895b8b67413839cff048d3ecda8cbc8146a31",
+      "source": "ccmixter",
+      "source_id": "65997",
+      "status": "candidate",
+      "title": "Wack Biz (frippertronics mix)",
+      "title_creator_key": "wack biz frippertronics mix|zenboy1955"
+    },
     "ccmixter:66421": {
       "creator": "Bocrew feat. THEDEEPR",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T08:31:04+00:00",
+      "last_seen_at": "2026-12-30T08:53:33+00:00",
       "media_url": "https://ccmixter.org/content/BOCrew/BOCrew_-_R_ves_et_Perspectives_album_Promo.mp3",
       "media_url_normalized": "https://ccmixter.org/content/BOCrew/BOCrew_-_R_ves_et_Perspectives_album_Promo.mp3",
       "page_url": "https://ccmixter.org/files/BOCrew/66421",
@@ -1600,6 +2046,26 @@
       "status": "candidate",
       "title": "\"Stop\" (blue mix)",
       "title_creator_key": "stop blue mix|ghost_k ghost kollective"
+    },
+    "ccmixter:8859": {
+      "creator": "U_F_O",
+      "first_seen_at": "2026-12-30T08:52:19+00:00",
+      "last_seen_at": "2026-12-30T08:52:23+00:00",
+      "media_url": "https://ccmixter.org/content/U_F_O/U_F_O_-_U_F_O_Remix_Fixing_My_Brain_.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/U_F_O/U_F_O_-_U_F_O_Remix_Fixing_My_Brain_.mp3",
+      "page_url": "https://ccmixter.org/files/U_F_O/8859",
+      "page_url_normalized": "https://ccmixter.org/files/U_F_O/8859",
+      "policy_version": 2,
+      "queries": [
+        "tags:vocals rock:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "466cf440e817fd41eab802e16e6575616344f4f6859f22f28d429d3ede1bb8d2",
+      "source": "ccmixter",
+      "source_id": "8859",
+      "status": "candidate",
+      "title": "U_F_O Remix \" Fixing My Brain \"",
+      "title_creator_key": "u_f_o remix fixing my brain|u_f_o"
     },
     "ccmixter:9554": {
       "creator": "Fonik",
@@ -18883,6 +19349,102 @@
       "title": "IMSLP206808-WIMA.318c-BWV2(VI)Sco",
       "title_creator_key": "imslp206808 wima 318c bwv2 vi sco|michel rondeau"
     },
+    "wikimedia_commons:42935325": {
+      "creator": "Michel Rondeau",
+      "first_seen_at": "2026-12-30T08:53:36+00:00",
+      "last_seen_at": "2026-12-30T08:53:36+00:00",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/IMSLP206803-WIMA.9799-BWV2%28I%29Sco.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/5/57/IMSLP206803-WIMA.9799-BWV2%28I%29Sco.ogg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:IMSLP206803-WIMA.9799-BWV2%28I%29Sco.ogg",
+      "page_url_normalized": "https://commons.wikimedia.org/wiki/File:IMSLP206803-WIMA.9799-BWV2%28I%29Sco.ogg",
+      "policy_version": 3,
+      "queries": [
+        "Audio files of choral music"
+      ],
+      "reason": "Downloaded and quarantined; listening and rights review required",
+      "sha256": "98abf2627f7446c85612feb64a908606d47deafb664f7b9a15b7a8a931316838",
+      "source": "wikimedia_commons",
+      "source_id": "42935325",
+      "status": "candidate",
+      "title": "IMSLP206803-WIMA.9799-BWV2(I)Sco",
+      "title_creator_key": "imslp206803 wima 9799 bwv2 i sco|michel rondeau"
+    },
+    "wikimedia_commons:43247772": {
+      "creator": "Mike Hayes",
+      "first_seen_at": "2026-12-30T08:53:37+00:00",
+      "last_seen_at": "2026-12-30T08:53:37+00:00",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Lloyd-Men_Are_Fools_That_Wish_to_Die.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/5/54/Lloyd-Men_Are_Fools_That_Wish_to_Die.ogg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Lloyd-Men_Are_Fools_That_Wish_to_Die.ogg",
+      "page_url_normalized": "https://commons.wikimedia.org/wiki/File:Lloyd-Men_Are_Fools_That_Wish_to_Die.ogg",
+      "policy_version": 3,
+      "queries": [
+        "Audio files of choral music"
+      ],
+      "reason": "License is not an allowed CC BY/CC0 variant: https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "wikimedia_commons",
+      "source_id": "43247772",
+      "status": "rejected",
+      "title": "Lloyd-Men Are Fools That Wish to Die.ogg",
+      "title_creator_key": "lloyd men are fools that wish to die ogg|mike hayes"
+    },
+    "wikimedia_commons:43447354": {
+      "creator": "Mike Hayes",
+      "first_seen_at": "2026-12-30T08:53:37+00:00",
+      "last_seen_at": "2026-12-30T08:53:37+00:00",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Lloyd-Christ_was_Delivered_for_Our_Offences.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Lloyd-Christ_was_Delivered_for_Our_Offences.ogg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Lloyd-Christ_was_Delivered_for_Our_Offences.ogg",
+      "page_url_normalized": "https://commons.wikimedia.org/wiki/File:Lloyd-Christ_was_Delivered_for_Our_Offences.ogg",
+      "policy_version": 3,
+      "queries": [
+        "Audio files of choral music"
+      ],
+      "reason": "License is not an allowed CC BY/CC0 variant: https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "wikimedia_commons",
+      "source_id": "43447354",
+      "status": "rejected",
+      "title": "Lloyd-Christ was Delivered for Our Offences.ogg",
+      "title_creator_key": "lloyd christ was delivered for our offences ogg|mike hayes"
+    },
+    "wikimedia_commons:43464946": {
+      "creator": "Composition: Charles Harford Lloyd (1849-1919) Organ arrangement: Herbert Brewer (1865-1928) File: Mike Hayes",
+      "first_seen_at": "2026-12-30T08:53:37+00:00",
+      "last_seen_at": "2026-12-30T08:53:37+00:00",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Lloyd-Passacaglia.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/6/63/Lloyd-Passacaglia.ogg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Lloyd-Passacaglia.ogg",
+      "page_url_normalized": "https://commons.wikimedia.org/wiki/File:Lloyd-Passacaglia.ogg",
+      "policy_version": 3,
+      "queries": [
+        "Audio files of choral music"
+      ],
+      "reason": "License is not an allowed CC BY/CC0 variant: https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "wikimedia_commons",
+      "source_id": "43464946",
+      "status": "rejected",
+      "title": "Lloyd-Passacaglia.ogg",
+      "title_creator_key": "lloyd passacaglia ogg|composition charles harford lloyd 1849 1919 organ arrangement herbert brewer 1865 1928 file mike hayes"
+    },
+    "wikimedia_commons:43694224": {
+      "creator": "Mike Hayes",
+      "first_seen_at": "2026-12-30T08:53:37+00:00",
+      "last_seen_at": "2026-12-30T08:53:37+00:00",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Lloyd-Sing_Ye_to_the_Lord.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Lloyd-Sing_Ye_to_the_Lord.ogg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Lloyd-Sing_Ye_to_the_Lord.ogg",
+      "page_url_normalized": "https://commons.wikimedia.org/wiki/File:Lloyd-Sing_Ye_to_the_Lord.ogg",
+      "policy_version": 3,
+      "queries": [
+        "Audio files of choral music"
+      ],
+      "reason": "License is not an allowed CC BY/CC0 variant: https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "wikimedia_commons",
+      "source_id": "43694224",
+      "status": "rejected",
+      "title": "Lloyd-Sing Ye to the Lord.ogg",
+      "title_creator_key": "lloyd sing ye to the lord ogg|mike hayes"
+    },
     "wikimedia_commons:44069169": {
       "creator": "Creator not listed",
       "first_seen_at": "2026-12-29T19:37:56+00:00",
@@ -19509,6 +20071,25 @@
       "status": "rejected",
       "title": "HelenClark-PackUpYourTroublesInYourOldKitBagAndSmileSmileSmile1917edisonCylinder.ogg",
       "title_creator_key": "helenclark packupyourtroublesinyouroldkitbagandsmilesmilesmile1917edisoncylinder ogg|george henry powell felix powell"
+    },
+    "wikimedia_commons:52493070": {
+      "creator": "Rzanker",
+      "first_seen_at": "2026-12-30T08:53:37+00:00",
+      "last_seen_at": "2026-12-30T08:53:37+00:00",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Kyrie_-_Jonathan_Little.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Kyrie_-_Jonathan_Little.ogg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Kyrie_-_Jonathan_Little.ogg",
+      "page_url_normalized": "https://commons.wikimedia.org/wiki/File:Kyrie_-_Jonathan_Little.ogg",
+      "policy_version": 3,
+      "queries": [
+        "Audio files of choral music"
+      ],
+      "reason": "License is not an allowed CC BY/CC0 variant: https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "wikimedia_commons",
+      "source_id": "52493070",
+      "status": "rejected",
+      "title": "Kyrie - Jonathan Little.ogg",
+      "title_creator_key": "kyrie jonathan little ogg|rzanker"
     },
     "wikimedia_commons:5260079": {
       "creator": "Traditional",
@@ -20166,6 +20747,106 @@
       "status": "rejected",
       "title": "Cyprian Bazylik -- Zaniechaj towarzystwa z ludźmi złościwemi.opus",
       "title_creator_key": "cyprian bazylik zaniechaj towarzystwa z ludźmi złościwemi opus|collegium vocale"
+    },
+    "wikimedia_commons:62008861": {
+      "creator": "Performers: Ensemble Morales Composer: William Byrd (c.1539–1623)",
+      "first_seen_at": "2026-12-30T08:53:37+00:00",
+      "last_seen_at": "2026-12-30T08:53:38+00:00",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Byrd_4-Part_Mass_-_Agnus_Dei.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/7/78/Byrd_4-Part_Mass_-_Agnus_Dei.ogg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Agnus_Dei.ogg",
+      "page_url_normalized": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Agnus_Dei.ogg",
+      "policy_version": 3,
+      "queries": [
+        "Audio files of choral music"
+      ],
+      "reason": "Downloaded and quarantined; listening and rights review required",
+      "sha256": "5eaaccd0f0c14bb6c24091e4e391445916d50d7e22cbd95a70a88140606fda67",
+      "source": "wikimedia_commons",
+      "source_id": "62008861",
+      "status": "candidate",
+      "title": "Byrd 4-Part Mass - Agnus Dei",
+      "title_creator_key": "byrd 4 part mass agnus dei|performers ensemble morales composer william byrd c 1539 1623"
+    },
+    "wikimedia_commons:62008862": {
+      "creator": "Performers: Ensemble Morales Composer: William Byrd (c.1539–1623)",
+      "first_seen_at": "2026-12-30T08:53:39+00:00",
+      "last_seen_at": "2026-12-30T08:53:39+00:00",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Byrd_4-Part_Mass_-_Sanctus.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Byrd_4-Part_Mass_-_Sanctus.ogg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Sanctus.ogg",
+      "page_url_normalized": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Sanctus.ogg",
+      "policy_version": 3,
+      "queries": [
+        "Audio files of choral music"
+      ],
+      "reason": "Downloaded and quarantined; listening and rights review required",
+      "sha256": "5a6057006c230800f70b0b4597989134c256121550ae5d13bc014fce92c4e205",
+      "source": "wikimedia_commons",
+      "source_id": "62008862",
+      "status": "candidate",
+      "title": "Byrd 4-Part Mass - Sanctus",
+      "title_creator_key": "byrd 4 part mass sanctus|performers ensemble morales composer william byrd c 1539 1623"
+    },
+    "wikimedia_commons:62008863": {
+      "creator": "Performers: Ensemble Morales Composer: William Byrd (c.1539–1623)",
+      "first_seen_at": "2026-12-30T08:53:40+00:00",
+      "last_seen_at": "2026-12-30T08:53:42+00:00",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Byrd_4-Part_Mass_-_Credo.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Byrd_4-Part_Mass_-_Credo.ogg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Credo.ogg",
+      "page_url_normalized": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Credo.ogg",
+      "policy_version": 3,
+      "queries": [
+        "Audio files of choral music"
+      ],
+      "reason": "Downloaded and quarantined; listening and rights review required",
+      "sha256": "dc37995994f23456f5ac3fbe59fe23dce9917ed362569f1431020587b607ec82",
+      "source": "wikimedia_commons",
+      "source_id": "62008863",
+      "status": "candidate",
+      "title": "Byrd 4-Part Mass - Credo",
+      "title_creator_key": "byrd 4 part mass credo|performers ensemble morales composer william byrd c 1539 1623"
+    },
+    "wikimedia_commons:62008865": {
+      "creator": "Performers: Ensemble Morales Composer: William Byrd (c.1539–1623)",
+      "first_seen_at": "2026-12-30T08:53:43+00:00",
+      "last_seen_at": "2026-12-30T08:53:43+00:00",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Byrd_4-Part_Mass_-_Gloria.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/1/19/Byrd_4-Part_Mass_-_Gloria.ogg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Gloria.ogg",
+      "page_url_normalized": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Gloria.ogg",
+      "policy_version": 3,
+      "queries": [
+        "Audio files of choral music"
+      ],
+      "reason": "Downloaded and quarantined; listening and rights review required",
+      "sha256": "9b57135b041947f5a68bbe3da527b1db295476cfa90556e41fe49f741073fa97",
+      "source": "wikimedia_commons",
+      "source_id": "62008865",
+      "status": "candidate",
+      "title": "Byrd 4-Part Mass - Gloria",
+      "title_creator_key": "byrd 4 part mass gloria|performers ensemble morales composer william byrd c 1539 1623"
+    },
+    "wikimedia_commons:62008866": {
+      "creator": "Performers: Ensemble Morales Composer: William Byrd (c.1539–1623)",
+      "first_seen_at": "2026-12-30T08:53:44+00:00",
+      "last_seen_at": "2026-12-30T08:53:44+00:00",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Byrd_4-Part_Mass_-_Kyrie.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Byrd_4-Part_Mass_-_Kyrie.ogg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Kyrie.ogg",
+      "page_url_normalized": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Kyrie.ogg",
+      "policy_version": 3,
+      "queries": [
+        "Audio files of choral music"
+      ],
+      "reason": "Downloaded and quarantined; listening and rights review required",
+      "sha256": "2052a6eca4db555d99b0262d97f48ce5fcc53f1a06a1335dc99a378248769191",
+      "source": "wikimedia_commons",
+      "source_id": "62008866",
+      "status": "candidate",
+      "title": "Byrd 4-Part Mass - Kyrie",
+      "title_creator_key": "byrd 4 part mass kyrie|performers ensemble morales composer william byrd c 1539 1623"
     },
     "wikimedia_commons:6223483": {
       "creator": "Paul Dresser",
