@@ -1,31 +1,34 @@
-name: Package Feature Branch
+name: Legacy Source Snapshot (manual only)
 
 on:
-  push:
-    branches: [chatgpt/feature-kit, claude/feature-kit]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: package-feature-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   package:
+    if: github.ref == 'refs/heads/chatgpt/feature-kit'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout branch
+      - name: Checkout ChatGPT feature branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: chatgpt/feature-kit
           fetch-depth: 1
-      - name: Create source archive
-        run: git archive --format=zip --output=ai-song-studio-feature-branch.zip HEAD
-      - name: Upload complete branch snapshot
+      - name: Upload source tree directly (no nested ZIP)
         uses: actions/upload-artifact@v4
         with:
-          name: ai-song-studio-feature-branch
-          path: ai-song-studio-feature-branch.zip
+          name: ai-song-studio-source-snapshot
+          path: |
+            .github/
+            *.py
+            *.json
+            *.md
+            *.txt
+            docs/
+            tests/
+            songs/
+            assets/
+          if-no-files-found: error
           retention-days: 7
