@@ -12,6 +12,7 @@ import urllib.parse
 from pathlib import Path
 
 from candidate_evidence import evaluate_candidate_metadata
+from fetch_ccmixter import normalize_commercial_license
 
 
 SCREENING_NOTE = (
@@ -86,6 +87,14 @@ def prune_manifest(
         if source in disabled or explicit_candidate_rejection_reason(str(filename), item):
             removed.append(str(filename))
             continue
+
+        if source == "ccmixter":
+            normalized_license = normalize_commercial_license(
+                str(item.get("license_url") or ""),
+                str(item.get("license") or ""),
+            )
+            if normalized_license:
+                item["license"], item["license_url"] = normalized_license
 
         item["audio_screening"] = {
             "model": "YAMNet retired after failed positive-control calibration",
