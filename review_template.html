@@ -30,7 +30,9 @@
   </div>
   <p id="summary"></p>
   <main id="list"></main>
-  <button id="save" type="button">تنزيل approved.json للأغاني المستوفية</button>
+  <label>تحميل ملف الاعتمادات السابق للحفاظ على الأغاني المعتمدة سابقاً: <input id="previous-approved" type="file" accept="application/json,.json"></label>
+  <p id="previous-status" class="meta">لم يتم تحميل ملف اعتمادات سابق بعد. حمّله قبل الحفظ حتى لا تفقد الاعتمادات القديمة.</p>
+  <button id="save" type="button">تنزيل approved.json المدمج</button>
   <p><small>لن يتم اعتماد الملف إلا إذا علّمت جميع خانات التأكيد الأربع. التأشير إقرار منك بعد الاستماع والتحقق، وليس فحصاً آلياً.</small></p>
 <script>
 const data = __DATA__;
@@ -125,6 +127,17 @@ for (const [name, track] of orderedEntries) {
   audio.src = encodeURIComponent(name);
   card.append(audio);
 
+  const performerLabel = document.createElement("label");
+  performerLabel.textContent = "اسم المؤدي الذي تحققت منه:";
+  const performerInput = document.createElement("input");
+  performerInput.type = "text";
+  performerInput.value = track.performer_confirmed || track.artist || "";
+  performerInput.placeholder = "اكتب اسم المؤدي كما يظهر في صفحة المصدر";
+  performerInput.style.flex = "1";
+  performerLabel.append(performerInput);
+  card.append(performerLabel);
+  controls.get(name).performer_confirmed = performerInput;
+  addCheck(card, "performer_verified", "تحققت من اسم المؤدي ونسبته من صفحة المصدر.");
   addCheck(card, "human_reviewed", "استمعت للتسجيل وتأكدت أنه تسجيل كامل وليس عينة أو كلاماً.");
   addCheck(card, "vocal_with_instrumental", "يوجد غناء بشري مع مرافقة موسيقية واضحة (ليس أكابيلا وليس موسيقى فقط).");
   addCheck(card, "commercial_use_allowed", "تحققت أن الترخيص يسمح بالاستخدام التجاري.");
@@ -133,12 +146,19 @@ for (const [name, track] of orderedEntries) {
 }
 
 document.getElementById("save").addEventListener("click", () => {
-  const approved = {};
+  const approved = {...previousApproved};
   for (const [name, item] of Object.entries(data)) {
     const checks = controls.get(name);
-    if (Object.values(checks).every(input => input.checked)) {
+    if (Object.entries(checks).filter(([key]) => key !== "performer_confirmed").every(([, input]) => input.checked)) {
+      const performer = checks.performer_confirmed.value.trim();
+      if (!performer) {
+        alert("اكتب اسم المؤدي وتحقق منه قبل اعتماد: " + (item.title || name));
+        checks.performer_confirmed.focus();
+        return;
+      }
       approved[name] = {
         ...item,
+        performer_confirmed: performer,
         approval_status: "APPROVED BY OWNER",
         approved: true,
         human_reviewed: true,
@@ -152,6 +172,10 @@ document.getElementById("save").addEventListener("click", () => {
   if (!Object.keys(approved).length) {
     alert("لم توافق على أي ملف. لم يتم تنزيل ملف اعتماد.");
     return;
+  }
+  if (!previousInput.files || !previousInput.files.length) {
+    const proceed = confirm("لم تحمّل approved.json السابق. سيحتوي الملف على اعتمادات هذه الصفحة فقط. هل تريد المتابعة؟");
+    if (!proceed) return;
   }
   const blob = new Blob([JSON.stringify(approved, null, 2)], {type: "application/json"});
   const url = URL.createObjectURL(blob);
