@@ -1,0 +1,72 @@
+name: ChatGPT Branch Production Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [chatgpt/feature-kit]
+    paths:
+      - ".production-build-request"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chatgpt-production-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/chatgpt/feature-kit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout ChatGPT feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: chatgpt/feature-kit
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install build dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download and verify owner-approved tracks only
+        run: python -u import_approved_tracks.py
+
+      - name: Verify playlist has more than 20 minutes of unique approved audio
+        run: python -u main.py --preflight-only --target-seconds 1201
+
+      - name: Render and validate the actual MP4
+        run: python -u main.py --target-seconds 1201
+
+      - name: Upload finished MP4 and publication credits
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-song-studio-20-plus-minute-video
+          path: |
+            output/song_compilation_20min.mp4
+            output/tracklist.txt
+            output/description.txt
+            output/validation.json
+            output/playlist_preflight.json
+            assets/compilation_cover.png
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload build diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-song-studio-production-diagnostics
+          path: output/
+          if-no-files-found: ignore
+          retention-days: 7
