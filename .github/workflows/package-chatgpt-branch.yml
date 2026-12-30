@@ -27,5 +27,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ai-song-studio-feature-branch
-          path: ai-song-studio-chatgpt.zip
+          path: ai-song-studio-feature-branch.zip
           retention-days: 7
