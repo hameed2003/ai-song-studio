@@ -19,7 +19,6 @@ import urllib.parse
 import urllib.request
 from urllib.parse import urlparse
 
-from audio_screening import screen_audio
 from discovery_history import DiscoveryHistory
 
 ROOT = Path(__file__).resolve().parent
@@ -142,19 +141,14 @@ def duration_seconds(path: Path) -> float:
     return duration
 
 
-def screen_with_timeout(path: Path) -> dict:
-    import signal
-
-    def expired(_signum, _frame):
-        raise TimeoutError("YAMNet screening exceeded 55 seconds")
-
-    previous = signal.signal(signal.SIGALRM, expired)
-    signal.alarm(55)
-    try:
-        return screen_audio(path)
-    finally:
-        signal.alarm(0)
-        signal.signal(signal.SIGALRM, previous)
+def screening_deferred() -> dict:
+    """Do not use a model that failed all seven owner-approved positive controls."""
+    return {
+        "model": "YAMNet retired from automated discovery",
+        "status": "not_run",
+        "reason": "Positive-control calibration was 0/7; content classification is deferred to human listening.",
+        "human_review_still_required": True,
+    }
 
 
 def allowed_download_redirect(source_url: str, redirected_url: str) -> bool:
@@ -605,7 +599,7 @@ def main() -> None:
                         continue
 
                     try:
-                        screening = screen_with_timeout(target)
+                        screening = screening_deferred()
                     except Exception as exc:
                         screening = {
                             "model": "Google YAMNet / AudioSet",
@@ -662,7 +656,7 @@ def main() -> None:
                 added += 1
                 print(
                     f"Quarantined Wikimedia candidate {added}/{MAX_TRACKS}: "
-                    f"{display_title} ({seconds:.0f}s; YAMNet={screening.get('status')}).",
+                    f"{display_title} ({seconds:.0f}s; audio-check={screening.get('status')}).",
                     flush=True,
                 )
                 time.sleep(1)
@@ -684,7 +678,7 @@ def main() -> None:
         f"history stores {len(history.records)} source records.",
         flush=True,
     )
-    print("YAMNet results are triage only; listening and rights review remain mandatory.", flush=True)
+    print("YAMNet was disabled after 0/7 positive controls passed; listening and rights review remain mandatory.", flush=True)
 
 
 if __name__ == "__main__":
