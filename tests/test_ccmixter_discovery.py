@@ -13,6 +13,7 @@ from fetch_ccmixter import (
     search_uploads,
     load_manifest,
     save_manifest,
+    explicit_non_song_reason,
 )
 
 
@@ -33,6 +34,28 @@ class CcMixterDiscoveryTests(unittest.TestCase):
         ]:
             with self.subTest(url=url):
                 self.assertFalse(allowed_commercial_license(url, name))
+
+    def test_explicit_page_tags_reject_acapella_and_isolated_stems(self):
+        cases = [
+            (["acappella"], "acappella"),
+            (["a cappella", "female vocals"], "a cappella"),
+            (["ccplus stem", "female vocals", "guitar"], "ccplus stem"),
+            (["vocal stem"], "vocal stem"),
+            (["isolated vocals"], "isolated vocals"),
+            (["instrumental only"], "instrumental only"),
+            (["karaoke"], "karaoke"),
+        ]
+        for tags, expected in cases:
+            with self.subTest(tags=tags):
+                reason = explicit_non_song_reason("Song title", "", tags, "song.mp3")
+                self.assertIn(expected, reason)
+
+    def test_generic_instrument_tags_do_not_trigger_false_rejection(self):
+        reason = explicit_non_song_reason(
+            "Full Song", "female vocals guitar drums instrumental rock",
+            ["guitar", "instrumental", "piano"], "song.mp3"
+        )
+        self.assertIsNone(reason)
 
     def test_sampling_license_is_not_accepted_for_this_workflow(self):
         self.assertFalse(allowed_commercial_license(
