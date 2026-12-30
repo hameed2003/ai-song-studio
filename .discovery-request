@@ -1,2 +1,2 @@
-request_id=2026-12-30-audiobox-diagnostics-v3
-Re-run AudioBox on the preserved candidate queue and print per-file failures from the current scorer implementation. Do not overwrite approvals or used-track history.
+request_id=2026-12-30-audiobox-ffmpeg-wav-v4
+Re-run AudioBox scoring on the preserved candidate queue using FFmpeg-normalized PCM WAV inputs and TorchCodec. Do not overwrite approvals or used-track history.
