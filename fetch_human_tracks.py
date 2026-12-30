@@ -21,6 +21,7 @@ from urllib.parse import urlparse
 
 from discovery_history import DiscoveryHistory
 from candidate_evidence import evaluate_candidate_metadata
+from candidate_manifest import save_candidate_manifest, render_candidate_review
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -437,9 +438,7 @@ def fetch_approved() -> list[dict]:
 def write_review_page(manifest: dict) -> None:
     if not REVIEW_TEMPLATE.exists():
         raise FileNotFoundError(f"Missing review template: {REVIEW_TEMPLATE}")
-    data = json.dumps(manifest, ensure_ascii=False).replace("<", "\\u003c")
-    page = REVIEW_TEMPLATE.read_text(encoding="utf-8")
-    REVIEW_PAGE.write_text(page.replace("__DATA__", data), encoding="utf-8")
+    render_candidate_review(manifest, REVIEW_TEMPLATE, REVIEW_PAGE)
 
 
 def load_candidate_manifest() -> dict:
@@ -660,6 +659,8 @@ def main() -> None:
                 }
                 candidate["metadata_evidence"] = evaluate_candidate_metadata(candidate)
                 manifest[target.name] = candidate
+                save_candidate_manifest(MANIFEST, manifest)
+                write_review_page(manifest)
                 seen_hashes.add(digest)
                 remember(
                     page_id, display_title, creator, page_url, media_url, category,
@@ -680,10 +681,7 @@ def main() -> None:
             print(f"Wikimedia category route failed ({category}): {type(exc).__name__}: {exc}", flush=True)
             continue
 
-    MANIFEST.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
+    save_candidate_manifest(MANIFEST, manifest)
     write_review_page(manifest)
     history.save()
     print(
