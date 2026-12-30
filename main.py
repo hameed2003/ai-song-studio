@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent
 OUT_DIR = ROOT / "output"
 ASSET_DIR = ROOT / "assets"
 TEMP_DIR = OUT_DIR / "normalized_audio"
-DEFAULT_TARGET_SECONDS = 20 * 60 + 1
+DEFAULT_TARGET_SECONDS = 15 * 60
 WIDTH, HEIGHT, FPS = 1920, 1080, 25
 
 
