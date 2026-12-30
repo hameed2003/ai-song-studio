@@ -1,9 +1,9 @@
-name: Feature Kit Tests
+name: AI Song Studio Tests
 # Includes regression tests for owner-approved CC BY ccMixter imports.
 
 on:
   push:
-    branches: [chatgpt/feature-kit, claude/feature-kit, chatgpt/production-hardening]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
