@@ -14,10 +14,19 @@ class CandidatePruningTests(unittest.TestCase):
                 "discovery_source": "ccMixter",
                 "audio_screening": {"status": "rejected", "model": "YAMNet"},
             },
+            "acapella.mp3": {
+                "discovery_source": "ccMixter",
+                "discovery_tags": "female vocals acappella ballad",
+                "source_page_tags": ["acappella", "female vocals"],
+            },
+            "ccplus-stem.mp3": {
+                "discovery_source": "ccMixter",
+                "source_page_tags": ["ccplus stem", "female vocals", "guitar"],
+            },
             "commons_song.ogg": {"discovery_source": "Wikimedia Commons"},
         }
         kept, removed = prune_manifest(manifest, {"internet_archive"})
-        self.assertEqual(removed, ["ia_song.mp3"])
+        self.assertEqual(set(removed), {"ia_song.mp3", "acapella.mp3", "ccplus-stem.mp3"})
         self.assertEqual(set(kept), {"cc_song.mp3", "commons_song.ogg"})
         self.assertEqual(kept["cc_song.mp3"]["audio_screening"]["status"], "not_run")
         self.assertIn("positive controls", kept["cc_song.mp3"]["audio_screening"]["reason"])
@@ -50,6 +59,40 @@ class CandidatePruningTests(unittest.TestCase):
             self.assertEqual(list(updated), ["cc_song.mp3"])
             self.assertEqual(updated["cc_song.mp3"]["audio_screening"]["status"], "not_run")
             self.assertNotIn("__DATA__", (root / "review.html").read_text())
+
+    def test_history_records_for_pruned_ccmixter_candidates_become_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "review_template.html").write_text("__DATA__", encoding="utf-8")
+            (root / "stem.mp3").write_bytes(b"stem")
+            (root / "candidate_manifest.json").write_text(json.dumps({
+                "stem.mp3": {
+                    "discovery_source": "ccMixter",
+                    "title": "Vocal stem",
+                    "page_url": "https://ccmixter.org/files/artist/12345",
+                    "source_page_tags": ["ccplus stem", "female vocals"],
+                }
+            }))
+            history_path = root / "discovery_history.json"
+            history_path.write_text(json.dumps({
+                "schema_version": 1,
+                "record_count": 1,
+                "records": {
+                    "ccmixter:12345": {
+                        "source": "ccmixter",
+                        "source_id": "12345",
+                        "status": "candidate",
+                        "reason": "Downloaded and quarantined",
+                    }
+                },
+            }))
+            prune_directory(
+                root, set(), root / "review_template.html", history_path
+            )
+            ledger = json.loads(history_path.read_text(encoding="utf-8"))
+            self.assertEqual(ledger["records"]["ccmixter:12345"]["status"], "rejected")
+            self.assertIn("ccplus stem", ledger["records"]["ccmixter:12345"]["reason"])
+            self.assertFalse((root / "stem.mp3").exists())
 
     def test_corrupt_manifest_fails_closed_without_deleting_files(self):
         with tempfile.TemporaryDirectory() as folder:
