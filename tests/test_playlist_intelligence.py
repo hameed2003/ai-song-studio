@@ -87,6 +87,39 @@ class PlaylistIntelligenceTests(unittest.TestCase):
         self.assertEqual(len(report.selected), 1)
         self.assertIn("Duplicate audio content", report.rejected[0]["reason"])
 
+    def test_same_source_page_with_different_file_bytes_is_rejected(self):
+        first = self.add_track("first-copy.mp3", 80, artist="Singer One",
+                               source="https://ccmixter.org/files/artist/12345?utm_source=one")
+        second = self.add_track("second-copy.mp3", 80, artist="Singer Two",
+                                source="https://ccmixter.org/files/artist/12345/")
+        self.write_manifest([first, second])
+        report = build_playlist_report(self.root, target_seconds=120, probe=self.fake_probe)
+        self.assertEqual(len(report.selected), 1)
+        self.assertIn("Duplicate source recording page", report.rejected[0]["reason"])
+
+    def test_same_title_and_performer_with_different_source_is_rejected(self):
+        first = self.add_track("first-release.mp3", 80, artist="Singer One",
+                               source="https://ccmixter.org/files/artist/111")
+        second = self.add_track("mirror-copy.mp3", 80, artist="SINGER ONE",
+                                source="https://archive.org/details/mirror-copy")
+        second["title"] = "  SAME   TITLE! "
+        first["title"] = "same title"
+        self.write_manifest([first, second])
+        report = build_playlist_report(self.root, target_seconds=120, probe=self.fake_probe)
+        self.assertEqual(len(report.selected), 1)
+        self.assertIn("Duplicate song title and performer identity", report.rejected[0]["reason"])
+
+    def test_same_performer_with_different_titles_is_allowed(self):
+        first = self.add_track("first-song.mp3", 70, artist="Singer One",
+                               source="https://ccmixter.org/files/artist/211")
+        second = self.add_track("second-song.mp3", 70, artist="Singer One",
+                                source="https://ccmixter.org/files/artist/212")
+        second["title"] = "A Different Song"
+        self.write_manifest([first, second])
+        report = build_playlist_report(self.root, target_seconds=120, probe=self.fake_probe)
+        self.assertEqual(report.status, "ready")
+        self.assertEqual(len(report.selected), 2)
+
     def test_path_traversal_is_rejected(self):
         track = self.add_track("valid.mp3")
         track["path"] = "../../outside.mp3"
