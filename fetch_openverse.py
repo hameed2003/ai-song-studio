@@ -599,7 +599,14 @@ def main() -> None:
                         "discovery_tags": tags,
                         "page_url": landing_url,
                         "direct_url": direct_url,
-                        "license": f"{license_code} {clean(item.get('license_version'))}".strip(),
+                        "license": (
+                            f"CC BY {clean(item.get('license_version'))}"
+                            if license_code == "by" else
+                            f"CC0 {clean(item.get('license_version'))}"
+                            if license_code == "cc0" else
+                            f"PDM {clean(item.get('license_version'))}"
+                            if license_code == "pdm" else license_code
+                        ),
                         "license_url": license_url,
                         "duration_seconds": round(actual_duration, 2),
                         "sha256": digest,
