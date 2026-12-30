@@ -1,5 +1,6 @@
-request_id=2026-12-29-phase-two-quality-discovery-v4
-# Verify Openverse API-side music/license/format filters, Internet Archive metadata exclusions and persistent manifest saving.
-# Retry known incomplete legacy results, accept valid OGG MIME in Wikimedia, preserve all quarantined source files.
-# Calibrate YAMNet against the seven owner-approved human-listened positive controls.
-# Jamendo remains disabled unless the owner has separate written commercial API permission.
+request_id=2026-12-30-phase-two-discovery-quality-v5
+# Recover the previous run 52600414139 history and candidate artifact.
+# Keep existing ccMixter/Wikimedia candidates; remove unverified Internet Archive candidates.
+# Openverse now uses separate single-tag field routes with local category/license/type/duration validation.
+# YAMNet remains disabled after rejecting 7/7 owner-approved positive controls.
+# Run source discovery only on the selected feature branch and persist history with safe retry/merge.
