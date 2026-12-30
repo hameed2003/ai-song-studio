@@ -44,7 +44,7 @@ def explicit_candidate_rejection_reason(filename: str, item: dict) -> str | None
     terms = (
         "a cappella", "a capella", "acapella", "acappella",
         "ccplus stem", "vocal stem", "isolated vocal", "isolated vocals",
-        "full stems", "full stem", "stems", "stem",
+        "full stems", "full stem", "isolated stem", "isolated stems",
         "instrumental only", "instrumental-only", "backing track", "karaoke",
     )
     for term in terms:
