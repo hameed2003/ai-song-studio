@@ -49,7 +49,10 @@ def audit(root: Path, directory: Path) -> dict:
                      "this is not a real recording/composition rights review."
                  ),
                  "commercial_use_allowed": True,
-                 "compilation_redistribution_allowed": True, "content_type": "vocal_with_instrumental"}
+                 "compilation_redistribution_allowed": True, "content_type": "vocal_with_instrumental",
+                 # Explicitly synthetic: this tests whether the source could be imported
+                 # after a hypothetical full owner review. It does not approve the candidate.
+                 "english_vocals_confirmed": True}
         try:
             validate_approval(name, trial)
         except ValueError:
