@@ -69,10 +69,17 @@ for (const [name, track] of Object.entries(data)) {
   if (track.audio_screening) {
     const screen = document.createElement("p");
     screen.className = "meta";
-    screen.textContent = "Audio pre-screen: " + track.audio_screening.status +
-      " · singing " + track.audio_screening.singing_coverage +
-      " · instruments " + track.audio_screening.instrument_coverage +
-      " · overlap " + track.audio_screening.cooccurrence_coverage;
+    if (track.audio_screening.status === "not_run") {
+      screen.textContent = track.audio_screening.reason ||
+        "Automated audio screening is disabled; human listening is required.";
+    } else {
+      screen.textContent = "Legacy audio pre-screen (" + track.audio_screening.model + "): " +
+        track.audio_screening.status +
+        " · singing " + (track.audio_screening.singing_coverage ?? "n/a") +
+        " · instruments " + (track.audio_screening.instrument_coverage ?? "n/a") +
+        " · overlap " + (track.audio_screening.cooccurrence_coverage ?? "n/a") +
+        " · advisory only; human listening decides.";
+    }
     card.append(screen);
   }
 
