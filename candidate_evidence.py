@@ -55,6 +55,31 @@ def evaluate_candidate_metadata(item: dict) -> dict:
             level = "low"
         elif has_instrumental_tag and has_vocal_tag:
             signals.append("Source metadata mentions both vocals and instrumentation.")
+    elif "openverse" in source:
+        tags = _normalize(item.get("discovery_tags"))
+        vocal_terms = (
+            "vocal", "vocals", "singing", "singer", "female vocal",
+            "male vocal", "choir", "chorus",
+        )
+        instrument_terms = (
+            "guitar", "bass", "drum", "piano", "keyboard", "synth",
+            "strings", "violin", "cello", "percussion", "trumpet",
+            "saxophone", "harmonica", "banjo", "accordion", "ukulele",
+            "flute", "organ", "orchestra",
+        )
+        vocal_matches = [term for term in vocal_terms if term in tags]
+        instrument_matches = [term for term in instrument_terms if term in tags]
+        if vocal_matches and instrument_matches:
+            level = "high"
+            signals.extend(f"Openverse vocal tag: {term}" for term in vocal_matches)
+            signals.extend(f"Openverse instrument tag: {term}" for term in instrument_matches)
+        elif vocal_matches:
+            level = "medium"
+            signals.extend(f"Openverse vocal tag: {term}" for term in vocal_matches)
+            warnings.append("Openverse metadata has no clear instrument/accompaniment tag.")
+        else:
+            level = "low"
+            warnings.append("Openverse metadata does not contain a clear vocal-performance tag.")
     elif "wikimedia" in source or "commons" in source:
         category = _normalize(item.get("discovery_category") or item.get("discovery_query"))
         page_categories = _normalize(item.get("categories", []))
