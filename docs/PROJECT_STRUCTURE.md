@@ -9,11 +9,11 @@
 
 ## Discovery path
 
-The discovery workflow is triggered only by changes to `.discovery-request` on `chatgpt/feature-kit`, and is pinned to that branch. It uses `discovery_history.py` to record each result before content filtering, then persists source IDs, stable URLs, title/creator identities, and audio SHA-256 values in `discovery_history.json`. The ledger is seeded from `approved.json`, committed back to the branch at the end of each run, and protected from concurrent discovery runs. ccMixter uses limit/offset pagination and Openverse uses page pagination so previously-seen top results do not permanently block newer results. Results are candidates only and must stay quarantined until the owner listens to each recording and verifies the exact recording/composition rights. Discovery results never enter production automatically.
+The discovery workflow runs independently on `chatgpt/feature-kit` and `claude/feature-kit`, triggered only by changes to `.discovery-request` or manual dispatch. Each run checks out and writes back only its current branch. It restores the previous branch-specific candidate artifact, uses `discovery_history.py` to record each result before filtering, merges `discovery_history.json` safely if the branch moves during a run, and keeps a separate concurrency lock per branch. Openverse searches separate vocal-related tag fields and ccMixter uses offset pagination; Wikimedia searches song/vocal recording categories. Internet Archive is disabled in the automatic workflow pending source/uploader provenance checks; Jamendo is gated behind written commercial API permission. Results remain quarantined until the owner listens to the full recording and verifies the exact recording/composition rights. Discovery results never enter production automatically.
 
 ## Music scope
 
-The production library contains existing human-created recordings only. There is no AI song generation workflow, no `songs/ai/` directory, and the playlist validator rejects paths outside `songs/human/`. AI-assisted audio screening is a quality triage step, not music generation.
+The production library contains existing human-created recordings only. There is no AI song generation workflow, no `songs/ai/` directory, and the playlist validator rejects paths outside `songs/human/`. Automated vocal screening is currently disabled: YAMNet rejected all seven owner-approved positive controls. Human listening and source/rights review are the active candidate quality gate.
 
 ## Quality boundaries
 
@@ -21,6 +21,6 @@ Automated checks verify file integrity, duration, stream layout, codecs, frame r
 
 ## Test strategy
 
-- Unit tests cover manifest validation, approval rules, duplicate detection, persistent discovery history, pagination, and candidate filters.
+- Unit tests cover manifest validation, approval rules, duplicate detection, persistent discovery history merging, branch-safe workflow state, pagination, source filters, and safe candidate pruning.
 - A synthetic short tone is used only to smoke-test FFmpeg rendering and MP4 validation; it is never an approved song or a publishing asset.
 - The production workflow independently downloads the current approved library and renders a fresh compilation from scratch.
