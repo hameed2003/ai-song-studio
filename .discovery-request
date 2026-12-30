@@ -1,4 +1,4 @@
-request_id=2026-12-30-phase-two-final-quality-review-v9
+request_id=2026-12-30-phase-two-final-quality-review-v10
 # Restore the latest branch quarantine and persistent history.
 # Prune only explicit a-cappella/isolated-stem and disabled-source files; preserve all owner approvals.
 # Persist structured source-policy rejections and preserve them across all future history merges.
@@ -9,3 +9,4 @@ request_id=2026-12-30-phase-two-final-quality-review-v9
 # Wikimedia searches vocal, singing, vocalist, song, folk, traditional and choral categories with transparent evidence levels.
 # YAMNet remains disabled after 0/7 owner-approved positive controls; human listening remains mandatory.
 # Internet Archive remains disabled; Jamendo remains gated behind explicit written commercial API permission.
+# Reject explicit full-stem/stems declarations from ccMixter, including titles such as 'Full Stems'.
