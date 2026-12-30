@@ -238,6 +238,7 @@ for (const [name, track] of orderedEntries) {
 
   addCheck(card, "human_reviewed", "استمعت للتسجيل وتأكدت أنه تسجيل كامل وليس عينة أو كلاماً.");
   addCheck(card, "vocal_with_instrumental", "يوجد غناء بشري مع مرافقة موسيقية واضحة (ليس أكابيلا وليس موسيقى فقط).");
+  addCheck(card, "english_vocals_confirmed", "تأكدت بالاستماع أن كلمات الغناء باللغة الإنجليزية، وليس اعتماداً على العنوان أو الوسوم.");
   addCheck(card, "commercial_use_allowed", "تحققت أن الترخيص يسمح بالاستخدام التجاري.");
   addCheck(card, "compilation_redistribution_allowed", "تحققت أن الترخيص يسمح بإعادة النشر ضمن تجميعة موسيقية.");
   addCheck(card, "rights_reviewed", "راجعت حقوق التسجيل والتأليف وأذونات العينات/المقاطع المستخدمة إن وجدت.");
@@ -285,6 +286,7 @@ document.getElementById("save").addEventListener("click", () => {
         approval_status: "APPROVED BY OWNER",
         approved: true,
         human_reviewed: true,
+        english_vocals_confirmed: true,
         rights_verified: true,
         rights_reviewed: true,
         rights_review_basis: rightsBasis,

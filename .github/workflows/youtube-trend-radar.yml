@@ -1,0 +1,61 @@
+name: YouTube Music Trend Radar
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 14 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: youtube-music-trend-radar
+  cancel-in-progress: false
+
+jobs:
+  trend-radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check whether the API key is configured
+        id: key
+        env:
+          YOUTUBE_API_KEY: \${{ secrets.YOUTUBE_API_KEY }}
+        shell: bash
+        run: |
+          if [ -n "$YOUTUBE_API_KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "YOUTUBE_API_KEY is not configured; the trend radar was skipped."
+          fi
+
+      - name: Fetch the US Music-category chart (metadata only)
+        if: steps.key.outputs.available == 'true'
+        env:
+          YOUTUBE_API_KEY: \${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_TREND_REGION: US
+        run: python youtube_trend_radar.py --region US --max-results 50 --output output/youtube_music_trend_leads.json
+
+      - name: Explain how to enable the radar
+        if: steps.key.outputs.available != 'true'
+        run: |
+          echo "Create a Google Cloud API key, enable YouTube Data API v3, then add the key as"
+          echo "Repository Settings > Secrets and variables > Actions > New repository secret: YOUTUBE_API_KEY."
+
+      - name: Upload short-lived trend leads (7-day retention)
+        if: always() && steps.key.outputs.available == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-music-trend-leads
+          path: output/youtube_music_trend_leads.json
+          if-no-files-found: error
+          retention-days: 7

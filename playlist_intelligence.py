@@ -34,6 +34,7 @@ class Track:
     license: str
     license_url: str
     content_type: str
+    english_vocals_confirmed: bool
     duration_seconds: float
     sha256: str
     attribution_text: str = ""
@@ -134,6 +135,8 @@ def _validate_one(root: Path, record: dict, probe) -> Track:
         raise ValueError("Track is not explicitly approved")
     if record.get("human_reviewed") is not True:
         raise ValueError("Track has not been manually reviewed")
+    if record.get("english_vocals_confirmed") is not True:
+        raise ValueError("English lyrics/vocals were not explicitly confirmed by listening")
     if record.get("rights_verified") is not True:
         raise ValueError("Recording/composition rights are not marked verified")
     if record.get("rights_reviewed") is not True:
@@ -178,6 +181,7 @@ def _validate_one(root: Path, record: dict, probe) -> Track:
         license=license_name,
         license_url=license_url,
         content_type=content_type,
+        english_vocals_confirmed=True,
         duration_seconds=duration,
         sha256=sha256_file(path),
         attribution_text=str(record.get("attribution_text", "")).strip(),

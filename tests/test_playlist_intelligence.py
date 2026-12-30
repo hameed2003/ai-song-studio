@@ -39,6 +39,7 @@ class PlaylistIntelligenceTests(unittest.TestCase):
             "commercial_use_allowed": True,
             "compilation_redistribution_allowed": True,
             "content_type": "vocal_with_instrumental",
+            "english_vocals_confirmed": True,
         }
 
     def write_manifest(self, tracks):
@@ -62,6 +63,20 @@ class PlaylistIntelligenceTests(unittest.TestCase):
         self.assertEqual(report.status, "ready")
         self.assertEqual(len(report.selected), 2)
         self.assertGreaterEqual(report.selected_duration_seconds, 120)
+
+
+    def test_english_vocals_must_be_confirmed_by_listening_not_metadata(self):
+        for value in (None, False):
+            with self.subTest(value=value):
+                track = self.add_track("not-confirmed.mp3")
+                if value is None:
+                    track.pop("english_vocals_confirmed", None)
+                else:
+                    track["english_vocals_confirmed"] = value
+                self.write_manifest([track])
+                report = build_playlist_report(self.root, target_seconds=30, probe=self.fake_probe)
+                self.assertEqual(report.status, "insufficient_music")
+                self.assertIn("English lyrics/vocals", report.rejected[0]["reason"])
 
     def test_acapella_is_rejected(self):
         track = self.add_track("solo.mp3")
