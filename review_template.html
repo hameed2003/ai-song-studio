@@ -119,6 +119,36 @@ for (const [name, track] of orderedEntries) {
       " · " + (evidence.signals || []).join("؛ ") +
       ((evidence.warnings || []).length ? " · تنبيه: " + evidence.warnings.join("؛ ") : "");
     card.append(evidenceLine);
+
+    const language = evidence.language_evidence;
+    if (language) {
+      const languageLine = document.createElement("p");
+      languageLine.className = "meta";
+      languageLine.textContent =
+        "دليل اللغة الإنجليزية في بيانات المصدر: " +
+        String(language.level || "unknown").toUpperCase() +
+        " · " + (language.signals || []).join("؛ ") +
+        " · هذا ليس تأكيداً صوتياً؛ تحقق بالاستماع الكامل.";
+      card.append(languageLine);
+    }
+  }
+
+  if (track.community_engagement) {
+    const engagement = document.createElement("p");
+    engagement.className = "meta";
+    const metrics = track.community_engagement.metrics || {};
+    const parts = [];
+    if (metrics.ratings_count !== undefined) parts.push("تقييمات المجتمع: " + metrics.ratings_count);
+    if (metrics.playlist_inclusions !== undefined) parts.push("قوائم تشغيل: " + metrics.playlist_inclusions);
+    if (metrics.remix_count !== undefined) parts.push("إعادات مزج: " + metrics.remix_count);
+    if (metrics.downloads_count !== undefined) parts.push("تنزيلات: " + metrics.downloads_count);
+    if (metrics.play_count !== undefined) parts.push("استماعات المصدر: " + metrics.play_count);
+    const rank = track.community_engagement.within_query_rank;
+    engagement.textContent =
+      "تفاعل ccMixter: " + (parts.length ? parts.join(" · ") : "لم يُرجع المصدر أرقام تفاعل") +
+      (rank ? " · ترتيب النتيجة ضمن بحثها: " + rank : "") +
+      " · ترتيب num_scores ليس عدد الاستماعات.";
+    card.append(engagement);
   }
 
   if (track.audio_quality) {
