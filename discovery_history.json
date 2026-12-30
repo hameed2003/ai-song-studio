@@ -23,12 +23,14 @@
     },
     "ccmixter:15478": {
       "creator": "MC Jack in the Box",
+      "duplicate_of": "ccmixter:15478",
       "first_seen_at": "2026-12-29T18:42:08+00:00",
-      "last_seen_at": "2026-12-29T18:42:12+00:00",
+      "last_seen_at": "2026-12-30T10:17:46+00:00",
       "media_url": "https://ccmixter.org/content/mcjackinthebox/mcjackinthebox_-_Unplugged_and_Out_of_It.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mcjackinthebox/mcjackinthebox_-_Unplugged_and_Out_of_It.mp3",
       "page_url": "https://ccmixter.org/files/mcjackinthebox/15478",
       "page_url_normalized": "https://ccmixter.org/files/mcjackinthebox/15478",
+      "policy_version": 2,
       "queries": [
         "search:singer songwriter:offset=30"
       ],
@@ -42,8 +44,9 @@
     },
     "ccmixter:15556": {
       "creator": "duckett",
+      "duplicate_of": "ccmixter:15556",
       "first_seen_at": "2026-12-29T19:10:07+00:00",
-      "last_seen_at": "2026-12-30T08:30:08+00:00",
+      "last_seen_at": "2026-12-30T10:20:34+00:00",
       "media_url": "https://ccmixter.org/content/duckett/duckett_-_THIS_IS_OUR_MUSIC_(Thruewiddit_mix).mp3",
       "media_url_normalized": "https://ccmixter.org/content/duckett/duckett_-_THIS_IS_OUR_MUSIC_(Thruewiddit_mix).mp3",
       "page_url": "https://ccmixter.org/files/duckett/15556",
@@ -82,8 +85,9 @@
     },
     "ccmixter:16626": {
       "creator": "grapes",
+      "duplicate_of": "ccmixter:16626",
       "first_seen_at": "2026-12-29T18:42:13+00:00",
-      "last_seen_at": "2026-12-29T19:53:37+00:00",
+      "last_seen_at": "2026-12-30T10:17:54+00:00",
       "media_url": "https://ccmixter.org/content/grapes/grapes_-_I_dunno.mp3",
       "media_url_normalized": "https://ccmixter.org/content/grapes/grapes_-_I_dunno.mp3",
       "page_url": "https://ccmixter.org/files/grapes/16626",
@@ -122,12 +126,14 @@
     },
     "ccmixter:18274": {
       "creator": "slowdownproductions",
+      "duplicate_of": "ccmixter:18274",
       "first_seen_at": "2026-12-29T18:51:02+00:00",
-      "last_seen_at": "2026-12-29T18:51:10+00:00",
+      "last_seen_at": "2026-12-30T10:18:29+00:00",
       "media_url": "https://ccmixter.org/content/slowdownproductions/slowdownproductions_-_Slow_Down_Productions.mp3",
       "media_url_normalized": "https://ccmixter.org/content/slowdownproductions/slowdownproductions_-_Slow_Down_Productions.mp3",
       "page_url": "https://ccmixter.org/files/slowdownproductions/18274",
       "page_url_normalized": "https://ccmixter.org/files/slowdownproductions/18274",
+      "policy_version": 2,
       "queries": [
         "tags:vocals hip_hop:offset=30"
       ],
@@ -141,12 +147,14 @@
     },
     "ccmixter:18674": {
       "creator": "Ivan Chew",
+      "duplicate_of": "ccmixter:18674",
       "first_seen_at": "2026-12-29T18:51:13+00:00",
-      "last_seen_at": "2026-12-29T18:51:16+00:00",
+      "last_seen_at": "2026-12-30T10:18:38+00:00",
       "media_url": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_Lady_of_Shalott_(Down_to_Camelot).mp3",
       "media_url_normalized": "https://ccmixter.org/content/ramblinglibrarian/ramblinglibrarian_-_Lady_of_Shalott_(Down_to_Camelot).mp3",
       "page_url": "https://ccmixter.org/files/ramblinglibrarian/18674",
       "page_url_normalized": "https://ccmixter.org/files/ramblinglibrarian/18674",
+      "policy_version": 2,
       "queries": [
         "search:singer songwriter:offset=30"
       ],
@@ -160,8 +168,9 @@
     },
     "ccmixter:19367": {
       "creator": "gmz",
+      "duplicate_of": "ccmixter:19367",
       "first_seen_at": "2026-12-29T18:42:18+00:00",
-      "last_seen_at": "2026-12-29T19:53:59+00:00",
+      "last_seen_at": "2026-12-30T10:18:04+00:00",
       "media_url": "https://ccmixter.org/content/gmz/gmz_-_Parametaphoriquement.mp3",
       "media_url_normalized": "https://ccmixter.org/content/gmz/gmz_-_Parametaphoriquement.mp3",
       "page_url": "https://ccmixter.org/files/gmz/19367",
@@ -219,12 +228,14 @@
     },
     "ccmixter:21636": {
       "creator": "wellman",
+      "duplicate_of": "ccmixter:21636",
       "first_seen_at": "2026-12-29T18:51:17+00:00",
-      "last_seen_at": "2026-12-29T18:51:21+00:00",
+      "last_seen_at": "2026-12-30T10:18:44+00:00",
       "media_url": "https://ccmixter.org/content/wellman/wellman_-_On_Your_Grave.mp3",
       "media_url_normalized": "https://ccmixter.org/content/wellman/wellman_-_On_Your_Grave.mp3",
       "page_url": "https://ccmixter.org/files/wellman/21636",
       "page_url_normalized": "https://ccmixter.org/files/wellman/21636",
+      "policy_version": 2,
       "queries": [
         "search:vocal band:offset=30"
       ],
@@ -239,7 +250,7 @@
     "ccmixter:22364": {
       "creator": "Madam Snowflake",
       "first_seen_at": "2026-12-29T18:41:38+00:00",
-      "last_seen_at": "2026-12-29T19:36:02+00:00",
+      "last_seen_at": "2026-12-30T10:16:18+00:00",
       "media_url": "https://ccmixter.org/content/snowflake/snowflake_-_Persephone.mp3",
       "media_url_normalized": "https://ccmixter.org/content/snowflake/snowflake_-_Persephone.mp3",
       "page_url": "https://ccmixter.org/files/snowflake/22364",
@@ -248,22 +259,24 @@
       "queries": [
         "tags:female_vocals:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
       "sha256": "cef0c6487e8f0cdd22ffa3ebf37a40d88d129e633164479c07dbe512cdd2e7ac",
       "source": "ccmixter",
       "source_id": "22364",
-      "status": "candidate",
+      "status": "rejected",
       "title": "Persephone",
       "title_creator_key": "persephone|madam snowflake"
     },
     "ccmixter:23846": {
       "creator": "J.Lang",
+      "duplicate_of": "ccmixter:23846",
       "first_seen_at": "2026-12-29T18:51:28+00:00",
-      "last_seen_at": "2026-12-29T18:51:31+00:00",
+      "last_seen_at": "2026-12-30T10:18:59+00:00",
       "media_url": "https://ccmixter.org/content/djlang59/djlang59_-_Put_You_Hands_Up-_Rude_Boy_Remix.mp3",
       "media_url_normalized": "https://ccmixter.org/content/djlang59/djlang59_-_Put_You_Hands_Up-_Rude_Boy_Remix.mp3",
       "page_url": "https://ccmixter.org/files/djlang59/23846",
       "page_url_normalized": "https://ccmixter.org/files/djlang59/23846",
+      "policy_version": 2,
       "queries": [
         "tags:male_vocals:offset=30"
       ],
@@ -277,12 +290,14 @@
     },
     "ccmixter:24177": {
       "creator": "SackJo22",
+      "duplicate_of": "ccmixter:24177",
       "first_seen_at": "2026-12-29T18:51:21+00:00",
-      "last_seen_at": "2026-12-29T18:51:24+00:00",
+      "last_seen_at": "2026-12-30T10:18:49+00:00",
       "media_url": "https://ccmixter.org/content/SackJo22/SackJo22_-_White_Out_(Shade_of_the_Moon_Mix).mp3",
       "media_url_normalized": "https://ccmixter.org/content/SackJo22/SackJo22_-_White_Out_(Shade_of_the_Moon_Mix).mp3",
       "page_url": "https://ccmixter.org/files/SackJo22/24177",
       "page_url_normalized": "https://ccmixter.org/files/SackJo22/24177",
+      "policy_version": 2,
       "queries": [
         "search:song vocals:offset=30"
       ],
@@ -316,8 +331,9 @@
     },
     "ccmixter:24711": {
       "creator": "Omni Vista",
+      "duplicate_of": "ccmixter:24711",
       "first_seen_at": "2026-12-29T19:10:09+00:00",
-      "last_seen_at": "2026-12-30T08:30:12+00:00",
+      "last_seen_at": "2026-12-30T10:20:40+00:00",
       "media_url": "https://ccmixter.org/content/omnivista/omnivista_-_These_Are_The_Moments.mp3",
       "media_url_normalized": "https://ccmixter.org/content/omnivista/omnivista_-_These_Are_The_Moments.mp3",
       "page_url": "https://ccmixter.org/files/omnivista/24711",
@@ -336,12 +352,14 @@
     },
     "ccmixter:24847": {
       "creator": "wellman",
+      "duplicate_of": "ccmixter:24847",
       "first_seen_at": "2026-12-29T18:41:40+00:00",
-      "last_seen_at": "2026-12-29T18:41:50+00:00",
+      "last_seen_at": "2026-12-30T10:16:22+00:00",
       "media_url": "https://ccmixter.org/content/wellman/wellman_-_Harmony.mp3",
       "media_url_normalized": "https://ccmixter.org/content/wellman/wellman_-_Harmony.mp3",
       "page_url": "https://ccmixter.org/files/wellman/24847",
       "page_url_normalized": "https://ccmixter.org/files/wellman/24847",
+      "policy_version": 2,
       "queries": [
         "tags:female_vocals:offset=30"
       ],
@@ -551,8 +569,9 @@
     },
     "ccmixter:28160": {
       "creator": "MC Jack in the Box",
+      "duplicate_of": "ccmixter:28160",
       "first_seen_at": "2026-12-29T19:10:01+00:00",
-      "last_seen_at": "2026-12-30T08:29:55+00:00",
+      "last_seen_at": "2026-12-30T10:20:09+00:00",
       "media_url": "https://ccmixter.org/content/mcjackinthebox/mcjackinthebox_-_Mr._Williams_Blues.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mcjackinthebox/mcjackinthebox_-_Mr._Williams_Blues.mp3",
       "page_url": "https://ccmixter.org/files/mcjackinthebox/28160",
@@ -611,8 +630,9 @@
     },
     "ccmixter:28558": {
       "creator": "coruscate",
+      "duplicate_of": "ccmixter:28558",
       "first_seen_at": "2026-12-29T19:09:41+00:00",
-      "last_seen_at": "2026-12-30T08:17:38+00:00",
+      "last_seen_at": "2026-12-30T10:19:35+00:00",
       "media_url": "https://ccmixter.org/content/Coruscate/Coruscate_-_The_Jabberwocky_(Ft._Vocals_by_PorchCat).mp3",
       "media_url_normalized": "https://ccmixter.org/content/Coruscate/Coruscate_-_The_Jabberwocky_(Ft._Vocals_by_PorchCat).mp3",
       "page_url": "https://ccmixter.org/files/Coruscate/28558",
@@ -651,7 +671,7 @@
     "ccmixter:29148": {
       "creator": "Down With Ben",
       "first_seen_at": "2026-12-29T18:41:51+00:00",
-      "last_seen_at": "2026-12-29T19:36:14+00:00",
+      "last_seen_at": "2026-12-30T10:16:32+00:00",
       "media_url": "https://ccmixter.org/content/cuajitoben/cuajitoben_-_Bedtime_Blues.mp3",
       "media_url_normalized": "https://ccmixter.org/content/cuajitoben/cuajitoben_-_Bedtime_Blues.mp3",
       "page_url": "https://ccmixter.org/files/cuajitoben/29148",
@@ -660,11 +680,11 @@
       "queries": [
         "tags:male_vocals:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
       "sha256": "1bd4115e1e08beb2a865b3a03c4c366bc84f6bea3a6a6e80158490f06e1cc83d",
       "source": "ccmixter",
       "source_id": "29148",
-      "status": "candidate",
+      "status": "rejected",
       "title": "Bedtime Blues",
       "title_creator_key": "bedtime blues|down with ben"
     },
@@ -729,7 +749,7 @@
     "ccmixter:29560": {
       "creator": "Gonzo feat. Madam Snowflake",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:32:32+00:00",
+      "last_seen_at": "2026-12-30T10:21:38+00:00",
       "media_url": "https://ccmixter.org/content/Gonzo/Gonzo_-_I_miss_u.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Gonzo/Gonzo_-_I_miss_u.mp3",
       "page_url": "https://ccmixter.org/files/Gonzo/29560",
@@ -748,7 +768,7 @@
     "ccmixter:29878": {
       "creator": "Madam Snowflake",
       "first_seen_at": "2026-12-29T18:42:04+00:00",
-      "last_seen_at": "2026-12-29T19:36:51+00:00",
+      "last_seen_at": "2026-12-30T10:17:32+00:00",
       "media_url": "https://ccmixter.org/content/snowflake/snowflake_-_Hot_Core_(down_below).mp3",
       "media_url_normalized": "https://ccmixter.org/content/snowflake/snowflake_-_Hot_Core_(down_below).mp3",
       "page_url": "https://ccmixter.org/files/snowflake/29878",
@@ -757,18 +777,19 @@
       "queries": [
         "search:singing:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acapella",
       "sha256": "8df314ce021ce5104d46b2c6e7ed894f6212669ec9dd50a96a2f720e34c8863b",
       "source": "ccmixter",
       "source_id": "29878",
-      "status": "candidate",
+      "status": "rejected",
       "title": "Hot Core (down below)",
       "title_creator_key": "hot core down below|madam snowflake"
     },
     "ccmixter:30285": {
       "creator": "SackJo22",
+      "duplicate_of": "ccmixter:30285",
       "first_seen_at": "2026-12-29T19:10:02+00:00",
-      "last_seen_at": "2026-12-30T08:29:59+00:00",
+      "last_seen_at": "2026-12-30T10:20:19+00:00",
       "media_url": "https://ccmixter.org/content/SackJo22/SackJo22_-_Come_Up_For_Air.mp3",
       "media_url_normalized": "https://ccmixter.org/content/SackJo22/SackJo22_-_Come_Up_For_Air.mp3",
       "page_url": "https://ccmixter.org/files/SackJo22/30285",
@@ -787,8 +808,9 @@
     },
     "ccmixter:30380": {
       "creator": "Tomas PhUsIoN",
+      "duplicate_of": "ccmixter:30380",
       "first_seen_at": "2026-12-29T19:10:13+00:00",
-      "last_seen_at": "2026-12-30T08:30:23+00:00",
+      "last_seen_at": "2026-12-30T10:20:46+00:00",
       "media_url": "https://ccmixter.org/content/phusion/phusion_-_ART_IS_BORN.mp3",
       "media_url_normalized": "https://ccmixter.org/content/phusion/phusion_-_ART_IS_BORN.mp3",
       "page_url": "https://ccmixter.org/files/phusion/30380",
@@ -807,8 +829,9 @@
     },
     "ccmixter:30506": {
       "creator": "medicisoundsystem",
+      "duplicate_of": "ccmixter:30506",
       "first_seen_at": "2026-12-29T18:51:36+00:00",
-      "last_seen_at": "2026-12-30T08:17:23+00:00",
+      "last_seen_at": "2026-12-30T10:19:11+00:00",
       "media_url": "https://ccmixter.org/content/medicisoundsystem/medicisoundsystem_-_Stay-For_This_Moment_(TMS_Expounding_Remix).mp3",
       "media_url_normalized": "https://ccmixter.org/content/medicisoundsystem/medicisoundsystem_-_Stay-For_This_Moment_(TMS_Expounding_Remix).mp3",
       "page_url": "https://ccmixter.org/files/medicisoundsystem/30506",
@@ -848,7 +871,7 @@
     "ccmixter:32556": {
       "creator": "Hans Atom feat. Adisa McKenzie",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:32:32+00:00",
+      "last_seen_at": "2026-12-30T10:21:38+00:00",
       "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_Rich.mp3",
       "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_Rich.mp3",
       "page_url": "https://ccmixter.org/files/hansatom/32556",
@@ -867,7 +890,7 @@
     "ccmixter:32831": {
       "creator": "SanchezBand",
       "first_seen_at": "2026-12-29T18:42:01+00:00",
-      "last_seen_at": "2026-12-29T19:36:33+00:00",
+      "last_seen_at": "2026-12-30T10:16:48+00:00",
       "media_url": "https://ccmixter.org/content/SanchezBand/SanchezBand_-_Sue_os_perdidos_2.mp3",
       "media_url_normalized": "https://ccmixter.org/content/SanchezBand/SanchezBand_-_Sue_os_perdidos_2.mp3",
       "page_url": "https://ccmixter.org/files/SanchezBand/32831",
@@ -876,22 +899,24 @@
       "queries": [
         "tags:vocals soul:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
       "sha256": "fcfbc99c612c564e2f5fff7db8e9e941095a5d6be9e78f81e456dd0bed751ab9",
       "source": "ccmixter",
       "source_id": "32831",
-      "status": "candidate",
+      "status": "rejected",
       "title": "Sueños perdidos",
       "title_creator_key": "sueños perdidos|sanchezband"
     },
     "ccmixter:32913": {
       "creator": "CSoul",
+      "duplicate_of": "ccmixter:32913",
       "first_seen_at": "2026-12-29T19:09:44+00:00",
-      "last_seen_at": "2026-12-29T19:09:58+00:00",
+      "last_seen_at": "2026-12-30T10:19:40+00:00",
       "media_url": "https://ccmixter.org/content/CSoul/CSoul_-_Somebody_Help_Me.mp3",
       "media_url_normalized": "https://ccmixter.org/content/CSoul/CSoul_-_Somebody_Help_Me.mp3",
       "page_url": "https://ccmixter.org/files/CSoul/32913",
       "page_url_normalized": "https://ccmixter.org/files/CSoul/32913",
+      "policy_version": 2,
       "queries": [
         "search:singing:offset=30"
       ],
@@ -1357,7 +1382,7 @@
     "ccmixter:37848": {
       "creator": "Nethis feat. Ivan Chew (source vocals)",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:32:32+00:00",
+      "last_seen_at": "2026-12-30T10:21:38+00:00",
       "media_url": "https://ccmixter.org/content/Nethis/Nethis_-_Like_A_Child.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Nethis/Nethis_-_Like_A_Child.mp3",
       "page_url": "https://ccmixter.org/files/Nethis/37848",
@@ -1472,7 +1497,7 @@
     "ccmixter:39205": {
       "creator": "Kara Square",
       "first_seen_at": "2026-12-29T18:42:12+00:00",
-      "last_seen_at": "2026-12-29T19:37:07+00:00",
+      "last_seen_at": "2026-12-30T10:17:48+00:00",
       "media_url": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Music_Through_Love.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Music_Through_Love.mp3",
       "page_url": "https://ccmixter.org/files/mindmapthat/39205",
@@ -1481,11 +1506,11 @@
       "queries": [
         "search:vocal band:offset=30"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
       "sha256": "6900630335814d999c65678ddc8fc96db6e68b03c6a94a026729dc27298c8ea2",
       "source": "ccmixter",
       "source_id": "39205",
-      "status": "candidate",
+      "status": "rejected",
       "title": "Music Through Love",
       "title_creator_key": "music through love|kara square"
     },
@@ -1878,8 +1903,9 @@
     },
     "ccmixter:45377": {
       "creator": "Mark Neumann",
+      "duplicate_of": "ccmixter:45377",
       "first_seen_at": "2026-12-29T19:09:40+00:00",
-      "last_seen_at": "2026-12-30T08:17:34+00:00",
+      "last_seen_at": "2026-12-30T10:19:30+00:00",
       "media_url": "https://ccmixter.org/content/Tigoolio/Tigoolio_-_Fatality.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Tigoolio/Tigoolio_-_Fatality.mp3",
       "page_url": "https://ccmixter.org/files/Tigoolio/45377",
@@ -1957,8 +1983,9 @@
     },
     "ccmixter:46164": {
       "creator": "Madam Snowflake",
+      "duplicate_of": "ccmixter:46164",
       "first_seen_at": "2026-12-29T18:51:12+00:00",
-      "last_seen_at": "2026-12-30T08:17:04+00:00",
+      "last_seen_at": "2026-12-30T10:18:33+00:00",
       "media_url": "https://ccmixter.org/content/snowflake/snowflake_-_A_Foolish_Game.mp3",
       "media_url_normalized": "https://ccmixter.org/content/snowflake/snowflake_-_A_Foolish_Game.mp3",
       "page_url": "https://ccmixter.org/files/snowflake/46164",
@@ -2129,12 +2156,14 @@
     },
     "ccmixter:49510": {
       "creator": "coruscate",
+      "duplicate_of": "ccmixter:49510",
       "first_seen_at": "2026-12-29T18:41:53+00:00",
-      "last_seen_at": "2026-12-29T18:41:57+00:00",
+      "last_seen_at": "2026-12-30T10:16:38+00:00",
       "media_url": "https://ccmixter.org/content/Coruscate/Coruscate_-_No_Sense_In_Wall_Street_Ft._Hip2BCube_Doxent_Zsigmond_and_Colin_Mutchler.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Coruscate/Coruscate_-_No_Sense_In_Wall_Street_Ft._Hip2BCube_Doxent_Zsigmond_and_Colin_Mutchler.mp3",
       "page_url": "https://ccmixter.org/files/Coruscate/49510",
       "page_url_normalized": "https://ccmixter.org/files/Coruscate/49510",
+      "policy_version": 2,
       "queries": [
         "tags:vocals rock:offset=30"
       ],
@@ -2168,7 +2197,7 @@
     "ccmixter:50155": {
       "creator": "Calling Sister Midnight",
       "first_seen_at": "2026-12-29T18:42:02+00:00",
-      "last_seen_at": "2026-12-29T19:36:38+00:00",
+      "last_seen_at": "2026-12-30T10:16:50+00:00",
       "media_url": "https://ccmixter.org/content/romancito/romancito_-_Don_t_Be_Scared_ft._Christine_Autumn.mp3",
       "media_url_normalized": "https://ccmixter.org/content/romancito/romancito_-_Don_t_Be_Scared_ft._Christine_Autumn.mp3",
       "page_url": "https://ccmixter.org/files/romancito/50155",
@@ -2177,18 +2206,19 @@
       "queries": [
         "tags:vocals jazz:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
       "sha256": "d0bfec42090a65914a428ffc5e8096682736af6ba5f6e3386a90382f07056d2e",
       "source": "ccmixter",
       "source_id": "50155",
-      "status": "candidate",
+      "status": "rejected",
       "title": "Don't Be Scared ft. Christine Autumn",
       "title_creator_key": "don t be scared ft christine autumn|calling sister midnight"
     },
     "ccmixter:50334": {
       "creator": "Electronoob",
+      "duplicate_of": "ccmixter:50334",
       "first_seen_at": "2026-12-29T18:42:00+00:00",
-      "last_seen_at": "2026-12-29T19:36:28+00:00",
+      "last_seen_at": "2026-12-30T10:16:46+00:00",
       "media_url": "https://ccmixter.org/content/Electronoob/Electronoob_-_Hans_Atom_ft._WolfFly_-_Where_You_Are_Now_(Electronoob_Remix).mp3",
       "media_url_normalized": "https://ccmixter.org/content/Electronoob/Electronoob_-_Hans_Atom_ft._WolfFly_-_Where_You_Are_Now_(Electronoob_Remix).mp3",
       "page_url": "https://ccmixter.org/files/Electronoob/50334",
@@ -2207,8 +2237,9 @@
     },
     "ccmixter:50718": {
       "creator": "Hans Atom",
+      "duplicate_of": "ccmixter:50718",
       "first_seen_at": "2026-12-29T18:51:25+00:00",
-      "last_seen_at": "2026-12-30T08:17:11+00:00",
+      "last_seen_at": "2026-12-30T10:18:54+00:00",
       "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_Paint_the_Sky.mp3",
       "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_Paint_the_Sky.mp3",
       "page_url": "https://ccmixter.org/files/hansatom/50718",
@@ -2227,8 +2258,9 @@
     },
     "ccmixter:51690": {
       "creator": "Bluemillenium",
+      "duplicate_of": "ccmixter:51690",
       "first_seen_at": "2026-12-29T18:42:06+00:00",
-      "last_seen_at": "2026-12-29T19:36:56+00:00",
+      "last_seen_at": "2026-12-30T10:17:38+00:00",
       "media_url": "https://ccmixter.org/content/Bluemillenium/Bluemillenium_-_Tell_me_again.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Bluemillenium/Bluemillenium_-_Tell_me_again.mp3",
       "page_url": "https://ccmixter.org/files/Bluemillenium/51690",
@@ -2421,8 +2453,9 @@
     },
     "ccmixter:55486": {
       "creator": "Hans Atom",
+      "duplicate_of": "ccmixter:55486",
       "first_seen_at": "2026-12-29T18:42:20+00:00",
-      "last_seen_at": "2026-12-29T19:54:05+00:00",
+      "last_seen_at": "2026-12-30T10:18:12+00:00",
       "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_Who_We_Are.mp3",
       "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_Who_We_Are.mp3",
       "page_url": "https://ccmixter.org/files/hansatom/55486",
@@ -2442,7 +2475,7 @@
     "ccmixter:55540": {
       "creator": "Zutsuri",
       "first_seen_at": "2026-12-29T18:41:59+00:00",
-      "last_seen_at": "2026-12-29T19:36:22+00:00",
+      "last_seen_at": "2026-12-30T10:16:41+00:00",
       "media_url": "https://ccmixter.org/content/Zutsuri/Zutsuri_-_Altar.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Zutsuri/Zutsuri_-_Altar.mp3",
       "page_url": "https://ccmixter.org/files/Zutsuri/55540",
@@ -2451,11 +2484,11 @@
       "queries": [
         "tags:vocals electronic:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
       "sha256": "6876147f239a508de644e8cca4917b3b1324bc6d8bcfbd7575670815dc25e01a",
       "source": "ccmixter",
       "source_id": "55540",
-      "status": "candidate",
+      "status": "rejected",
       "title": "Altar",
       "title_creator_key": "altar|zutsuri"
     },
@@ -2617,7 +2650,7 @@
     "ccmixter:57918": {
       "creator": "mykleanthony feat. Airtone",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:32:32+00:00",
+      "last_seen_at": "2026-12-30T10:21:38+00:00",
       "media_url": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_I_m_Not_Sure.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mykleanthony/mykleanthony_-_I_m_Not_Sure.mp3",
       "page_url": "https://ccmixter.org/files/mykleanthony/57918",
@@ -2714,8 +2747,9 @@
     },
     "ccmixter:58583": {
       "creator": "Bluemillenium",
+      "duplicate_of": "ccmixter:58583",
       "first_seen_at": "2026-12-29T18:50:58+00:00",
-      "last_seen_at": "2026-12-29T19:54:21+00:00",
+      "last_seen_at": "2026-12-30T10:18:18+00:00",
       "media_url": "https://ccmixter.org/content/Bluemillenium/Bluemillenium_-_Taken_by_angels.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Bluemillenium/Bluemillenium_-_Taken_by_angels.mp3",
       "page_url": "https://ccmixter.org/files/Bluemillenium/58583",
@@ -2755,7 +2789,7 @@
     "ccmixter:58898": {
       "creator": "Kara Square feat. Mr. Yesterday (vocals) and Tobias Weber (guitar)",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:32:32+00:00",
+      "last_seen_at": "2026-12-30T10:21:38+00:00",
       "media_url": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Top_of_the_Mountain_1.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Top_of_the_Mountain_1.mp3",
       "page_url": "https://ccmixter.org/files/mindmapthat/58898",
@@ -2889,7 +2923,7 @@
     "ccmixter:60052": {
       "creator": "Zep Hurme feat. i_rebel",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:32:32+00:00",
+      "last_seen_at": "2026-12-30T10:21:38+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Leaving_Babylon.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Leaving_Babylon.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/60052",
@@ -2924,8 +2958,9 @@
     },
     "ccmixter:60364": {
       "creator": "Hans Atom",
+      "duplicate_of": "ccmixter:60364",
       "first_seen_at": "2026-12-29T18:51:01+00:00",
-      "last_seen_at": "2026-12-29T19:54:31+00:00",
+      "last_seen_at": "2026-12-30T10:18:24+00:00",
       "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_Tiny_Spaceships_1.mp3",
       "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_Tiny_Spaceships_1.mp3",
       "page_url": "https://ccmixter.org/files/hansatom/60364",
@@ -2981,8 +3016,9 @@
     },
     "ccmixter:61786": {
       "creator": "J.Lang",
+      "duplicate_of": "ccmixter:61786",
       "first_seen_at": "2026-12-29T18:42:03+00:00",
-      "last_seen_at": "2026-12-29T19:36:44+00:00",
+      "last_seen_at": "2026-12-30T10:17:29+00:00",
       "media_url": "https://ccmixter.org/content/djlang59/djlang59_-_Breathe_-_BLM_Mix.mp3",
       "media_url_normalized": "https://ccmixter.org/content/djlang59/djlang59_-_Breathe_-_BLM_Mix.mp3",
       "page_url": "https://ccmixter.org/files/djlang59/61786",
@@ -3021,8 +3057,9 @@
     },
     "ccmixter:62227": {
       "creator": "Kara Square",
+      "duplicate_of": "ccmixter:62227",
       "first_seen_at": "2026-12-29T19:10:06+00:00",
-      "last_seen_at": "2026-12-30T08:30:05+00:00",
+      "last_seen_at": "2026-12-30T10:20:28+00:00",
       "media_url": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Where_the_Moon_Shines_Bright_1.mp3",
       "media_url_normalized": "https://ccmixter.org/content/mindmapthat/mindmapthat_-_Where_the_Moon_Shines_Bright_1.mp3",
       "page_url": "https://ccmixter.org/files/mindmapthat/62227",
@@ -3041,12 +3078,14 @@
     },
     "ccmixter:63368": {
       "creator": "KimeraMusical.com",
+      "duplicate_of": "ccmixter:63368",
       "first_seen_at": "2026-12-29T18:51:32+00:00",
-      "last_seen_at": "2026-12-29T18:51:36+00:00",
+      "last_seen_at": "2026-12-30T10:19:05+00:00",
       "media_url": "https://ccmixter.org/content/KimeraMusical/KimeraMusical_-_Strike_the_Root_Produced_by_KimeraMusical.com.mp3",
       "media_url_normalized": "https://ccmixter.org/content/KimeraMusical/KimeraMusical_-_Strike_the_Root_Produced_by_KimeraMusical.com.mp3",
       "page_url": "https://ccmixter.org/files/KimeraMusical/63368",
       "page_url_normalized": "https://ccmixter.org/files/KimeraMusical/63368",
+      "policy_version": 2,
       "queries": [
         "tags:vocals rock:offset=30"
       ],
@@ -3061,7 +3100,7 @@
     "ccmixter:6343": {
       "creator": "musetta",
       "first_seen_at": "2026-12-29T18:42:07+00:00",
-      "last_seen_at": "2026-12-29T19:37:02+00:00",
+      "last_seen_at": "2026-12-30T10:17:41+00:00",
       "media_url": "https://ccmixter.org/content/musetta/musetta_-_Ophelia_s_Song_(Vocals).mp3",
       "media_url_normalized": "https://ccmixter.org/content/musetta/musetta_-_Ophelia_s_Song_(Vocals).mp3",
       "page_url": "https://ccmixter.org/files/musetta/6343",
@@ -3070,11 +3109,11 @@
       "queries": [
         "search:singer songwriter:offset=0"
       ],
-      "reason": "Downloaded and quarantined for owner listening review",
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
       "sha256": "f5878eb23f3b8e0bddf434b92250df2f8d9bc5996b360b3d266449f6bba2b799",
       "source": "ccmixter",
       "source_id": "6343",
-      "status": "candidate",
+      "status": "rejected",
       "title": "Ophelia's Song (Vocals)",
       "title_creator_key": "ophelia s song vocals|musetta"
     },
@@ -3101,7 +3140,7 @@
     "ccmixter:64191": {
       "creator": "Zep Hurme feat. Lisa DeBenedictis",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:32:32+00:00",
+      "last_seen_at": "2026-12-30T10:21:38+00:00",
       "media_url": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
       "media_url_normalized": "https://ccmixter.org/content/zep_hurme/zep_hurme_-_Traveling_Lights.mp3",
       "page_url": "https://ccmixter.org/files/zep_hurme/64191",
@@ -3138,12 +3177,14 @@
     },
     "ccmixter:65705": {
       "creator": "Rataxes",
+      "duplicate_of": "ccmixter:65705",
       "first_seen_at": "2026-12-29T18:51:37+00:00",
-      "last_seen_at": "2026-12-29T18:51:42+00:00",
+      "last_seen_at": "2026-12-30T10:19:18+00:00",
       "media_url": "https://ccmixter.org/content/Rataxes/Rataxes_-_Trancemutate.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Rataxes/Rataxes_-_Trancemutate.mp3",
       "page_url": "https://ccmixter.org/files/Rataxes/65705",
       "page_url_normalized": "https://ccmixter.org/files/Rataxes/65705",
+      "policy_version": 2,
       "queries": [
         "tags:vocals electronic:offset=30"
       ],
@@ -3237,7 +3278,7 @@
     "ccmixter:66421": {
       "creator": "Bocrew feat. THEDEEPR",
       "first_seen_at": "2026-12-29T18:41:21+00:00",
-      "last_seen_at": "2026-12-30T09:32:32+00:00",
+      "last_seen_at": "2026-12-30T10:21:38+00:00",
       "media_url": "https://ccmixter.org/content/BOCrew/BOCrew_-_R_ves_et_Perspectives_album_Promo.mp3",
       "media_url_normalized": "https://ccmixter.org/content/BOCrew/BOCrew_-_R_ves_et_Perspectives_album_Promo.mp3",
       "page_url": "https://ccmixter.org/files/BOCrew/66421",
@@ -3255,12 +3296,14 @@
     },
     "ccmixter:6647": {
       "creator": "Klaus_N",
+      "duplicate_of": "ccmixter:6647",
       "first_seen_at": "2026-12-29T18:51:44+00:00",
-      "last_seen_at": "2026-12-29T18:51:48+00:00",
+      "last_seen_at": "2026-12-30T10:19:23+00:00",
       "media_url": "https://ccmixter.org/content/Klaus_Neumaier/Klaus_Neumaier_-_Ophelia_s_Song.mp3",
       "media_url_normalized": "https://ccmixter.org/content/Klaus_Neumaier/Klaus_Neumaier_-_Ophelia_s_Song.mp3",
       "page_url": "https://ccmixter.org/files/Klaus_Neumaier/6647",
       "page_url_normalized": "https://ccmixter.org/files/Klaus_Neumaier/6647",
+      "policy_version": 2,
       "queries": [
         "tags:vocals jazz:offset=0"
       ],
@@ -3370,8 +3413,9 @@
     },
     "ccmixter:8721": {
       "creator": "Ghost_k (Ghost Kollective)",
+      "duplicate_of": "ccmixter:8721",
       "first_seen_at": "2026-12-29T18:41:50+00:00",
-      "last_seen_at": "2026-12-29T19:36:08+00:00",
+      "last_seen_at": "2026-12-30T10:16:30+00:00",
       "media_url": "https://ccmixter.org/content/Ghost_k/Ghost_k_-_Stop_(blue_mix).mp3",
       "media_url_normalized": "https://ccmixter.org/content/Ghost_k/Ghost_k_-_Stop_(blue_mix).mp3",
       "page_url": "https://ccmixter.org/files/Ghost_k/8721",
@@ -17320,8 +17364,9 @@
     },
     "wikimedia_commons:114034162": {
       "creator": "한국저작권위원회",
+      "duplicate_of": "wikimedia_commons:114034162",
       "first_seen_at": "2026-12-30T08:31:20+00:00",
-      "last_seen_at": "2026-12-30T08:31:21+00:00",
+      "last_seen_at": "2026-12-30T10:22:09+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Dongdaemun_nori.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/3/31/Dongdaemun_nori.wav",
       "page_url": "https://commons.wikimedia.org/wiki/File:Dongdaemun_nori.wav",
@@ -17335,8 +17380,8 @@
       "source": "wikimedia_commons",
       "source_id": "114034162",
       "status": "candidate",
-      "title": "Dongdaemun nori",
-      "title_creator_key": "dongdaemun nori|한국저작권위원회"
+      "title": "Dongdaemun nori.wav",
+      "title_creator_key": "dongdaemun nori wav|한국저작권위원회"
     },
     "wikimedia_commons:1141319": {
       "creator": "Creator not listed",
@@ -17490,8 +17535,9 @@
     },
     "wikimedia_commons:12681699": {
       "creator": "Antoine Busnois (ca. 1430 - 1492): composer ASTERIA: recorder and uploader",
+      "duplicate_of": "wikimedia_commons:12681699",
       "first_seen_at": "2026-12-29T19:37:55+00:00",
-      "last_seen_at": "2026-12-30T08:18:04+00:00",
+      "last_seen_at": "2026-12-30T10:22:02+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/6_quant_ce_vendra.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/a/ac/6_quant_ce_vendra.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:6_quant_ce_vendra.ogg",
@@ -17505,8 +17551,8 @@
       "source": "wikimedia_commons",
       "source_id": "12681699",
       "status": "candidate",
-      "title": "6 quant ce vendra",
-      "title_creator_key": "6 quant ce vendra|antoine busnois ca 1430 1492 composer asteria recorder and uploader"
+      "title": "6 quant ce vendra.ogg",
+      "title_creator_key": "6 quant ce vendra ogg|antoine busnois ca 1430 1492 composer asteria recorder and uploader"
     },
     "wikimedia_commons:12738255": {
       "creator": "Traditional",
@@ -17569,8 +17615,9 @@
     },
     "wikimedia_commons:128461485": {
       "creator": "DN Anthems",
+      "duplicate_of": "wikimedia_commons:128461485",
       "first_seen_at": "2026-12-30T08:31:08+00:00",
-      "last_seen_at": "2026-12-30T08:31:08+00:00",
+      "last_seen_at": "2026-12-30T10:22:05+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Our_Great_Virginia.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/d/df/Our_Great_Virginia.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Our_Great_Virginia.ogg",
@@ -17584,8 +17631,8 @@
       "source": "wikimedia_commons",
       "source_id": "128461485",
       "status": "candidate",
-      "title": "Our Great Virginia",
-      "title_creator_key": "our great virginia|dn anthems"
+      "title": "Our Great Virginia.ogg",
+      "title_creator_key": "our great virginia ogg|dn anthems"
     },
     "wikimedia_commons:133073393": {
       "creator": "Kepadalisna",
@@ -17760,13 +17807,14 @@
     },
     "wikimedia_commons:143294407": {
       "creator": "Studi01",
+      "duplicate_of": "wikimedia_commons:143294407",
       "first_seen_at": "2026-12-29T19:37:51+00:00",
-      "last_seen_at": "2026-12-29T19:37:52+00:00",
+      "last_seen_at": "2026-12-30T10:22:50+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Boykisser_song.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/4/45/Boykisser_song.wav",
       "page_url": "https://commons.wikimedia.org/wiki/File:Boykisser_song.wav",
       "page_url_normalized": "https://commons.wikimedia.org/wiki/File:Boykisser_song.wav",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
         "Audio files of songs in English"
       ],
@@ -17775,8 +17823,8 @@
       "source": "wikimedia_commons",
       "source_id": "143294407",
       "status": "candidate",
-      "title": "Boykisser song",
-      "title_creator_key": "boykisser song|studi01"
+      "title": "Boykisser song.wav",
+      "title_creator_key": "boykisser song wav|studi01"
     },
     "wikimedia_commons:145873050": {
       "creator": "Irving Jones / Piano accompaniment is by either Frank P. Banta or Fred Hylands",
@@ -17913,8 +17961,9 @@
     },
     "wikimedia_commons:150579721": {
       "creator": "PaddyMacConghaile",
+      "duplicate_of": "wikimedia_commons:150579721",
       "first_seen_at": "2026-12-29T19:37:56+00:00",
-      "last_seen_at": "2026-12-30T08:18:06+00:00",
+      "last_seen_at": "2026-12-30T10:22:02+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Abunbshmayo.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Abunbshmayo.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Abunbshmayo.ogg",
@@ -17928,8 +17977,8 @@
       "source": "wikimedia_commons",
       "source_id": "150579721",
       "status": "candidate",
-      "title": "Abunbshmayo",
-      "title_creator_key": "abunbshmayo|paddymacconghaile"
+      "title": "Abunbshmayo.ogg",
+      "title_creator_key": "abunbshmayo ogg|paddymacconghaile"
     },
     "wikimedia_commons:152692037": {
       "creator": "Ada Jones, Len Spencer",
@@ -18085,8 +18134,9 @@
     },
     "wikimedia_commons:16347920": {
       "creator": "Tony Doré (1986)",
+      "duplicate_of": "wikimedia_commons:16347920",
       "first_seen_at": "2026-12-30T08:31:12+00:00",
-      "last_seen_at": "2026-12-30T08:31:12+00:00",
+      "last_seen_at": "2026-12-30T10:22:06+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Cinquefoil.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Cinquefoil.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Cinquefoil.ogg",
@@ -18100,13 +18150,14 @@
       "source": "wikimedia_commons",
       "source_id": "16347920",
       "status": "candidate",
-      "title": "Cinquefoil",
-      "title_creator_key": "cinquefoil|tony doré 1986"
+      "title": "Cinquefoil.ogg",
+      "title_creator_key": "cinquefoil ogg|tony doré 1986"
     },
     "wikimedia_commons:16347922": {
       "creator": "Tony Doré (2005)",
+      "duplicate_of": "wikimedia_commons:16347922",
       "first_seen_at": "2026-12-30T08:31:14+00:00",
-      "last_seen_at": "2026-12-30T08:31:14+00:00",
+      "last_seen_at": "2026-12-30T10:22:07+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Breakdown.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Breakdown.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Breakdown.ogg",
@@ -18120,8 +18171,8 @@
       "source": "wikimedia_commons",
       "source_id": "16347922",
       "status": "candidate",
-      "title": "Breakdown",
-      "title_creator_key": "breakdown|tony doré 2005"
+      "title": "Breakdown.ogg",
+      "title_creator_key": "breakdown ogg|tony doré 2005"
     },
     "wikimedia_commons:167666764": {
       "creator": "Pic57",
@@ -18201,8 +18252,9 @@
     },
     "wikimedia_commons:171162561": {
       "creator": "Jamie Paige / JamieP",
+      "duplicate_of": "wikimedia_commons:171162561",
       "first_seen_at": "2026-12-29T19:37:53+00:00",
-      "last_seen_at": "2026-12-29T19:55:30+00:00",
+      "last_seen_at": "2026-12-30T10:22:50+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/People_Posture_Play_Pretend_%28feat._ANRI%29_-_official_audio.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/4/48/People_Posture_Play_Pretend_%28feat._ANRI%29_-_official_audio.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:People_Posture_Play_Pretend_%28feat._ANRI%29_-_official_audio.ogg",
@@ -18216,13 +18268,14 @@
       "source": "wikimedia_commons",
       "source_id": "171162561",
       "status": "candidate",
-      "title": "People Posture Play Pretend (feat. ANRI) - official audio",
-      "title_creator_key": "people posture play pretend feat anri official audio|jamie paige jamiep"
+      "title": "People Posture Play Pretend (feat. ANRI) - official audio.ogg",
+      "title_creator_key": "people posture play pretend feat anri official audio ogg|jamie paige jamiep"
     },
     "wikimedia_commons:171163220": {
       "creator": "Jamie Paige / JamieP",
+      "duplicate_of": "wikimedia_commons:171163220",
       "first_seen_at": "2026-12-29T19:37:53+00:00",
-      "last_seen_at": "2026-12-30T08:17:59+00:00",
+      "last_seen_at": "2026-12-30T10:22:51+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Encore_%28feat._GUMI_English%29_-_official_audio.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Encore_%28feat._GUMI_English%29_-_official_audio.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Encore_%28feat._GUMI_English%29_-_official_audio.ogg",
@@ -18236,8 +18289,8 @@
       "source": "wikimedia_commons",
       "source_id": "171163220",
       "status": "candidate",
-      "title": "Encore (feat. GUMI English) - official audio",
-      "title_creator_key": "encore feat gumi english official audio|jamie paige jamiep"
+      "title": "Encore (feat. GUMI English) - official audio.ogg",
+      "title_creator_key": "encore feat gumi english official audio ogg|jamie paige jamiep"
     },
     "wikimedia_commons:175085738": {
       "creator": "Morn",
@@ -18412,28 +18465,31 @@
     },
     "wikimedia_commons:18393001": {
       "creator": "Kildwyke",
+      "duplicate_of": "wikimedia_commons:18393001",
       "first_seen_at": "2026-12-29T19:37:50+00:00",
-      "last_seen_at": "2026-12-29T19:55:24+00:00",
+      "last_seen_at": "2026-12-30T10:22:26+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Ilkley_Moor_Bar_T%27at.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Ilkley_Moor_Bar_T%27at.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Ilkley_Moor_Bar_T%27at.ogg",
       "page_url_normalized": "https://commons.wikimedia.org/wiki/File:Ilkley_Moor_Bar_T%27at.ogg",
       "policy_version": 3,
       "queries": [
-        "Audio files of songs in English"
+        "Audio files of songs in English",
+        "Audio files of choral music"
       ],
       "reason": "Downloaded and quarantined; listening and rights review required",
       "sha256": "46388525b7075165c36c7db8c28331788cfa98ec67c4b6b06c8b7ad7a60eb637",
       "source": "wikimedia_commons",
       "source_id": "18393001",
       "status": "candidate",
-      "title": "Ilkley Moor Bar T'at",
-      "title_creator_key": "ilkley moor bar t at|kildwyke"
+      "title": "Ilkley Moor Bar T'at.ogg",
+      "title_creator_key": "ilkley moor bar t at ogg|kildwyke"
     },
     "wikimedia_commons:18410669": {
       "creator": "John Hoopie",
+      "duplicate_of": "wikimedia_commons:18410669",
       "first_seen_at": "2026-12-29T19:37:50+00:00",
-      "last_seen_at": "2026-12-29T19:55:26+00:00",
+      "last_seen_at": "2026-12-30T10:22:49+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/John_Hoopie_-_Don%27t_You_Know.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/2/26/John_Hoopie_-_Don%27t_You_Know.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:John_Hoopie_-_Don%27t_You_Know.ogg",
@@ -18447,8 +18503,8 @@
       "source": "wikimedia_commons",
       "source_id": "18410669",
       "status": "candidate",
-      "title": "John Hoopie - Don't You Know",
-      "title_creator_key": "john hoopie don t you know|john hoopie"
+      "title": "John Hoopie - Don't You Know.ogg",
+      "title_creator_key": "john hoopie don t you know ogg|john hoopie"
     },
     "wikimedia_commons:18423415": {
       "creator": "Rmweylandt",
@@ -18604,8 +18660,9 @@
     },
     "wikimedia_commons:20694131": {
       "creator": "Dr. Phillip W. Serna",
+      "duplicate_of": "wikimedia_commons:20694131",
       "first_seen_at": "2026-12-29T19:37:56+00:00",
-      "last_seen_at": "2026-12-30T08:18:08+00:00",
+      "last_seen_at": "2026-12-30T10:22:03+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Captaine_Tobias_Hume_-_Tobacco%2C_No.3_The_First_Part_of_Ayres_-_The_Musicall_Humours1605.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/9/93/Captaine_Tobias_Hume_-_Tobacco%2C_No.3_The_First_Part_of_Ayres_-_The_Musicall_Humours1605.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Captaine_Tobias_Hume_-_Tobacco%2C_No.3_The_First_Part_of_Ayres_-_The_Musicall_Humours1605.ogg",
@@ -18619,8 +18676,8 @@
       "source": "wikimedia_commons",
       "source_id": "20694131",
       "status": "candidate",
-      "title": "Captaine Tobias Hume - Tobacco, No.3 The First Part of Ayres - The Musicall Humours1605",
-      "title_creator_key": "captaine tobias hume tobacco no 3 the first part of ayres the musicall humours1605|dr phillip w serna"
+      "title": "Captaine Tobias Hume - Tobacco, No.3 The First Part of Ayres - The Musicall Humours1605.ogg",
+      "title_creator_key": "captaine tobias hume tobacco no 3 the first part of ayres the musicall humours1605 ogg|dr phillip w serna"
     },
     "wikimedia_commons:20937830": {
       "creator": "Henriquemannmusico",
@@ -19042,8 +19099,9 @@
     },
     "wikimedia_commons:2690148": {
       "creator": "Composed by Franz Schubert",
+      "duplicate_of": "wikimedia_commons:2690148",
       "first_seen_at": "2026-12-29T19:37:55+00:00",
-      "last_seen_at": "2026-12-30T08:18:03+00:00",
+      "last_seen_at": "2026-12-30T10:22:01+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Franz_Schubert_-_Ellens_dritter_Gesang.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Franz_Schubert_-_Ellens_dritter_Gesang.oga",
       "page_url": "https://commons.wikimedia.org/wiki/File:Franz_Schubert_-_Ellens_dritter_Gesang.oga",
@@ -19057,8 +19115,8 @@
       "source": "wikimedia_commons",
       "source_id": "2690148",
       "status": "candidate",
-      "title": "Franz Schubert - Ellens dritter Gesang",
-      "title_creator_key": "franz schubert ellens dritter gesang|composed by franz schubert"
+      "title": "Franz Schubert - Ellens dritter Gesang.oga",
+      "title_creator_key": "franz schubert ellens dritter gesang oga|composed by franz schubert"
     },
     "wikimedia_commons:26903589": {
       "creator": "Rajeevnvshenoy",
@@ -19799,8 +19857,9 @@
     },
     "wikimedia_commons:3065918": {
       "creator": "trad.",
+      "duplicate_of": "wikimedia_commons:3065918",
       "first_seen_at": "2026-12-30T08:31:10+00:00",
-      "last_seen_at": "2026-12-30T08:31:10+00:00",
+      "last_seen_at": "2026-12-30T10:22:06+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Dancing_Willow_-_Demo-CD_2007_03_-_The_old_grey_goose.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Dancing_Willow_-_Demo-CD_2007_03_-_The_old_grey_goose.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Dancing_Willow_-_Demo-CD_2007_03_-_The_old_grey_goose.ogg",
@@ -19814,8 +19873,8 @@
       "source": "wikimedia_commons",
       "source_id": "3065918",
       "status": "candidate",
-      "title": "Dancing Willow - Demo-CD 2007 03 - The old grey goose",
-      "title_creator_key": "dancing willow demo cd 2007 03 the old grey goose|trad"
+      "title": "Dancing Willow - Demo-CD 2007 03 - The old grey goose.ogg",
+      "title_creator_key": "dancing willow demo cd 2007 03 the old grey goose ogg|trad"
     },
     "wikimedia_commons:30742505": {
       "creator": "Shubha",
@@ -20671,28 +20730,31 @@
     },
     "wikimedia_commons:4213528": {
       "creator": "Sweetandy",
+      "duplicate_of": "wikimedia_commons:4213528",
       "first_seen_at": "2026-12-29T19:37:50+00:00",
-      "last_seen_at": "2026-12-29T19:55:17+00:00",
+      "last_seen_at": "2026-12-30T10:22:03+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Gotyourcopy.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Gotyourcopy.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Gotyourcopy.ogg",
       "page_url_normalized": "https://commons.wikimedia.org/wiki/File:Gotyourcopy.ogg",
       "policy_version": 3,
       "queries": [
-        "Audio files of songs in English"
+        "Audio files of songs in English",
+        "Audio files of male singing"
       ],
       "reason": "Downloaded and quarantined; listening and rights review required",
       "sha256": "df27df7ecbcd95570486c7ca41b1bda3d42595f0e223f238f475e2a2e01e4665",
       "source": "wikimedia_commons",
       "source_id": "4213528",
       "status": "candidate",
-      "title": "Gotyourcopy",
-      "title_creator_key": "gotyourcopy|sweetandy"
+      "title": "Gotyourcopy.ogg",
+      "title_creator_key": "gotyourcopy ogg|sweetandy"
     },
     "wikimedia_commons:42930687": {
       "creator": "Michel Rondeau - part of the Werner Icking Music Collection.",
+      "duplicate_of": "wikimedia_commons:42930687",
       "first_seen_at": "2026-12-30T08:31:26+00:00",
-      "last_seen_at": "2026-12-30T08:31:37+00:00",
+      "last_seen_at": "2026-12-30T10:22:27+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/IMSLP206675-WIMA_3f70-BWV1%28VI%29Sco.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/c/c0/IMSLP206675-WIMA_3f70-BWV1%28VI%29Sco.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:IMSLP206675-WIMA_3f70-BWV1%28VI%29Sco.ogg",
@@ -20706,13 +20768,14 @@
       "source": "wikimedia_commons",
       "source_id": "42930687",
       "status": "candidate",
-      "title": "IMSLP206675-WIMA 3f70-BWV1(VI)Sco",
-      "title_creator_key": "imslp206675 wima 3f70 bwv1 vi sco|michel rondeau part of the werner icking music collection"
+      "title": "IMSLP206675-WIMA 3f70-BWV1(VI)Sco.ogg",
+      "title_creator_key": "imslp206675 wima 3f70 bwv1 vi sco ogg|michel rondeau part of the werner icking music collection"
     },
     "wikimedia_commons:42930692": {
       "creator": "Michel Rondeau - part of the Werner Icking Music Collection.",
+      "duplicate_of": "wikimedia_commons:42930692",
       "first_seen_at": "2026-12-30T08:31:38+00:00",
-      "last_seen_at": "2026-12-30T08:31:38+00:00",
+      "last_seen_at": "2026-12-30T10:22:27+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/IMSLP206670-WIMA_b627-BWV1%28I%29Sco.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/d/d6/IMSLP206670-WIMA_b627-BWV1%28I%29Sco.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:IMSLP206670-WIMA_b627-BWV1%28I%29Sco.ogg",
@@ -20726,13 +20789,14 @@
       "source": "wikimedia_commons",
       "source_id": "42930692",
       "status": "candidate",
-      "title": "IMSLP206670-WIMA b627-BWV1(I)Sco",
-      "title_creator_key": "imslp206670 wima b627 bwv1 i sco|michel rondeau part of the werner icking music collection"
+      "title": "IMSLP206670-WIMA b627-BWV1(I)Sco.ogg",
+      "title_creator_key": "imslp206670 wima b627 bwv1 i sco ogg|michel rondeau part of the werner icking music collection"
     },
     "wikimedia_commons:42935319": {
       "creator": "Michel Rondeau",
+      "duplicate_of": "wikimedia_commons:42935319",
       "first_seen_at": "2026-12-30T08:31:39+00:00",
-      "last_seen_at": "2026-12-30T08:31:39+00:00",
+      "last_seen_at": "2026-12-30T10:22:28+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/IMSLP206808-WIMA.318c-BWV2%28VI%29Sco.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/9/98/IMSLP206808-WIMA.318c-BWV2%28VI%29Sco.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:IMSLP206808-WIMA.318c-BWV2%28VI%29Sco.ogg",
@@ -20746,13 +20810,14 @@
       "source": "wikimedia_commons",
       "source_id": "42935319",
       "status": "candidate",
-      "title": "IMSLP206808-WIMA.318c-BWV2(VI)Sco",
-      "title_creator_key": "imslp206808 wima 318c bwv2 vi sco|michel rondeau"
+      "title": "IMSLP206808-WIMA.318c-BWV2(VI)Sco.ogg",
+      "title_creator_key": "imslp206808 wima 318c bwv2 vi sco ogg|michel rondeau"
     },
     "wikimedia_commons:42935325": {
       "creator": "Michel Rondeau",
+      "duplicate_of": "wikimedia_commons:42935325",
       "first_seen_at": "2026-12-30T08:53:36+00:00",
-      "last_seen_at": "2026-12-30T08:53:36+00:00",
+      "last_seen_at": "2026-12-30T10:22:29+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/IMSLP206803-WIMA.9799-BWV2%28I%29Sco.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/5/57/IMSLP206803-WIMA.9799-BWV2%28I%29Sco.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:IMSLP206803-WIMA.9799-BWV2%28I%29Sco.ogg",
@@ -20766,8 +20831,8 @@
       "source": "wikimedia_commons",
       "source_id": "42935325",
       "status": "candidate",
-      "title": "IMSLP206803-WIMA.9799-BWV2(I)Sco",
-      "title_creator_key": "imslp206803 wima 9799 bwv2 i sco|michel rondeau"
+      "title": "IMSLP206803-WIMA.9799-BWV2(I)Sco.ogg",
+      "title_creator_key": "imslp206803 wima 9799 bwv2 i sco ogg|michel rondeau"
     },
     "wikimedia_commons:43247772": {
       "creator": "Mike Hayes",
@@ -21112,8 +21177,9 @@
     },
     "wikimedia_commons:46955983": {
       "creator": "Ceili Moss (performer), unknown author",
+      "duplicate_of": "wikimedia_commons:46955983",
       "first_seen_at": "2026-12-30T08:31:15+00:00",
-      "last_seen_at": "2026-12-30T08:31:15+00:00",
+      "last_seen_at": "2026-12-30T10:22:07+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Leis_a_Lurrighan.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Leis_a_Lurrighan.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Leis_a_Lurrighan.ogg",
@@ -21127,8 +21193,8 @@
       "source": "wikimedia_commons",
       "source_id": "46955983",
       "status": "candidate",
-      "title": "Leis a Lurrighan",
-      "title_creator_key": "leis a lurrighan|ceili moss performer unknown author"
+      "title": "Leis a Lurrighan.ogg",
+      "title_creator_key": "leis a lurrighan ogg|ceili moss performer unknown author"
     },
     "wikimedia_commons:47447334": {
       "creator": "Adam Tarnowski (1816-1890) - partytura, Marcin Tarnowski - wykonanie",
@@ -21397,8 +21463,9 @@
     },
     "wikimedia_commons:4972019": {
       "creator": "Karel Schmiedberger ml., (Koza nozdra, http://kozanozdra.kinosal.cz)",
+      "duplicate_of": "wikimedia_commons:4972019",
       "first_seen_at": "2026-12-29T19:37:27+00:00",
-      "last_seen_at": "2026-12-29T19:55:01+00:00",
+      "last_seen_at": "2026-12-30T10:21:38+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/08-rock-n-roll.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/4/4d/08-rock-n-roll.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:08-rock-n-roll.ogg",
@@ -21412,8 +21479,8 @@
       "source": "wikimedia_commons",
       "source_id": "4972019",
       "status": "candidate",
-      "title": "08-rock-n-roll",
-      "title_creator_key": "08 rock n roll|karel schmiedberger ml koza nozdra http kozanozdra kinosal cz"
+      "title": "08-rock-n-roll.ogg",
+      "title_creator_key": "08 rock n roll ogg|karel schmiedberger ml koza nozdra http kozanozdra kinosal cz"
     },
     "wikimedia_commons:5020709": {
       "creator": "Music: Collected by William Steffe (1830-1890) Lyrics: Julia Ward Howe (1819-1910) Performers: Elise Stevenson (soprano, 1878-1967) Unidentified tenor Frank C. Stanley (baritone, 1868-1910) Chorus (unidentified)",
@@ -22150,8 +22217,9 @@
     },
     "wikimedia_commons:62008861": {
       "creator": "Performers: Ensemble Morales Composer: William Byrd (c.1539–1623)",
+      "duplicate_of": "wikimedia_commons:62008861",
       "first_seen_at": "2026-12-30T08:53:37+00:00",
-      "last_seen_at": "2026-12-30T08:53:38+00:00",
+      "last_seen_at": "2026-12-30T10:22:29+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Byrd_4-Part_Mass_-_Agnus_Dei.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/7/78/Byrd_4-Part_Mass_-_Agnus_Dei.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Agnus_Dei.ogg",
@@ -22165,13 +22233,14 @@
       "source": "wikimedia_commons",
       "source_id": "62008861",
       "status": "candidate",
-      "title": "Byrd 4-Part Mass - Agnus Dei",
-      "title_creator_key": "byrd 4 part mass agnus dei|performers ensemble morales composer william byrd c 1539 1623"
+      "title": "Byrd 4-Part Mass - Agnus Dei.ogg",
+      "title_creator_key": "byrd 4 part mass agnus dei ogg|performers ensemble morales composer william byrd c 1539 1623"
     },
     "wikimedia_commons:62008862": {
       "creator": "Performers: Ensemble Morales Composer: William Byrd (c.1539–1623)",
+      "duplicate_of": "wikimedia_commons:62008862",
       "first_seen_at": "2026-12-30T08:53:39+00:00",
-      "last_seen_at": "2026-12-30T08:53:39+00:00",
+      "last_seen_at": "2026-12-30T10:22:29+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Byrd_4-Part_Mass_-_Sanctus.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Byrd_4-Part_Mass_-_Sanctus.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Sanctus.ogg",
@@ -22185,13 +22254,14 @@
       "source": "wikimedia_commons",
       "source_id": "62008862",
       "status": "candidate",
-      "title": "Byrd 4-Part Mass - Sanctus",
-      "title_creator_key": "byrd 4 part mass sanctus|performers ensemble morales composer william byrd c 1539 1623"
+      "title": "Byrd 4-Part Mass - Sanctus.ogg",
+      "title_creator_key": "byrd 4 part mass sanctus ogg|performers ensemble morales composer william byrd c 1539 1623"
     },
     "wikimedia_commons:62008863": {
       "creator": "Performers: Ensemble Morales Composer: William Byrd (c.1539–1623)",
+      "duplicate_of": "wikimedia_commons:62008863",
       "first_seen_at": "2026-12-30T08:53:40+00:00",
-      "last_seen_at": "2026-12-30T08:53:42+00:00",
+      "last_seen_at": "2026-12-30T10:22:30+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Byrd_4-Part_Mass_-_Credo.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Byrd_4-Part_Mass_-_Credo.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Credo.ogg",
@@ -22205,13 +22275,14 @@
       "source": "wikimedia_commons",
       "source_id": "62008863",
       "status": "candidate",
-      "title": "Byrd 4-Part Mass - Credo",
-      "title_creator_key": "byrd 4 part mass credo|performers ensemble morales composer william byrd c 1539 1623"
+      "title": "Byrd 4-Part Mass - Credo.ogg",
+      "title_creator_key": "byrd 4 part mass credo ogg|performers ensemble morales composer william byrd c 1539 1623"
     },
     "wikimedia_commons:62008865": {
       "creator": "Performers: Ensemble Morales Composer: William Byrd (c.1539–1623)",
+      "duplicate_of": "wikimedia_commons:62008865",
       "first_seen_at": "2026-12-30T08:53:43+00:00",
-      "last_seen_at": "2026-12-30T08:53:43+00:00",
+      "last_seen_at": "2026-12-30T10:22:30+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Byrd_4-Part_Mass_-_Gloria.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/1/19/Byrd_4-Part_Mass_-_Gloria.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Gloria.ogg",
@@ -22225,13 +22296,14 @@
       "source": "wikimedia_commons",
       "source_id": "62008865",
       "status": "candidate",
-      "title": "Byrd 4-Part Mass - Gloria",
-      "title_creator_key": "byrd 4 part mass gloria|performers ensemble morales composer william byrd c 1539 1623"
+      "title": "Byrd 4-Part Mass - Gloria.ogg",
+      "title_creator_key": "byrd 4 part mass gloria ogg|performers ensemble morales composer william byrd c 1539 1623"
     },
     "wikimedia_commons:62008866": {
       "creator": "Performers: Ensemble Morales Composer: William Byrd (c.1539–1623)",
+      "duplicate_of": "wikimedia_commons:62008866",
       "first_seen_at": "2026-12-30T08:53:44+00:00",
-      "last_seen_at": "2026-12-30T08:53:44+00:00",
+      "last_seen_at": "2026-12-30T10:22:46+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Byrd_4-Part_Mass_-_Kyrie.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Byrd_4-Part_Mass_-_Kyrie.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Byrd_4-Part_Mass_-_Kyrie.ogg",
@@ -22245,8 +22317,8 @@
       "source": "wikimedia_commons",
       "source_id": "62008866",
       "status": "candidate",
-      "title": "Byrd 4-Part Mass - Kyrie",
-      "title_creator_key": "byrd 4 part mass kyrie|performers ensemble morales composer william byrd c 1539 1623"
+      "title": "Byrd 4-Part Mass - Kyrie.ogg",
+      "title_creator_key": "byrd 4 part mass kyrie ogg|performers ensemble morales composer william byrd c 1539 1623"
     },
     "wikimedia_commons:6223483": {
       "creator": "Paul Dresser",
@@ -22554,8 +22626,9 @@
     },
     "wikimedia_commons:64734994": {
       "creator": "Kevin MacLeod",
+      "duplicate_of": "wikimedia_commons:64734994",
       "first_seen_at": "2026-12-30T08:31:16+00:00",
-      "last_seen_at": "2026-12-30T08:31:17+00:00",
+      "last_seen_at": "2026-12-30T10:22:08+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Fiddles_McGinty_%28ISRC_USUAN1400051%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Fiddles_McGinty_%28ISRC_USUAN1400051%29.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:Fiddles_McGinty_%28ISRC_USUAN1400051%29.mp3",
@@ -22569,8 +22642,8 @@
       "source": "wikimedia_commons",
       "source_id": "64734994",
       "status": "candidate",
-      "title": "Fiddles McGinty (ISRC USUAN1400051)",
-      "title_creator_key": "fiddles mcginty isrc usuan1400051|kevin macleod"
+      "title": "Fiddles McGinty (ISRC USUAN1400051).mp3",
+      "title_creator_key": "fiddles mcginty isrc usuan1400051 mp3|kevin macleod"
     },
     "wikimedia_commons:6517522": {
       "creator": "Riddleronthefoof",
@@ -22668,8 +22741,9 @@
     },
     "wikimedia_commons:6638225": {
       "creator": "Композитор: Дмитрий Бортнянски (1751-1825) Продуцент: д-р Емилиян Станков Изпълнение: Хор при православен храм \"Света Троица\", Пловдив, с диригент Весела Гелева",
+      "duplicate_of": "wikimedia_commons:6638225",
       "first_seen_at": "2026-12-30T08:31:23+00:00",
-      "last_seen_at": "2026-12-30T08:31:23+00:00",
+      "last_seen_at": "2026-12-30T10:22:10+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/7.Mnogaia_Leta.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/b/b1/7.Mnogaia_Leta.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:7.Mnogaia_Leta.ogg",
@@ -22683,13 +22757,14 @@
       "source": "wikimedia_commons",
       "source_id": "6638225",
       "status": "candidate",
-      "title": "7.Mnogaia Leta",
-      "title_creator_key": "7 mnogaia leta|композитор дмитрий бортнянски 1751 1825 продуцент д р емилиян станков изпълнение хор при православен храм света троица пловдив с диригент весела гелева"
+      "title": "7.Mnogaia Leta.ogg",
+      "title_creator_key": "7 mnogaia leta ogg|композитор дмитрий бортнянски 1751 1825 продуцент д р емилиян станков изпълнение хор при православен храм света троица пловдив с диригент весела гелева"
     },
     "wikimedia_commons:6638249": {
       "creator": "Композитор: Дубенски Продуцент: д-р Емилиян Станков Изпълнение: Д-р Емилиян Станков и Хор при православен храм \"Света Троица\", Пловдив, с диригент Весела Гелева",
+      "duplicate_of": "wikimedia_commons:6638249",
       "first_seen_at": "2026-12-30T08:31:24+00:00",
-      "last_seen_at": "2026-12-30T08:31:25+00:00",
+      "last_seen_at": "2026-12-30T10:22:26+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/3.Otche_Nach.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/b/b4/3.Otche_Nach.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:3.Otche_Nach.ogg",
@@ -22703,8 +22778,8 @@
       "source": "wikimedia_commons",
       "source_id": "6638249",
       "status": "candidate",
-      "title": "3.Otche Nach",
-      "title_creator_key": "3 otche nach|композитор дубенски продуцент д р емилиян станков изпълнение д р емилиян станков и хор при православен храм света троица пловдив с диригент весела гелева"
+      "title": "3.Otche Nach.ogg",
+      "title_creator_key": "3 otche nach ogg|композитор дубенски продуцент д р емилиян станков изпълнение д р емилиян станков и хор при православен храм света троица пловдив с диригент весела гелева"
     },
     "wikimedia_commons:66482089": {
       "creator": "Collegium Vocale",
@@ -23468,8 +23543,9 @@
     },
     "wikimedia_commons:7756334": {
       "creator": "Grantyny",
+      "duplicate_of": "wikimedia_commons:7756334",
       "first_seen_at": "2026-12-29T19:37:50+00:00",
-      "last_seen_at": "2026-12-29T19:55:20+00:00",
+      "last_seen_at": "2026-12-30T10:22:48+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Over_The_River_And_Through_The_Wood.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/7/74/Over_The_River_And_Through_The_Wood.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Over_The_River_And_Through_The_Wood.ogg",
@@ -23483,13 +23559,14 @@
       "source": "wikimedia_commons",
       "source_id": "7756334",
       "status": "candidate",
-      "title": "Over The River And Through The Wood",
-      "title_creator_key": "over the river and through the wood|grantyny"
+      "title": "Over The River And Through The Wood.ogg",
+      "title_creator_key": "over the river and through the wood ogg|grantyny"
     },
     "wikimedia_commons:7756582": {
       "creator": "Grantyny",
+      "duplicate_of": "wikimedia_commons:7756582",
       "first_seen_at": "2026-12-29T19:37:50+00:00",
-      "last_seen_at": "2026-12-29T19:55:22+00:00",
+      "last_seen_at": "2026-12-30T10:22:49+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Harvest_Hymn.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Harvest_Hymn.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Harvest_Hymn.ogg",
@@ -23503,8 +23580,8 @@
       "source": "wikimedia_commons",
       "source_id": "7756582",
       "status": "candidate",
-      "title": "Harvest Hymn",
-      "title_creator_key": "harvest hymn|grantyny"
+      "title": "Harvest Hymn.ogg",
+      "title_creator_key": "harvest hymn ogg|grantyny"
     },
     "wikimedia_commons:7757301": {
       "creator": "Grantyny",
@@ -23565,13 +23642,14 @@
     },
     "wikimedia_commons:78769035": {
       "creator": "Borys Kozielski",
+      "duplicate_of": "wikimedia_commons:78769035",
       "first_seen_at": "2026-12-29T19:37:28+00:00",
-      "last_seen_at": "2026-12-29T19:37:34+00:00",
+      "last_seen_at": "2026-12-30T10:21:39+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/02-Od-francyji.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/9/9e/02-Od-francyji.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:02-Od-francyji.mp3",
       "page_url_normalized": "https://commons.wikimedia.org/wiki/File:02-Od-francyji.mp3",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
         "Audio files of songs"
       ],
@@ -23580,18 +23658,19 @@
       "source": "wikimedia_commons",
       "source_id": "78769035",
       "status": "candidate",
-      "title": "02-Od-francyji",
-      "title_creator_key": "02 od francyji|borys kozielski"
+      "title": "02-Od-francyji.mp3",
+      "title_creator_key": "02 od francyji mp3|borys kozielski"
     },
     "wikimedia_commons:78769036": {
       "creator": "Borys Kozielski",
+      "duplicate_of": "wikimedia_commons:78769036",
       "first_seen_at": "2026-12-29T19:37:35+00:00",
-      "last_seen_at": "2026-12-29T19:37:36+00:00",
+      "last_seen_at": "2026-12-30T10:21:39+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/01-Moja-mamuliczko.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/1/1d/01-Moja-mamuliczko.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:01-Moja-mamuliczko.mp3",
       "page_url_normalized": "https://commons.wikimedia.org/wiki/File:01-Moja-mamuliczko.mp3",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
         "Audio files of songs"
       ],
@@ -23600,18 +23679,19 @@
       "source": "wikimedia_commons",
       "source_id": "78769036",
       "status": "candidate",
-      "title": "01-Moja-mamuliczko",
-      "title_creator_key": "01 moja mamuliczko|borys kozielski"
+      "title": "01-Moja-mamuliczko.mp3",
+      "title_creator_key": "01 moja mamuliczko mp3|borys kozielski"
     },
     "wikimedia_commons:78769037": {
       "creator": "Borys Kozielski",
+      "duplicate_of": "wikimedia_commons:78769037",
       "first_seen_at": "2026-12-29T19:37:37+00:00",
-      "last_seen_at": "2026-12-29T19:37:39+00:00",
+      "last_seen_at": "2026-12-30T10:21:40+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/5/52/03-Nieszczesliwa-ta-wojenka.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/5/52/03-Nieszczesliwa-ta-wojenka.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:03-Nieszczesliwa-ta-wojenka.mp3",
       "page_url_normalized": "https://commons.wikimedia.org/wiki/File:03-Nieszczesliwa-ta-wojenka.mp3",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
         "Audio files of songs"
       ],
@@ -23620,18 +23700,19 @@
       "source": "wikimedia_commons",
       "source_id": "78769037",
       "status": "candidate",
-      "title": "03-Nieszczesliwa-ta-wojenka",
-      "title_creator_key": "03 nieszczesliwa ta wojenka|borys kozielski"
+      "title": "03-Nieszczesliwa-ta-wojenka.mp3",
+      "title_creator_key": "03 nieszczesliwa ta wojenka mp3|borys kozielski"
     },
     "wikimedia_commons:78769038": {
       "creator": "Borys Kozielski",
+      "duplicate_of": "wikimedia_commons:78769038",
       "first_seen_at": "2026-12-29T19:37:40+00:00",
-      "last_seen_at": "2026-12-29T19:37:41+00:00",
+      "last_seen_at": "2026-12-30T10:21:40+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/06-Snilo-sie-Marysi.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/a/a2/06-Snilo-sie-Marysi.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:06-Snilo-sie-Marysi.mp3",
       "page_url_normalized": "https://commons.wikimedia.org/wiki/File:06-Snilo-sie-Marysi.mp3",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
         "Audio files of songs"
       ],
@@ -23640,18 +23721,19 @@
       "source": "wikimedia_commons",
       "source_id": "78769038",
       "status": "candidate",
-      "title": "06-Snilo-sie-Marysi",
-      "title_creator_key": "06 snilo sie marysi|borys kozielski"
+      "title": "06-Snilo-sie-Marysi.mp3",
+      "title_creator_key": "06 snilo sie marysi mp3|borys kozielski"
     },
     "wikimedia_commons:78769039": {
       "creator": "Borys Kozielski",
+      "duplicate_of": "wikimedia_commons:78769039",
       "first_seen_at": "2026-12-29T19:37:42+00:00",
-      "last_seen_at": "2026-12-29T19:37:46+00:00",
+      "last_seen_at": "2026-12-30T10:21:41+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/04-Wedle-Dunaju.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/a/a4/04-Wedle-Dunaju.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:04-Wedle-Dunaju.mp3",
       "page_url_normalized": "https://commons.wikimedia.org/wiki/File:04-Wedle-Dunaju.mp3",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
         "Audio files of songs"
       ],
@@ -23660,18 +23742,19 @@
       "source": "wikimedia_commons",
       "source_id": "78769039",
       "status": "candidate",
-      "title": "04-Wedle-Dunaju",
-      "title_creator_key": "04 wedle dunaju|borys kozielski"
+      "title": "04-Wedle-Dunaju.mp3",
+      "title_creator_key": "04 wedle dunaju mp3|borys kozielski"
     },
     "wikimedia_commons:78769040": {
       "creator": "Borys Kozielski",
+      "duplicate_of": "wikimedia_commons:78769040",
       "first_seen_at": "2026-12-29T19:37:47+00:00",
-      "last_seen_at": "2026-12-29T19:37:48+00:00",
+      "last_seen_at": "2026-12-30T10:21:41+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/05-Swiec-miesiaczku.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/a/a6/05-Swiec-miesiaczku.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:05-Swiec-miesiaczku.mp3",
       "page_url_normalized": "https://commons.wikimedia.org/wiki/File:05-Swiec-miesiaczku.mp3",
-      "policy_version": 2,
+      "policy_version": 3,
       "queries": [
         "Audio files of songs"
       ],
@@ -23680,13 +23763,14 @@
       "source": "wikimedia_commons",
       "source_id": "78769040",
       "status": "candidate",
-      "title": "05-Swiec-miesiaczku",
-      "title_creator_key": "05 swiec miesiaczku|borys kozielski"
+      "title": "05-Swiec-miesiaczku.mp3",
+      "title_creator_key": "05 swiec miesiaczku mp3|borys kozielski"
     },
     "wikimedia_commons:78769041": {
       "creator": "Borys Kozielski",
+      "duplicate_of": "wikimedia_commons:78769041",
       "first_seen_at": "2026-12-29T19:55:04+00:00",
-      "last_seen_at": "2026-12-29T19:55:06+00:00",
+      "last_seen_at": "2026-12-30T10:21:42+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/07-Po-cieplym-deszczu.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/3/32/07-Po-cieplym-deszczu.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:07-Po-cieplym-deszczu.mp3",
@@ -23700,13 +23784,14 @@
       "source": "wikimedia_commons",
       "source_id": "78769041",
       "status": "candidate",
-      "title": "07-Po-cieplym-deszczu",
-      "title_creator_key": "07 po cieplym deszczu|borys kozielski"
+      "title": "07-Po-cieplym-deszczu.mp3",
+      "title_creator_key": "07 po cieplym deszczu mp3|borys kozielski"
     },
     "wikimedia_commons:78769043": {
       "creator": "Borys Kozielski",
+      "duplicate_of": "wikimedia_commons:78769043",
       "first_seen_at": "2026-12-29T19:55:07+00:00",
-      "last_seen_at": "2026-12-29T19:55:08+00:00",
+      "last_seen_at": "2026-12-30T10:21:42+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/08-Czegos-taki-smutny.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/b/be/08-Czegos-taki-smutny.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:08-Czegos-taki-smutny.mp3",
@@ -23720,13 +23805,14 @@
       "source": "wikimedia_commons",
       "source_id": "78769043",
       "status": "candidate",
-      "title": "08-Czegos-taki-smutny",
-      "title_creator_key": "08 czegos taki smutny|borys kozielski"
+      "title": "08-Czegos-taki-smutny.mp3",
+      "title_creator_key": "08 czegos taki smutny mp3|borys kozielski"
     },
     "wikimedia_commons:78769045": {
       "creator": "Borys Kozielski",
+      "duplicate_of": "wikimedia_commons:78769045",
       "first_seen_at": "2026-12-29T19:55:09+00:00",
-      "last_seen_at": "2026-12-29T19:55:10+00:00",
+      "last_seen_at": "2026-12-30T10:21:43+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/09-Z-poniedzialku.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/8/84/09-Z-poniedzialku.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:09-Z-poniedzialku.mp3",
@@ -23740,13 +23826,14 @@
       "source": "wikimedia_commons",
       "source_id": "78769045",
       "status": "candidate",
-      "title": "09-Z-poniedzialku",
-      "title_creator_key": "09 z poniedzialku|borys kozielski"
+      "title": "09-Z-poniedzialku.mp3",
+      "title_creator_key": "09 z poniedzialku mp3|borys kozielski"
     },
     "wikimedia_commons:78769046": {
       "creator": "Borys Kozielski",
+      "duplicate_of": "wikimedia_commons:78769046",
       "first_seen_at": "2026-12-29T19:55:11+00:00",
-      "last_seen_at": "2026-12-29T19:55:12+00:00",
+      "last_seen_at": "2026-12-30T10:21:59+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/10-Na-laskowskiem-polu.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/c/c4/10-Na-laskowskiem-polu.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:10-Na-laskowskiem-polu.mp3",
@@ -23760,8 +23847,8 @@
       "source": "wikimedia_commons",
       "source_id": "78769046",
       "status": "candidate",
-      "title": "10-Na-laskowskiem-polu",
-      "title_creator_key": "10 na laskowskiem polu|borys kozielski"
+      "title": "10-Na-laskowskiem-polu.mp3",
+      "title_creator_key": "10 na laskowskiem polu mp3|borys kozielski"
     },
     "wikimedia_commons:78769047": {
       "creator": "Borys Kozielski",
@@ -23784,8 +23871,9 @@
     },
     "wikimedia_commons:78769048": {
       "creator": "Borys Kozielski",
+      "duplicate_of": "wikimedia_commons:78769048",
       "first_seen_at": "2026-12-29T19:55:13+00:00",
-      "last_seen_at": "2026-12-29T19:55:14+00:00",
+      "last_seen_at": "2026-12-30T10:22:00+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/11-Moja-mila-na-kierchowie.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/3/33/11-Moja-mila-na-kierchowie.mp3",
       "page_url": "https://commons.wikimedia.org/wiki/File:11-Moja-mila-na-kierchowie.mp3",
@@ -23799,8 +23887,8 @@
       "source": "wikimedia_commons",
       "source_id": "78769048",
       "status": "candidate",
-      "title": "11-Moja-mila-na-kierchowie",
-      "title_creator_key": "11 moja mila na kierchowie|borys kozielski"
+      "title": "11-Moja-mila-na-kierchowie.mp3",
+      "title_creator_key": "11 moja mila na kierchowie mp3|borys kozielski"
     },
     "wikimedia_commons:79681779": {
       "creator": "Lyrics: Francis Beatty Silverwood (1863–1924), Music: Abraham Franklin Frankenstein (1873–1934)",
@@ -23898,8 +23986,9 @@
     },
     "wikimedia_commons:82809098": {
       "creator": "StPaulsIndy",
+      "duplicate_of": "wikimedia_commons:82809098",
       "first_seen_at": "2026-12-30T09:04:21+00:00",
-      "last_seen_at": "2026-12-30T09:04:21+00:00",
+      "last_seen_at": "2026-12-30T10:22:46+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Byrd_-_Ave_Verum_Corpus_%28Stile_Antico%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/1/11/Byrd_-_Ave_Verum_Corpus_%28Stile_Antico%29.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:Byrd_-_Ave_Verum_Corpus_%28Stile_Antico%29.ogg",
@@ -23913,8 +24002,8 @@
       "source": "wikimedia_commons",
       "source_id": "82809098",
       "status": "candidate",
-      "title": "Byrd - Ave Verum Corpus (Stile Antico)",
-      "title_creator_key": "byrd ave verum corpus stile antico|stpaulsindy"
+      "title": "Byrd - Ave Verum Corpus (Stile Antico).ogg",
+      "title_creator_key": "byrd ave verum corpus stile antico ogg|stpaulsindy"
     },
     "wikimedia_commons:86899274": {
       "creator": "Filo gèn'",
@@ -23956,8 +24045,9 @@
     },
     "wikimedia_commons:89346911": {
       "creator": "Struhs",
+      "duplicate_of": "wikimedia_commons:89346911",
       "first_seen_at": "2026-12-30T09:04:22+00:00",
-      "last_seen_at": "2026-12-30T09:04:23+00:00",
+      "last_seen_at": "2026-12-30T10:22:47+00:00",
       "media_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/La_Guerre_by_Cl%C3%A9ment_Janequin.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "media_url_normalized": "https://upload.wikimedia.org/wikipedia/commons/6/6b/La_Guerre_by_Cl%C3%A9ment_Janequin.ogg",
       "page_url": "https://commons.wikimedia.org/wiki/File:La_Guerre_by_Cl%C3%A9ment_Janequin.ogg",
@@ -23971,8 +24061,8 @@
       "source": "wikimedia_commons",
       "source_id": "89346911",
       "status": "candidate",
-      "title": "La Guerre by Clément Janequin",
-      "title_creator_key": "la guerre by clément janequin|struhs"
+      "title": "La Guerre by Clément Janequin.ogg",
+      "title_creator_key": "la guerre by clément janequin ogg|struhs"
     },
     "wikimedia_commons:91706682": {
       "creator": "Skilla1st",
