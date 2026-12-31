@@ -71,7 +71,6 @@ jobs:
             REQUIRED=true
             echo "Recovering explicit previous run: $RUN_ID"
           else
-            # Newest completed run that still has a candidate bundle.
             RUN_ID=""
             for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch "$BRANCH_NAME" --limit 20 --json databaseId,status --jq ".[] | select(.databaseId != $CURRENT_RUN_ID and .status == \"completed\") | .databaseId"); do
               count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select(.name == "open-music-discovery-candidates" and (.expired | not))] | length')"
@@ -103,21 +102,20 @@ jobs:
           manifest = extract_manifest_from_review_page(Path(sys.argv[1]))
           target = Path("songs/candidates/candidate_manifest.json")
           target.parent.mkdir(parents=True, exist_ok=True)
-          target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print(f"Restored {len(manifest)} candidate records from compact review HTML.")
           PY
-              python reconcile_history.py
-              exit 0
+              COMPACT_RESTORED=true
             fi
-            echo "Restoring latest previous candidate metadata bundle from run: $RUN_ID"
           fi
 
           mkdir -p /tmp/previous-history songs/candidates
-          if ! gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name open-music-discovery-candidates --dir songs/candidates; then
-            if [ "$REQUIRED" = "true" ]; then
-              echo "The explicitly requested previous candidate artifact could not be downloaded."
-              exit 1
-            fi
+          if [ "$COMPACT_RESTORED" != "true" ]; then
+            if ! gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name open-music-discovery-candidates --dir songs/candidates; then
+              if [ "$REQUIRED" = "true" ]; then
+                echo "The explicitly requested previous candidate artifact could not be downloaded."
+                exit 1
+              fi
               echo "Previous candidate artifact unavailable; continuing without it."
             fi
           fi
