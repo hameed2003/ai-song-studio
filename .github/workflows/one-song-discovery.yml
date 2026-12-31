@@ -186,12 +186,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: open-music-discovery-candidates
-          path: |
-            songs/candidates/
-            output/music_quality_report.json
-            output/production_capacity.json
+          # Candidate audio is not archived: the review page streams source audio.
+          # Keep only the small manifest needed to restore metadata between runs.
+          path: songs/candidates/candidate_manifest.json
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
       # Merge, rather than blind-push, because a normal code commit may happen
       # while the runner is searching. Retry a non-fast-forward race safely.
@@ -248,7 +247,7 @@ jobs:
           name: discovery-history-backup
           path: discovery_history.json
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
       # Small review bundle: scores and review page without the large audio quarantine.
       - name: Upload compact scored review bundle
@@ -261,4 +260,4 @@ jobs:
             output/music_quality_report.json
             output/production_capacity.json
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
