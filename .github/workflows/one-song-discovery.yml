@@ -65,32 +65,59 @@ jobs:
         run: |
           set -euo pipefail
           REQUIRED=false
+          COMPACT_RESTORED=false
           if [ -f .history-recovery-request ]; then
             RUN_ID="$(head -n1 .history-recovery-request | tr -d '[:space:]')"
             REQUIRED=true
             echo "Recovering explicit previous run: $RUN_ID"
           else
-            # Newest completed run that still has a candidate bundle.
             RUN_ID=""
             for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch "$BRANCH_NAME" --limit 20 --json databaseId,status --jq ".[] | select(.databaseId != $CURRENT_RUN_ID and .status == \"completed\") | .databaseId"); do
               count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select(.name == "open-music-discovery-candidates" and (.expired | not))] | length')"
               if [ "$count" != "0" ]; then RUN_ID="$id"; break; fi
             done
             if [ -z "$RUN_ID" ]; then
-              echo "No earlier discovery artifact exists on this branch; starting an empty quarantine."
-              python reconcile_history.py
-              exit 0
+              echo "No audio quarantine artifact found; trying the latest compact review bundle."
+              for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch "$BRANCH_NAME" --limit 20 --json databaseId,status --jq ".[] | select(.databaseId != $CURRENT_RUN_ID and .status == \"completed\") | .databaseId"); do
+                count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select(.name == "compact-music-review" and (.expired | not))] | length')"
+                if [ "$count" != "0" ]; then RUN_ID="$id"; break; fi
+              done
+              if [ -z "$RUN_ID" ]; then
+                echo "No previous candidate or compact review artifact exists; starting an empty quarantine."
+                python reconcile_history.py
+                exit 0
+              fi
+              mkdir -p /tmp/compact-review
+              gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name compact-music-review --dir /tmp/compact-review
+              REVIEW_PAGE="$(find /tmp/compact-review -name review.html -type f -print -quit)"
+              if [ -z "$REVIEW_PAGE" ]; then
+                echo "Compact review artifact has no review.html; refusing to discard the queue."
+                exit 1
+              fi
+              python - "$REVIEW_PAGE" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          from review_page import extract_manifest_from_review_page
+          manifest = extract_manifest_from_review_page(Path(sys.argv[1]))
+          target = Path("songs/candidates/candidate_manifest.json")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Restored {len(manifest)} candidate records from compact review HTML.")
+          PY
+              COMPACT_RESTORED=true
             fi
-            echo "Restoring latest previous discovery bundle from run: $RUN_ID"
           fi
 
           mkdir -p /tmp/previous-history songs/candidates
-          if ! gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name open-music-discovery-candidates --dir songs/candidates; then
-            if [ "$REQUIRED" = "true" ]; then
-              echo "The explicitly requested previous candidate artifact could not be downloaded."
-              exit 1
+          if [ "$COMPACT_RESTORED" != "true" ]; then
+            if ! gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name open-music-discovery-candidates --dir songs/candidates; then
+              if [ "$REQUIRED" = "true" ]; then
+                echo "The explicitly requested previous candidate artifact could not be downloaded."
+                exit 1
+              fi
+              echo "Previous candidate artifact unavailable; continuing without it."
             fi
-            echo "Previous candidate artifact unavailable; continuing without it."
           fi
 
           if gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name discovery-history-backup --dir /tmp/previous-history; then
@@ -186,12 +213,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: open-music-discovery-candidates
-          path: |
-            songs/candidates/
-            output/music_quality_report.json
-            output/production_capacity.json
+          # Candidate audio is not archived: the review page streams source audio.
+          # Keep only the small manifest needed to restore metadata between runs.
+          path: songs/candidates/candidate_manifest.json
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
       # Merge, rather than blind-push, because a normal code commit may happen
       # while the runner is searching. Retry a non-fast-forward race safely.
@@ -248,7 +274,7 @@ jobs:
           name: discovery-history-backup
           path: discovery_history.json
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
       # Small review bundle: scores and review page without the large audio quarantine.
       - name: Upload compact scored review bundle
@@ -261,4 +287,4 @@ jobs:
             output/music_quality_report.json
             output/production_capacity.json
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7

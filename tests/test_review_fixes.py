@@ -20,6 +20,42 @@ class ReviewFixTests(unittest.TestCase):
             render({}, root / "t.html", root / "r.html", root / "a.json")
             self.assertIn('"old.mp3": {"title": "__DATA__"}', (root / "r.html").read_text())
 
+    def test_review_page_uses_source_audio_without_local_candidate_bundle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            template = root / "t.html"
+            template.write_text(
+                "const data = __DATA__; const existing = __APPROVED__; "
+                "audio.src = track.direct_url || encodeURIComponent(name);"
+            )
+            render(
+                {"song.mp3": {"title": "Review song", "direct_url": "https://ccmixter.org/content/artist/song.mp3"}},
+                template,
+                root / "review.html",
+                root / "approved.json",
+            )
+            page = (root / "review.html").read_text(encoding="utf-8")
+            self.assertIn("audio.src = track.direct_url || encodeURIComponent(name);", page)
+            self.assertIn("https://ccmixter.org/content/artist/song.mp3", page)
+
+    def test_compact_review_page_can_restore_candidate_manifest_without_audio_files(self):
+        from review_page import extract_manifest_from_review_page
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            candidate = {
+                "song.mp3": {
+                    "title": "Remote review",
+                    "direct_url": "https://ccmixter.org/content/artist/song.mp3",
+                    "sha256": "a" * 64,
+                }
+            }
+            template = root / "t.html"
+            template.write_text("const data = __DATA__; const existing = __APPROVED__;")
+            render(candidate, template, root / "review.html", root / "approved.json")
+            restored = extract_manifest_from_review_page(root / "review.html")
+            self.assertEqual(restored, candidate)
+
     def test_openverse_licence_label(self):
         self.assertTrue(allowed_license("by 4.0", "https://creativecommons.org/licenses/by/4.0/"))
         self.assertFalse(allowed_license("by-nc 4.0", "https://creativecommons.org/licenses/by-nc/4.0/"))

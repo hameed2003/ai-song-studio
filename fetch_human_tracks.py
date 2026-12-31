@@ -296,6 +296,8 @@ def validate_approval(name: str, item: dict) -> None:
         raise ValueError("A written recording/composition rights-review basis is required")
     if item.get("content_type") != "vocal_with_instrumental":
         raise ValueError("Only vocal songs with instrumental backing are accepted")
+    if item.get("english_vocals_confirmed") is not True:
+        raise ValueError("English lyrics/vocals were not explicitly confirmed by listening")
 
     direct_url = urlparse(str(item.get("direct_url", "")))
     page_url = urlparse(str(item.get("page_url", "")))
@@ -410,6 +412,7 @@ def fetch_approved() -> list[dict]:
             "license_url": item["license_url"],
             "approved": True,
             "human_reviewed": item.get("human_reviewed") is True,
+            "english_vocals_confirmed": item.get("english_vocals_confirmed") is True,
             "source_curated_song_category": item.get("source_curated_song_category") is True,
             "source_category": item.get("source_category", ""),
             "source_category_url": item.get("source_category_url", ""),

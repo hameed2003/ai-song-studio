@@ -24,6 +24,27 @@ def render(manifest: dict, template_path: Path, review_path: Path, approved_path
     Path(review_path).write_text(page, encoding="utf-8")
 
 
+def extract_manifest_from_review_page(review_path: Path) -> dict:
+    """Recover candidate metadata from a compact review HTML artifact.
+
+    This supports metadata-only artifact retention: candidate audio is streamed
+    from its original source, while its manifest survives between Actions runs.
+    """
+    page = Path(review_path).read_text(encoding="utf-8")
+    marker = "const data = "
+    start = page.find(marker)
+    if start < 0:
+        raise ValueError("Review page does not contain the candidate data object")
+    payload = page[start + len(marker):].lstrip()
+    try:
+        manifest, _ = json.JSONDecoder().raw_decode(payload)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Review page contains invalid candidate JSON: {exc}") from exc
+    if not isinstance(manifest, dict):
+        raise ValueError("Candidate data in review page must be a JSON object")
+    return manifest
+
+
 def main() -> None:
     directory = ROOT / "songs" / "candidates"
     manifest_path = directory / "candidate_manifest.json"

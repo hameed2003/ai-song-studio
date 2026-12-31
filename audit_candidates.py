@@ -5,6 +5,7 @@ import hashlib
 import json
 from collections import Counter
 from pathlib import Path
+from urllib.parse import urlparse
 
 import used_tracks
 from fetch_human_tracks import allowed_license, validate_approval
@@ -26,10 +27,28 @@ def audit(root: Path, directory: Path) -> dict:
         found = []
         digest = str(item.get("sha256", "")).lower()
         path = directory / name
-        if not path.is_file():
-            found.append("missing_file")
-        elif hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-            found.append("hash_mismatch")
+        if path.is_file():
+            if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                found.append("hash_mismatch")
+        else:
+            # Audio is intentionally not retained in Actions artifacts. The review
+            # page streams the original source URL; the owner-approved import later
+            # downloads the exact hash-verified recording again.
+            direct = urlparse(str(item.get("direct_url", "")))
+            host = (direct.hostname or "").lower()
+            streamable = (
+                direct.scheme == "https"
+                and (
+                    host == "upload.wikimedia.org"
+                    or (host == "ccmixter.org" and direct.path.startswith("/content/"))
+                    or (
+                        (host == "jamendo.com" or host.endswith(".jamendo.com"))
+                        and direct.path.startswith("/download/track/")
+                    )
+                )
+            )
+            if not streamable:
+                found.append("missing_file_and_unplayable_source")
         if counts[digest] > 1:
             found.append("duplicate_in_queue")
         if digest in approved_hashes:
@@ -49,7 +68,10 @@ def audit(root: Path, directory: Path) -> dict:
                      "this is not a real recording/composition rights review."
                  ),
                  "commercial_use_allowed": True,
-                 "compilation_redistribution_allowed": True, "content_type": "vocal_with_instrumental"}
+                 "compilation_redistribution_allowed": True, "content_type": "vocal_with_instrumental",
+                 # Explicitly synthetic: this tests whether the source could be imported
+                 # after a hypothetical full owner review. It does not approve the candidate.
+                 "english_vocals_confirmed": True}
         try:
             validate_approval(name, trial)
         except ValueError:

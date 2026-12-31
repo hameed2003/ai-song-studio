@@ -116,8 +116,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: audiobox-rescore-review
+          # Do not duplicate candidate audio in another long-lived artifact.
           path: |
-            songs/candidates/
+            songs/candidates/candidate_manifest.json
             output/music_quality_report.json
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7

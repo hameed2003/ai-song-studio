@@ -51,9 +51,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: song-compilation
-          path: output/
+          path: |
+            output/song_compilation_20min.mp4
+            output/tracklist.txt
+            output/description.txt
+            output/validation.json
+            output/ffprobe.json
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 1
       - name: Remember the songs used in this video
         run: |
           git config user.name "github-actions[bot]"
@@ -73,6 +78,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: song-compilation-diagnostics
-          path: output/
+          path: |
+            output/playlist_preflight.json
+            output/production_capacity.json
+            output/validation.json
+            output/ffprobe.json
+            output/tracklist.txt
+            output/description.txt
           if-no-files-found: ignore
           retention-days: 7
