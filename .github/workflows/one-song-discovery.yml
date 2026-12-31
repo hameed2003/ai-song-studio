@@ -77,11 +77,38 @@ jobs:
               if [ "$count" != "0" ]; then RUN_ID="$id"; break; fi
             done
             if [ -z "$RUN_ID" ]; then
-              echo "No earlier discovery artifact exists on this branch; starting an empty quarantine."
+              echo "No audio quarantine artifact found; trying the latest compact review bundle."
+              for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch "$BRANCH_NAME" --limit 20 --json databaseId,status --jq ".[] | select(.databaseId != $CURRENT_RUN_ID and .status == \"completed\") | .databaseId"); do
+                count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select(.name == "compact-music-review" and (.expired | not))] | length')"
+                if [ "$count" != "0" ]; then RUN_ID="$id"; break; fi
+              done
+              if [ -z "$RUN_ID" ]; then
+                echo "No previous candidate or compact review artifact exists; starting an empty quarantine."
+                python reconcile_history.py
+                exit 0
+              fi
+              mkdir -p /tmp/compact-review
+              gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name compact-music-review --dir /tmp/compact-review
+              REVIEW_PAGE="$(find /tmp/compact-review -name review.html -type f -print -quit)"
+              if [ -z "$REVIEW_PAGE" ]; then
+                echo "Compact review artifact has no review.html; refusing to discard the queue."
+                exit 1
+              fi
+              python - "$REVIEW_PAGE" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          from review_page import extract_manifest_from_review_page
+          manifest = extract_manifest_from_review_page(Path(sys.argv[1]))
+          target = Path("songs/candidates/candidate_manifest.json")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          print(f"Restored {len(manifest)} candidate records from compact review HTML.")
+          PY
               python reconcile_history.py
               exit 0
             fi
-            echo "Restoring latest previous discovery bundle from run: $RUN_ID"
+            echo "Restoring latest previous candidate metadata bundle from run: $RUN_ID"
           fi
 
           mkdir -p /tmp/previous-history songs/candidates
