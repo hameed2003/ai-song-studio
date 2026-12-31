@@ -1,0 +1,95 @@
+name: One-time Actions artifact cleanup
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".artifact-cleanup-request"
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency:
+  group: ai-song-studio-artifact-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify the explicit cleanup request
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f .artifact-cleanup-request ]; then
+            echo "No cleanup request marker; refusing to delete artifacts."
+            exit 1
+          fi
+          grep -qx 'cleanup=keep-last-video-and-small-metadata' .artifact-cleanup-request
+          echo "Cleanup request verified."
+
+      - name: Delete oversized historical artifacts and preserve essential outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          KEEP_VIDEO_ID="18252341734"
+          SMALL_ARTIFACT_LIMIT_BYTES="5242880"
+          FREE_STORAGE_GUARD_BYTES="500000000"
+          LIST="/tmp/live-artifacts.tsv"
+
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.expired == false) | [.id, .size_in_bytes] | @tsv' > "$LIST"
+
+          total_before=0
+          total_after=0
+          kept=0
+          deleted=0
+          deleted_bytes=0
+
+          while IFS=$'\t' read -r artifact_id artifact_bytes; do
+            [ -n "${artifact_id:-}" ] || continue
+            artifact_bytes="${artifact_bytes:-0}"
+            total_before=$((total_before + artifact_bytes))
+
+            if [ "$artifact_id" = "$KEEP_VIDEO_ID" ] || [ "$artifact_bytes" -le "$SMALL_ARTIFACT_LIMIT_BYTES" ]; then
+              kept=$((kept + 1))
+              total_after=$((total_after + artifact_bytes))
+              echo "KEEP id=$artifact_id bytes=$artifact_bytes"
+            else
+              gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" >/dev/null
+              deleted=$((deleted + 1))
+              deleted_bytes=$((deleted_bytes + artifact_bytes))
+              echo "DELETE id=$artifact_id bytes=$artifact_bytes"
+            fi
+          done < "$LIST"
+
+          echo "ARTIFACTS_BEFORE_BYTES=$total_before"
+          echo "ARTIFACTS_AFTER_BYTES=$total_after"
+          echo "ARTIFACTS_KEPT=$kept"
+          echo "ARTIFACTS_DELETED=$deleted"
+          echo "ARTIFACT_BYTES_DELETED=$deleted_bytes"
+
+          if [ "$total_after" -ge "$FREE_STORAGE_GUARD_BYTES" ]; then
+            echo "Kept artifact total is still at or above the 500 MB Free allowance."
+            exit 1
+          fi
+
+      - name: Remove the one-time cleanup request
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .artifact-cleanup-request
+          git commit -m "Remove completed artifact cleanup request [skip ci]"
+          git push origin HEAD:main
