@@ -1,10 +1,9 @@
 name: AI Song Studio Tests
-# Temporary branch-level verification for the English-vocal manifest fix.
 # Includes regression tests for owner-approved CC BY ccMixter imports.
 
 on:
   push:
-    branches: [main, fix/strict-english-vocals-manifest]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
