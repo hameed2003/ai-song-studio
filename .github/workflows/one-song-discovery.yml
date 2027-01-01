@@ -201,7 +201,7 @@ jobs:
                   "by_source": {},
                   "human_listening_required": True,
                   "approval_status_unchanged": True
-              }, indent=2) + "\\n", encoding="utf-8")
+              }, indent=2) + "\n", encoding="utf-8")
           PY
 
       - name: Calculate approved unused minutes and remaining gap
