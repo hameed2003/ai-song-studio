@@ -42,6 +42,24 @@ def load_history_records(cwd: Path) -> dict:
     return records if isinstance(records, dict) else {}
 
 
+def candidate_queue_count(source_name: str, cwd: Path) -> int:
+    """Count this source's current quarantine entries without changing their status."""
+    path = Path(cwd) / "songs" / "candidates" / "candidate_manifest.json"
+    if not path.exists():
+        return 0
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return 0
+    if not isinstance(manifest, dict):
+        return 0
+    return sum(
+        1 for item in manifest.values()
+        if isinstance(item, dict)
+        and str(item.get("discovery_source") or "") == source_name
+    )
+
+
 def source_metrics(source_name: str, cwd: Path, before_records: dict) -> dict:
     """Summarize only history records changed by this provider during this run."""
     prefix = SOURCE_HISTORY_PREFIXES.get(source_name, "")
@@ -71,12 +89,14 @@ def source_metrics(source_name: str, cwd: Path, before_records: dict) -> dict:
             retryable.append(item)
             if reason:
                 reasons[reason] += 1
-    playable = status_counts.get("candidate", 0)
+    downloaded = status_counts.get("candidate", 0)
     return {
-        "records_new_or_updated": len(changed),
-        "downloaded_and_duration_checked": playable,
-        "license_gate_passed_candidates": playable,
-        "license_rejections": len(license_rejections),
+        "records_processed_or_updated": len(changed),
+        "new_candidates_downloaded_and_duration_checked": downloaded,
+        "license_metadata_filter_passed_candidates": downloaded,
+        "human_rights_review_still_required": downloaded,
+        "candidates_currently_in_quarantine_from_source": candidate_queue_count(source_name, cwd),
+        "license_metadata_rejections": len(license_rejections),
         "other_rejections": len(other_rejections),
         "duplicates_skipped": status_counts.get("duplicate", 0),
         "retryable_failures": len(retryable),
@@ -86,9 +106,12 @@ def source_metrics(source_name: str, cwd: Path, before_records: dict) -> dict:
             for reason, count in reasons.most_common(20)
         ],
         "counting_note": (
-            "Counts are based on new or updated persistent-ledger records. "
-            "A candidate is counted only after its source adapter downloaded it "
-            "and validated its duration; it is still unreviewed and not approved."
+            "Run counts are based on new or updated persistent-ledger records. "
+            "A new candidate is counted only after its source adapter downloads it "
+            "and validates its duration. The licence count means the source metadata "
+            "passed the adapter's initial filter only; it is not legal clearance. "
+            "Every candidate remains unreviewed and requires original-page rights "
+            "verification and full human listening."
         ),
     }
 
