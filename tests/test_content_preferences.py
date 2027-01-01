@@ -11,6 +11,9 @@ class ContentPreferencesTests(unittest.TestCase):
             "Traditional Hymn of Worship",
             "Gospel Praise Song",
             "Sunday Church Prayer",
+            "Sacred Choral Motet",
+            "Magnificat in D",
+            "Te Deum",
         ):
             with self.subTest(title=title):
                 self.assertTrue(has_religious_metadata(title))
