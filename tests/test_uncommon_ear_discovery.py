@@ -18,10 +18,10 @@ class UncommonEarDiscoveryTests(unittest.TestCase):
     def test_requested_styles_are_searched_first_and_gospel_is_absent(self):
         queries = [query.lower() for query, _ in SEARCH_ROUTES]
         self.assertEqual(queries[:4], [
-            "romantic love song male vocals",
-            "romantic love song female vocals",
-            "country western cowboy male vocals",
-            "country western cowboy female vocals",
+            "romantic male vocals",
+            "romantic female vocals",
+            "cowboy male vocals",
+            "cowboy female vocals",
         ])
         self.assertFalse(any("gospel" in query or "spiritual" in query for query in queries))
 
@@ -52,7 +52,7 @@ class UncommonEarDiscoveryTests(unittest.TestCase):
         queries = [query.lower() for query, quality in SEARCH_ROUTES]
         self.assertIn("pop male vocals", queries)
         self.assertIn("jazz female vocals", queries)
-        self.assertIn("country male vocals", queries)
+        self.assertIn("cowboy male vocals", queries)
         self.assertEqual(len(set(queries)), len(queries))
         self.assertEqual({quality for _, quality in SEARCH_ROUTES}, {"any"})
         self.assertTrue(all(len(query.split()) <= 4 for query in queries))
