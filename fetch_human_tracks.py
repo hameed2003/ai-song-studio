@@ -9,6 +9,7 @@ from __future__ import annotations
 from html import unescape
 from pathlib import Path
 import hashlib
+import ipaddress
 import json
 import re
 import subprocess
@@ -178,21 +179,37 @@ def allowed_download_redirect(source_url: str, redirected_url: str) -> bool:
         return is_ccmixter(target_host)
     if is_jamendo(source_host):
         return is_jamendo(target_host)
-    return False
+    # Uncommon Ear candidates are admitted only when the original file and
+    # credited source page share the same public hostname. Keep redirects there.
+    return bool(
+        source_host == target_host
+        and source_host
+        and not source_host.endswith((".local", ".internal", ".localhost"))
+        and source_host not in {"localhost"}
+    )
 
 
 def download(url: str, target: Path, referer: str | None = None) -> None:
     parsed = urlparse(url)
     if parsed.scheme != "https":
         raise ValueError("Audio download URL must use HTTPS")
-    if not (
+    known_source = (
         parsed.hostname == "upload.wikimedia.org"
         or parsed.hostname == "ccmixter.org"
         or (parsed.hostname and parsed.hostname.endswith(".ccmixter.org"))
         or parsed.hostname == "jamendo.com"
         or (parsed.hostname and parsed.hostname.endswith(".jamendo.com"))
-    ):
-        raise ValueError("Audio download URL host is not an approved source")
+    )
+    referer_host = (urlparse(referer or "").hostname or "").lower()
+    same_host_source = bool(
+        referer_host
+        and parsed.hostname
+        and parsed.hostname.lower() == referer_host
+        and referer_host not in {"localhost"}
+        and not referer_host.endswith((".local", ".internal", ".localhost"))
+    )
+    if not (known_source or same_host_source):
+        raise ValueError("Audio download URL host is not an approved source or same-host original")
     last_error = None
     for attempt in range(4):
         request = urllib.request.Request(
@@ -318,6 +335,13 @@ def validate_approval(name: str, item: dict) -> None:
         and (direct_url.hostname == "jamendo.com" or direct_url.hostname.endswith(".jamendo.com"))
         and direct_url.path.startswith("/download/track/")
     )
+    valid_uncommon_ear_download = (
+        direct_url.scheme == "https"
+        and bool(direct_url.hostname)
+        and direct_url.hostname == page_url.hostname
+        and page_url.hostname not in {"localhost"}
+        and not (page_url.hostname or "").endswith((".local", ".internal", ".localhost"))
+    )
     valid_wikimedia_page = (
         page_url.scheme == "https"
         and page_url.hostname == "commons.wikimedia.org"
@@ -332,10 +356,16 @@ def validate_approval(name: str, item: dict) -> None:
         and page_url.hostname == "www.jamendo.com"
         and page_url.path.startswith("/track/")
     )
-    if not (valid_wikimedia_download or valid_ccmixter_download or valid_jamendo_download):
-        raise UnsupportedSource("Direct audio URL is not an approved Wikimedia, ccMixter or Jamendo audio URL")
-    if not (valid_wikimedia_page or valid_ccmixter_page or valid_jamendo_page):
-        raise UnsupportedSource("Source page is not an approved Wikimedia Commons, ccMixter or Jamendo page")
+    valid_uncommon_ear_page = (
+        direct_url.scheme == "https"
+        and page_url.scheme == "https"
+        and bool(page_url.hostname)
+        and direct_url.hostname == page_url.hostname
+    )
+    if not (valid_wikimedia_download or valid_ccmixter_download or valid_jamendo_download or valid_uncommon_ear_download):
+        raise UnsupportedSource("Direct audio URL is not an approved source URL")
+    if not (valid_wikimedia_page or valid_ccmixter_page or valid_jamendo_page or valid_uncommon_ear_page):
+        raise UnsupportedSource("Source page is not an approved source page")
 
     expected_hash = str(item.get("sha256", "")).lower()
     if not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
@@ -465,9 +495,9 @@ def load_candidate_manifest() -> dict:
 
 def main() -> None:
     DEST.mkdir(parents=True, exist_ok=True)
-    fetch_approved()
 
-    # Preserve candidates produced by every other discovery source.
+    # Discovery must be independent from production imports. Older owner approvals
+    # may need a listening-field update; that must never block new Commons searches.
     manifest = load_candidate_manifest()
     history = DiscoveryHistory(ROOT / "discovery_history.json")
     seeded = history.seed_approved_manifest(APPROVED_INPUT)
@@ -669,10 +699,12 @@ def main() -> None:
                 candidate["metadata_evidence"] = evaluate_candidate_metadata(candidate)
                 manifest[target.name] = candidate
                 # Persist now so a timeout cannot orphan an already-ledgered file.
-                MANIFEST.write_text(
+                temporary_manifest = MANIFEST.with_suffix(MANIFEST.suffix + ".tmp")
+                temporary_manifest.write_text(
                     json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
                     encoding="utf-8",
                 )
+                temporary_manifest.replace(MANIFEST)
                 seen_hashes.add(digest)
                 remember(
                     page_id, display_title, creator, page_url, media_url, category,
