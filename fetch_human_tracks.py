@@ -348,7 +348,8 @@ def validate_approval(name: str, item: dict) -> None:
         and direct_url.path.startswith("/download/track/")
     )
     valid_uncommon_ear_download = (
-        direct_url.scheme == "https"
+        str(item.get("discovery_source", "")).strip().casefold() == "uncommon ear"
+        and direct_url.scheme == "https"
         and bool(direct_url.hostname)
         and direct_url.hostname == page_url.hostname
         and is_public_source_host(page_url.hostname)
