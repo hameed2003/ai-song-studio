@@ -47,13 +47,13 @@ GENRES = {
 }
 
 VOCAL_PROFILES = {
-    "male": {"label": "Male lead vocals", "search": "male", "ccmixter_tag": "male_vocals",
+    "male": {"label": "Male lead vocals", "search": "male", "extra_search": "male vocalist male singing baritone tenor", "ccmixter_tag": "male_vocals",
              "archive_terms": ["male vocals", "male singer", "male vocalist"]},
-    "female": {"label": "Female lead vocals", "search": "female", "ccmixter_tag": "female_vocals",
+    "female": {"label": "Female lead vocals", "search": "female", "extra_search": "female vocalist female singing soprano alto", "ccmixter_tag": "female_vocals",
                "archive_terms": ["female vocals", "female singer", "female vocalist"]},
-    "mixed_duet": {"label": "Mixed duet / male + female", "search": "mixed duet", "ccmixter_tag": "duet",
+    "mixed_duet": {"label": "Mixed duet / male + female", "search": "mixed duet", "extra_search": "male female duet duet vocals", "ccmixter_tag": "duet",
                    "archive_terms": ["duet", "male female duet", "mixed vocals"]},
-    "choir": {"label": "Choir / vocal group", "search": "choir vocal group", "ccmixter_tag": "choir",
+    "choir": {"label": "Choir / vocal group", "search": "choir vocal group", "extra_search": "choir chorus group singing", "ccmixter_tag": "choir",
              "archive_terms": ["choir", "chorus", "vocal group"]},
 }
 
@@ -101,7 +101,7 @@ def search_routes() -> list[dict[str, str]]:
                 "package_id": package_id_for(genre, vocal_profile),
                 "genre": genre,
                 "vocal_profile": vocal_profile,
-                "query": f"English {voice['search']} {definition['search_term']} vocals singer {definition['keywords']}",
+                "query": f"English {voice['search']} {definition['search_term']} vocals singer {voice['extra_search']} {definition['keywords']}",
                 "ccmixter_tag_query": f"{definition['ccmixter_tag']}+{voice['ccmixter_tag']}",
                 "keyword_expansion": definition["keywords"],
                 "classification_confirmed": False,
