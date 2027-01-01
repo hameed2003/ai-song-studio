@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from PIL import Image, ImageDraw, ImageFont
+from fetch_human_tracks import allowed_license
 
 ROOT = Path(__file__).resolve().parent
 CANDIDATES = ROOT / "songs" / "candidates" / "candidate_manifest.json"
@@ -19,7 +20,8 @@ RANKING = ROOT / "output" / "music_quality_report.json"
 USED = ROOT / "used_tracks.json"
 OUT = ROOT / "output"
 WORK = OUT / "new_preview_work"
-TARGET_SECONDS = 900
+TARGET_SECONDS = 1200
+MIN_QUALITY_SCORE = 55
 MAX_BYTES = 80 * 1024 * 1024
 MAX_TRACKS_TO_TRY = 30
 WIDTH, HEIGHT, FPS = 1920, 1080, 1
@@ -47,6 +49,14 @@ def probe(path: Path) -> dict:
              "format=duration:stream=codec_type,codec_name,width,height,sample_rate,channels,pix_fmt,avg_frame_rate",
              "-of", "json", str(path)], capture=True)
     return json.loads(p.stdout)
+
+def preview_license_metadata_allowed(item: dict) -> bool:
+    """Keep private previews inside known CC BY/CC0/PDM metadata; this is not legal clearance."""
+    return allowed_license(
+        str(item.get("license") or ""),
+        str(item.get("license_url") or ""),
+    )
+
 
 def valid_download_url(url: str) -> bool:
     p = urlparse(url)
@@ -190,7 +200,11 @@ def main():
         except (TypeError, ValueError):
             continue
         identity = norm(title) + "|" + norm(artist)
-        if not title or not artist or not direct_url or seconds < 60 or score < 60:
+        if (
+            not title or not artist or not direct_url
+            or seconds < 60 or score < MIN_QUALITY_SCORE
+            or not preview_license_metadata_allowed(item)
+        ):
             continue
         if expected and expected in used_hashes:
             continue
@@ -242,10 +256,10 @@ def main():
             "status": "insufficient_new_audio", "target_seconds": TARGET_SECONDS,
             "selected_seconds": round(total, 2), "selected_tracks": len(selected),
             "candidate_count": len(candidates), "download_errors": errors,
-            "note": "No track was repeated; no MP4 was emitted because the 15-minute minimum was not met.",
+            "note": "No track was repeated; no MP4 was emitted because the 20-minute minimum was not met.",
         }
         (OUT / "new_preview_validation.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-        raise RuntimeError(f"Only {total/60:.2f} minutes of fresh unique audio downloaded; need 15 minutes.")
+        raise RuntimeError(f"Only {total/60:.2f} minutes of fresh unique audio downloaded; need at least {TARGET_SECONDS/60:.0f} minutes.")
 
     # Normalize each selected song to a common sample format and loudness.
     normalized = []
@@ -312,7 +326,7 @@ def main():
                  "Rights review was deferred for this private preview at the owner's request.",
                  "Do not publish or monetize this preview until source rights and platform terms are checked.", ""]
     description = ["AI Song Studio — New Compilation Preview", "",
-                   "Fresh tracks selected from the latest quality ranking. This is a private preview build.",
+                   "Fresh tracks selected from the latest quality ranking. This is a private preview build; 20-minute minimum.",
                    "Rights and publication review were deferred; this file is not cleared for public release.", "",
                    "Track credits:"]
     cursor = 0.0
@@ -330,7 +344,9 @@ def main():
     validation = {
         "status": "passed",
         "preview_only": True,
-        "license_review": "deferred_by_owner_request",
+        "license_metadata_filter": "allowed CC BY/CC0/PDM metadata only",
+        "license_review": "deferred_for_private_preview_only",
+        "minimum_duration_seconds": TARGET_SECONDS,
         "unique_tracks": len(normalized),
         "duration_seconds": round(container_duration, 3),
         "duration_minutes": round(container_duration / 60, 2),
