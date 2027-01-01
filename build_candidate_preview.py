@@ -204,6 +204,7 @@ def main():
         if has_religious_metadata(
             title, item.get("lyrics"), item.get("description"),
             item.get("album"), item.get("genre"), item.get("genres"),
+            item.get("music_genre"), item.get("vocal_profile"),
             item.get("discovery_tags"), item.get("source_page_tags"),
             item.get("source_category"), item.get("discovery_category"),
             item.get("categories"), item.get("archive_item_title"),
