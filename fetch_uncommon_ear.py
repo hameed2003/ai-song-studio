@@ -49,7 +49,7 @@ ALLOWED_LICENSE_IDS = {"cc0", "cc-by-3.0", "cc-by-4.0"}
 PACKAGE_SEARCH_ROUTES = music_package_search_routes()
 SEARCH_ROUTES = tuple((route["query"], "good") for route in PACKAGE_SEARCH_ROUTES)
 ROUTE_HINTS = {route["query"]: route for route in PACKAGE_SEARCH_ROUTES}
-MIN_REQUEST_INTERVAL = 1.5
+MIN_REQUEST_INTERVAL = 3.1  # Stay below the documented 20 requests/minute free-tier limit.
 _LAST_REQUEST_AT = 0.0
 
 
