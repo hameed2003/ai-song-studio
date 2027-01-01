@@ -7,3 +7,5 @@ Retry #3 after adding retry-after handling and removing performer-name exclusion
 Final retry: use corrected showspectrum fps option, restore verified cached downloads, render the new 16+ minutes, and fully decode/validate the fresh MP4.
 
 Fast fallback: render static cover MP4 at 1080p using the same newly downloaded, checksum-verified and unique tracks if the animated spectrum render is still running. Do not reuse any old compilation audio.
+
+Rapid static-cover fallback: encode 1080p at 1 fps to minimize rendering time while keeping full audio duration and AAC stereo; use only current fresh checksum-verified tracks.
