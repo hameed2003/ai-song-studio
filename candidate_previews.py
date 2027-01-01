@@ -6,6 +6,7 @@ and never approve tracks, confirm language/genre/voice, or verify licensing.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import tempfile
@@ -40,7 +41,10 @@ def candidate_priority(item: dict) -> tuple:
     evidence = item.get("metadata_evidence") or {}
     levels = {"high": 0, "medium": 1, "low": 2}
     audio = item.get("audio_quality") or {}
-    score = float(audio.get("rank_score_100") or 0) if audio.get("status") == "scored" else -1
+    try:
+        score = float(audio.get("rank_score_100") or 0) if audio.get("status") == "scored" else -1
+    except (TypeError, ValueError):
+        score = -1
     return (levels.get(evidence.get("vocal_metadata_level"), 3), -score,
             str(item.get("title") or "").casefold())
 
@@ -91,7 +95,8 @@ def build_previews(manifest_path: Path = MANIFEST, preview_dir: Path = PREVIEW_D
     created = reused = failed = 0
     failures = []
     for name, item in ranked:
-        output_name = Path(name).stem + ".mp3"
+        suffix = hashlib.sha256(str(name).encode("utf-8")).hexdigest()[:10]
+        output_name = Path(name).stem[:70] + "-" + suffix + ".mp3"
         output = preview_dir / output_name
         relative = f"previews/{output_name}"
         try:
