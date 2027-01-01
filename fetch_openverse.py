@@ -59,7 +59,7 @@ def openverse_query_for_route(route: dict) -> str:
         "choir": "choir vocals",
     }
     voice = profile_terms[route["vocal_profile"]]
-    genre = {"romantic": "romantic love song", "country_western": "country western"}.get(
+    genre = {"romantic": "romantic", "country_western": "country western"}.get(
         route["genre"], GENRES[route["genre"]]["ccmixter_tag"].replace("_", " ")
     )
     return " ".join((voice, genre))
