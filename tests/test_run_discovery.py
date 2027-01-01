@@ -4,10 +4,44 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock
 
-from run_discovery import run_sources, optional_source_skip_reason
+from run_discovery import run_sources, optional_source_skip_reason, source_metrics
 
 
 class DiscoveryRunnerTests(unittest.TestCase):
+    def test_source_metrics_report_playable_candidates_and_rejection_reasons(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            records = {
+                "ccmixter:1": {
+                    "status": "candidate", "reason": "Downloaded and validated",
+                    "last_seen_at": "2027-01-01T00:01:00+00:00",
+                },
+                "ccmixter:2": {
+                    "status": "rejected", "reason": "Incompatible license: CC BY-NC",
+                    "last_seen_at": "2027-01-01T00:01:10+00:00",
+                },
+                "ccmixter:3": {
+                    "status": "rejected", "reason": "Duration outside limits",
+                    "last_seen_at": "2027-01-01T00:01:20+00:00",
+                },
+                "openverse:4": {
+                    "status": "candidate", "reason": "Different provider",
+                    "last_seen_at": "2027-01-01T00:01:30+00:00",
+                },
+            }
+            (root / "discovery_history.json").write_text(
+                __import__("json").dumps({"records": records}), encoding="utf-8"
+            )
+            before = {"ccmixter:3": records["ccmixter:3"]}
+            metrics = source_metrics("ccMixter", root, before)
+            self.assertEqual(metrics["records_new_or_updated"], 2)
+            self.assertEqual(metrics["downloaded_and_duration_checked"], 1)
+            self.assertEqual(metrics["license_gate_passed_candidates"], 1)
+            self.assertEqual(metrics["license_rejections"], 1)
+            self.assertEqual(metrics["other_rejections"], 0)
+            self.assertEqual(metrics["status_counts"]["candidate"], 1)
+            self.assertEqual(metrics["rejection_reasons"][0]["count"], 1)
+
     def test_one_source_failure_does_not_stop_later_sources(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
