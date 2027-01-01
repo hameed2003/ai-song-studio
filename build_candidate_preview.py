@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
@@ -58,31 +59,52 @@ def download(url: str, target: Path, expected_hash: str = "") -> None:
     if not valid_download_url(url):
         raise ValueError(f"Unsupported source host: {urlparse(url).hostname}")
     req = urllib.request.Request(url, headers={
-        "User-Agent": "AI-Song-Studio-Preview/1.0",
-        "Accept": "audio/mpeg,audio/*;q=0.9,*/*;q=0.5",
+        "User-Agent": "AI-Song-Studio/1.4 (https://github.com/hameed2003/ai-song-studio; music preview build)",
+        "Accept": "audio/*,*/*;q=0.5",
     })
-    total = 0
-    with urllib.request.urlopen(req, timeout=100) as response, target.open("wb") as f:
-        final = urlparse(response.geturl())
-        original_host = (urlparse(url).hostname or "").lower()
-        final_host = (final.hostname or "").lower()
-        same_wikimedia = original_host == "upload.wikimedia.org" and final_host == "upload.wikimedia.org"
-        same_ccmixter = (original_host == "ccmixter.org" or original_host.endswith(".ccmixter.org")) and (final_host == "ccmixter.org" or final_host.endswith(".ccmixter.org"))
-        if final.scheme != "https" or not (same_wikimedia or same_ccmixter):
-            raise ValueError(f"Download redirected outside the original source host: {response.geturl()}")
-        while True:
-            chunk = response.read(256 * 1024)
-            if not chunk:
-                break
-            total += len(chunk)
-            if total > MAX_BYTES:
-                raise ValueError("Audio file exceeded size limit")
-            f.write(chunk)
-    if total < 20_000:
-        raise ValueError("Downloaded file is unexpectedly small")
-    actual = sha256(target)
-    if expected_hash and actual.lower() != expected_hash.lower():
-        raise ValueError("Audio hash does not match discovery manifest")
+    last_error = None
+    for attempt in range(5):
+        try:
+            total = 0
+            with urllib.request.urlopen(req, timeout=120) as response, target.open("wb") as f:
+                final = urlparse(response.geturl())
+                original_host = (urlparse(url).hostname or "").lower()
+                final_host = (final.hostname or "").lower()
+                same_wikimedia = original_host == "upload.wikimedia.org" and final_host == "upload.wikimedia.org"
+                same_ccmixter = (original_host == "ccmixter.org" or original_host.endswith(".ccmixter.org")) and (final_host == "ccmixter.org" or final_host.endswith(".ccmixter.org"))
+                if final.scheme != "https" or not (same_wikimedia or same_ccmixter):
+                    raise ValueError(f"Download redirected outside the original source host: {response.geturl()}")
+                while True:
+                    chunk = response.read(256 * 1024)
+                    if not chunk:
+                        break
+                    total += len(chunk)
+                    if total > MAX_BYTES:
+                        raise ValueError("Audio file exceeded size limit")
+                    f.write(chunk)
+            if total < 20_000:
+                raise ValueError("Downloaded file is unexpectedly small")
+            actual = sha256(target)
+            if expected_hash and actual.lower() != expected_hash.lower():
+                raise ValueError("Audio hash does not match discovery manifest")
+            time.sleep(4)  # Be gentle with public audio hosts.
+            return
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            target.unlink(missing_ok=True)
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == 4:
+                raise
+            retry_value = exc.headers.get("Retry-After", "")
+            try:
+                wait = min(180, max(20, int(retry_value))) if retry_value else (20 * (attempt + 1))
+            except (TypeError, ValueError):
+                wait = 20 * (attempt + 1)
+            print(f"Source rate-limited the request (HTTP {exc.code}); respecting retry delay of {wait}s.", flush=True)
+            time.sleep(wait)
+        except Exception:
+            target.unlink(missing_ok=True)
+            raise
+    raise last_error or RuntimeError("Download failed after retries")
 
 def load_json(path: Path, fallback):
     if not path.exists():
