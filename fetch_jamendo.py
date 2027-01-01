@@ -23,6 +23,7 @@ from urllib.parse import urlparse
 
 from audio_screening import screen_audio
 from discovery_history import DiscoveryHistory
+from license_labels import canonical_license_name, normalize_license_url
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -334,7 +335,10 @@ def main() -> None:
                     if not MIN_SECONDS <= actual_duration <= MAX_SECONDS:
                         raise ValueError(f"Downloaded duration outside limits: {actual_duration:.1f}s")
                     digest = sha256_file(target)
-                    duplicate = history.find_match(sha256=digest, media_url=direct_url)
+                    duplicate = history.find_match(
+                        "jamendo", track_id, sha256=digest, media_url=direct_url,
+                        policy_version=POLICY_VERSION,
+                    )
                     if duplicate:
                         target.unlink(missing_ok=True)
                         history.remember(
@@ -358,6 +362,13 @@ def main() -> None:
                             "human_review_still_required": True,
                         }
 
+                    license_url = normalize_license_url(
+                        clean(track.get("license_ccurl") or track.get("license_url"))
+                    )
+                    license_name = canonical_license_name(license_url)
+                    if not license_name:
+                        raise ValueError("Jamendo licence URL did not normalize to a supported CC BY label")
+
                     musicinfo = track.get("musicinfo") if isinstance(track.get("musicinfo"), dict) else {}
                     manifest[target.name] = {
                         "title": title,
@@ -367,8 +378,8 @@ def main() -> None:
                         "discovery_source": "Jamendo",
                         "page_url": page_url,
                         "direct_url": direct_url,
-                        "license": clean(track.get("license_ccurl")),
-                        "license_url": clean(track.get("license_ccurl")),
+                        "license": license_name,
+                        "license_url": license_url,
                         "duration_seconds": round(actual_duration, 2),
                         "sha256": digest,
                         "jamendo_id": track_id,
