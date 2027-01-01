@@ -57,7 +57,7 @@ PROFILE_QUERY_TERMS = {
 GENRE_QUERY_TERMS = {
     "pop": "pop",
     "jazz": "jazz",
-    "country_western": "country",
+    "country_western": "country western cowboy",
     "rock": "rock",
     "blues": "blues",
     "soul_rnb": "soul",
