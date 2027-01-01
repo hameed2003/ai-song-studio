@@ -47,7 +47,9 @@ Options:
 python playlist_intelligence.py --root . --manifest songs/approved_tracks.json --target-seconds 900 --report output/playlist_preflight.json
 ```
 
-The default target is 900 seconds (15 minutes).\n\nExit code is 0 only when at least the requested duration of unique, technically readable, manually approved audio is available. Otherwise it exits non-zero and still writes a JSON report.
+The default target is 900 seconds (15 minutes).
+
+Exit code is 0 only when at least the requested duration of unique, technically readable, manually approved audio is available. Otherwise it exits non-zero and still writes a JSON report.
 
 ## What this proves — and does not prove
 
