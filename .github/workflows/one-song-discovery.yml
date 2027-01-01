@@ -50,7 +50,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Validate discovery scripts
-        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py music_packages.py fetch_uncommon_ear.py run_discovery.py candidate_evidence.py discovery_history.py score_candidates.py production_capacity.py merge_discovery_history.py prune_candidate_sources.py review_page.py reconcile_history.py audit_candidates.py used_tracks.py
+        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py music_packages.py fetch_uncommon_ear.py run_discovery.py candidate_evidence.py discovery_history.py score_candidates.py production_capacity.py merge_discovery_history.py prune_candidate_sources.py review_page.py reconcile_history.py audit_candidates.py used_tracks.py candidate_previews.py
 
       # Recover the previous quarantine bundle so older candidate files remain
       # available across separate GitHub Actions runners. A one-time request can
@@ -176,6 +176,12 @@ jobs:
             PYTHON_BIN=.venv-audiobox/bin/python
           fi
           "$PYTHON_BIN" -u score_candidates.py --max-candidates 20 --samples 4 --window-seconds 10
+
+      - name: Build short local listening previews for top candidates
+        if: always()
+        timeout-minutes: 25
+        continue-on-error: true
+        run: python -u candidate_previews.py --limit 40
 
       - name: Calculate approved unused minutes and remaining gap
         if: always()
