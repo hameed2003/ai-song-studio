@@ -13,8 +13,8 @@ from fetch_openverse import allowed_license, has_vocal_and_instrument_tags, sear
 class OpenverseDiscoveryTests(unittest.TestCase):
     def test_requested_styles_are_prioritized_without_gospel_routes(self):
         queries = [query.lower() for _, query in fetch_openverse.SEARCH_ROUTES]
-        self.assertIn("male vocals romantic love song", queries)
-        self.assertIn("female vocals romantic love song", queries)
+        self.assertIn("male vocals romantic", queries)
+        self.assertIn("female vocals romantic", queries)
         self.assertIn("male vocals country western cowboy", queries)
         self.assertIn("female vocals country western cowboy", queries)
         self.assertFalse(any("gospel" in query or "spiritual" in query for query in queries))
