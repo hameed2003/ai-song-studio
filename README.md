@@ -37,6 +37,14 @@ The repository contains source adapters for Openverse, ccMixter and Wikimedia Co
 
 Jamendo's API terms state that API access is free for non-commercial uses; commercial use, including use directed toward advertising revenue, requires separate permission from Jamendo. Individual track Creative Commons licenses do not override those API terms. Therefore the Jamendo adapter is disabled by default and must not be enabled for monetized publishing without explicit commercial API permission. See the [official Jamendo API terms](https://devportal.jamendo.com/api_terms_of_use).
 
+## Isolated music packages (genre + vocal profile)
+
+Discovery now creates separate search lanes for 12 genre families — Pop, Jazz, Country/Western/Cowboy, Rock, Blues, Soul/R&B, Folk/Acoustic, Hip-Hop/Rap, Electronic/Dance, Reggae, Latin, and Gospel — crossed with four vocal profiles: male lead, female lead, mixed duet, and choir/group. This creates 48 independent discovery routes. Queries include English-language, singer/vocal, genre, and vocal-profile terms; ccMixter also searches paired tags such as `pop+male_vocals` and `jazz+female_vocals`.
+
+Search-lane labels are hints only. The review page requires a human reviewer to listen to the full recording and explicitly select its genre and vocal profile. A result found by a "male pop" query is not automatically classified as male or Pop. Mixed duets and choirs are their own packages and are not merged into solo male/female packages.
+
+Every production track must carry an owner-confirmed `music_genre`, `vocal_profile`, and matching `package_id`. Package IDs use `genre__profile`, for example `pop__male`, `pop__female`, `jazz__male`, `jazz__female`, `country_western__male`, or `country_western__female`. Set the build workflow's `package_id` input to one exact package, or `auto` to choose one package with enough approved music. Even in auto mode, the planner selects one package only; minutes from other genres or vocal profiles never fill its 15-minute requirement. Each video cover, thumbnail, tracklist and upload title is labeled with the selected package.
+
 ## Build safeguards
 
 - The builder uses only manually approved existing recordings in `songs/human/`.
