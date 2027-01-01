@@ -40,6 +40,10 @@ class PlaylistIntelligenceTests(unittest.TestCase):
             "compilation_redistribution_allowed": True,
             "content_type": "vocal_with_instrumental",
             "english_vocals_confirmed": True,
+            "music_genre": "pop",
+            "vocal_profile": "male",
+            "package_id": "pop__male",
+            "package_classification_confirmed_by_owner": True,
         }
 
     def write_manifest(self, tracks):
@@ -67,6 +71,60 @@ class PlaylistIntelligenceTests(unittest.TestCase):
         self.assertEqual(len(report.selected), 2)
         self.assertGreaterEqual(report.selected_duration_seconds, 120)
 
+
+    def test_different_genres_and_vocal_profiles_are_never_combined(self):
+        male_pop = self.add_track("male-pop.mp3", 80, artist="Pop Singer")
+        female_jazz = self.add_track("female-jazz.mp3", 90, artist="Jazz Singer")
+        female_jazz.update({
+            "music_genre": "jazz",
+            "vocal_profile": "female",
+            "package_id": "jazz__female",
+        })
+        self.write_manifest([male_pop, female_jazz])
+        report = build_playlist_report(self.root, target_seconds=150, probe=self.fake_probe)
+        self.assertEqual(report.status, "insufficient_music")
+        self.assertEqual(report.selected_duration_seconds, 90)
+        self.assertEqual(len(report.selected), 1)
+        self.assertEqual(len({item["package_id"] for item in report.selected}), 1)
+        self.assertTrue(any("Other package minutes" in note for note in report.notes))
+
+    def test_auto_selects_one_complete_package_and_does_not_mix(self):
+        male_pop = self.add_track("male-pop-one.mp3", 80, artist="Pop Singer One")
+        male_pop_two = self.add_track("male-pop-two.mp3", 70, artist="Pop Singer Two",
+                                      source="https://archive.org/pop-two")
+        female_jazz = self.add_track("female-jazz.mp3", 170, artist="Jazz Singer")
+        female_jazz.update({
+            "music_genre": "jazz",
+            "vocal_profile": "female",
+            "package_id": "jazz__female",
+        })
+        self.write_manifest([male_pop, male_pop_two, female_jazz])
+        report = build_playlist_report(self.root, target_seconds=150, probe=self.fake_probe)
+        self.assertEqual(report.status, "ready")
+        self.assertEqual({item["package_id"] for item in report.selected}, {"jazz__female"})
+
+    def test_explicit_package_selects_only_that_group(self):
+        male_pop = self.add_track("male-pop.mp3", 140)
+        female_jazz = self.add_track("female-jazz.mp3", 180)
+        female_jazz.update({
+            "music_genre": "jazz",
+            "vocal_profile": "female",
+            "package_id": "jazz__female",
+        })
+        self.write_manifest([male_pop, female_jazz])
+        report = build_playlist_report(
+            self.root, target_seconds=120, probe=self.fake_probe, package="pop__male"
+        )
+        self.assertEqual(report.status, "ready")
+        self.assertEqual({item["package_id"] for item in report.selected}, {"pop__male"})
+
+    def test_mismatched_package_fields_are_rejected(self):
+        track = self.add_track("wrong-package.mp3")
+        track["package_id"] = "jazz__female"
+        self.write_manifest([track])
+        report = build_playlist_report(self.root, target_seconds=30, probe=self.fake_probe)
+        self.assertEqual(report.status, "insufficient_music")
+        self.assertIn("does not match", report.rejected[0]["reason"])
 
     def test_english_vocals_must_be_confirmed_by_listening_not_metadata(self):
         for value in (None, False):
