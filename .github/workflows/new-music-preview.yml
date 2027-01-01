@@ -11,7 +11,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: ai-song-studio-new-preview
+  group: ai-song-studio-new-preview-static
   cancel-in-progress: false
 
 jobs:
