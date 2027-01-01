@@ -190,12 +190,17 @@ def allowed_download_redirect(source_url: str, redirected_url: str) -> bool:
     def is_jamendo(host: str) -> bool:
         return host == "jamendo.com" or host.endswith(".jamendo.com")
 
+    def is_archive(host: str) -> bool:
+        return host == "archive.org" or host.endswith(".archive.org")
+
     if source_host == "upload.wikimedia.org":
         return target_host == "upload.wikimedia.org"
     if is_ccmixter(source_host):
         return is_ccmixter(target_host)
     if is_jamendo(source_host):
         return is_jamendo(target_host)
+    if is_archive(source_host):
+        return is_archive(target_host)
     # Uncommon Ear candidates are admitted only when the original file and
     # credited source page share the same public hostname. Keep redirects there.
     return bool(
@@ -214,6 +219,8 @@ def download(url: str, target: Path, referer: str | None = None) -> None:
         or (parsed.hostname and parsed.hostname.endswith(".ccmixter.org"))
         or parsed.hostname == "jamendo.com"
         or (parsed.hostname and parsed.hostname.endswith(".jamendo.com"))
+        or parsed.hostname == "archive.org"
+        or (parsed.hostname and parsed.hostname.endswith(".archive.org"))
     )
     referer_host = (urlparse(referer or "").hostname or "").lower()
     same_host_source = bool(
@@ -349,6 +356,12 @@ def validate_approval(name: str, item: dict) -> None:
         and (direct_url.hostname == "jamendo.com" or direct_url.hostname.endswith(".jamendo.com"))
         and direct_url.path.startswith("/download/track/")
     )
+    valid_archive_download = (
+        direct_url.scheme == "https"
+        and bool(direct_url.hostname)
+        and (direct_url.hostname == "archive.org" or direct_url.hostname.endswith(".archive.org"))
+        and direct_url.path.startswith("/download/")
+    )
     valid_uncommon_ear_download = (
         str(item.get("discovery_source", "")).strip().casefold() == "uncommon ear"
         and direct_url.scheme == "https"
@@ -370,15 +383,21 @@ def validate_approval(name: str, item: dict) -> None:
         and page_url.hostname == "www.jamendo.com"
         and page_url.path.startswith("/track/")
     )
+    valid_archive_page = (
+        page_url.scheme == "https"
+        and bool(page_url.hostname)
+        and (page_url.hostname == "archive.org" or page_url.hostname.endswith(".archive.org"))
+        and page_url.path.startswith("/details/")
+    )
     valid_uncommon_ear_page = (
         direct_url.scheme == "https"
         and page_url.scheme == "https"
         and bool(page_url.hostname)
         and direct_url.hostname == page_url.hostname
     )
-    if not (valid_wikimedia_download or valid_ccmixter_download or valid_jamendo_download or valid_uncommon_ear_download):
+    if not (valid_wikimedia_download or valid_ccmixter_download or valid_jamendo_download or valid_archive_download or valid_uncommon_ear_download):
         raise UnsupportedSource("Direct audio URL is not an approved source URL")
-    if not (valid_wikimedia_page or valid_ccmixter_page or valid_jamendo_page or valid_uncommon_ear_page):
+    if not (valid_wikimedia_page or valid_ccmixter_page or valid_jamendo_page or valid_archive_page or valid_uncommon_ear_page):
         raise UnsupportedSource("Source page is not an approved source page")
 
     expected_hash = str(item.get("sha256", "")).lower()
