@@ -57,7 +57,7 @@ PROFILE_QUERY_TERMS = {
 GENRE_QUERY_TERMS = {
     "pop": "pop",
     "jazz": "jazz",
-    "country_western": "country western cowboy",
+    "country_western": "cowboy",
     "rock": "rock",
     "blues": "blues",
     "soul_rnb": "soul",
@@ -66,7 +66,7 @@ GENRE_QUERY_TERMS = {
     "electronic_dance": "electronic",
     "reggae": "reggae",
     "latin": "latin",
-    "romantic": "romantic love song",
+    "romantic": "romantic",
 }
 # Only valid, catalog-documented Uncommon Ear genre facet IDs are used.
 UNCOMMON_GENRE_FILTERS = {
