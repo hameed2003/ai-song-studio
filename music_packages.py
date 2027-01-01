@@ -6,6 +6,10 @@ profile after listening to the complete recording.
 from __future__ import annotations
 
 GENRES = {
+    "romantic": {"label": "Romantic / Love Songs",
+                 "search_term": "romantic love song", "ccmixter_tag": "pop",
+                 "keywords": "romantic love-song romantic-ballad love-ballad slow-dance sentimental acoustic-love-song soft-pop wedding-ballad",
+                 "archive_terms": ["romantic", "love song", "romantic ballad", "love ballad", "slow dance", "acoustic love song"]},
     "pop": {"label": "Pop", "search_term": "pop", "ccmixter_tag": "pop",
             "keywords": "pop pop-ballad contemporary-pop indie-pop synth-pop dance-pop",
             "archive_terms": ["pop", "pop ballad", "indie pop", "synth pop", "dance pop"]},
@@ -41,9 +45,6 @@ GENRES = {
     "latin": {"label": "Latin", "search_term": "latin pop salsa", "ccmixter_tag": "latin",
               "keywords": "latin latin-pop salsa bachata latin-ballad",
               "archive_terms": ["latin", "latin pop", "salsa", "bachata"]},
-    "gospel": {"label": "Gospel", "search_term": "gospel spiritual", "ccmixter_tag": "gospel",
-               "keywords": "gospel contemporary-gospel spiritual gospel-song",
-               "archive_terms": ["gospel", "contemporary gospel", "spiritual"]},
 }
 
 VOCAL_PROFILES = {
@@ -91,19 +92,40 @@ def package_label(value: str) -> str:
 
 
 def search_routes() -> list[dict[str, str]]:
-    """One independent English query and exact tag pair per package."""
+    """Prioritize romantic and Western/Cowboy searches without mixing packages."""
     routes = []
-    # Prioritize the two requested solo profiles across every genre first.
-    # Mixed duets and choirs follow as their own distinct packages.
-    for vocal_profile, voice in VOCAL_PROFILES.items():
-        for genre, definition in GENRES.items():
-            routes.append({
-                "package_id": package_id_for(genre, vocal_profile),
-                "genre": genre,
-                "vocal_profile": vocal_profile,
-                "query": f"English {voice['search']} {definition['search_term']} vocals singer {voice['extra_search']} {definition['keywords']}",
-                "ccmixter_tag_query": f"{definition['ccmixter_tag']}+{voice['ccmixter_tag']}",
-                "keyword_expansion": definition["keywords"],
-                "classification_confirmed": False,
-            })
+    preferred_genres = ("romantic", "country_western")
+    solo_profiles = ("male", "female")
+
+    def add_route(genre: str, vocal_profile: str) -> None:
+        definition = GENRES[genre]
+        voice = VOCAL_PROFILES[vocal_profile]
+        routes.append({
+            "package_id": package_id_for(genre, vocal_profile),
+            "genre": genre,
+            "vocal_profile": vocal_profile,
+            "query": (
+                f"English {voice['search']} {definition['search_term']} vocals singer "
+                f"{voice['extra_search']} {definition['keywords']}"
+            ),
+            "ccmixter_tag_query": f"{definition['ccmixter_tag']}+{voice['ccmixter_tag']}",
+            "keyword_expansion": definition["keywords"],
+            "classification_confirmed": False,
+        })
+
+    # First search the requested styles for male and female lead vocals.
+    for genre in preferred_genres:
+        for vocal_profile in solo_profiles:
+            add_route(genre, vocal_profile)
+
+    # Then cover the remaining solo genres, still keeping voice profiles separate.
+    for vocal_profile in solo_profiles:
+        for genre in GENRES:
+            if genre not in preferred_genres:
+                add_route(genre, vocal_profile)
+
+    # Mixed duets and vocal groups remain independent lower-priority packages.
+    for vocal_profile in ("mixed_duet", "choir"):
+        for genre in GENRES:
+            add_route(genre, vocal_profile)
     return routes
