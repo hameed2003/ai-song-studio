@@ -1,20 +1,6 @@
 name: AI Song Studio
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "main.py"
-      - "playlist_intelligence.py"
-      - "import_approved_tracks.py"
-      - "fetch_human_tracks.py"
-      - "approved.json"
-      - "review_page.py"
-      - "visuals.py"
-      - "used_tracks.py"
-      - "upload_youtube.py"
-      - "requirements.txt"
-      - ".github/workflows/daily.yml"
   workflow_dispatch:
   schedule:
     - cron: "0 16 * * *"
@@ -23,8 +9,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: ai-song-studio-${{ github.ref }}
-  cancel-in-progress: true
+  group: ai-song-studio-daily-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -45,7 +31,7 @@ jobs:
       - name: Download and verify owner-approved tracks only
         run: python -u import_approved_tracks.py
       - name: Build unique approved-song compilation
-        run: python -u main.py --record-used "run-${{ github.run_id }}"
+        run: python -u main.py
       - name: Upload validated video and publication credits
         if: success()
         uses: actions/upload-artifact@v4
@@ -59,20 +45,28 @@ jobs:
             output/ffprobe.json
           if-no-files-found: error
           retention-days: 1
-      - name: Remember the songs used in this video
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add used_tracks.json
-          git commit -m "Record songs used in a published video [skip ci]"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
       - name: Upload to YouTube as private
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python -u upload_youtube.py
+      - name: Record tracks only after a confirmed YouTube upload
+        if: success()
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          python -u record_used_tracks.py --run-id "$GITHUB_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add used_tracks.json
+          if git diff --cached --quiet; then
+            echo "No confirmed new tracks to record."
+            exit 0
+          fi
+          git commit -m "Record tracks after successful YouTube upload [skip ci]"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
       - name: Upload build diagnostics
         if: always()
         uses: actions/upload-artifact@v4
