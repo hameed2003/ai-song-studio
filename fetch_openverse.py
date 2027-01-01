@@ -623,7 +623,7 @@ def main() -> None:
                         "audio_screening": screening,
                         "screening_role": "triage_only_not_an_approval_decision",
                         "human_listening_required": True,
-                        "reference_matching": "content_type_only; no genre, tempo, rhythm, language, singer or arrangement matching",
+                        "reference_matching": "package_query_lane_only; genre and vocal profile require human confirmation after listening",
                         "approval_status": "UNREVIEWED - DO NOT PUBLISH",
                     }
                     candidate["metadata_evidence"] = evaluate_candidate_metadata(candidate)
