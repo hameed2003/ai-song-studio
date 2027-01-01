@@ -223,7 +223,7 @@ jobs:
             git fetch origin "$BRANCH_NAME"
             git reset --hard "origin/$BRANCH_NAME"
 
-            python merge_discovery_history.py discovery_history.json /tmp/runner-discovery-history.json --output /tmp/merged-discovery-history.json --disable-source internet_archive
+            python merge_discovery_history.py discovery_history.json /tmp/runner-discovery-history.json --output /tmp/merged-discovery-history.json
             mv /tmp/merged-discovery-history.json discovery_history.json
 
             if [ -f .history-recovery-request ]; then
