@@ -11,9 +11,15 @@ from fetch_openverse import allowed_license, has_vocal_and_instrument_tags, sear
 
 
 class OpenverseDiscoveryTests(unittest.TestCase):
-    def test_english_search_routes_are_prioritized_before_general_vocal_search(self):
-        self.assertIn(("tags", "english"), fetch_openverse.SEARCH_ROUTES[:4])
-        self.assertEqual(fetch_openverse.MAX_SEARCHES, 14)
+    def test_search_routes_separate_genre_and_vocal_profiles(self):
+        routes = fetch_openverse.SEARCH_ROUTES
+        self.assertEqual(fetch_openverse.MAX_SEARCHES, 48)
+        self.assertTrue(all(field == "q" for field, _ in routes))
+        queries = [query.lower() for _, query in routes]
+        self.assertTrue(any("english male pop vocals" in query for query in queries))
+        self.assertTrue(any("english female jazz vocals" in query for query in queries))
+        self.assertTrue(any("country western cowboy" in query for query in queries))
+        self.assertEqual(len(set(queries)), len(queries))
     def test_only_plain_by_cc0_and_pdm_licenses_are_allowed(self):
         cases = [
             ({"license": "by", "license_version": "4.0",
