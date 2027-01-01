@@ -80,7 +80,10 @@ def parse_package_id(value: str) -> tuple[str, str] | None:
 
 
 def package_label(value: str) -> str:
-    parsed = parse_package_id(value)
+    normalized = str(value or "").strip().lower()
+    if normalized in {"", "unknown", "unclassified"}:
+        return "Unclassified / review required"
+    parsed = parse_package_id(normalized)
     if parsed is None:
         return "Automatic single-package selection"
     genre, vocal_profile = parsed
