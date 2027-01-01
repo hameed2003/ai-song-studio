@@ -345,8 +345,8 @@ def main() -> None:
 
     print(
         "Openverse discovery started. Search routes rotate across distinct music "
-        "terms. A query stops after repeated old results; the source stops after "
-        "two empty queries so the workflow can fall back to ccMixter.",
+        "terms. A query stops after repeated old results; the source checks up to "
+        "48 independent package routes (within its time budget) before stopping.",
         flush=True,
     )
     empty_queries = 0
