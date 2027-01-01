@@ -15,8 +15,8 @@ class OpenverseDiscoveryTests(unittest.TestCase):
         queries = [query.lower() for _, query in fetch_openverse.SEARCH_ROUTES]
         self.assertIn("male vocals romantic", queries)
         self.assertIn("female vocals romantic", queries)
-        self.assertIn("male vocals country western cowboy", queries)
-        self.assertIn("female vocals country western cowboy", queries)
+        self.assertIn("male vocals country western", queries)
+        self.assertIn("female vocals country western", queries)
         self.assertFalse(any("gospel" in query or "spiritual" in query for query in queries))
 
     def test_search_routes_separate_genre_and_vocal_profiles(self):
