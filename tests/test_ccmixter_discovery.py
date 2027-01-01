@@ -22,10 +22,18 @@ from fetch_ccmixter import (
 
 
 class CcMixterDiscoveryTests(unittest.TestCase):
-    def test_english_search_routes_are_prioritized(self):
-        rendered = [f"{kind}:{term}".lower() for kind, term in SEARCH_QUERIES[:6]]
-        self.assertIn("search:english vocals", rendered)
-        self.assertIn("search:sung in english", rendered)
+    def test_search_routes_pair_genre_tags_with_vocal_profile_tags(self):
+        rendered = [f"{kind}:{term}".lower() for kind, term in SEARCH_QUERIES]
+        self.assertIn("tags:pop+male_vocals", rendered)
+        self.assertIn("tags:pop+female_vocals", rendered)
+        self.assertIn("tags:jazz+male_vocals", rendered)
+        self.assertIn("tags:country+female_vocals", rendered)
+
+    def test_recent_search_routes_use_expanded_english_package_queries(self):
+        rendered = [term.lower() for kind, term in RECENT_SEARCH_QUERIES if kind == "search"]
+        self.assertTrue(any("english male pop vocals" in term for term in rendered))
+        self.assertTrue(any("english female jazz vocals" in term for term in rendered))
+        self.assertEqual(len(RECENT_SEARCH_QUERIES), len(SEARCH_QUERIES))
 
     def test_community_engagement_preserves_only_source_returned_counters(self):
         evidence = community_engagement(
