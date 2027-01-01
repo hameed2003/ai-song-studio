@@ -31,6 +31,10 @@ class MusicPackageTests(unittest.TestCase):
                             for route in routes if route["vocal_profile"] == "male"))
         self.assertTrue(all(route["ccmixter_tag_query"].endswith("+female_vocals")
                             for route in routes if route["vocal_profile"] == "female"))
+        self.assertTrue(all("male vocalist" in route["query"].lower()
+                            for route in routes if route["vocal_profile"] == "male"))
+        self.assertTrue(all("female vocalist" in route["query"].lower()
+                            for route in routes if route["vocal_profile"] == "female"))
 
     def test_search_priority_covers_male_and_female_profiles_before_mixed_groups(self):
         routes = search_routes()
