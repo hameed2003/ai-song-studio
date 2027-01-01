@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import used_tracks
-from fetch_human_tracks import allowed_license, validate_approval
+from fetch_human_tracks import allowed_license, is_public_source_host, validate_approval
 
 ROOT = Path(__file__).resolve().parent
 
@@ -48,8 +48,7 @@ def audit(root: Path, directory: Path) -> dict:
                     or (
                         str(item.get("discovery_source", "")).strip().casefold() == "uncommon ear"
                         and host == (urlparse(str(item.get("page_url", ""))).hostname or "").lower()
-                        and host not in {"localhost"}
-                        and not host.endswith((".local", ".internal", ".localhost"))
+                        and is_public_source_host(host)
                     )
                 )
             )
