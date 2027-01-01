@@ -22,14 +22,15 @@ from urllib.parse import urlparse
 from discovery_history import DiscoveryHistory
 from license_labels import canonical_license_name, normalize_license_url
 from candidate_evidence import evaluate_candidate_metadata
+from music_packages import search_routes as music_package_search_routes
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
 API = "https://api.openverse.org/v1/audio/"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
-MAX_NEW_CANDIDATES = 16
-MAX_SEARCHES = 14
+MAX_NEW_CANDIDATES = 24
+MAX_PER_SEARCH_ROUTE = 1
 MAX_PAGES_PER_QUERY = int(os.environ.get("OPENVERSE_MAX_PAGES_PER_QUERY", "12"))
 MAX_DUPLICATE_STREAK = 10
 MAX_EMPTY_QUERIES = 4
@@ -43,27 +44,12 @@ SCREEN_TIMEOUT_SECONDS = 45
 DISCOVERY_POLICY_VERSION = 3
 SUPPORTED_FORMATS = {"mp3", "ogg", "oga", "flac", "wav", "m4a", "aac"}
 
-# Openverse supports separate field search for tags/title/creator; q must not
-# be combined with those fields. Single-tag routes reduce false-empty searches.
-# Queries describe content type only, never the user's preferred genre or style.
-SEARCH_ROUTES = [
-    # English-focused queries first; language is still verified by listening.
-    ("tags", "english"),
-    ("tags", "english vocals"),
-    ("q", "english song vocals"),
-    ("q", "sung in english"),
-    ("tags", "vocal"),
-    ("tags", "vocals"),
-    ("tags", "singing"),
-    ("tags", "singer"),
-    ("tags", "female vocal"),
-    ("tags", "male vocal"),
-    ("tags", "choir"),
-    ("q", "vocal"),
-    ("q", "singing"),
-    ("q", "song"),
-]
-
+# Independent package-oriented routes. Query terms prioritize a style and a
+# lead-vocal profile, but they remain hints only until a person listens.
+PACKAGE_SEARCH_ROUTES = music_package_search_routes()
+SEARCH_ROUTES = [("q", route["query"]) for route in PACKAGE_SEARCH_ROUTES]
+MAX_SEARCHES = len(SEARCH_ROUTES)
+ROUTE_HINTS = {route["query"]: route for route in PACKAGE_SEARCH_ROUTES}
 VOCAL_TAGS = {
     "vocal", "vocals", "singing", "singer",
     "female vocal", "male vocal", "female vocals", "male vocals",
@@ -345,6 +331,7 @@ def main() -> None:
     empty_queries = 0
 
     for search_field, query in SEARCH_ROUTES[:MAX_SEARCHES]:
+        added_in_route = 0
         if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline:
             break
         try:
@@ -379,7 +366,7 @@ def main() -> None:
         stop_source = False
         page_signatures = set()
         for page in range(1, pages_to_scan + 1):
-            if added >= MAX_NEW_CANDIDATES or time.monotonic() >= deadline:
+            if added >= MAX_NEW_CANDIDATES or added_in_route >= MAX_PER_SEARCH_ROUTE or time.monotonic() >= deadline:
                 break
             if page == 1:
                 results = first_page
@@ -618,6 +605,10 @@ def main() -> None:
                         "attributed_creator": creator,
                         "discovery_source": "Openverse",
                         "discovery_query": query,
+                        "discovery_lane_hint": {
+                            **ROUTE_HINTS.get(query, {}),
+                            "classification_confirmed": False,
+                        },
                         "discovery_tags": tags,
                         "page_url": landing_url,
                         "direct_url": direct_url,
@@ -648,6 +639,7 @@ def main() -> None:
                     )
                     history.save()
                     added += 1
+                    added_in_route += 1
                     print(
                         f"Quarantined Openverse {added}/{MAX_NEW_CANDIDATES}: {title} "
                         f"({actual_duration / 60:.2f} min; license={license_code}; "
