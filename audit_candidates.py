@@ -46,7 +46,8 @@ def audit(root: Path, directory: Path) -> dict:
                         and direct.path.startswith("/download/track/")
                     )
                     or (
-                        host == (urlparse(str(item.get("page_url", ""))).hostname or "").lower()
+                        str(item.get("discovery_source", "")).strip().casefold() == "uncommon ear"
+                        and host == (urlparse(str(item.get("page_url", ""))).hostname or "").lower()
                         and host not in {"localhost"}
                         and not host.endswith((".local", ".internal", ".localhost"))
                     )
