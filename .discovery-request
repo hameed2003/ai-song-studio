@@ -13,3 +13,5 @@ Only collect complete original audio files with supported formats and source/rig
 All results remain quarantined. Metadata, API flags, and automated scores are review aids only. Require human listening to confirm a complete English vocal performance with instrumental backing, followed by recording/composition/sample-chain rights review and explicit owner approval. Reject non-commercial, ShareAlike, unknown, or unverified license records from the monetized-production candidate pool. No loops, no re-use, no fabricated approval, and no automatic production import.
 
 At the end, rebuild the review page, source health report, audit report, discovery history backup, and 900-second unused-approved-capacity report. Report candidate counts by discovery lane where available, but do not infer or confirm the actual genre or voice until human review.
+
+After discovery, create local 25-second listening previews for the top 40 quarantined candidates and include them in the compact review artifact. Keep full original audio and approval state unchanged. Preview generation failures must not stop discovery or falsely approve a candidate.
