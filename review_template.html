@@ -38,8 +38,34 @@ const existing = __APPROVED__;
 const performers = new Map();
 const rightsNotes = new Map();
 const packageFields = new Map();
+const religiousTerms = [
+  "gospel", "hymn", "hymns", "hymnal", "worship", "praise and worship",
+  "prayer", "prayers", "praying", "psalm", "psalms", "psalter",
+  "church", "christian", "christianity", "jesus", "christ", "god", "lord",
+  "mass", "sanctus", "credo", "agnus dei", "kyrie", "requiem",
+  "ave maria", "gloria in excelsis", "hallelujah", "hosanna",
+  "sacred music", "sacred song", "spiritual", "liturgical", "liturgy",
+  "religious", "religion", "bible", "scripture"
+];
+function metadataText(value) {
+  if (value === null || value === undefined) return [];
+  if (Array.isArray(value)) return value.flatMap(metadataText);
+  if (typeof value === "object") return Object.values(value).flatMap(metadataText);
+  return [String(value)];
+}
+function religiousContentMatches(item) {
+  const fields = [
+    item.title, item.lyrics, item.description, item.album, item.genre, item.genres,
+    item.discovery_tags, item.source_page_tags, item.source_category,
+    item.discovery_category, item.categories, item.archive_item_title
+  ];
+  const text = fields.flatMap(metadataText).join(" ").toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ").trim();
+  return religiousTerms.filter(term => (" " + text + " ").includes(" " + term + " "));
+}
 function importable(item) {
   try {
+    if (religiousContentMatches(item).length) return false;
     const d = new URL(item.direct_url), p = new URL(item.page_url);
     if (d.protocol !== "https:" || p.protocol !== "https:") return false;
     const jamendo = h => h === "jamendo.com" || h.endsWith(".jamendo.com");
@@ -293,7 +319,7 @@ for (const [name, track] of orderedEntries) {
     ["rock", "Rock"], ["blues", "Blues"], ["soul_rnb", "Soul / R&B"],
     ["folk", "Folk / Acoustic"], ["hip_hop", "Hip-Hop / Rap"],
     ["electronic_dance", "Electronic / Dance"], ["reggae", "Reggae"],
-    ["latin", "Latin"], ["gospel", "Gospel"]
+    ["latin", "Latin"], ["romantic", "Romantic / Love Songs"]
   ];
   genreOptions.forEach(([value, label]) => genreSelect.add(new Option(label, value)));
   genreLabel.append(genreSelect);
@@ -323,6 +349,7 @@ for (const [name, track] of orderedEntries) {
   addCheck(card, "human_reviewed", "استمعت للتسجيل وتأكدت أنه تسجيل كامل وليس عينة أو كلاماً.");
   addCheck(card, "vocal_with_instrumental", "يوجد غناء بشري مع مرافقة موسيقية واضحة (ليس أكابيلا وليس موسيقى فقط).");
   addCheck(card, "english_vocals_confirmed", "تأكدت بالاستماع أن كلمات الغناء باللغة الإنجليزية، وليس اعتماداً على العنوان أو الوسوم.");
+  addCheck(card, "non_religious_content_confirmed", "استمعت للأغنية وتأكدت أنها لا تحتوي كلمات أو موضوعاً دينياً واضحاً.");
   addCheck(card, "commercial_use_allowed", "تحققت أن الترخيص يسمح بالاستخدام التجاري.");
   addCheck(card, "compilation_redistribution_allowed", "تحققت أن الترخيص يسمح بإعادة النشر ضمن تجميعة موسيقية.");
   addCheck(card, "rights_reviewed", "راجعت حقوق التسجيل والتأليف وأذونات العينات/المقاطع المستخدمة إن وجدت.");
@@ -343,12 +370,20 @@ for (const [name, track] of orderedEntries) {
   card.append(performerLabel);
   performers.set(name, performer);
 
-  if (!importable(track)) {
+  const religiousMatches = religiousContentMatches(track);
+  if (religiousMatches.length) {
+    const blocked = document.createElement("p");
+    blocked.className = "meta";
+    blocked.textContent = "مستبعد تلقائياً بسبب مؤشرات دينية واضحة في بيانات المصدر: " +
+      religiousMatches.join("، ");
+    card.append(blocked);
+    card.querySelectorAll("input, select, textarea").forEach(input => { input.disabled = true; });
+  } else if (!importable(track)) {
     const blocked = document.createElement("p");
     blocked.className = "meta";
     blocked.textContent = "لا يمكن اعتماد هذا الملف: مصدر التنزيل غير مدعوم في الإنتاج.";
     card.append(blocked);
-    Object.values(controls.get(name)).forEach(input => { input.disabled = true; });
+    card.querySelectorAll("input, select, textarea").forEach(input => { input.disabled = true; });
   }
   list.append(card);
 }
@@ -359,6 +394,7 @@ document.getElementById("save").addEventListener("click", () => {
   const missingRightsBasis = [];
   const missingPackageFields = [];
   for (const [name, item] of Object.entries(data)) {
+    if (religiousContentMatches(item).length) continue;
     const checks = controls.get(name);
     if (Object.values(checks).every(input => input.checked && !input.disabled)) {
       const performer = performers.get(name).value.trim();
@@ -380,6 +416,7 @@ document.getElementById("save").addEventListener("click", () => {
         approved: true,
         human_reviewed: true,
         english_vocals_confirmed: true,
+        non_religious_content_confirmed: true,
         rights_verified: true,
         rights_reviewed: true,
         rights_review_basis: rightsBasis,
