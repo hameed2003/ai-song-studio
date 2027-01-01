@@ -47,8 +47,52 @@ REQUEST_TIMEOUT = 20
 DOWNLOAD_TIMEOUT = 75
 ALLOWED_LICENSE_IDS = {"cc0", "cc-by-3.0", "cc-by-4.0"}
 PACKAGE_SEARCH_ROUTES = music_package_search_routes()
-SEARCH_ROUTES = tuple((route["query"], "good") for route in PACKAGE_SEARCH_ROUTES)
-ROUTE_HINTS = {route["query"]: route for route in PACKAGE_SEARCH_ROUTES}
+PROFILE_QUERY_TERMS = {
+    "male": "male vocals",
+    "female": "female vocals",
+    "mixed_duet": "duet vocals",
+    "choir": "choir vocals",
+}
+GENRE_QUERY_TERMS = {
+    "pop": "pop",
+    "jazz": "jazz",
+    "country_western": "country",
+    "rock": "rock",
+    "blues": "blues",
+    "soul_rnb": "soul",
+    "folk": "folk",
+    "hip_hop": "hip hop",
+    "electronic_dance": "electronic",
+    "reggae": "reggae",
+    "latin": "latin",
+    "gospel": "gospel",
+}
+# Only valid, catalog-documented Uncommon Ear genre facet IDs are used.
+UNCOMMON_GENRE_FILTERS = {
+    "jazz": "jazz",
+    "rock": "rock",
+    "blues": "blues",
+    "folk": "folk",
+    "hip_hop": "hip-hop",
+    "electronic_dance": "electronic",
+}
+
+
+def uncommon_ear_query_for_route(route: dict) -> str:
+    """Use a short query; the API recommends short q strings rather than synonym dumps."""
+    genre = GENRE_QUERY_TERMS[route["genre"]]
+    profile = PROFILE_QUERY_TERMS[route["vocal_profile"]]
+    return f"{genre} {profile}"
+
+
+SEARCH_ROUTES = tuple(
+    (uncommon_ear_query_for_route(route), "any")
+    for route in PACKAGE_SEARCH_ROUTES
+)
+ROUTE_HINTS = {
+    uncommon_ear_query_for_route(route): route
+    for route in PACKAGE_SEARCH_ROUTES
+}
 MIN_REQUEST_INTERVAL = 3.1  # Stay below the documented 20 requests/minute free-tier limit.
 _LAST_REQUEST_AT = 0.0
 
@@ -185,29 +229,40 @@ def candidate_tags(track: dict) -> dict:
     return tags if isinstance(tags, dict) else {}
 
 
+def build_search_params(query: str, quality: str = "any", cursor: str | None = None) -> dict:
+    """Build documented Uncommon Ear filters while retaining locally checked guardrails."""
+    params = {
+        "q": query,
+        "kind": "music",
+        "length": "s,m,l",
+        "instrument": "vocals",
+        "loops": "false",
+        "quality": quality,
+        "commercial": "true",
+        "share_alike": "false",
+        "sort": "best",
+        "limit": "50",
+        "fields": (
+            "id,title,artist,kind,duration_s,tags,license,terms,attribution,"
+            "credit_line,source_page,preview_url,original_url,page_url"
+        ),
+    }
+    route = ROUTE_HINTS.get(query)
+    if route:
+        genre_filter = UNCOMMON_GENRE_FILTERS.get(route["genre"])
+        if genre_filter:
+            params["genre"] = genre_filter
+    if cursor:
+        params["cursor"] = cursor
+    return params
+
+
 def query_routes(api_key: str, query: str, quality: str, deadline: float):
     cursor = None
     for page in range(1, MAX_PAGES_PER_QUERY + 1):
         if time.monotonic() >= deadline:
             return
-        params = {
-            "q": query,
-            "kind": "music",
-            "length": "m,l",
-            "instrument": "vocals",
-            "loops": "false",
-            "quality": quality,
-            "commercial": "true",
-            "share_alike": "false",
-            "sort": "best",
-            "limit": "50",
-            "fields": (
-                "id,title,artist,kind,duration_s,tags,license,terms,attribution,"
-                "credit_line,source_page,preview_url,original_url,page_url"
-            ),
-        }
-        if cursor:
-            params["cursor"] = cursor
+        params = build_search_params(query, quality, cursor)
         payload = api_request(params, api_key)
         tracks = [item for item in payload["tracks"] if isinstance(item, dict)]
         print(

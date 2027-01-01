@@ -183,6 +183,27 @@ jobs:
         continue-on-error: true
         run: python -u candidate_previews.py --limit 40
 
+      - name: Ensure candidate preview diagnostics exist
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = Path("output/candidate_preview_report.json")
+          if not report.exists():
+              report.parent.mkdir(parents=True, exist_ok=True)
+              report.write_text(json.dumps({
+                  "status": "unavailable",
+                  "reason": "Preview step did not produce a diagnostics report.",
+                  "created": 0,
+                  "reused": 0,
+                  "failed": 0,
+                  "by_source": {},
+                  "human_listening_required": True,
+                  "approval_status_unchanged": True
+              }, indent=2) + "\n", encoding="utf-8")
+          PY
+
       - name: Calculate approved unused minutes and remaining gap
         if: always()
         continue-on-error: true
@@ -275,5 +296,6 @@ jobs:
             output/music_quality_report.json
             output/production_capacity.json
             output/source_health.json
+            output/candidate_preview_report.json
           if-no-files-found: error
           retention-days: 7

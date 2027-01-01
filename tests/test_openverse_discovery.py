@@ -16,10 +16,12 @@ class OpenverseDiscoveryTests(unittest.TestCase):
         self.assertEqual(fetch_openverse.MAX_SEARCHES, 48)
         self.assertTrue(all(field == "q" for field, _ in routes))
         queries = [query.lower() for _, query in routes]
-        self.assertTrue(any("english male pop vocals" in query for query in queries))
-        self.assertTrue(any("english female jazz vocals" in query for query in queries))
-        self.assertTrue(any("country western cowboy" in query for query in queries))
+        self.assertIn("male vocals pop", queries)
+        self.assertIn("female vocals jazz", queries)
+        self.assertTrue(any("male vocals country" in query for query in queries))
         self.assertEqual(len(set(queries)), len(queries))
+        self.assertEqual(fetch_openverse.MAX_EMPTY_QUERIES, 48)
+        self.assertTrue(all(len(query.split()) <= 4 for query in queries))
     def test_only_plain_by_cc0_and_pdm_licenses_are_allowed(self):
         cases = [
             ({"license": "by", "license_version": "4.0",

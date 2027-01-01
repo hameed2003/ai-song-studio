@@ -22,7 +22,7 @@ from urllib.parse import urlparse
 from discovery_history import DiscoveryHistory
 from license_labels import canonical_license_name, normalize_license_url
 from candidate_evidence import evaluate_candidate_metadata
-from music_packages import search_routes as music_package_search_routes
+from music_packages import GENRES, VOCAL_PROFILES, search_routes as music_package_search_routes
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -33,7 +33,7 @@ MAX_NEW_CANDIDATES = 24
 MAX_PER_SEARCH_ROUTE = 1
 MAX_PAGES_PER_QUERY = int(os.environ.get("OPENVERSE_MAX_PAGES_PER_QUERY", "12"))
 MAX_DUPLICATE_STREAK = 10
-MAX_EMPTY_QUERIES = 4
+MAX_EMPTY_QUERIES = 48
 MAX_BYTES = 50 * 1024 * 1024
 MIN_SECONDS = 60
 MAX_SECONDS = 900
@@ -47,9 +47,30 @@ SUPPORTED_FORMATS = {"mp3", "ogg", "oga", "flac", "wav", "m4a", "aac"}
 # Independent package-oriented routes. Query terms prioritize a style and a
 # lead-vocal profile, but they remain hints only until a person listens.
 PACKAGE_SEARCH_ROUTES = music_package_search_routes()
-SEARCH_ROUTES = [("q", route["query"]) for route in PACKAGE_SEARCH_ROUTES]
+
+
+def openverse_query_for_route(route: dict) -> str:
+    """Keep Openverse full-text queries short; long synonym strings over-constrain results."""
+    profile_terms = {
+        "male": "male vocals",
+        "female": "female vocals",
+        "mixed_duet": "duet vocals",
+        "choir": "choir vocals",
+    }
+    voice = profile_terms[route["vocal_profile"]]
+    genre = GENRES[route["genre"]]["ccmixter_tag"].replace("_", " ")
+    return " ".join((voice, genre))
+
+
+SEARCH_ROUTES = [
+    ("q", openverse_query_for_route(route))
+    for route in PACKAGE_SEARCH_ROUTES
+]
 MAX_SEARCHES = len(SEARCH_ROUTES)
-ROUTE_HINTS = {route["query"]: route for route in PACKAGE_SEARCH_ROUTES}
+ROUTE_HINTS = {
+    openverse_query_for_route(route): route
+    for route in PACKAGE_SEARCH_ROUTES
+}
 VOCAL_TAGS = {
     "vocal", "vocals", "singing", "singer",
     "female vocal", "male vocal", "female vocals", "male vocals",
@@ -324,8 +345,8 @@ def main() -> None:
 
     print(
         "Openverse discovery started. Search routes rotate across distinct music "
-        "terms. A query stops after repeated old results; the source stops after "
-        "two empty queries so the workflow can fall back to ccMixter.",
+        "terms. A query stops after repeated old results; the source checks up to "
+        "48 independent package routes (within its time budget) before stopping.",
         flush=True,
     )
     empty_queries = 0

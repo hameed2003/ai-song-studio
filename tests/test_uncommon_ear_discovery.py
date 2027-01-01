@@ -10,6 +10,7 @@ from fetch_uncommon_ear import (
     candidate_tags,
     SEARCH_ROUTES,
     MIN_REQUEST_INTERVAL,
+    build_search_params,
 )
 
 
@@ -39,11 +40,27 @@ class UncommonEarDiscoveryTests(unittest.TestCase):
     def test_search_routes_cover_separate_genre_and_vocal_packages(self):
         self.assertEqual(len(SEARCH_ROUTES), 48)
         queries = [query.lower() for query, quality in SEARCH_ROUTES]
-        self.assertTrue(any("english male pop vocals" in query for query in queries))
-        self.assertTrue(any("english female jazz vocals" in query for query in queries))
-        self.assertTrue(any("country western cowboy" in query for query in queries))
+        self.assertIn("pop male vocals", queries)
+        self.assertIn("jazz female vocals", queries)
+        self.assertIn("country male vocals", queries)
         self.assertEqual(len(set(queries)), len(queries))
+        self.assertEqual({quality for _, quality in SEARCH_ROUTES}, {"any"})
+        self.assertTrue(all(len(query.split()) <= 4 for query in queries))
         self.assertGreaterEqual(MIN_REQUEST_INTERVAL, 3.0)
+
+    def test_search_params_include_valid_facets_and_keep_unscored_tracks(self):
+        params = build_search_params("rock male vocals", "any")
+        self.assertEqual(params["quality"], "any")
+        self.assertEqual(params["genre"], "rock")
+        self.assertEqual(params["instrument"], "vocals")
+        self.assertEqual(params["length"], "s,m,l")
+        self.assertEqual(params["commercial"], "true")
+        self.assertEqual(params["share_alike"], "false")
+        self.assertEqual(params["limit"], "50")
+
+    def test_search_params_do_not_invent_unsupported_genre_facets(self):
+        params = build_search_params("pop male vocals", "any")
+        self.assertNotIn("genre", params)
 
     def test_verified_cc_by_commercial_non_sharealike_is_accepted(self):
         self.assertTrue(verified_commercial_license(self.make_track()))
