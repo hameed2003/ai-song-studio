@@ -1,7 +1,7 @@
-"""Verify that the OAuth identity can see a specific private YouTube upload.
+"""Verify OAuth channel identity and, optionally, ownership of a private upload.
 
-No token or client secret is printed. The video ID is read from the request
-marker file and API results are reduced to channel/video ownership diagnostics.
+The request marker contains a YouTube video ID. Use "CHANNEL_ONLY" to verify
+only the authenticated channel after refreshing the OAuth token.
 """
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from pathlib import Path
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 API_ROOT = "https://www.googleapis.com/youtube/v3"
+EXPECTED_CHANNEL_ID = "UCCblwCB1hFYAA7ahaouJtLw"
 ROOT = Path(__file__).resolve().parent
 REQUEST = ROOT / ".youtube-verify-request"
 
@@ -35,6 +36,11 @@ def request_json(url: str, *, method: str = "GET", data: bytes | None = None,
                 for item in errors.get("errors", [])
                 if isinstance(item, dict)
             ]
+            if exc.code == 403 and "insufficientPermissions" in reasons:
+                raise RuntimeError(
+                    "OAuth token lacks youtube.readonly. Re-authorize with BOTH "
+                    "youtube.upload and youtube.readonly scopes."
+                ) from exc
             raise RuntimeError(
                 f"YouTube API HTTP {exc.code}: {message}; reasons={reasons}"
             ) from exc
@@ -48,8 +54,9 @@ def main() -> int:
     if missing:
         raise RuntimeError("Missing required GitHub secrets: " + ", ".join(missing))
 
-    video_id = REQUEST.read_text(encoding="utf-8").strip().split()[0]
-    if not video_id or len(video_id) > 64:
+    marker = REQUEST.read_text(encoding="utf-8").strip()
+    video_id = "" if marker.upper() == "CHANNEL_ONLY" else (marker.split()[0] if marker else "")
+    if video_id and len(video_id) > 64:
         raise RuntimeError("Verification marker must contain a valid YouTube video ID.")
 
     form = urllib.parse.urlencode({
@@ -70,13 +77,22 @@ def main() -> int:
     query = urllib.parse.urlencode({"part": "id,snippet", "mine": "true"})
     channels = request_json(f"{API_ROOT}/channels?{query}", headers=headers)
     items = channels.get("items", [])
-    if not items:
+    if len(items) != 1:
         raise RuntimeError(
-            "OAuth login returned no YouTube channel. Check which Google/Brand account authorized OAuth."
+            f"OAuth returned {len(items)} YouTube channels; expected exactly one selected channel."
         )
     channel = items[0]
     channel_id = str(channel.get("id", ""))
     channel_title = str(channel.get("snippet", {}).get("title", ""))
+    print(f"AUTHENTICATED_CHANNEL: {channel_title} ({channel_id})")
+    print(f"EXPECTED_CHANNEL_ID: {EXPECTED_CHANNEL_ID}")
+    if channel_id != EXPECTED_CHANNEL_ID:
+        print("RESULT: WRONG CHANNEL — no upload should be attempted.")
+        return 4
+
+    if not video_id:
+        print("RESULT: VERIFIED — OAuth targets the requested channel.")
+        return 0
 
     video_query = urllib.parse.urlencode({
         "part": "id,snippet,status",
@@ -85,26 +101,23 @@ def main() -> int:
     videos = request_json(f"{API_ROOT}/videos?{video_query}", headers=headers)
     video_items = videos.get("items", [])
     if not video_items:
-        print("RESULT: The authenticated OAuth channel cannot see this video ID.")
-        print(f"AUTHENTICATED_CHANNEL: {channel_title} ({channel_id})")
+        print("RESULT: The authenticated channel cannot see this video ID.")
         print(f"VIDEO_ID: {video_id}")
-        print("LIKELY_CAUSE: Different Google/Brand account, or video is not available to this OAuth identity.")
         return 2
 
     video = video_items[0]
     snippet = video.get("snippet", {})
     status = video.get("status", {})
     owner_id = str(snippet.get("channelId", ""))
-    print(f"AUTHENTICATED_CHANNEL: {channel_title} ({channel_id})")
     print(f"VIDEO_ID: {video_id}")
     print(f"VIDEO_TITLE: {snippet.get('title', '')}")
     print(f"VIDEO_CHANNEL_ID: {owner_id}")
     print(f"PRIVACY_STATUS: {status.get('privacyStatus', 'unknown')}")
     print(f"UPLOAD_STATUS: {status.get('uploadStatus', 'unknown')}")
-    if owner_id != channel_id:
-        print("RESULT: MISMATCH — uploaded video belongs to a different channel.")
+    if owner_id != EXPECTED_CHANNEL_ID:
+        print("RESULT: MISMATCH — video belongs to a different channel.")
         return 3
-    print("RESULT: VERIFIED — video belongs to the authenticated channel.")
+    print("RESULT: VERIFIED — video belongs to the intended channel.")
     return 0
 
 
