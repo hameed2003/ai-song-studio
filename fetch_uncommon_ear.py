@@ -263,8 +263,6 @@ def query_routes(api_key: str, query: str, quality: str, deadline: float):
         if time.monotonic() >= deadline:
             return
         params = build_search_params(query, quality, cursor)
-        if cursor:
-            params["cursor"] = cursor
         payload = api_request(params, api_key)
         tracks = [item for item in payload["tracks"] if isinstance(item, dict)]
         print(
