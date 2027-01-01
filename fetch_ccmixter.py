@@ -1,9 +1,9 @@
 """Discover varied, commercially usable ccMixter songs for human review.
 
-The only required content property is audible singing with instrumental backing.
-Genre, tempo, rhythm, language, singer and arrangement are intentionally NOT
-matched to the user's reference song. YAMNet is disabled after failed positive-control calibration: it never decides
-whether a candidate is a song and never deletes a validly licensed download.
+Searches are split into genre and vocal-profile lanes using paired tags and text
+queries. These are discovery hints only; actual genre and lead-vocal profile must
+be confirmed by a human after listening to the complete recording. YAMNet is disabled
+after failed positive-control calibration: it never decides whether a candidate is a song.
 """
 from __future__ import annotations
 
@@ -399,8 +399,8 @@ def main() -> None:
     seen_this_run: set[str] = set()
 
     print(
-        "ccMixter diverse song discovery started. Required content: clear singing "
-        "with instrumental accompaniment; no style matching. Previously searched IDs "
+        "ccMixter package-lane discovery started. Required content: clear singing "
+        "with instrumental accompaniment; style and voice search terms are hints only. Previously searched IDs "
         "and known recordings are skipped using the persistent ledger.",
         flush=True,
     )
