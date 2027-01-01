@@ -268,19 +268,14 @@ def main():
     actual_total = sum(x["normalized_duration_seconds"] for x in normalized)
     cover = create_cover(normalized, actual_total)
     mp4 = OUT / "NEW_song_compilation_preview.mp4"
-    filter_graph = (
-        "[0:v]scale=1920:1080,format=rgba[base];"
-        "[1:a]showspectrum=s=1580x330:mode=combined:color=rainbow:slide=scroll:scale=log:fps=25,"
-        "format=rgba,colorchannelmixer=aa=0.92[spectrum];"
-        "[base][spectrum]overlay=(W-w)/2:620:shortest=1,format=yuv420p[v]"
-    )
+    # Fast, clean 1080p still-cover music video. The cover itself includes
+    # the brand, track count, duration, orbit rings and waveform artwork.
     run([
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
         "-loop", "1", "-framerate", str(FPS), "-i", str(cover),
         "-f", "concat", "-safe", "0", "-i", str(concat),
-        "-filter_complex", filter_graph,
-        "-map", "[v]", "-map", "1:a",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+        "-map", "0:v:0", "-map", "1:a:0",
+        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23",
         "-tune", "stillimage", "-r", str(FPS), "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
         "-t", f"{actual_total:.3f}", "-movflags", "+faststart", str(mp4),
