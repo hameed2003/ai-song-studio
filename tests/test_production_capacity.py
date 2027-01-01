@@ -14,20 +14,16 @@ class ProductionCapacityTests(unittest.TestCase):
         self.assertEqual(result["approved_unused_seconds"], 1265)
         self.assertEqual(result["candidate_count"], 8)
 
-    def test_review_queue_can_fill_remaining_gap(self):
+    def test_candidate_minutes_need_package_classification_before_counting(self):
         result = capacity_summary(417, 900, target_seconds=900, candidate_count=5)
-        self.assertEqual(result["status"], "review_queue_can_fill_gap")
+        self.assertEqual(result["status"], "review_queue_requires_package_classification")
         self.assertGreater(result["approved_shortfall_minutes"], 0)
-        self.assertGreaterEqual(
-            result["projected_minutes_if_all_candidates_are_reviewed_and_approved"], 15
-        )
+        self.assertEqual(result["quarantined_eligible_minutes"], 15)
+        self.assertNotIn("projected_minutes_if_all_candidates_are_reviewed_and_approved", result)
 
-    def test_more_discovery_is_needed(self):
-        result = capacity_summary(417, 240, target_seconds=900, candidate_count=2)
+    def test_more_discovery_is_needed_when_queue_is_empty(self):
+        result = capacity_summary(417, 0, target_seconds=900, candidate_count=0)
         self.assertEqual(result["status"], "more_discovery_needed")
-        self.assertLess(
-            result["projected_minutes_if_all_candidates_are_reviewed_and_approved"], 15
-        )
 
     def test_candidate_pool_never_counts_bad_hash_or_weak_vocal_metadata(self):
         with tempfile.TemporaryDirectory() as folder:
