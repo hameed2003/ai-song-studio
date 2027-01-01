@@ -52,7 +52,7 @@ def valid_download_url(url: str) -> bool:
     if p.scheme != "https":
         return False
     host = (p.hostname or "").lower()
-    return host == "ccmixter.org" or host.endswith(".ccmixter.org")
+    return host == "upload.wikimedia.org" or host == "ccmixter.org" or host.endswith(".ccmixter.org")
 
 def download(url: str, target: Path, expected_hash: str = "") -> None:
     if not valid_download_url(url):
@@ -64,10 +64,12 @@ def download(url: str, target: Path, expected_hash: str = "") -> None:
     total = 0
     with urllib.request.urlopen(req, timeout=100) as response, target.open("wb") as f:
         final = urlparse(response.geturl())
-        if final.scheme != "https" or not (
-            final.hostname == "ccmixter.org" or (final.hostname or "").endswith(".ccmixter.org")
-        ):
-            raise ValueError(f"Download redirected outside ccMixter: {response.geturl()}")
+        original_host = (urlparse(url).hostname or "").lower()
+        final_host = (final.hostname or "").lower()
+        same_wikimedia = original_host == "upload.wikimedia.org" and final_host == "upload.wikimedia.org"
+        same_ccmixter = (original_host == "ccmixter.org" or original_host.endswith(".ccmixter.org")) and (final_host == "ccmixter.org" or final_host.endswith(".ccmixter.org"))
+        if final.scheme != "https" or not (same_wikimedia or same_ccmixter):
+            raise ValueError(f"Download redirected outside the original source host: {response.geturl()}")
         while True:
             chunk = response.read(256 * 1024)
             if not chunk:
@@ -150,7 +152,7 @@ def main():
     for row in ranked:
         filename = str(row.get("file", "")).strip()
         item = manifest.get(filename)
-        if not isinstance(item, dict) or not filename.lower().startswith("ccmixter_"):
+        if not isinstance(item, dict) or not filename.lower().startswith("wikimedia_"):
             continue
         title = str(item.get("title") or row.get("title") or "").strip()
         artist = str(item.get("artist") or row.get("artist") or "").strip()
