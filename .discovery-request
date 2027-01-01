@@ -1,3 +1,13 @@
-request_id=2026-12-31-recent-english-vocal-discovery-v2
-Preserve every existing song file, approved.json entry, used-track history, discovery history, and prior video. Three additional tracks have now been personally listened to and approved by the owner, with source-page and upstream-sample CC BY 3.0 evidence recorded in approved.json: Keep Your Worries Away (Zep Hurme), Harmony (wellman), and Probably Shouldn't (J.Lang). Recalculate production capacity from the full preserved approved-unused unique playlist. Continue broad discovery and AudioBox scoring to find enough additional eligible vocal-with-instrumental tracks to cover any remaining shortfall; do not auto-approve anything. Rebuild the compact ranked review bundle and audit all candidates. Do not produce or replace a video unless approved-unused unique audio exceeds 900 seconds and all existing production/QA gates pass. Do not alter main or merge any pull request.
-New discovery instruction: Use both the existing English-specific community-rating searches and the newly added ccMixter date-descending searches restricted to the last 12 months. Keep those discovery lanes distinct; do not present upload recency as popularity. The YouTube Music trend radar is metadata-only and must not be used to download audio or infer reuse rights. Require human confirmation of full English lyrics with instrumental backing and a separate recording/composition rights review before any track is approved.
+Run a broad resilient music discovery cycle.
+
+Preserve approved.json, songs/human, used_tracks.json, all prior MP4s, candidate manifest entries, and discovery history. Never auto-approve or alter prior approvals.
+
+Run every enabled discovery provider independently: Openverse, Internet Archive, Uncommon Ear when its API key is configured, ccMixter, Wikimedia Commons, and Jamendo only when explicit commercial API authorization is configured. A provider error, rate limit, missing optional key, or timeout must be recorded in source_health.json and must not stop any other provider.
+
+Search English-vocal clues first, but keep genre/style discovery broad and diverse. Search multiple queries/pages, rotate routes when pages repeat, retry transient failures with bounded backoff, and continue to other providers after persistent errors. Restore Internet Archive candidates/history; do not disable or prune this source.
+
+Only collect complete original audio files with supported formats and source/rights evidence. Deduplicate by file hash, stable URL, title/creator, and existing history across all providers. Preserve every candidate checkpoint and never discard candidates from a different source. Keep previews separate from original files.
+
+All results remain quarantined. Metadata, API flags, and automated scores are review aids only. Require human listening to confirm a complete English vocal performance with instrumental backing, followed by recording/composition/sample-chain rights review and explicit owner approval. Reject non-commercial, ShareAlike, unknown, or unverified license records from the monetized-production candidate pool. No loops, no re-use, no fabricated approval, and no automatic production import.
+
+At the end, rebuild the review page, source health report, audit report, discovery history backup, and 900-second unused-approved-capacity report.
