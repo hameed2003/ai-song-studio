@@ -8,6 +8,8 @@ from fetch_jamendo import (
     commercial_api_authorized,
     explicitly_false,
     main,
+    SEARCH_TERMS,
+    ROUTE_HINTS,
 )
 
 
@@ -21,6 +23,15 @@ class JamendoDiscoveryTests(unittest.TestCase):
         }
         value.update(overrides)
         return value
+
+    def test_search_terms_cover_independent_genre_and_vocal_packages(self):
+        self.assertEqual(len(SEARCH_TERMS), 48)
+        self.assertEqual(len(set(SEARCH_TERMS)), 48)
+        self.assertTrue(any("English male pop vocals" in term for term in SEARCH_TERMS))
+        self.assertTrue(any("English female jazz vocals" in term for term in SEARCH_TERMS))
+        self.assertTrue(any("country western cowboy" in term for term in SEARCH_TERMS))
+        self.assertEqual(len(ROUTE_HINTS), 48)
+        self.assertFalse(any(route["classification_confirmed"] for route in ROUTE_HINTS.values()))
 
     def test_plain_cc_by_with_explicit_exclusions_is_allowed(self):
         for version in ("2.0", "2.5", "3.0", "4.0"):
