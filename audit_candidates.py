@@ -78,6 +78,11 @@ def audit(root: Path, directory: Path) -> dict:
                  ),
                  "commercial_use_allowed": True,
                  "compilation_redistribution_allowed": True, "content_type": "vocal_with_instrumental",
+                 # These package values are an audit-only simulation of the required
+                 # human classification step; they are never written to the approval file.
+                 "music_genre": "pop", "vocal_profile": "male",
+                 "package_id": "pop__male",
+                 "package_classification_confirmed_by_owner": True,
                  # Explicitly synthetic: this tests whether the source could be imported
                  # after a hypothetical full owner review. It does not approve the candidate.
                  "english_vocals_confirmed": True}
