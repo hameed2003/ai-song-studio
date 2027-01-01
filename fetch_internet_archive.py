@@ -525,6 +525,9 @@ def main() -> None:
                                 "human_listening_required": True,
                                 "approval_status": "UNREVIEWED - DO NOT PUBLISH",
                             }
+                            # Checkpoint after every successful download so a later
+                            # timeout cannot orphan the audio or lose its manifest row.
+                            save_manifest(manifest)
                             history.remember(
                                 "internet_archive", source_id,
                                 title=track_title, creator=creator,

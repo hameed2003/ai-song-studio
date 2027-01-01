@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import used_tracks
-from fetch_human_tracks import allowed_license, validate_approval
+from fetch_human_tracks import allowed_license, is_public_source_host, validate_approval
 
 ROOT = Path(__file__).resolve().parent
 
@@ -44,6 +44,15 @@ def audit(root: Path, directory: Path) -> dict:
                     or (
                         (host == "jamendo.com" or host.endswith(".jamendo.com"))
                         and direct.path.startswith("/download/track/")
+                    )
+                    or (
+                        (host == "archive.org" or host.endswith(".archive.org"))
+                        and direct.path.startswith("/download/")
+                    )
+                    or (
+                        str(item.get("discovery_source", "")).strip().casefold() == "uncommon ear"
+                        and host == (urlparse(str(item.get("page_url", ""))).hostname or "").lower()
+                        and is_public_source_host(host)
                     )
                 )
             )

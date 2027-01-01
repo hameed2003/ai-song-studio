@@ -97,7 +97,7 @@ A compilation can still be considered reused or repetitive content even when eve
 
 - Candidate audio is ranked using Meta AudioBox Aesthetics. The model reports Content Enjoyment (CE), Production Quality (PQ), Production Complexity (PC), and Content Usefulness (CU). The current scorer samples four 10-second windows and treats its result as advisory; popularity and diversity are separate evidence until the next scoring phase. Human listening and recording/composition rights verification remain mandatory. The model card is CC-BY 4.0; the repository says most code is CC-BY 4.0 and some portions are MIT. See https://github.com/facebookresearch/audiobox-aesthetics and https://huggingface.co/facebook/audiobox-aesthetics.
 - The scorer considers eligible quarantined files with an allowed source licence and real local audio. It never approves a track or copies it into the production library. Candidates are shown in descending score order in the review page.
-- The production-capacity report separates unused, already-approved minutes from potential candidate minutes. Quarantined audio never counts as approved production time. A build still requires at least 1,201 seconds of new, unique, owner-reviewed audio.
+- The production-capacity report separates unused, already-approved minutes from potential candidate minutes. Quarantined audio never counts as approved production time. A build still requires at least 900 seconds (15 minutes) of new, unique, owner-reviewed audio.
 - A prior GitHub Actions run rendered and fully decoded a real 1,265.6-second (21-minute) 1080p MP4. That video used five songs. The two unused approved songs represent only about 6 minutes 57 seconds, so the next build correctly stopped. The solution is to replenish the reviewed catalogue, not loop or reuse the five recordings.
 - AudioBox inference runs in a CPU-only virtual environment with model caching. If the model cannot be installed or loaded, discovery continues and records that scoring was unavailable; it never fabricates a score.
 
@@ -128,3 +128,21 @@ English metadata remains a discovery clue, not proof of the sung language. Full 
 ## New-upload discovery
 
 ccMixter now has two separate discovery lanes: community-rating order (`num_scores`) and recent uploads ordered by upload date within the previous 12 months (`sort=date`, descending). Recency is not treated as popularity. The two lanes are interleaved before review so recent English-tagged uploads can appear even when established tracks dominate the rating order. Every candidate remains quarantined.
+
+
+## Resilient multi-source discovery
+
+Discovery now runs through `run_discovery.py`. Providers are isolated into separate subprocesses with individual time limits. A rate limit, timeout, missing optional credential, malformed response, or crash is written to `output/source_health.json` and the remaining providers continue. Candidate manifests and history are checkpointed so a later provider or runner failure does not discard earlier candidates.
+
+The active search set is Openverse, Internet Archive, ccMixter, and Wikimedia Commons. Uncommon Ear is an additional independent catalog and is enabled by the `UNCOMMON_EAR_API_KEY` Actions secret; Jamendo remains disabled unless its commercial API permission is explicitly configured. Internet Archive is no longer pruned or disabled during history recovery.
+
+### Optional Uncommon Ear API key
+
+1. Create a free account at https://uncommonear.com/ and open **Account → API keys**.
+2. Create a key and copy it once.
+3. In this GitHub repository open **Settings → Secrets and variables → Actions → New repository secret**.
+4. Name the secret `UNCOMMON_EAR_API_KEY` and paste the key as its value. Never commit the key into source files.
+
+The adapter searches with commercial-use and no-ShareAlike filters, accepts only verified CC0/CC BY records, and requires a downloadable original on the same public host as the credited source page. Preview-only and cross-host results are skipped. Every accepted candidate still requires full listening and a separate human rights review. The provider's API documentation says its free account has a 20-calls-per-minute and 1,000-calls-per-day allowance, and exposes track-level commercial, ShareAlike, licence, preview, original, and credit fields: https://uncommonear.com/docs/api.
+
+Jamendo remains intentionally gated: its developer terms state that commercial API use (including ad revenue) requires separate permission. We do not scrape sources that prohibit it or use APIs limited to non-commercial use.

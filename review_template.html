@@ -42,14 +42,29 @@ function importable(item) {
     const d = new URL(item.direct_url), p = new URL(item.page_url);
     if (d.protocol !== "https:" || p.protocol !== "https:") return false;
     const jamendo = h => h === "jamendo.com" || h.endsWith(".jamendo.com");
+    const internetArchive =
+      (d.hostname === "archive.org" || d.hostname.endsWith(".archive.org")) &&
+      d.pathname.startsWith("/download/") &&
+      (p.hostname === "archive.org" || p.hostname.endsWith(".archive.org")) &&
+      p.pathname.startsWith("/details/");
+    const uncommonEar =
+      String(item.discovery_source || "").toLowerCase() === "uncommon ear" &&
+      d.hostname === p.hostname &&
+      d.hostname !== "localhost" &&
+      !d.hostname.endsWith(".local") &&
+      !d.hostname.endsWith(".internal") &&
+      !d.hostname.endsWith(".localhost");
     return (d.hostname === "upload.wikimedia.org" ||
             (d.hostname === "ccmixter.org" && d.pathname.startsWith("/content/")) ||
-            (jamendo(d.hostname) && d.pathname.startsWith("/download/track/"))) &&
+            (jamendo(d.hostname) && d.pathname.startsWith("/download/track/")) ||
+            internetArchive || uncommonEar) &&
            (p.hostname === "commons.wikimedia.org" ||
             (p.hostname === "ccmixter.org" && p.pathname.startsWith("/files/")) ||
-            (p.hostname === "www.jamendo.com" && p.pathname.startsWith("/track/")));
+            (p.hostname === "www.jamendo.com" && p.pathname.startsWith("/track/")) ||
+            internetArchive || uncommonEar);
   } catch (error) { return false; }
 }
+
 const list = document.getElementById("list");
 const count = Object.keys(data).length;
 document.getElementById("summary").textContent = "عدد الملفات المرشحة: " + count;
@@ -229,13 +244,22 @@ for (const [name, track] of orderedEntries) {
   source.rel = "noopener noreferrer";
   source.textContent = "فتح صفحة المصدر والترخيص";
   card.append(source);
+  if (track.catalog_page_url) {
+    const catalog = document.createElement("a");
+    catalog.href = track.catalog_page_url;
+    catalog.target = "_blank";
+    catalog.rel = "noopener noreferrer";
+    catalog.style.marginInlineStart = "12px";
+    catalog.textContent = "فتح بطاقة الفهرس";
+    card.append(catalog);
+  }
 
   const audio = document.createElement("audio");
   audio.controls = true;
   audio.preload = "none";
   // Use the source audio URL so the compact review artifact works without bundling
   // hundreds of megabytes of candidate files. Native audio playback needs no CORS fetch.
-  audio.src = track.direct_url || encodeURIComponent(name);
+  audio.src = track.preview_url || track.direct_url || encodeURIComponent(name);
   card.append(audio);
 
   addCheck(card, "human_reviewed", "استمعت للتسجيل وتأكدت أنه تسجيل كامل وليس عينة أو كلاماً.");
