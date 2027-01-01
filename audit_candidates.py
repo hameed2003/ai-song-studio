@@ -45,6 +45,11 @@ def audit(root: Path, directory: Path) -> dict:
                         (host == "jamendo.com" or host.endswith(".jamendo.com"))
                         and direct.path.startswith("/download/track/")
                     )
+                    or (
+                        host == (urlparse(str(item.get("page_url", ""))).hostname or "").lower()
+                        and host not in {"localhost"}
+                        and not host.endswith((".local", ".internal", ".localhost"))
+                    )
                 )
             )
             if not streamable:
