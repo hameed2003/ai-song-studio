@@ -98,7 +98,7 @@ def search_routes() -> list[dict[str, str]]:
                 "package_id": package_id_for(genre, vocal_profile),
                 "genre": genre,
                 "vocal_profile": vocal_profile,
-                "query": f"English {voice['search']} {definition['search_term']} vocals singer",
+                "query": f"English {voice['search']} {definition['search_term']} vocals singer {definition['keywords']}",
                 "ccmixter_tag_query": f"{definition['ccmixter_tag']}+{voice['ccmixter_tag']}",
                 "keyword_expansion": definition["keywords"],
                 "classification_confirmed": False,
