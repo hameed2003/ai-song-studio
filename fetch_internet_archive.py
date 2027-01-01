@@ -19,14 +19,15 @@ from urllib.parse import urlparse
 
 from discovery_history import DiscoveryHistory
 from license_labels import canonical_license_name, normalize_license_url
+from music_packages import GENRES, VOCAL_PROFILES, search_routes as music_package_search_routes
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
 POLICY_VERSION = 2
-MAX_NEW_CANDIDATES = 12
-MAX_ITEMS = 30
+MAX_NEW_CANDIDATES = 24
+MAX_ITEMS = 60
 MAX_FILES_PER_ITEM = 5
 MAX_ATTEMPTS = 45
 MAX_BYTES = 50 * 1024 * 1024
@@ -69,12 +70,31 @@ ARCHIVE_QUERY_EXCLUSIONS = (
     'NOT title:playlist NOT title:audiobook'
 )
 
-SEARCHES = [
-    f'mediatype:audio AND {LICENSE_QUERY} AND (title:song OR subject:song) AND {ARCHIVE_QUERY_EXCLUSIONS}',
-    f'mediatype:audio AND {LICENSE_QUERY} AND (title:singing OR subject:singing OR subject:vocals) AND {ARCHIVE_QUERY_EXCLUSIONS}',
-    f'mediatype:audio AND {LICENSE_QUERY} AND (title:music OR subject:"music") AND {ARCHIVE_QUERY_EXCLUSIONS}',
-    f'mediatype:audio AND {LICENSE_QUERY} AND (title:band OR subject:"vocal music") AND {ARCHIVE_QUERY_EXCLUSIONS}',
-]
+def _archive_field_query(terms: list[str]) -> str:
+    """Search title/subject fields with quoted phrases, not loose single tokens."""
+    unique = list(dict.fromkeys(str(term).strip() for term in terms if str(term).strip()))
+    if not unique:
+        raise ValueError("Archive package query needs at least one search term")
+    return "(" + " OR ".join(
+        f'title:"{term}" OR subject:"{term}"' for term in unique
+    ) + ")"
+
+
+PACKAGE_SEARCH_ROUTES = music_package_search_routes()
+SEARCH_ROUTES = []
+for _route in PACKAGE_SEARCH_ROUTES:
+    _genre_terms = GENRES[_route["genre"]]["archive_terms"]
+    _vocal_terms = VOCAL_PROFILES[_route["vocal_profile"]]["archive_terms"]
+    SEARCH_ROUTES.append({
+        **_route,
+        "query": (
+            f"mediatype:audio AND {LICENSE_QUERY} AND "
+            f"{_archive_field_query(_vocal_terms)} AND "
+            f"{_archive_field_query(_genre_terms)} AND {ARCHIVE_QUERY_EXCLUSIONS}"
+        ),
+    })
+SEARCHES = [route["query"] for route in SEARCH_ROUTES]
+
 
 ARCHIVE_BLOCKED_TERMS = {
     "discourse", "discourses", "lecture", "lectures", "sermon", "sermons",
@@ -336,17 +356,19 @@ def main() -> None:
     }
     seen_in_run: set[str] = set()
     print(
-        "Internet Archive discovery started: persistent history, cross-source "
+        "Internet Archive package-lane discovery started: persistent history, cross-source "
         "deduplication, bounded download and human-listening-only review.",
         flush=True,
     )
 
     stop = False
-    for query_index, query in enumerate(SEARCHES, start=1):
+    for query_index, route in enumerate(SEARCH_ROUTES, start=1):
+        query = route["query"]
+        added_for_route = 0
         if stop or added >= MAX_NEW_CANDIDATES or item_checks >= MAX_ITEMS or time.monotonic() >= deadline:
             break
         for page in (1, 2):
-            if added >= MAX_NEW_CANDIDATES or item_checks >= MAX_ITEMS or time.monotonic() >= deadline:
+            if added >= MAX_NEW_CANDIDATES or item_checks >= MAX_ITEMS or added_for_route >= 1 or time.monotonic() >= deadline:
                 break
             try:
                 docs = search_page(query, page)
@@ -362,7 +384,7 @@ def main() -> None:
                 break
 
             for doc in docs:
-                if added >= MAX_NEW_CANDIDATES or item_checks >= MAX_ITEMS or time.monotonic() >= deadline:
+                if added >= MAX_NEW_CANDIDATES or item_checks >= MAX_ITEMS or added_for_route >= 1 or time.monotonic() >= deadline:
                     break
                 identifier = clean(doc.get("identifier"))
                 if not identifier or identifier in seen_in_run:
@@ -525,6 +547,12 @@ def main() -> None:
                                 "archive_item_title": item_title,
                                 "discovery_source": "Internet Archive",
                                 "discovery_query": f"route={query_index}:page={page}",
+                                "discovery_lane_hint": {
+                                    key: route.get(key) for key in (
+                                        "package_id", "genre", "vocal_profile",
+                                        "keyword_expansion",
+                                    )
+                                } | {"classification_confirmed": False},
                                 "archive_identifier": identifier,
                                 "archive_file": filename,
                                 "page_url": page_url,
@@ -552,6 +580,7 @@ def main() -> None:
                             )
                             history.save()
                             added += 1
+                            added_for_route += 1
                             print(
                                 f"Quarantined Internet Archive candidate {added}/"
                                 f"{MAX_NEW_CANDIDATES}: {track_title} "
