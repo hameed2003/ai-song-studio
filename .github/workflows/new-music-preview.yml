@@ -1,0 +1,74 @@
+name: New Music Compilation Preview
+
+on:
+  push:
+    branches: [main]
+    paths: [".preview-request"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ai-song-studio-new-preview
+  cancel-in-progress: false
+
+jobs:
+  build-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install preview dependencies
+        run: pip install "Pillow>=10.0.0"
+      - name: Restore latest discovery candidates and quality ranking
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN_ID="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch main --limit 20 --json databaseId,status --jq '.[] | select(.status == "completed") | .databaseId' | head -n1)"
+          if [ -z "$RUN_ID" ]; then
+            echo "No completed discovery run is available."
+            exit 1
+          fi
+          mkdir -p songs/candidates output /tmp/compact-review
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name open-music-discovery-candidates --dir songs/candidates
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name compact-music-review --dir /tmp/compact-review
+          cp /tmp/compact-review/output/music_quality_report.json output/music_quality_report.json
+          test -s songs/candidates/candidate_manifest.json
+          test -s output/music_quality_report.json
+          echo "Restored discovery artifacts from run $RUN_ID"
+      - name: Build new unique preview compilation
+        run: python -u build_candidate_preview.py
+      - name: Upload the newly rendered MP4 and verification files
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEW-song-compilation-preview
+          path: |
+            output/NEW_song_compilation_preview.mp4
+            output/NEW_tracklist.txt
+            output/NEW_description.txt
+            output/NEW_validation.json
+            output/new_compilation_cover.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload diagnostics if preview cannot be completed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEW-preview-diagnostics
+          path: |
+            output/new_preview_validation.json
+            output/music_quality_report.json
+            songs/candidates/candidate_manifest.json
+          if-no-files-found: ignore
+          retention-days: 7
