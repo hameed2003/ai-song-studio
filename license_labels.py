@@ -37,7 +37,7 @@ def canonical_license_name(value: str) -> str:
     if not normalized:
         return ""
     path = urlsplit(normalized).path.rstrip("/")
-    match = re.fullmatch(r"/licenses/by/(2\\.0|2\\.5|3\\.0|4\\.0)", path)
+    match = re.fullmatch(r"/licenses/by/(2\.0|2\.5|3\.0|4\.0)", path)
     if match:
         return f"CC BY {match.group(1)}"
     if path == "/publicdomain/zero/1.0":
