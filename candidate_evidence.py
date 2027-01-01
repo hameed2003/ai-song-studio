@@ -160,6 +160,31 @@ def evaluate_candidate_metadata(item: dict) -> dict:
 
         if not item.get("performer_verified", False):
             warnings.append("Performer is not verified; source attribution/creator is not necessarily the performer.")
+    elif "uncommon ear" in source:
+        raw_tags = item.get("discovery_tags") or {}
+        if isinstance(raw_tags, dict):
+            flattened = []
+            for value in raw_tags.values():
+                flattened.extend(value if isinstance(value, list) else [value])
+            tags = _normalize(flattened)
+        else:
+            tags = _normalize(raw_tags)
+        vocal_matches = [term for term in ("vocals", "vocal", "singing", "singer", "choir") if term in tags]
+        instrument_matches = [
+            term for term in ("guitar", "piano", "synth", "orchestral", "drums")
+            if term in tags
+        ]
+        if vocal_matches and instrument_matches:
+            level = "high"
+            signals.extend(f"Uncommon Ear vocal tag: {term}" for term in vocal_matches)
+            signals.extend(f"Uncommon Ear accompaniment tag: {term}" for term in instrument_matches)
+        elif vocal_matches:
+            level = "medium"
+            signals.extend(f"Uncommon Ear vocal tag: {term}" for term in vocal_matches)
+            warnings.append("No separate accompaniment tag; listen for backing instruments.")
+        else:
+            level = "low"
+            warnings.append("Catalog tags do not clearly identify singing.")
     else:
         level = "low"
         warnings.append("No source-specific vocal metadata evaluator is available for this source.")
