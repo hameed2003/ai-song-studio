@@ -1,5 +1,9 @@
 # QUANTARA: Where Gold Is Born
 
+
+Single file, no joining needed (re-compressed, 97 MB): QUANTARA_full_1080p.mp4
+
+Exact original, in parts:
 Download the three Documentary.mp4.part files into one folder, then join them.
 
 Windows (Command Prompt):
