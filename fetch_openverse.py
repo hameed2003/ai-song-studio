@@ -20,6 +20,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from discovery_history import DiscoveryHistory
+from license_labels import canonical_license_name, normalize_license_url
 from candidate_evidence import evaluate_candidate_metadata
 
 ROOT = Path(__file__).resolve().parent
@@ -471,6 +472,19 @@ def main() -> None:
                     history.save()
                     continue
 
+                license_url = normalize_license_url(license_url)
+                license_name = canonical_license_name(license_url)
+                if not license_name:
+                    history.remember(
+                        "openverse", identifier, title=title, creator=creator,
+                        page_url=landing_url, media_url=direct_url, query=query_label,
+                        status="rejected",
+                        reason="Openverse licence URL could not be normalized to a supported canonical name",
+                        policy_version=DISCOVERY_POLICY_VERSION,
+                    )
+                    history.save()
+                    continue
+
                 if (
                     urlparse(landing_url).scheme != "https"
                     or urlparse(direct_url).scheme != "https"
@@ -604,7 +618,7 @@ def main() -> None:
                         "discovery_tags": tags,
                         "page_url": landing_url,
                         "direct_url": direct_url,
-                        "license": f"{license_code} {clean(item.get('license_version'))}".strip(),
+                        "license": license_name,
                         "license_url": license_url,
                         "duration_seconds": round(actual_duration, 2),
                         "sha256": digest,
