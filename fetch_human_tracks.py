@@ -99,7 +99,11 @@ def is_public_source_host(host: str | None) -> bool:
 def allowed_license(short_name: str, license_url: str) -> bool:
     short = plain(short_name).lower()
     url = plain(license_url).lower()
-    if short == "cc0" or "creativecommons.org/publicdomain/zero/" in url:
+    if (
+        short == "cc0"
+        or "creativecommons.org/publicdomain/zero/" in url
+        or "creativecommons.org/publicdomain/mark/1.0/" in url
+    ):
         return True
     # Commons says "CC BY 4.0"; Openverse records say "by 4.0".
     return bool(
@@ -403,6 +407,12 @@ def production_approval_entries(entries: dict) -> dict:
 
 
 def fetch_approved() -> list[dict]:
+    """Import each valid owner approval independently; one stale row cannot block the rest.
+
+    The approval file itself must remain valid JSON, but candidate-level failures
+    (missing English confirmation, unsupported source, network error, bad hash or
+    invalid duration) are logged and skipped. Nothing here edits approved.json.
+    """
     all_entries = load_approved_input()
     entries = production_approval_entries(all_entries)
     skipped_examples = len(all_entries) - len(entries)
@@ -414,32 +424,48 @@ def fetch_approved() -> list[dict]:
     seen_hashes = set()
     for name, item in entries.items():
         if not isinstance(item, dict):
-            raise RuntimeError(f"Approval entry must be an object: {name}")
+            print(f"WARNING: skipped {name}: approval entry must be an object", flush=True)
+            continue
         try:
             validate_approval(name, item)
-        except UnsupportedSource as exc:
+        except (UnsupportedSource, ValueError) as exc:
             print(f"WARNING: skipped {name}: {exc}", flush=True)
             continue
+
         expected_hash = item["sha256"].lower()
         if expected_hash in seen_hashes:
-            raise RuntimeError(f"Duplicate approved recording in approved.json: {name}")
-        seen_hashes.add(expected_hash)
+            print(f"WARNING: skipped duplicate approved recording: {name}", flush=True)
+            continue
 
         target = HUMAN_DIR / name
-        if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() == expected_hash:
-            print(f"Approved recording already verified: {name}")
-        else:
-            target.unlink(missing_ok=True)
-            download(item["direct_url"], target, referer=item["page_url"])
+        downloaded = False
+        try:
+            if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() == expected_hash:
+                print(f"Approved recording already verified: {name}")
+            else:
+                target.unlink(missing_ok=True)
+                download(item["direct_url"], target, referer=item["page_url"])
+                downloaded = True
 
-        actual_hash = hashlib.sha256(target.read_bytes()).hexdigest()
-        if actual_hash != expected_hash:
-            target.unlink(missing_ok=True)
-            raise RuntimeError(f"Approved file changed since review: {name}")
+            actual_hash = hashlib.sha256(target.read_bytes()).hexdigest()
+            if actual_hash != expected_hash:
+                raise ValueError("Downloaded audio SHA-256 differs from the reviewed file")
 
-        duration = duration_seconds(target)
-        if not MIN_DURATION_SECONDS <= duration <= MAX_DURATION_SECONDS:
-            raise RuntimeError(f"Approved audio duration is outside limits: {name}")
+            duration = duration_seconds(target)
+            if not MIN_DURATION_SECONDS <= duration <= MAX_DURATION_SECONDS:
+                raise ValueError(
+                    f"Approved audio duration {duration:.1f}s is outside "
+                    f"{MIN_DURATION_SECONDS}-{MAX_DURATION_SECONDS}s"
+                )
+        except Exception as exc:
+            if downloaded:
+                target.unlink(missing_ok=True)
+            print(
+                f"WARNING: could not import {name}; continuing with the other approvals: "
+                f"{type(exc).__name__}: {exc}",
+                flush=True,
+            )
+            continue
 
         human_records.append({
             "id": expected_hash[:16],
@@ -467,12 +493,11 @@ def fetch_approved() -> list[dict]:
             "human_feedback": item.get("human_feedback", ""),
             "reference_scope": item.get("reference_scope", "content_type_only"),
             "style_matching": item.get("style_matching") is True,
-            "rights_reviewed": item.get("rights_reviewed") is True,
-            "rights_review_basis": item.get("rights_review_basis", ""),
             "audio_screening": item.get("audio_screening", {}),
             "audio_screening_override": item.get("audio_screening_override", {}),
             "attribution_text": item.get("attribution_text", ""),
         })
+        seen_hashes.add(expected_hash)
         time.sleep(1)
 
     APPROVED_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
@@ -480,7 +505,11 @@ def fetch_approved() -> list[dict]:
         json.dumps({"schema_version": 1, "tracks": human_records}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Approved existing recordings imported for production: {len(human_records)}")
+    print(
+        f"Owner-approved recordings imported for production: {len(human_records)} "
+        f"of {len(entries)} eligible approval entries.",
+        flush=True,
+    )
     return human_records
 
 
