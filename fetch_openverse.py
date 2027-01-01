@@ -572,7 +572,10 @@ def main() -> None:
                     if not MIN_SECONDS <= actual_duration <= MAX_SECONDS:
                         raise ValueError(f"Downloaded duration outside limits: {actual_duration:.1f}s")
                     digest = sha256_file(target)
-                    digest_match = history.find_match(sha256=digest)
+                    digest_match = history.find_match(
+                        "openverse", identifier, sha256=digest,
+                        policy_version=DISCOVERY_POLICY_VERSION,
+                    )
                     if digest_match:
                         target.unlink(missing_ok=True)
                         history.remember(
