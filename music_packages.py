@@ -1,79 +1,46 @@
 """Controlled music-package taxonomy and high-intent discovery keywords.
 
-Search routes are only discovery hints. They never certify musical genre or singer
-profile; a human must assign both fields after listening to the complete recording.
+Search routes are discovery hints only. A human must assign genre and vocal
+profile after listening to the complete recording.
 """
 from __future__ import annotations
 
 GENRES = {
-    "pop": {
-        "label": "Pop",
-        "keywords": "pop pop-ballad contemporary-pop indie-pop synth-pop dance-pop",
-    },
-    "jazz": {
-        "label": "Jazz",
-        "keywords": "vocal-jazz jazz-standard swing-jazz big-band jazz-ballad",
-    },
-    "country_western": {
-        "label": "Country / Western / Cowboy",
-        "keywords": "country western cowboy western-swing bluegrass honky-tonk country-ballad",
-    },
-    "rock": {
-        "label": "Rock",
-        "keywords": "rock classic-rock alternative-rock indie-rock soft-rock hard-rock",
-    },
-    "blues": {
-        "label": "Blues",
-        "keywords": "blues delta-blues electric-blues blues-ballad",
-    },
-    "soul_rnb": {
-        "label": "Soul / R&B",
-        "keywords": "soul r-and-b rhythm-and-blues neo-soul contemporary-rnb",
-    },
-    "folk": {
-        "label": "Folk / Acoustic",
-        "keywords": "folk acoustic-folk folk-ballad singer-songwriter",
-    },
-    "hip_hop": {
-        "label": "Hip-Hop / Rap",
-        "keywords": "hip-hop rap melodic-rap hip-hop-song",
-    },
-    "electronic_dance": {
-        "label": "Electronic / Dance",
-        "keywords": "electronic dance edm house synth-pop dance-pop",
-    },
-    "reggae": {
-        "label": "Reggae",
-        "keywords": "reggae roots-reggae dancehall reggae-ballad",
-    },
-    "latin": {
-        "label": "Latin",
-        "keywords": "latin latin-pop salsa bachata latin-ballad",
-    },
-    "gospel": {
-        "label": "Gospel",
-        "keywords": "gospel contemporary-gospel spiritual gospel-song",
-    },
+    "pop": {"label": "Pop", "search_term": "pop", "ccmixter_tag": "pop",
+            "keywords": "pop pop-ballad contemporary-pop indie-pop synth-pop dance-pop"},
+    "jazz": {"label": "Jazz", "search_term": "jazz", "ccmixter_tag": "jazz",
+             "keywords": "vocal-jazz jazz-standard swing-jazz big-band jazz-ballad"},
+    "country_western": {"label": "Country / Western / Cowboy",
+                        "search_term": "country western cowboy", "ccmixter_tag": "country",
+                        "keywords": "country western cowboy western-swing bluegrass honky-tonk country-ballad"},
+    "rock": {"label": "Rock", "search_term": "rock", "ccmixter_tag": "rock",
+             "keywords": "rock classic-rock alternative-rock indie-rock soft-rock hard-rock"},
+    "blues": {"label": "Blues", "search_term": "blues", "ccmixter_tag": "blues",
+              "keywords": "blues delta-blues electric-blues blues-ballad"},
+    "soul_rnb": {"label": "Soul / R&B", "search_term": "soul rnb", "ccmixter_tag": "soul",
+                 "keywords": "soul r-and-b rhythm-and-blues neo-soul contemporary-rnb"},
+    "folk": {"label": "Folk / Acoustic", "search_term": "folk acoustic", "ccmixter_tag": "folk",
+             "keywords": "folk acoustic-folk folk-ballad singer-songwriter"},
+    "hip_hop": {"label": "Hip-Hop / Rap", "search_term": "hip hop rap", "ccmixter_tag": "hip_hop",
+                "keywords": "hip-hop rap melodic-rap hip-hop-song"},
+    "electronic_dance": {"label": "Electronic / Dance", "search_term": "electronic dance house",
+                         "ccmixter_tag": "electronic",
+                         "keywords": "electronic dance edm house synth-pop dance-pop"},
+    "reggae": {"label": "Reggae", "search_term": "reggae", "ccmixter_tag": "reggae",
+               "keywords": "reggae roots-reggae dancehall reggae-ballad"},
+    "latin": {"label": "Latin", "search_term": "latin pop salsa", "ccmixter_tag": "latin",
+              "keywords": "latin latin-pop salsa bachata latin-ballad"},
+    "gospel": {"label": "Gospel", "search_term": "gospel spiritual", "ccmixter_tag": "gospel",
+               "keywords": "gospel contemporary-gospel spiritual gospel-song"},
 }
 
 VOCAL_PROFILES = {
-    "male": {
-        "label": "Male lead vocals",
-        "search": "male singer male vocalist male lead vocals",
-    },
-    "female": {
-        "label": "Female lead vocals",
-        "search": "female singer female vocalist female lead vocals",
-    },
-    "mixed_duet": {
-        "label": "Mixed duet / male + female",
-        "search": "male female duet mixed duet vocals",
-    },
-    "choir": {
-        "label": "Choir / vocal group",
-        "search": "choir vocal group group singing",
-    },
+    "male": {"label": "Male lead vocals", "search": "male", "ccmixter_tag": "male_vocals"},
+    "female": {"label": "Female lead vocals", "search": "female", "ccmixter_tag": "female_vocals"},
+    "mixed_duet": {"label": "Mixed duet / male + female", "search": "mixed duet", "ccmixter_tag": "duet"},
+    "choir": {"label": "Choir / vocal group", "search": "choir vocal group", "ccmixter_tag": "choir"},
 }
+
 
 def package_id_for(genre: str, vocal_profile: str) -> str:
     genre = str(genre or "").strip().lower()
@@ -105,7 +72,7 @@ def package_label(value: str) -> str:
 
 
 def search_routes() -> list[dict[str, str]]:
-    """One independent English-language query route for every genre/voice pair."""
+    """One independent English query and exact tag pair per package."""
     routes = []
     for genre, definition in GENRES.items():
         for vocal_profile, voice in VOCAL_PROFILES.items():
@@ -113,9 +80,9 @@ def search_routes() -> list[dict[str, str]]:
                 "package_id": package_id_for(genre, vocal_profile),
                 "genre": genre,
                 "vocal_profile": vocal_profile,
-                "query": (
-                    f"English {voice['search']} singer song vocals "
-                    f"{definition['keywords']}"
-                ),
+                "query": f"English {voice['search']} {definition['search_term']} vocals singer",
+                "ccmixter_tag_query": f"{definition['ccmixter_tag']}+{voice['ccmixter_tag']}",
+                "keyword_expansion": definition["keywords"],
+                "classification_confirmed": False,
             })
     return routes
