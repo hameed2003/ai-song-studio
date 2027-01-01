@@ -46,6 +46,10 @@ def audit(root: Path, directory: Path) -> dict:
                         and direct.path.startswith("/download/track/")
                     )
                     or (
+                        (host == "archive.org" or host.endswith(".archive.org"))
+                        and direct.path.startswith("/download/")
+                    )
+                    or (
                         str(item.get("discovery_source", "")).strip().casefold() == "uncommon ear"
                         and host == (urlparse(str(item.get("page_url", ""))).hostname or "").lower()
                         and is_public_source_host(host)
