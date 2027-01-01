@@ -33,6 +33,7 @@ class MediaPipelineTests(unittest.TestCase):
                 "source_url": "https://example.invalid/test-fixture",
                 "license": "Test fixture only",
                 "license_url": "https://example.invalid/test-license",
+                "music_genre": "pop", "vocal_profile": "male", "package_id": "pop__male",
                 "duration_seconds": 5.0,
                 "sha256": "test-fixture-only",
             }
@@ -74,6 +75,7 @@ class MediaPipelineTests(unittest.TestCase):
                 "source_url": "https://example.invalid/test-fixture",
                 "license": "Test fixture only",
                 "license_url": "https://example.invalid/test-license",
+                "music_genre": "pop", "vocal_profile": "male", "package_id": "pop__male",
                 "duration_seconds": 5.0,
                 "sha256": "test-fixture-only",
             }
