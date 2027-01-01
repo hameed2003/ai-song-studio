@@ -56,6 +56,29 @@ class UploadTests(unittest.TestCase):
             upload_youtube.OUT = original_out
             upload_youtube.UPLOAD_RECEIPT = original_receipt
 
+    def test_successful_upload_writes_receipt(self):
+        receipt = self.out / "youtube_upload.json"
+        original_out = upload_youtube.OUT
+        original_receipt = upload_youtube.UPLOAD_RECEIPT
+        try:
+            upload_youtube.OUT = self.out
+            upload_youtube.UPLOAD_RECEIPT = receipt
+            from unittest.mock import patch
+            with patch.dict("os.environ", {
+                "YOUTUBE_CLIENT_ID": "id",
+                "YOUTUBE_CLIENT_SECRET": "secret",
+                "YOUTUBE_REFRESH_TOKEN": "refresh",
+                "GITHUB_RUN_ID": "789",
+            }, clear=True), patch("upload_youtube.upload", return_value="video-789"):
+                self.assertEqual(upload_youtube.main(), 0)
+            payload = json.loads(receipt.read_text(encoding="utf-8"))
+            self.assertEqual(payload["status"], "uploaded")
+            self.assertEqual(payload["video_id"], "video-789")
+            self.assertEqual(payload["run_id"], "789")
+        finally:
+            upload_youtube.OUT = original_out
+            upload_youtube.UPLOAD_RECEIPT = original_receipt
+
     def test_refuses_to_cut_credits(self):
         (self.out / "description.txt").write_text("a" * 5001, encoding="utf-8")
         with self.assertRaises(RuntimeError):
