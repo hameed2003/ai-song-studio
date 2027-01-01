@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ai-song-studio-${{ github.ref }}
+  group: ai-song-studio-manual-build-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
       - run: python -u import_approved_tracks.py
       - name: Report unused approved duration before rendering
         run: python -u production_capacity.py --target-seconds 900
-      - run: python -u main.py --record-used "run-${{ github.run_id }}"
+      - run: python -u main.py
       - name: Full decode check and report
         run: |
           ffmpeg -v error -xerror -i output/song_compilation_20min.mp4 -f null -
@@ -60,11 +60,3 @@ jobs:
             output/ffprobe.json
           if-no-files-found: error
           retention-days: 1
-      - name: Remember the songs used in this video
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add used_tracks.json
-          git commit -m "Record songs used in a published video [skip ci]"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
