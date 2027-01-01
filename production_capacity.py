@@ -19,8 +19,8 @@ def capacity_summary(approved_seconds: float, candidate_seconds: float,
     shortfall = max(0.0, float(target_seconds) - approved_seconds)
     if shortfall == 0:
         status = "ready_to_build"
-    elif approved_seconds + candidate_seconds >= target_seconds:
-        status = "review_queue_can_fill_gap"
+    elif candidate_count > 0:
+        status = "review_queue_requires_package_classification"
     else:
         status = "more_discovery_needed"
     return {
@@ -33,9 +33,10 @@ def capacity_summary(approved_seconds: float, candidate_seconds: float,
         "quarantined_eligible_minutes": round(candidate_seconds / 60, 2),
         "candidate_count": int(candidate_count),
         "approved_shortfall_minutes": round(shortfall / 60, 2),
-        "projected_minutes_if_all_candidates_are_reviewed_and_approved":
-            round((approved_seconds + candidate_seconds) / 60, 2),
-        "important": "Quarantined candidates are not approved and do not count as production audio.",
+        "important": (
+            "Quarantined candidates are unclassified until human review. Their minutes "
+            "cannot be combined across genres or vocal profiles to fill one package."
+        ),
     }
 
 
@@ -120,6 +121,9 @@ def build_report(root: Path, target_seconds: int = 900) -> dict[str, Any]:
         target_seconds=target_seconds, candidate_count=queued_count,
     )
     report["playlist_preflight_status"] = playlist.status
+    report["selected_package_id"] = (
+        playlist.selected[0].get("package_id") if playlist.selected else ""
+    )
     report["playlist_rejected_entries"] = len(playlist.rejected)
     report["no_looping_or_reuse"] = True
     report["quarantine_is_not_approved"] = True
