@@ -358,6 +358,7 @@ def main() -> int:
                         raise ValueError(f"Downloaded duration outside limits: {actual_seconds:.1f}s")
                     digest = sha256_file(target)
                     duplicate = history.find_match(
+                        "uncommon_ear", identifier,
                         sha256=digest, media_url=direct_url,
                         policy_version=POLICY_VERSION,
                     )
