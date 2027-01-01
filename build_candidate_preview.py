@@ -216,7 +216,11 @@ def main():
             break
         target = WORK / item["file"]
         try:
-            download(item["direct_url"], target, item["sha256"])
+            expected_hash = item["sha256"]
+            if target.is_file() and expected_hash and sha256(target).lower() == expected_hash.lower():
+                print(f"Reusing verified cached audio: {item['file']}", flush=True)
+            else:
+                download(item["direct_url"], target, expected_hash)
             actual_duration = duration(target)
             if not 60 <= actual_duration <= 900:
                 raise ValueError(f"Downloaded track duration is outside 60-900s: {actual_duration:.1f}")
@@ -266,7 +270,7 @@ def main():
     mp4 = OUT / "NEW_song_compilation_preview.mp4"
     filter_graph = (
         "[0:v]scale=1920:1080,format=rgba[base];"
-        "[1:a]showspectrum=s=1580x330:mode=combined:color=rainbow:slide=scroll:scale=log:rate=25,"
+        "[1:a]showspectrum=s=1580x330:mode=combined:color=rainbow:slide=scroll:scale=log:fps=25,"
         "format=rgba,colorchannelmixer=aa=0.92[spectrum];"
         "[base][spectrum]overlay=(W-w)/2:620:shortest=1,format=yuv420p[v]"
     )
