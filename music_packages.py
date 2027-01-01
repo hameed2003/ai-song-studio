@@ -74,8 +74,10 @@ def package_label(value: str) -> str:
 def search_routes() -> list[dict[str, str]]:
     """One independent English query and exact tag pair per package."""
     routes = []
-    for genre, definition in GENRES.items():
-        for vocal_profile, voice in VOCAL_PROFILES.items():
+    # Prioritize the two requested solo profiles across every genre first.
+    # Mixed duets and choirs follow as their own distinct packages.
+    for vocal_profile, voice in VOCAL_PROFILES.items():
+        for genre, definition in GENRES.items():
             routes.append({
                 "package_id": package_id_for(genre, vocal_profile),
                 "genre": genre,
