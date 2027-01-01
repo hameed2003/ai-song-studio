@@ -109,6 +109,8 @@ def has_blocked_archive_metadata(*values) -> bool:
     text = " ".join(clean(value) for value in values if value is not None).casefold()
     if not text:
         return False
+    if has_religious_metadata(*values):
+        return True
     if any(term in ARCHIVE_BLOCKED_CREATORS for term in (clean(v).casefold() for v in values if v is not None)):
         return True
     for term in ARCHIVE_BLOCKED_TERMS:
