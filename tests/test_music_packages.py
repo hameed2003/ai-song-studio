@@ -32,6 +32,18 @@ class MusicPackageTests(unittest.TestCase):
         self.assertTrue(all(route["ccmixter_tag_query"].endswith("+female_vocals")
                             for route in routes if route["vocal_profile"] == "female"))
 
+    def test_search_priority_covers_male_and_female_profiles_before_mixed_groups(self):
+        routes = search_routes()
+        first_solo_lanes = routes[: 2 * len(GENRES)]
+        self.assertEqual(
+            {route["vocal_profile"] for route in first_solo_lanes},
+            {"male", "female"},
+        )
+        self.assertEqual(
+            {route["genre"] for route in first_solo_lanes},
+            set(GENRES),
+        )
+
     def test_country_western_query_includes_cowboy_and_related_terms(self):
         country = next(route for route in search_routes()
                        if route["package_id"] == "country_western__male")
