@@ -11,10 +11,22 @@ from fetch_internet_archive import (
     parse_duration,
     save_manifest,
     has_blocked_archive_metadata,
+    SEARCHES,
+    SEARCH_ROUTES,
 )
 
 
 class InternetArchiveDiscoveryTests(unittest.TestCase):
+    def test_archive_searches_have_separate_genre_and_vocal_routes(self):
+        self.assertEqual(len(SEARCH_ROUTES), 48)
+        self.assertEqual(len(SEARCHES), 48)
+        self.assertTrue(all("licenseurl:" in query for query in SEARCHES))
+        self.assertTrue(any('title:"cowboy"' in query for query in SEARCHES))
+        self.assertTrue(any('title:"male vocals"' in query for query in SEARCHES))
+        self.assertTrue(any('title:"female vocals"' in query for query in SEARCHES))
+        self.assertTrue(all("genre" in route and "vocal_profile" in route for route in SEARCH_ROUTES))
+        self.assertFalse(any(route.get("classification_confirmed", False) for route in SEARCH_ROUTES))
+
     def test_cc_by_and_public_domain_licenses_are_allowed(self):
         allowed = [
             "https://creativecommons.org/licenses/by/2.0/",
