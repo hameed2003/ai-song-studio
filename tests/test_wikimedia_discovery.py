@@ -96,6 +96,33 @@ class WikimediaDiscoveryTests(unittest.TestCase):
             "artist": "Test Artist",
         }
 
+    def test_internet_archive_approved_downloads_and_redirects_are_supported(self):
+        self.assertTrue(allowed_download_redirect(
+            "https://archive.org/download/item/song.mp3",
+            "https://ia800.us.archive.org/0/items/item/song.mp3",
+        ))
+        item = {
+            "approval_status": "APPROVED BY OWNER",
+            "approved": True,
+            "human_reviewed": True,
+            "rights_verified": True,
+            "rights_reviewed": True,
+            "rights_review_basis": "Test-only explicit recording and composition rights review.",
+            "commercial_use_allowed": True,
+            "compilation_redistribution_allowed": True,
+            "content_type": "vocal_with_instrumental",
+            "english_vocals_confirmed": True,
+            "discovery_source": "Internet Archive",
+            "direct_url": "https://archive.org/download/item/song.mp3",
+            "page_url": "https://archive.org/details/item",
+            "sha256": "c" * 64,
+            "license": "CC BY 4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "title": "Test Song",
+            "artist": "Test Artist",
+        }
+        validate_approval("archive_song.mp3", item)
+
     def test_uncommon_ear_originals_must_use_same_public_https_host(self):
         self.assertTrue(allowed_download_redirect(
             "https://freepd.com/files/song.mp3",
