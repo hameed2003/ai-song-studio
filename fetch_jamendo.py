@@ -24,6 +24,7 @@ from urllib.parse import urlparse
 from audio_screening import screen_audio
 from discovery_history import DiscoveryHistory
 from license_labels import canonical_license_name, normalize_license_url
+from music_packages import search_routes as music_package_search_routes
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -31,8 +32,9 @@ MANIFEST = DEST / "candidate_manifest.json"
 API = "https://api.jamendo.com/v3.0/tracks/"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
 POLICY_VERSION = 2
-MAX_CANDIDATES = 12
-MAX_CHECKS = 45
+MAX_CANDIDATES = 24
+MAX_CHECKS = 80
+MAX_PER_SEARCH_ROUTE = 1
 MAX_BYTES = 50 * 1024 * 1024
 MIN_SECONDS = 60
 MAX_SECONDS = 900
@@ -40,7 +42,9 @@ RUN_BUDGET_SECONDS = 7 * 60
 REQUEST_TIMEOUT = 25
 DOWNLOAD_TIMEOUT = 40
 SCREEN_TIMEOUT_SECONDS = 55
-SEARCH_TERMS = ("singer", "vocals", "song", "singing", "vocal band")
+PACKAGE_SEARCH_ROUTES = music_package_search_routes()
+SEARCH_TERMS = tuple(route["query"] for route in PACKAGE_SEARCH_ROUTES)
+ROUTE_HINTS = {route["query"]: route for route in PACKAGE_SEARCH_ROUTES}
 
 
 def clean(value) -> str:
@@ -229,12 +233,13 @@ def main() -> None:
     counts = {"duplicate": 0, "license_reject": 0, "download_disabled": 0, "retryable": 0}
     seen_this_run: set[str] = set()
 
-    print("Jamendo discovery started using the configured read-only developer client ID.", flush=True)
+    print("Jamendo package-lane discovery started using the configured read-only developer client ID.", flush=True)
     for term in SEARCH_TERMS:
+        added_for_route = 0
         if added >= MAX_CANDIDATES or checks >= MAX_CHECKS or time.monotonic() >= deadline:
             break
         for offset in (0, 100):
-            if added >= MAX_CANDIDATES or checks >= MAX_CHECKS or time.monotonic() >= deadline:
+            if added >= MAX_CANDIDATES or checks >= MAX_CHECKS or added_for_route >= MAX_PER_SEARCH_ROUTE or time.monotonic() >= deadline:
                 break
             params = build_search_params(client_id, term, offset)
             try:
@@ -248,7 +253,7 @@ def main() -> None:
                 break
 
             for track in rows:
-                if added >= MAX_CANDIDATES or checks >= MAX_CHECKS or time.monotonic() >= deadline:
+                if added >= MAX_CANDIDATES or checks >= MAX_CHECKS or added_for_route >= MAX_PER_SEARCH_ROUTE or time.monotonic() >= deadline:
                     break
                 if not isinstance(track, dict):
                     continue
@@ -376,6 +381,11 @@ def main() -> None:
                         "performer_verified": False,
                         "attributed_creator": artist,
                         "discovery_source": "Jamendo",
+                        "discovery_query": term,
+                        "discovery_lane_hint": {
+                            key: ROUTE_HINTS.get(term, {}).get(key)
+                            for key in ("package_id", "genre", "vocal_profile", "keyword_expansion")
+                        } | {"classification_confirmed": False},
                         "page_url": page_url,
                         "direct_url": direct_url,
                         "license": license_name,
@@ -399,6 +409,7 @@ def main() -> None:
                     )
                     history.save()
                     added += 1
+                    added_for_route += 1
                     print(
                         f"Quarantined Jamendo candidate {added}/{MAX_CANDIDATES}: "
                         f"{title} — {artist} ({actual_duration / 60:.2f} min; "
