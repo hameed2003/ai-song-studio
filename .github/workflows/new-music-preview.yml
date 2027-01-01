@@ -46,6 +46,23 @@ jobs:
           test -s songs/candidates/candidate_manifest.json
           test -s output/music_quality_report.json
           echo "Restored discovery artifacts from run $RUN_ID"
+      - name: Restore verified audio downloaded by a previous preview attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          CURRENT_RUN_ID: ${{ github.run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          PREVIOUS_RUN_ID="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow new-music-preview.yml --branch main --limit 20 --json databaseId,status --jq ".[] | select(.databaseId != $CURRENT_RUN_ID and .status == \"completed\") | .databaseId" | head -n1)"
+          if [ -n "$PREVIOUS_RUN_ID" ]; then
+            mkdir -p output/new_preview_work
+            if gh run download "$PREVIOUS_RUN_ID" --repo "$GITHUB_REPOSITORY" --name NEW-preview-audio-cache --dir output/new_preview_work; then
+              echo "Restored previously downloaded source audio from run $PREVIOUS_RUN_ID"
+            else
+              echo "No prior audio cache; new source downloads will be attempted."
+            fi
+          fi
       - name: Build new unique preview compilation
         run: python -u build_candidate_preview.py
       - name: Upload the newly rendered MP4 and verification files
@@ -60,6 +77,14 @@ jobs:
             output/NEW_validation.json
             output/new_compilation_cover.png
           if-no-files-found: error
+          retention-days: 7
+      - name: Preserve downloaded source audio for safe retries
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEW-preview-audio-cache
+          path: output/new_preview_work/
+          if-no-files-found: ignore
           retention-days: 7
       - name: Upload diagnostics if preview cannot be completed
         if: failure()
