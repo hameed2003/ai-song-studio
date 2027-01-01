@@ -5,3 +5,5 @@ Retry build: exclude ccMixter direct download hosts returning HTTP 403; use qual
 Retry #3 after adding retry-after handling and removing performer-name exclusion; create a brand-new unique MP4 from current unplayed ranked candidates. Keep used_tracks.json unchanged.
 
 Final retry: use corrected showspectrum fps option, restore verified cached downloads, render the new 16+ minutes, and fully decode/validate the fresh MP4.
+
+Fast fallback: render static cover MP4 at 1080p using the same newly downloaded, checksum-verified and unique tracks if the animated spectrum render is still running. Do not reuse any old compilation audio.
