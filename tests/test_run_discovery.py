@@ -35,9 +35,9 @@ class DiscoveryRunnerTests(unittest.TestCase):
             before = {"ccmixter:3": records["ccmixter:3"]}
             metrics = source_metrics("ccMixter", root, before)
             self.assertEqual(metrics["records_new_or_updated"], 2)
-            self.assertEqual(metrics["downloaded_and_duration_checked"], 1)
-            self.assertEqual(metrics["license_gate_passed_candidates"], 1)
-            self.assertEqual(metrics["license_rejections"], 1)
+            self.assertEqual(metrics["new_candidates_downloaded_and_duration_checked"], 1)
+            self.assertEqual(metrics["license_metadata_filter_passed_candidates"], 1)
+            self.assertEqual(metrics["license_metadata_rejections"], 1)
             self.assertEqual(metrics["other_rejections"], 0)
             self.assertEqual(metrics["status_counts"]["candidate"], 1)
             self.assertEqual(metrics["rejection_reasons"][0]["count"], 1)
