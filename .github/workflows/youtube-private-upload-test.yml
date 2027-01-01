@@ -1,0 +1,99 @@
+name: YouTube Private Upload Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".youtube-upload-test-request"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: youtube-private-upload-test
+  cancel-in-progress: false
+
+jobs:
+  private-upload-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install test-video dependency
+        run: pip install "Pillow>=10.0.0"
+
+      - name: Compile upload and test-video scripts
+        run: python -m py_compile build_youtube_test_video.py upload_youtube.py
+
+      - name: Run YouTube uploader unit tests
+        run: python -m unittest discover -s tests -p "test_upload_youtube.py" -v
+
+      - name: Build a short original technical test video
+        run: python -u build_youtube_test_video.py
+
+      - name: Verify the three required GitHub secrets exist
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          for name in YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET YOUTUBE_REFRESH_TOKEN; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Required repository secret is missing: $name"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
+          echo "All three YouTube secrets are present."
+
+      - name: Upload the test video to YouTube as PRIVATE
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python -u upload_youtube.py
+
+      - name: Verify YouTube returned a video ID
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          receipt = Path("output/youtube_upload.json")
+          if not receipt.is_file():
+              raise SystemExit("Upload receipt was not created.")
+          data = json.loads(receipt.read_text(encoding="utf-8"))
+          if data.get("status") != "uploaded" or not data.get("video_id"):
+              raise SystemExit("YouTube upload was not confirmed.")
+          print("Confirmed private upload. Video ID:", data["video_id"])
+          print("Studio URL: https://studio.youtube.com/video/" + data["video_id"] + "/edit")
+          PY
+
+      - name: Save the test video and upload receipt
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: youtube-private-upload-test
+          path: |
+            output/song_compilation.mp4
+            output/test_cover.png
+            output/title.txt
+            output/description.txt
+            output/youtube_upload.json
+          if-no-files-found: ignore
+          retention-days: 7
