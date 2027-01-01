@@ -40,6 +40,22 @@ class UploadTests(unittest.TestCase):
         self.assertEqual(sent["snippet"]["description"], "Credits (here)")
         self.assertEqual(requests[2].get_method(), "PUT")
 
+    def test_missing_credentials_remove_stale_upload_receipt(self):
+        receipt = self.out / "youtube_upload.json"
+        receipt.write_text('{"status": "uploaded", "video_id": "old"}', encoding="utf-8")
+        original_out = upload_youtube.OUT
+        original_receipt = upload_youtube.UPLOAD_RECEIPT
+        try:
+            upload_youtube.OUT = self.out
+            upload_youtube.UPLOAD_RECEIPT = receipt
+            from unittest.mock import patch
+            with patch.dict("os.environ", {}, clear=True):
+                self.assertEqual(upload_youtube.main(), 0)
+            self.assertFalse(receipt.exists())
+        finally:
+            upload_youtube.OUT = original_out
+            upload_youtube.UPLOAD_RECEIPT = original_receipt
+
     def test_refuses_to_cut_credits(self):
         (self.out / "description.txt").write_text("a" * 5001, encoding="utf-8")
         with self.assertRaises(RuntimeError):
