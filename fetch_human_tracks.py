@@ -23,6 +23,7 @@ from discovery_history import DiscoveryHistory
 from candidate_evidence import evaluate_candidate_metadata
 from review_page import render as render_review
 from music_packages import package_id_for
+from content_preferences import has_religious_metadata, religious_metadata_matches
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -57,7 +58,6 @@ CATEGORIES = [
     "Audio files of female vocalists",
     "Audio files of folk music",
     "Audio files of traditional music",
-    "Audio files of choral music",
 ]
 BLOCK_TERMS = (
     "podcast", "podcaster", "voice intro", "voice sample", "spoken word",
@@ -337,6 +337,16 @@ def validate_approval(name: str, item: dict) -> None:
         raise ValueError("Only vocal songs with instrumental backing are accepted")
     if item.get("english_vocals_confirmed") is not True:
         raise ValueError("English lyrics/vocals were not explicitly confirmed by listening")
+    if item.get("non_religious_content_confirmed") is not True:
+        raise ValueError("Non-religious content was not explicitly confirmed by listening")
+    if has_religious_metadata(
+        item.get("title"), item.get("lyrics"), item.get("description"),
+        item.get("album"), item.get("genre"), item.get("genres"),
+        item.get("discovery_tags"), item.get("source_page_tags"),
+        item.get("source_category"), item.get("discovery_category"),
+        item.get("categories"), item.get("archive_item_title"),
+    ):
+        raise ValueError("Clearly religious title/tag/category metadata is excluded")
 
     # Style and vocal profile must be selected by the reviewer after listening.
     # Discovery query hints are never copied into these owner-confirmed fields.
@@ -654,6 +664,20 @@ def main() -> None:
                     page_id, title, creator, page_url, media_url, category,
                     "processing", "Commons file indexed; metadata, license and audio checked next",
                 )
+
+                religious_terms = religious_metadata_matches(
+                    title, categories,
+                    metadata.get("ImageDescription", {}).get("value", ""),
+                    metadata.get("ObjectName", {}).get("value", ""),
+                    metadata.get("Genre", {}).get("value", ""),
+                    metadata.get("Album", {}).get("value", ""),
+                )
+                if religious_terms:
+                    remember(
+                        page_id, title, creator, page_url, media_url, category,
+                        "rejected", "Clearly religious metadata excluded: " + ", ".join(religious_terms),
+                    )
+                    continue
 
                 searchable = " ".join([title, *categories]).casefold()
                 if any(term in searchable for term in BLOCK_TERMS):
