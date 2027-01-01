@@ -22,15 +22,16 @@ from urllib.parse import urlparse
 
 from discovery_history import DiscoveryHistory
 from candidate_evidence import evaluate_candidate_metadata
+from music_packages import search_routes as music_package_search_routes
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
 MANIFEST = DEST / "candidate_manifest.json"
 API = "https://ccmixter.org/api/query"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
-MAX_NEW_CANDIDATES = int(os.environ.get("DISCOVERY_MAX") or 12)
-MAX_TRACK_CHECKS = 40
-SEARCH_PAGES_PER_ROUTE = int(os.environ.get("CCMIXTER_SEARCH_PAGES_PER_ROUTE", "4"))
+MAX_NEW_CANDIDATES = int(os.environ.get("DISCOVERY_MAX") or 24)
+MAX_TRACK_CHECKS = 80
+SEARCH_PAGES_PER_ROUTE = int(os.environ.get("CCMIXTER_SEARCH_PAGES_PER_ROUTE", "2"))
 MAX_BYTES = 40 * 1024 * 1024
 MIN_SECONDS = 60
 MAX_SECONDS = 900
@@ -43,44 +44,18 @@ CCMIXTER_MIN_REQUEST_INTERVAL = 0.8
 _LAST_CCMIXTER_REQUEST_AT = 0.0
 AUDIO_EXTENSIONS = {".mp3", ".ogg", ".oga", ".flac", ".wav", ".m4a", ".aac"}
 
-# Broad discovery vocabulary. These are search routes, not musical-style filters.
+# Every genre/vocal combination has its own tag query and text-search lane.
+PACKAGE_SEARCH_ROUTES = music_package_search_routes()
 SEARCH_QUERIES = [
-    # English-specific routes are searched first; tags/queries are clues only.
-    ("tags", "english_vocals"),
-    ("tags", "english"),
-    ("search", "english vocals"),
-    ("search", "english lyrics"),
-    ("search", "sung in english"),
-    ("search", "english song"),
-    ("tags", "female_vocals"),
-    ("tags", "male_vocals"),
-    ("tags", "vocals rock"),
-    ("tags", "vocals pop"),
-    ("tags", "vocals electronic"),
-    ("tags", "vocals folk"),
-    ("tags", "vocals soul"),
-    ("tags", "vocals jazz"),
-    ("tags", "vocals reggae"),
-    ("tags", "vocals hip_hop"),
-    ("search", "singing"),
-    ("search", "singer songwriter"),
-    ("search", "vocal band"),
-    ("search", "song vocals"),
+    ("tags", route["ccmixter_tag_query"])
+    for route in PACKAGE_SEARCH_ROUTES
 ]
-
-
-# Recent-upload discovery is separate from the popularity-ranked routes. ccMixter
-# documents sort=date + ord=DESC and sinceu for recent upload searches.
 RECENT_SEARCH_QUERIES = [
-    ("search", "english vocals"),
-    ("search", "sung in english"),
-    ("search", "english song"),
-    ("tags", "english_vocals"),
-    ("tags", "female_vocals"),
-    ("tags", "male_vocals"),
+    ("search", route["query"])
+    for route in PACKAGE_SEARCH_ROUTES
 ]
 RECENT_LOOKBACK_SECONDS = 365 * 24 * 60 * 60
-RECENT_PAGES_PER_ROUTE = int(os.environ.get("CCMIXTER_RECENT_PAGES", "2"))
+RECENT_PAGES_PER_ROUTE = int(os.environ.get("CCMIXTER_RECENT_PAGES", "1"))
 
 BLOCK_TERMS = (
     "a cappella", "a capella", "acapella", "acappella", "accap",
@@ -690,6 +665,10 @@ def main() -> None:
                 "attributed_creator": artist,
                 "discovery_source": "ccMixter",
                 "discovery_query": term,
+                "discovery_lane_hint": next((
+                    route for route in PACKAGE_SEARCH_ROUTES
+                    if route["ccmixter_tag_query"] in term or route["query"] in term
+                ), {"classification_confirmed": False}),
                 "discovery_search_route": term,
                 "discovery_sort_basis": "upload_recency" if ":sort=date:" in f":{term}:" else "community_ratings",
                 "discovery_tags": tags,
