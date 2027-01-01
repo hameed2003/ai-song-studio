@@ -8,6 +8,8 @@ from fetch_uncommon_ear import (
     safe_filename,
     verified_commercial_license,
     candidate_tags,
+    SEARCH_ROUTES,
+    MIN_REQUEST_INTERVAL,
 )
 
 
@@ -33,6 +35,15 @@ class UncommonEarDiscoveryTests(unittest.TestCase):
         }
         item.update(overrides)
         return item
+
+    def test_search_routes_cover_separate_genre_and_vocal_packages(self):
+        self.assertEqual(len(SEARCH_ROUTES), 48)
+        queries = [query.lower() for query, quality in SEARCH_ROUTES]
+        self.assertTrue(any("english male pop vocals" in query for query in queries))
+        self.assertTrue(any("english female jazz vocals" in query for query in queries))
+        self.assertTrue(any("country western cowboy" in query for query in queries))
+        self.assertEqual(len(set(queries)), len(queries))
+        self.assertGreaterEqual(MIN_REQUEST_INTERVAL, 3.0)
 
     def test_verified_cc_by_commercial_non_sharealike_is_accepted(self):
         self.assertTrue(verified_commercial_license(self.make_track()))
