@@ -18,6 +18,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from discovery_history import DiscoveryHistory
+from license_labels import canonical_license_name, normalize_license_url
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -421,6 +422,17 @@ def main() -> None:
                         )
                         continue
 
+                    canonical_license_url = normalize_license_url(actual_license)
+                    license_name = canonical_license_name(canonical_license_url)
+                    if not license_name:
+                        counts["bad_license"] += 1
+                        history.remember(
+                            "internet_archive", identifier, status="rejected",
+                            reason="Creative Commons licence URL could not be normalized to a supported name",
+                            policy_version=POLICY_VERSION,
+                        )
+                        continue
+
                     audio_files = eligible_audio_files(metadata_payload.get("files") or [])
                     if not audio_files:
                         counts["no_audio"] += 1
@@ -478,6 +490,7 @@ def main() -> None:
                                 )
                             digest = sha256_file(target)
                             duplicate = history.find_match(
+                                "internet_archive", source_id,
                                 sha256=digest, media_url=direct_url,
                                 policy_version=POLICY_VERSION,
                             )
@@ -516,8 +529,8 @@ def main() -> None:
                                 "archive_file": filename,
                                 "page_url": page_url,
                                 "direct_url": direct_url,
-                                "license": actual_license,
-                                "license_url": actual_license,
+                                "license": license_name,
+                                "license_url": canonical_license_url,
                                 "duration_seconds": round(actual_seconds, 2),
                                 "sha256": digest,
                                 "audio_screening": screening,
