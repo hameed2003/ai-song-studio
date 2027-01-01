@@ -151,6 +151,17 @@ class DiscoveryHistoryTests(unittest.TestCase):
             "openverse:approved-id",
         )
 
+    def test_openverse_post_download_check_ignores_its_own_processing_record(self):
+        self.history.remember(
+            "openverse", "audio-123", title="A Song", creator="Artist",
+            page_url="https://source.example/song", media_url="https://cdn.example/song.mp3",
+            status="processing", policy_version=3,
+        )
+        self.assertIsNone(self.history.find_match(
+            "openverse", "audio-123", sha256="f" * 64,
+            media_url="https://cdn.example/song.mp3", policy_version=3,
+        ))
+
     def test_retryable_items_can_be_retried_without_policy_change(self):
         self.history.remember("internet_archive", "item:file.mp3", status="retryable", policy_version=2)
         self.assertIsNone(
