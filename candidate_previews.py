@@ -12,6 +12,8 @@ import subprocess
 import tempfile
 import urllib.request
 from pathlib import Path
+
+from content_preferences import has_religious_metadata
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
@@ -134,7 +136,15 @@ def build_previews(manifest_path: Path = MANIFEST, preview_dir: Path = PREVIEW_D
     preview_dir.mkdir(parents=True, exist_ok=True)
     ranked = sorted(
         ((name, item) for name, item in manifest.items()
-         if isinstance(item, dict) and item.get("approval_status") != "APPROVED BY OWNER"),
+         if isinstance(item, dict)
+         and item.get("approval_status") != "APPROVED BY OWNER"
+         and not has_religious_metadata(
+             item.get("title"), item.get("lyrics"), item.get("description"),
+             item.get("album"), item.get("genre"), item.get("genres"),
+             item.get("discovery_tags"), item.get("source_page_tags"),
+             item.get("source_category"), item.get("discovery_category"),
+             item.get("categories"), item.get("archive_item_title"),
+         )),
         key=lambda pair: candidate_priority(pair[1]),
     )[:max(1, int(limit))]
     created = reused = failed = 0
