@@ -37,6 +37,7 @@ const data = __DATA__;
 const existing = __APPROVED__;
 const performers = new Map();
 const rightsNotes = new Map();
+const packageFields = new Map();
 function importable(item) {
   try {
     const d = new URL(item.direct_url), p = new URL(item.page_url);
@@ -262,6 +263,57 @@ for (const [name, track] of orderedEntries) {
   audio.src = track.preview_url || track.direct_url || encodeURIComponent(name);
   card.append(audio);
 
+  const laneHint = track.discovery_lane_hint;
+  if (laneHint && laneHint.package_id) {
+    const hint = document.createElement("p");
+    hint.className = "meta";
+    hint.textContent = "مسار البحث المقترح فقط: " + laneHint.package_id +
+      " · لا يعتبر تصنيفاً. اختر النوع والصوت بعد الاستماع.";
+    card.append(hint);
+  }
+
+  const packageFieldsForTrack = {};
+  const genreLabel = document.createElement("label");
+  genreLabel.style.display = "block";
+  genreLabel.append(document.createTextNode("النوع الموسيقي بعد الاستماع (مطلوب): "));
+  const genreSelect = document.createElement("select");
+  genreSelect.style.display = "block";
+  genreSelect.style.width = "100%";
+  genreSelect.style.padding = "9px";
+  genreSelect.style.marginTop = "6px";
+  genreSelect.add(new Option("اختر النوع الموسيقي", ""));
+  const genreOptions = [
+    ["pop", "Pop"], ["jazz", "Jazz"], ["country_western", "Country / Western / Cowboy"],
+    ["rock", "Rock"], ["blues", "Blues"], ["soul_rnb", "Soul / R&B"],
+    ["folk", "Folk / Acoustic"], ["hip_hop", "Hip-Hop / Rap"],
+    ["electronic_dance", "Electronic / Dance"], ["reggae", "Reggae"],
+    ["latin", "Latin"], ["gospel", "Gospel"]
+  ];
+  genreOptions.forEach(([value, label]) => genreSelect.add(new Option(label, value)));
+  genreLabel.append(genreSelect);
+  card.append(genreLabel);
+
+  const vocalLabel = document.createElement("label");
+  vocalLabel.style.display = "block";
+  vocalLabel.append(document.createTextNode("نوع الصوت الرئيسي بعد الاستماع (مطلوب): "));
+  const vocalSelect = document.createElement("select");
+  vocalSelect.style.display = "block";
+  vocalSelect.style.width = "100%";
+  vocalSelect.style.padding = "9px";
+  vocalSelect.style.marginTop = "6px";
+  vocalSelect.add(new Option("اختر نوع الصوت", ""));
+  [
+    ["male", "صوت رجل"],
+    ["female", "صوت امرأة"],
+    ["mixed_duet", "ديو مختلط / رجل وامرأة"],
+    ["choir", "كورال / مجموعة أصوات"]
+  ].forEach(([value, label]) => vocalSelect.add(new Option(label, value)));
+  vocalLabel.append(vocalSelect);
+  card.append(vocalLabel);
+  packageFieldsForTrack.genre = genreSelect;
+  packageFieldsForTrack.vocalProfile = vocalSelect;
+  packageFields.set(name, packageFieldsForTrack);
+
   addCheck(card, "human_reviewed", "استمعت للتسجيل وتأكدت أنه تسجيل كامل وليس عينة أو كلاماً.");
   addCheck(card, "vocal_with_instrumental", "يوجد غناء بشري مع مرافقة موسيقية واضحة (ليس أكابيلا وليس موسيقى فقط).");
   addCheck(card, "english_vocals_confirmed", "تأكدت بالاستماع أن كلمات الغناء باللغة الإنجليزية، وليس اعتماداً على العنوان أو الوسوم.");
@@ -299,15 +351,24 @@ document.getElementById("save").addEventListener("click", () => {
   const approved = {};
   const unnamed = [];
   const missingRightsBasis = [];
+  const missingPackageFields = [];
   for (const [name, item] of Object.entries(data)) {
     const checks = controls.get(name);
     if (Object.values(checks).every(input => input.checked && !input.disabled)) {
       const performer = performers.get(name).value.trim();
       const rightsBasis = rightsNotes.get(name).value.trim();
+      const packageFieldsForTrack = packageFields.get(name) || {};
+      const musicGenre = packageFieldsForTrack.genre?.value || "";
+      const vocalProfile = packageFieldsForTrack.vocalProfile?.value || "";
       if (!performer) { unnamed.push(item.title || name); continue; }
       if (!rightsBasis) { missingRightsBasis.push(item.title || name); continue; }
+      if (!musicGenre || !vocalProfile) { missingPackageFields.push(item.title || name); continue; }
       approved[name] = {
         ...item,
+        music_genre: musicGenre,
+        vocal_profile: vocalProfile,
+        package_id: musicGenre + "__" + vocalProfile,
+        package_classification_confirmed_by_owner: true,
         performer_confirmed: performer,
         approval_status: "APPROVED BY OWNER",
         approved: true,
@@ -328,6 +389,10 @@ document.getElementById("save").addEventListener("click", () => {
   }
   if (missingRightsBasis.length) {
     alert("اكتب أساس مراجعة الحقوق لكل أغنية وافقت عليها: " + missingRightsBasis.join("، "));
+    return;
+  }
+  if (missingPackageFields.length) {
+    alert("اختر النوع الموسيقي ونوع الصوت لكل أغنية تريد اعتمادها: " + missingPackageFields.join("، "));
     return;
   }
   if (!Object.keys(approved).length) {
