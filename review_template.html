@@ -260,7 +260,13 @@ for (const [name, track] of orderedEntries) {
   audio.preload = "none";
   // Use the source audio URL so the compact review artifact works without bundling
   // hundreds of megabytes of candidate files. Native audio playback needs no CORS fetch.
-  audio.src = track.preview_url || track.direct_url || encodeURIComponent(name);
+  audio.src = track.local_preview_path || track.preview_url || track.direct_url || encodeURIComponent(name);
+  if (track.local_preview_path) {
+    const previewNote = document.createElement("small");
+    previewNote.textContent = "معاينة محلية قصيرة (" + (track.preview_duration_seconds || 25) +
+      " ثانية) لتسهيل الفرز؛ افتح المصدر للاستماع الكامل قبل أي موافقة.";
+    card.append(previewNote);
+  }
   card.append(audio);
 
   const laneHint = track.discovery_lane_hint;
