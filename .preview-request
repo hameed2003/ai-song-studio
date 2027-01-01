@@ -11,3 +11,9 @@ Fast fallback: render static cover MP4 at 1080p using the same newly downloaded,
 Rapid static-cover fallback: encode 1080p at 1 fps to minimize rendering time while keeping full audio duration and AAC stereo; use only current fresh checksum-verified tracks.
 
 Trigger isolated 1 fps static 1080p renderer to avoid waiting behind slower preview jobs; build fresh no-repeat track compilation and verify full decode.
+
+NEW BUILD REQUEST — 2027-01-01:
+Create a brand-new MP4 from the latest successful discovery run on main (the run containing candidate artifacts timestamped 2027-01-01 05:47 UTC).
+Minimum final duration: strictly more than 20 minutes (1200 seconds). Use only newly discovered, unplayed Wikimedia choral candidates with valid HTTPS original files, matching SHA-256 hashes, unique audio hashes, and plain CC BY / CC0 / PDM licence metadata; exclude BY-SA, BY-NC, missing, or unsupported licence metadata.
+Keep the used-track ledger and owner-approval records unchanged. The resulting MP4 is private-review-only; it is not cleared for public upload, monetization, or redistribution until human listening and full rights review are completed.
+Fully decode and validate the entire MP4, then upload a fresh artifact named NEW-song-compilation-preview.
