@@ -22,6 +22,7 @@ from urllib.parse import urlparse
 from discovery_history import DiscoveryHistory
 from candidate_evidence import evaluate_candidate_metadata
 from review_page import render as render_review
+from music_packages import package_id_for
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -337,6 +338,20 @@ def validate_approval(name: str, item: dict) -> None:
     if item.get("english_vocals_confirmed") is not True:
         raise ValueError("English lyrics/vocals were not explicitly confirmed by listening")
 
+    # Style and vocal profile must be selected by the reviewer after listening.
+    # Discovery query hints are never copied into these owner-confirmed fields.
+    try:
+        expected_package = package_id_for(
+            str(item.get("music_genre", "")),
+            str(item.get("vocal_profile", "")),
+        )
+    except ValueError as exc:
+        raise ValueError(f"Human music-package classification is required: {exc}") from exc
+    if item.get("package_classification_confirmed_by_owner") is not True:
+        raise ValueError("Music package classification was not explicitly confirmed by the owner")
+    if str(item.get("package_id", "")).strip() != expected_package:
+        raise ValueError("Package ID does not match the owner-confirmed genre and vocal profile")
+
     direct_url = urlparse(str(item.get("direct_url", "")))
     page_url = urlparse(str(item.get("page_url", "")))
 
@@ -509,6 +524,10 @@ def fetch_approved() -> list[dict]:
             "rights_reviewed": item.get("rights_reviewed") is True,
             "rights_review_basis": item.get("rights_review_basis", ""),
             "content_type": "vocal_with_instrumental",
+            "music_genre": item["music_genre"],
+            "vocal_profile": item["vocal_profile"],
+            "package_id": item["package_id"],
+            "package_classification_confirmed_by_owner": True,
             "user_approved_example": item.get("user_approved_example") is True,
             "user_confirmed_content_type": item.get("user_confirmed_content_type") is True,
             "human_feedback": item.get("human_feedback", ""),
