@@ -14,7 +14,8 @@ RELIGIOUS_CONTENT_TERMS = (
     "church", "christian", "christianity", "jesus", "christ", "god", "lord",
     "mass", "sanctus", "credo", "agnus dei", "kyrie", "requiem",
     "ave maria", "gloria in excelsis", "hallelujah", "hosanna",
-    "sacred music", "sacred song", "spiritual", "liturgical", "liturgy",
+    "sacred", "spiritual", "liturgical", "liturgy", "magnificat", "te deum",
+  "canticle", "benediction", "church service", "divine office",
     "religious", "religion", "bible", "scripture",
 )
 
