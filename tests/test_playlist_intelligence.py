@@ -40,6 +40,7 @@ class PlaylistIntelligenceTests(unittest.TestCase):
             "compilation_redistribution_allowed": True,
             "content_type": "vocal_with_instrumental",
             "english_vocals_confirmed": True,
+            "non_religious_content_confirmed": True,
             "music_genre": "pop",
             "vocal_profile": "male",
             "package_id": "pop__male",
@@ -138,6 +139,27 @@ class PlaylistIntelligenceTests(unittest.TestCase):
                 report = build_playlist_report(self.root, target_seconds=30, probe=self.fake_probe)
                 self.assertEqual(report.status, "insufficient_music")
                 self.assertIn("English lyrics/vocals", report.rejected[0]["reason"])
+
+    def test_non_religious_content_must_be_confirmed(self):
+        for value in (None, False):
+            with self.subTest(value=value):
+                track = self.add_track("religion-not-confirmed.mp3")
+                if value is None:
+                    track.pop("non_religious_content_confirmed", None)
+                else:
+                    track["non_religious_content_confirmed"] = value
+                self.write_manifest([track])
+                report = build_playlist_report(self.root, target_seconds=30, probe=self.fake_probe)
+                self.assertEqual(report.status, "insufficient_music")
+                self.assertIn("Non-religious content", report.rejected[0]["reason"])
+
+    def test_clearly_religious_metadata_is_rejected_even_with_confirmation(self):
+        track = self.add_track("sanctus.mp3")
+        track["title"] = "Byrd 4-Part Mass - Sanctus"
+        self.write_manifest([track])
+        report = build_playlist_report(self.root, target_seconds=30, probe=self.fake_probe)
+        self.assertEqual(report.status, "insufficient_music")
+        self.assertIn("religious", report.rejected[0]["reason"])
 
     def test_acapella_is_rejected(self):
         track = self.add_track("solo.mp3")
