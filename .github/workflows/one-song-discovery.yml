@@ -19,7 +19,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - name: Checkout canonical main branch
         id: checkout
@@ -50,7 +50,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Validate discovery scripts
-        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py candidate_evidence.py discovery_history.py score_candidates.py production_capacity.py merge_discovery_history.py prune_candidate_sources.py review_page.py reconcile_history.py audit_candidates.py used_tracks.py
+        run: python -m py_compile fetch_openverse.py fetch_ccmixter.py fetch_internet_archive.py fetch_jamendo.py fetch_human_tracks.py fetch_uncommon_ear.py run_discovery.py candidate_evidence.py discovery_history.py score_candidates.py production_capacity.py merge_discovery_history.py prune_candidate_sources.py review_page.py reconcile_history.py audit_candidates.py used_tracks.py
 
       # Recover the previous quarantine bundle so older candidate files remain
       # available across separate GitHub Actions runners. A one-time request can
@@ -122,7 +122,7 @@ jobs:
 
           if gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name discovery-history-backup --dir /tmp/previous-history; then
             if [ -f /tmp/previous-history/discovery_history.json ]; then
-              python merge_discovery_history.py discovery_history.json /tmp/previous-history/discovery_history.json --output /tmp/merged-discovery-history.json --disable-source internet_archive
+              python merge_discovery_history.py discovery_history.json /tmp/previous-history/discovery_history.json --output /tmp/merged-discovery-history.json
               mv /tmp/merged-discovery-history.json discovery_history.json
             fi
           elif [ "$REQUIRED" = "true" ]; then
@@ -139,38 +139,19 @@ jobs:
           fi
 
           if [ -f songs/candidates/candidate_manifest.json ]; then
-            python prune_candidate_sources.py --directory songs/candidates --review-template review_template.html --history discovery_history.json --disable-source "Internet Archive"
+            python prune_candidate_sources.py --directory songs/candidates --review-template review_template.html --history discovery_history.json
           fi
           python reconcile_history.py
 
-      - name: Discover vocal music in Openverse (up to 12 pages per query)
-        timeout-minutes: 10
-        continue-on-error: true
+      - name: Run independent discovery sources with failure isolation
+        timeout-minutes: 55
         env:
           OPENVERSE_MAX_PAGES_PER_QUERY: "12"
-        run: python -u fetch_openverse.py
-
-      # Jamendo's API is not used for monetized publishing without separate written
-      # commercial API permission. The adapter remains optional and safely gated.
-      - name: Optional Jamendo discovery (commercial API authorization required)
-        timeout-minutes: 8
-        continue-on-error: true
-        env:
+          CCMIXTER_SEARCH_PAGES_PER_ROUTE: "4"
+          UNCOMMON_EAR_API_KEY: ${{ secrets.UNCOMMON_EAR_API_KEY }}
           JAMENDO_CLIENT_ID: ${{ secrets.JAMENDO_CLIENT_ID }}
           JAMENDO_COMMERCIAL_API_AUTHORIZED: ${{ vars.JAMENDO_COMMERCIAL_API_AUTHORIZED }}
-        run: python -u fetch_jamendo.py
-
-      - name: Discover varied CC BY vocal songs from ccMixter (up to 4 pages per route)
-        timeout-minutes: 12
-        continue-on-error: true
-        env:
-          CCMIXTER_SEARCH_PAGES_PER_ROUTE: "4"
-        run: python -u fetch_ccmixter.py
-
-      - name: Discover licensed song recordings from Wikimedia Commons
-        timeout-minutes: 10
-        continue-on-error: true
-        run: python -u fetch_human_tracks.py
+        run: python -u run_discovery.py
 
       - name: Prepare isolated CPU AudioBox environment
         timeout-minutes: 18
@@ -286,5 +267,6 @@ jobs:
             songs/candidates/review.html
             output/music_quality_report.json
             output/production_capacity.json
+            output/source_health.json
           if-no-files-found: error
           retention-days: 7
