@@ -12,9 +12,9 @@ import subprocess
 import tempfile
 import urllib.request
 from pathlib import Path
+from urllib.parse import urlparse
 
 from content_preferences import has_religious_metadata
-from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 MANIFEST = ROOT / "songs" / "candidates" / "candidate_manifest.json"
