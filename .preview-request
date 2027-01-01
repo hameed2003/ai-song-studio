@@ -3,3 +3,5 @@ Build a brand-new 15+ minute MP4 from the highest-scoring, unplayed fresh music 
 Retry build: exclude ccMixter direct download hosts returning HTTP 403; use quality-ranked unplayed Wikimedia audio files with unique hashes; retain the 900-second no-repeat and full MP4 decode checks.
 
 Retry #3 after adding retry-after handling and removing performer-name exclusion; create a brand-new unique MP4 from current unplayed ranked candidates. Keep used_tracks.json unchanged.
+
+Final retry: use corrected showspectrum fps option, restore verified cached downloads, render the new 16+ minutes, and fully decode/validate the fresh MP4.
