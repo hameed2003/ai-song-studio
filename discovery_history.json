@@ -1,5 +1,5 @@
 {
-  "record_count": 812,
+  "record_count": 863,
   "records": {
     "ccmixter:1206": {
       "creator": "sunbyrn",
@@ -20,6 +20,23 @@
       "status": "candidate",
       "title": "Slither Away",
       "title_creator_key": "slither away|sunbyrn"
+    },
+    "ccmixter:1276": {
+      "creator": "brad sucks",
+      "first_seen_at": "2027-01-01T07:27:41+00:00",
+      "last_seen_at": "2027-01-01T07:27:42+00:00",
+      "page_url": "https://ccmixter.org/files/bradsucks/1276",
+      "page_url_normalized": "https://ccmixter.org/files/bradsucks/1276",
+      "policy_version": 3,
+      "queries": [
+        "tags:hip_hop+male_vocals:sort=num_scores:offset=90"
+      ],
+      "reason": "No complete supported audio file was available",
+      "source": "ccmixter",
+      "source_id": "1276",
+      "status": "rejected",
+      "title": "Dirtbag source",
+      "title_creator_key": "dirtbag source|brad sucks"
     },
     "ccmixter:13690": {
       "creator": "two_curve",
@@ -80,6 +97,26 @@
       "status": "candidate",
       "title": "THIS IS OUR MUSIC (Thruewiddit mix)",
       "title_creator_key": "this is our music thruewiddit mix|duckett"
+    },
+    "ccmixter:15928": {
+      "creator": "DoKashiteru",
+      "first_seen_at": "2027-01-01T07:27:58+00:00",
+      "last_seen_at": "2027-01-01T07:28:03+00:00",
+      "media_url": "https://ccmixter.org/content/DoKashiteru/DoKashiteru_-_The_Hornet.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/DoKashiteru/DoKashiteru_-_The_Hornet.mp3",
+      "page_url": "https://ccmixter.org/files/DoKashiteru/15928",
+      "page_url_normalized": "https://ccmixter.org/files/DoKashiteru/15928",
+      "policy_version": 3,
+      "queries": [
+        "tags:electronic+male_vocals:sort=num_scores:offset=90"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "585c7b336cbd05370dc948e41a4125c1b824342c78deb8e63a1e341014bf81fd",
+      "source": "ccmixter",
+      "source_id": "15928",
+      "status": "candidate",
+      "title": "The Hornet",
+      "title_creator_key": "the hornet|dokashiteru"
     },
     "ccmixter:16626": {
       "creator": "grapes",
@@ -396,6 +433,26 @@
       "title": "White Cube Beat Boxing",
       "title_creator_key": "white cube beat boxing|tenny"
     },
+    "ccmixter:23788": {
+      "creator": "shagrugge",
+      "first_seen_at": "2027-01-01T07:30:41+00:00",
+      "last_seen_at": "2027-01-01T07:30:45+00:00",
+      "media_url": "https://ccmixter.org/content/shagrugge/shagrugge_-_Put_Your_Hands_Up_(island_of_the_sirens_mix).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/shagrugge/shagrugge_-_Put_Your_Hands_Up_(island_of_the_sirens_mix).mp3",
+      "page_url": "https://ccmixter.org/files/shagrugge/23788",
+      "page_url_normalized": "https://ccmixter.org/files/shagrugge/23788",
+      "policy_version": 3,
+      "queries": [
+        "tags:latin+female_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "12a774d2b2a45e47384632095e3b057a4091c948277b349fd4b7c76af7596340",
+      "source": "ccmixter",
+      "source_id": "23788",
+      "status": "candidate",
+      "title": "Put Your Hands Up (island of the sirens mix)",
+      "title_creator_key": "put your hands up island of the sirens mix|shagrugge"
+    },
     "ccmixter:23846": {
       "creator": "J.Lang",
       "first_seen_at": "2027-01-01T03:26:52+00:00",
@@ -515,6 +572,23 @@
       "title": "Watching Seabirds Soar (Harmony)",
       "title_creator_key": "watching seabirds soar harmony|dokashiteru"
     },
+    "ccmixter:25081": {
+      "creator": "radionowhere",
+      "first_seen_at": "2027-01-01T07:30:51+00:00",
+      "last_seen_at": "2027-01-01T07:30:52+00:00",
+      "page_url": "https://ccmixter.org/files/radionowhere/25081",
+      "page_url_normalized": "https://ccmixter.org/files/radionowhere/25081",
+      "policy_version": 3,
+      "queries": [
+        "tags:pop+male_vocals:sort=num_scores:offset=30"
+      ],
+      "reason": "No complete supported audio file was available",
+      "source": "ccmixter",
+      "source_id": "25081",
+      "status": "rejected",
+      "title": "stems - London Calling",
+      "title_creator_key": "stems london calling|radionowhere"
+    },
     "ccmixter:26256": {
       "creator": "pun",
       "first_seen_at": "2027-01-01T03:27:37+00:00",
@@ -574,6 +648,26 @@
       "title": "Tell Somebody",
       "title_creator_key": "tell somebody|admiral bob"
     },
+    "ccmixter:27041": {
+      "creator": "SackJo22",
+      "first_seen_at": "2027-01-01T07:28:46+00:00",
+      "last_seen_at": "2027-01-01T07:28:51+00:00",
+      "media_url": "https://ccmixter.org/content/SackJo22/SackJo22_-_Whiskey_Down_(The_Hidden_Blues).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/SackJo22/SackJo22_-_Whiskey_Down_(The_Hidden_Blues).mp3",
+      "page_url": "https://ccmixter.org/files/SackJo22/27041",
+      "page_url_normalized": "https://ccmixter.org/files/SackJo22/27041",
+      "policy_version": 3,
+      "queries": [
+        "tags:blues+female_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "86811197b0640fc683939635d87acec72535bf014df35078c9cd69e57846eb33",
+      "source": "ccmixter",
+      "source_id": "27041",
+      "status": "candidate",
+      "title": "Whiskey Down (The Hidden Blues)",
+      "title_creator_key": "whiskey down the hidden blues|sackjo22"
+    },
     "ccmixter:27593": {
       "creator": "libraryowl",
       "first_seen_at": "2027-01-01T03:27:08+00:00",
@@ -592,6 +686,26 @@
       "status": "rejected",
       "title": "It's a Blessing",
       "title_creator_key": "it s a blessing|libraryowl"
+    },
+    "ccmixter:27669": {
+      "creator": "unreal_dm",
+      "first_seen_at": "2027-01-01T07:28:15+00:00",
+      "last_seen_at": "2027-01-01T07:28:20+00:00",
+      "media_url": "https://ccmixter.org/content/unreal_dm/unreal_dm_-_It_s_a_Blessing.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/unreal_dm/unreal_dm_-_It_s_a_Blessing.mp3",
+      "page_url": "https://ccmixter.org/files/unreal_dm/27669",
+      "page_url_normalized": "https://ccmixter.org/files/unreal_dm/27669",
+      "policy_version": 3,
+      "queries": [
+        "tags:jazz+female_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "f75817051840c24e07be743d72d2cef540566c9a30750d58b59e3fd7fef0c8d5",
+      "source": "ccmixter",
+      "source_id": "27669",
+      "status": "candidate",
+      "title": "It's a Blessing",
+      "title_creator_key": "it s a blessing|unreal_dm"
     },
     "ccmixter:27808": {
       "creator": "loveshadow",
@@ -670,6 +784,26 @@
       "title": "The Remixin' Latino Blues",
       "title_creator_key": "the remixin latino blues|wellman"
     },
+    "ccmixter:28236": {
+      "creator": "Carosone",
+      "first_seen_at": "2027-01-01T07:28:30+00:00",
+      "last_seen_at": "2027-01-01T07:28:35+00:00",
+      "media_url": "https://ccmixter.org/content/Carosone/Carosone_-_Freedom_in_my_voice.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Carosone/Carosone_-_Freedom_in_my_voice.mp3",
+      "page_url": "https://ccmixter.org/files/Carosone/28236",
+      "page_url_normalized": "https://ccmixter.org/files/Carosone/28236",
+      "policy_version": 3,
+      "queries": [
+        "tags:rock+female_vocals:sort=num_scores:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "4073713605c3746915488133abc644f246a999b930dce0008a2721a6ff07b517",
+      "source": "ccmixter",
+      "source_id": "28236",
+      "status": "candidate",
+      "title": "Freedom in my voice",
+      "title_creator_key": "freedom in my voice|carosone"
+    },
     "ccmixter:29028": {
       "creator": "Calling Sister Midnight",
       "first_seen_at": "2027-01-01T03:40:45+00:00",
@@ -708,6 +842,26 @@
       "title": "Bedtime Blues",
       "title_creator_key": "bedtime blues|down with ben"
     },
+    "ccmixter:29329": {
+      "creator": "Calling Sister Midnight",
+      "first_seen_at": "2027-01-01T07:28:09+00:00",
+      "last_seen_at": "2027-01-01T07:28:15+00:00",
+      "media_url": "https://ccmixter.org/content/romancito/romancito_-_Waylaid_(My_Shadow_Your_Smile).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/romancito/romancito_-_Waylaid_(My_Shadow_Your_Smile).mp3",
+      "page_url": "https://ccmixter.org/files/romancito/29329",
+      "page_url_normalized": "https://ccmixter.org/files/romancito/29329",
+      "policy_version": 3,
+      "queries": [
+        "tags:latin+male_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "b9c9c735d40ddcd571ffad8f34eb166abc8d1492a074ce8d5198447b2fa850de",
+      "source": "ccmixter",
+      "source_id": "29329",
+      "status": "candidate",
+      "title": "Waylaid (My Shadow/Your Smile)",
+      "title_creator_key": "waylaid my shadow your smile|calling sister midnight"
+    },
     "ccmixter:29425": {
       "creator": "ChoqueTT",
       "first_seen_at": "2027-01-01T03:25:54+00:00",
@@ -745,6 +899,26 @@
       "status": "rejected",
       "title": "Resolution Don't",
       "title_creator_key": "resolution don t|kara square"
+    },
+    "ccmixter:29615": {
+      "creator": "unreal_dm",
+      "first_seen_at": "2027-01-01T07:30:52+00:00",
+      "last_seen_at": "2027-01-01T07:30:58+00:00",
+      "media_url": "https://ccmixter.org/content/unreal_dm/unreal_dm_-_You_re_the_Change.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/unreal_dm/unreal_dm_-_You_re_the_Change.mp3",
+      "page_url": "https://ccmixter.org/files/unreal_dm/29615",
+      "page_url_normalized": "https://ccmixter.org/files/unreal_dm/29615",
+      "policy_version": 3,
+      "queries": [
+        "tags:country+male_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "be0bf8d5e5e5e2a4046e8ea42ff323c5e8dec8d1a3d4aeeed1c41dfe559c8c2e",
+      "source": "ccmixter",
+      "source_id": "29615",
+      "status": "candidate",
+      "title": "You're the Change",
+      "title_creator_key": "you re the change|unreal_dm"
     },
     "ccmixter:29635": {
       "creator": "loveshadow",
@@ -862,6 +1036,26 @@
       "status": "candidate",
       "title": "Slippin' & Slidin",
       "title_creator_key": "slippin slidin|unreal_dm"
+    },
+    "ccmixter:30742": {
+      "creator": "Hans Atom",
+      "first_seen_at": "2027-01-01T07:30:22+00:00",
+      "last_seen_at": "2027-01-01T07:30:32+00:00",
+      "media_url": "https://ccmixter.org/content/hansatom/hansatom_-_I_miss_you.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/hansatom/hansatom_-_I_miss_you.mp3",
+      "page_url": "https://ccmixter.org/files/hansatom/30742",
+      "page_url_normalized": "https://ccmixter.org/files/hansatom/30742",
+      "policy_version": 3,
+      "queries": [
+        "tags:electronic+female_vocals:sort=num_scores:offset=90"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "572b6a7e4fc60ff1f1c5769417dfc9e022d442644a7044020cc2b4efd5542715",
+      "source": "ccmixter",
+      "source_id": "30742",
+      "status": "candidate",
+      "title": "I miss you",
+      "title_creator_key": "i miss you|hans atom"
     },
     "ccmixter:31149": {
       "creator": "Fireproof_Babies",
@@ -1001,6 +1195,26 @@
       "title": "Auprès de ma blonde",
       "title_creator_key": "auprès de ma blonde|admiral bob"
     },
+    "ccmixter:32420": {
+      "creator": "Donkey Horse Mule",
+      "first_seen_at": "2027-01-01T07:27:42+00:00",
+      "last_seen_at": "2027-01-01T07:27:50+00:00",
+      "media_url": "https://ccmixter.org/content/donkeyhorsemule/donkeyhorsemule_-_Plume_1.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/donkeyhorsemule/donkeyhorsemule_-_Plume_1.mp3",
+      "page_url": "https://ccmixter.org/files/donkeyhorsemule/32420",
+      "page_url_normalized": "https://ccmixter.org/files/donkeyhorsemule/32420",
+      "policy_version": 3,
+      "queries": [
+        "tags:electronic+male_vocals:sort=num_scores:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "5b466527a87a8f3800879bad5af7704e8e4bc524b6919334c543eef41d0a6ec5",
+      "source": "ccmixter",
+      "source_id": "32420",
+      "status": "candidate",
+      "title": "Plume",
+      "title_creator_key": "plume|donkey horse mule"
+    },
     "ccmixter:32880": {
       "creator": "duckett",
       "first_seen_at": "2027-01-01T03:00:28+00:00",
@@ -1021,6 +1235,85 @@
       "title": "Lest We Forget (SnakeHandler Mix)",
       "title_creator_key": "lest we forget snakehandler mix|duckett"
     },
+    "ccmixter:33036": {
+      "creator": "Benjamin Orth",
+      "first_seen_at": "2027-01-01T07:27:28+00:00",
+      "last_seen_at": "2027-01-01T07:27:38+00:00",
+      "media_url": "https://ccmixter.org/content/Benjamin_Orth/Benjamin_Orth_-_Where_You_Are_Now.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Benjamin_Orth/Benjamin_Orth_-_Where_You_Are_Now.mp3",
+      "page_url": "https://ccmixter.org/files/Benjamin_Orth/33036",
+      "page_url_normalized": "https://ccmixter.org/files/Benjamin_Orth/33036",
+      "policy_version": 3,
+      "queries": [
+        "tags:pop+female_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "56e989e49e0ff91b74cfd92da19b64a4b82aa477a7b39822803aa538c617d046",
+      "source": "ccmixter",
+      "source_id": "33036",
+      "status": "candidate",
+      "title": "Where You Are Now",
+      "title_creator_key": "where you are now|benjamin orth"
+    },
+    "ccmixter:33065": {
+      "creator": "Alex",
+      "first_seen_at": "2027-01-01T07:28:27+00:00",
+      "last_seen_at": "2027-01-01T07:28:30+00:00",
+      "media_url": "https://ccmixter.org/content/AlexBeroza/AlexBeroza_-_Where_You_Are_Now.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/AlexBeroza/AlexBeroza_-_Where_You_Are_Now.mp3",
+      "page_url": "https://ccmixter.org/files/AlexBeroza/33065",
+      "page_url_normalized": "https://ccmixter.org/files/AlexBeroza/33065",
+      "policy_version": 3,
+      "queries": [
+        "tags:rock+female_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: ccplus stem",
+      "source": "ccmixter",
+      "source_id": "33065",
+      "status": "rejected",
+      "title": "Where You Are Now",
+      "title_creator_key": "where you are now|alex"
+    },
+    "ccmixter:33451": {
+      "creator": "Vidian",
+      "first_seen_at": "2027-01-01T07:30:14+00:00",
+      "last_seen_at": "2027-01-01T07:30:22+00:00",
+      "media_url": "https://ccmixter.org/content/Vidian/Vidian_-_Autumn_1.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Vidian/Vidian_-_Autumn_1.mp3",
+      "page_url": "https://ccmixter.org/files/Vidian/33451",
+      "page_url_normalized": "https://ccmixter.org/files/Vidian/33451",
+      "policy_version": 3,
+      "queries": [
+        "tags:electronic+female_vocals:sort=num_scores:offset=60"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "8b2e6ff31f18a869a5cdf66b7e4bd77a0f445c88f8c3dbef04e5f83581243f6f",
+      "source": "ccmixter",
+      "source_id": "33451",
+      "status": "candidate",
+      "title": "Autumn",
+      "title_creator_key": "autumn|vidian"
+    },
+    "ccmixter:33646": {
+      "creator": "Admiral Bob",
+      "first_seen_at": "2027-01-01T07:28:51+00:00",
+      "last_seen_at": "2027-01-01T07:28:56+00:00",
+      "media_url": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Rooted_In_Peace.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Rooted_In_Peace.mp3",
+      "page_url": "https://ccmixter.org/files/admiralbob77/33646",
+      "page_url_normalized": "https://ccmixter.org/files/admiralbob77/33646",
+      "policy_version": 3,
+      "queries": [
+        "tags:soul+female_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "e2b59d883871ac9f668a20b0fe3798621ea4928bf0447442bbc049e2dc7c461f",
+      "source": "ccmixter",
+      "source_id": "33646",
+      "status": "candidate",
+      "title": "Rooted In Peace",
+      "title_creator_key": "rooted in peace|admiral bob"
+    },
     "ccmixter:33930": {
       "creator": "Andres Franco",
       "first_seen_at": "2027-01-01T05:38:44+00:00",
@@ -1039,6 +1332,26 @@
       "status": "rejected",
       "title": "Me Robo El Show",
       "title_creator_key": "me robo el show|andres franco"
+    },
+    "ccmixter:34155": {
+      "creator": "Jeris",
+      "first_seen_at": "2027-01-01T07:28:03+00:00",
+      "last_seen_at": "2027-01-01T07:28:09+00:00",
+      "media_url": "https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Brake_Dance.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/VJ_Memes/VJ_Memes_-_Brake_Dance.mp3",
+      "page_url": "https://ccmixter.org/files/VJ_Memes/34155",
+      "page_url_normalized": "https://ccmixter.org/files/VJ_Memes/34155",
+      "policy_version": 3,
+      "queries": [
+        "tags:reggae+male_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "2f918ebb747a3a0c648d43e34519a4ae62173b79d193df770fe37378b3b37d90",
+      "source": "ccmixter",
+      "source_id": "34155",
+      "status": "candidate",
+      "title": "Brake Dance",
+      "title_creator_key": "brake dance|jeris"
     },
     "ccmixter:34222": {
       "creator": "Ghost_k (Ghost Kollective)",
@@ -1099,6 +1412,26 @@
       "title": "Please Don't Wish Me A Merry Christmas",
       "title_creator_key": "please don t wish me a merry christmas|kara square"
     },
+    "ccmixter:34714": {
+      "creator": "cdk",
+      "first_seen_at": "2027-01-01T07:28:56+00:00",
+      "last_seen_at": "2027-01-01T07:29:40+00:00",
+      "media_url": "https://ccmixter.org/content/cdk/cdk_-_December_Nights.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/cdk/cdk_-_December_Nights.mp3",
+      "page_url": "https://ccmixter.org/files/cdk/34714",
+      "page_url_normalized": "https://ccmixter.org/files/cdk/34714",
+      "policy_version": 3,
+      "queries": [
+        "tags:hip_hop+female_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "c1c7342e3027dae512099360db588452f4cff12c58d16d16884ff2337b4e75f6",
+      "source": "ccmixter",
+      "source_id": "34714",
+      "status": "candidate",
+      "title": "December Nights",
+      "title_creator_key": "december nights|cdk"
+    },
     "ccmixter:34715": {
       "creator": "CSoul",
       "first_seen_at": "2027-01-01T03:41:05+00:00",
@@ -1118,6 +1451,26 @@
       "status": "candidate",
       "title": "More CC Mixter Blues",
       "title_creator_key": "more cc mixter blues|csoul"
+    },
+    "ccmixter:34883": {
+      "creator": "Admiral Bob",
+      "first_seen_at": "2027-01-01T07:30:45+00:00",
+      "last_seen_at": "2027-01-01T07:30:51+00:00",
+      "media_url": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Stille_Nacht.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/admiralbob77/admiralbob77_-_Stille_Nacht.mp3",
+      "page_url": "https://ccmixter.org/files/admiralbob77/34883",
+      "page_url_normalized": "https://ccmixter.org/files/admiralbob77/34883",
+      "policy_version": 3,
+      "queries": [
+        "tags:pop+male_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "172f53b30ee648f25a78e76095d09ad1311884e0b57f407bffb41bd5bcd439de",
+      "source": "ccmixter",
+      "source_id": "34883",
+      "status": "candidate",
+      "title": "Stille Nacht",
+      "title_creator_key": "stille nacht|admiral bob"
     },
     "ccmixter:35067": {
       "creator": "coruscate",
@@ -1139,6 +1492,26 @@
       "title": "M.U.S.T.A.N.G. Ft. Ms.Vybe, Duckett & KidJazz",
       "title_creator_key": "m u s t a n g ft ms vybe duckett kidjazz|coruscate"
     },
+    "ccmixter:35479": {
+      "creator": "Mind Map That Music Map Podcast",
+      "first_seen_at": "2027-01-01T07:29:42+00:00",
+      "last_seen_at": "2027-01-01T07:29:51+00:00",
+      "media_url": "https://ccmixter.org/content/MMTMMP/MMTMMP_-_MMTMMP_7_-_Segue_2_(Feat._Robbero).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/MMTMMP/MMTMMP_-_MMTMMP_7_-_Segue_2_(Feat._Robbero).mp3",
+      "page_url": "https://ccmixter.org/files/MMTMMP/35479",
+      "page_url_normalized": "https://ccmixter.org/files/MMTMMP/35479",
+      "policy_version": 3,
+      "queries": [
+        "tags:hip_hop+female_vocals:sort=num_scores:offset=60"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "7014a4a54df4e1a2e6bff8697b13a55cca05e69c77111faad6e6b5fdafe979fb",
+      "source": "ccmixter",
+      "source_id": "35479",
+      "status": "candidate",
+      "title": "MMTMMP 7 - Segue 2 (Feat. Robbero)",
+      "title_creator_key": "mmtmmp 7 segue 2 feat robbero|mind map that music map podcast"
+    },
     "ccmixter:3551": {
       "creator": "brad sucks",
       "first_seen_at": "2027-01-01T03:26:01+00:00",
@@ -1157,6 +1530,25 @@
       "status": "rejected",
       "title": "Sick as a Dog (vocals)",
       "title_creator_key": "sick as a dog vocals|brad sucks"
+    },
+    "ccmixter:35760": {
+      "creator": "SackJo22",
+      "first_seen_at": "2027-01-01T07:27:38+00:00",
+      "last_seen_at": "2027-01-01T07:27:41+00:00",
+      "media_url": "https://ccmixter.org/content/SackJo22/SackJo22_-_For_Heaven_Sake_(Written_by_Steve_Bryant).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/SackJo22/SackJo22_-_For_Heaven_Sake_(Written_by_Steve_Bryant).mp3",
+      "page_url": "https://ccmixter.org/files/SackJo22/35760",
+      "page_url_normalized": "https://ccmixter.org/files/SackJo22/35760",
+      "policy_version": 3,
+      "queries": [
+        "tags:country+female_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "35760",
+      "status": "rejected",
+      "title": "For Heaven Sake (Written by Steve Bryant)",
+      "title_creator_key": "for heaven sake written by steve bryant|sackjo22"
     },
     "ccmixter:36041": {
       "creator": "Donnie Ozone",
@@ -1216,6 +1608,25 @@
       "title": "I Never Get Out",
       "title_creator_key": "i never get out|shockshadow"
     },
+    "ccmixter:36778": {
+      "creator": "libraryowl",
+      "first_seen_at": "2027-01-01T07:30:58+00:00",
+      "last_seen_at": "2027-01-01T07:31:00+00:00",
+      "media_url": "https://ccmixter.org/content/libraryowl/libraryowl_-_Barbecue_Bess.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/libraryowl/libraryowl_-_Barbecue_Bess.mp3",
+      "page_url": "https://ccmixter.org/files/libraryowl/36778",
+      "page_url_normalized": "https://ccmixter.org/files/libraryowl/36778",
+      "policy_version": 3,
+      "queries": [
+        "tags:country+female_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "36778",
+      "status": "rejected",
+      "title": "Barbecue Bess",
+      "title_creator_key": "barbecue bess|libraryowl"
+    },
     "ccmixter:37459": {
       "creator": "magmavander",
       "first_seen_at": "2027-01-01T05:39:22+00:00",
@@ -1255,6 +1666,25 @@
       "status": "candidate",
       "title": "The Beach",
       "title_creator_key": "the beach|platinum butterfly"
+    },
+    "ccmixter:3801": {
+      "creator": "Ms.Vybe",
+      "first_seen_at": "2027-01-01T07:29:40+00:00",
+      "last_seen_at": "2027-01-01T07:29:42+00:00",
+      "media_url": "https://ccmixter.org/content/kendra/kendra_-_DEAR_THERESA_.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/kendra/kendra_-_DEAR_THERESA_.mp3",
+      "page_url": "https://ccmixter.org/files/kendra/3801",
+      "page_url_normalized": "https://ccmixter.org/files/kendra/3801",
+      "policy_version": 3,
+      "queries": [
+        "tags:hip_hop+female_vocals:sort=num_scores:offset=30"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "3801",
+      "status": "rejected",
+      "title": "DEAR THERESA,",
+      "title_creator_key": "dear theresa|ms vybe"
     },
     "ccmixter:38083": {
       "creator": "Steven M Bryant",
@@ -1450,6 +1880,26 @@
       "status": "candidate",
       "title": "Turning Into Normal (What Once Felt Strange)",
       "title_creator_key": "turning into normal what once felt strange|sackjo22"
+    },
+    "ccmixter:43591": {
+      "creator": "TheDICE",
+      "first_seen_at": "2027-01-01T07:30:06+00:00",
+      "last_seen_at": "2027-01-01T07:30:14+00:00",
+      "media_url": "https://ccmixter.org/content/TheDICE/TheDICE_-_Alice_In_the_City.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/TheDICE/TheDICE_-_Alice_In_the_City.mp3",
+      "page_url": "https://ccmixter.org/files/TheDICE/43591",
+      "page_url_normalized": "https://ccmixter.org/files/TheDICE/43591",
+      "policy_version": 3,
+      "queries": [
+        "tags:electronic+female_vocals:sort=num_scores:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "7866dc04a2d54b0b314338ed2488f4eacc7852ffb5330b7f0c8ea3bc9fc89e6d",
+      "source": "ccmixter",
+      "source_id": "43591",
+      "status": "candidate",
+      "title": "Alice In the City",
+      "title_creator_key": "alice in the city|thedice"
     },
     "ccmixter:44932": {
       "creator": "Stefan Kartenberg",
@@ -1663,6 +2113,26 @@
       "title": "Fiesta",
       "title_creator_key": "fiesta|rupert1073"
     },
+    "ccmixter:48893": {
+      "creator": "Mana Junkie",
+      "first_seen_at": "2027-01-01T07:28:40+00:00",
+      "last_seen_at": "2027-01-01T07:28:46+00:00",
+      "media_url": "https://ccmixter.org/content/mana_junkie/mana_junkie_-_Free_Hearts_(with_snowflake).mp3",
+      "media_url_normalized": "https://ccmixter.org/content/mana_junkie/mana_junkie_-_Free_Hearts_(with_snowflake).mp3",
+      "page_url": "https://ccmixter.org/files/mana_junkie/48893",
+      "page_url_normalized": "https://ccmixter.org/files/mana_junkie/48893",
+      "policy_version": 3,
+      "queries": [
+        "tags:rock+female_vocals:sort=num_scores:offset=90"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "69da6f03d90ff6696e1ef1e5a504b29c166d1263b1e3ce36bac18e2b22ca528b",
+      "source": "ccmixter",
+      "source_id": "48893",
+      "status": "candidate",
+      "title": "Free Hearts (with snowflake)",
+      "title_creator_key": "free hearts with snowflake|mana junkie"
+    },
     "ccmixter:49521": {
       "creator": "libraryowl",
       "first_seen_at": "2027-01-01T03:27:31+00:00",
@@ -1740,6 +2210,46 @@
       "status": "candidate",
       "title": "David Crowe - Lean on me",
       "title_creator_key": "david crowe lean on me|davidcrowe"
+    },
+    "ccmixter:52206": {
+      "creator": "trustno1",
+      "first_seen_at": "2027-01-01T07:28:35+00:00",
+      "last_seen_at": "2027-01-01T07:28:40+00:00",
+      "media_url": "https://ccmixter.org/content/trustno1/trustno1_-_Homesick.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/trustno1/trustno1_-_Homesick.mp3",
+      "page_url": "https://ccmixter.org/files/trustno1/52206",
+      "page_url_normalized": "https://ccmixter.org/files/trustno1/52206",
+      "policy_version": 3,
+      "queries": [
+        "tags:rock+female_vocals:sort=num_scores:offset=60"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "a72df40124aa034a9dbf3908e76f23ab8c0fd4bc90ac7b63ec172a5306166126",
+      "source": "ccmixter",
+      "source_id": "52206",
+      "status": "candidate",
+      "title": "Homesick",
+      "title_creator_key": "homesick|trustno1"
+    },
+    "ccmixter:52942": {
+      "creator": "Stefan Kartenberg",
+      "first_seen_at": "2027-01-01T07:28:20+00:00",
+      "last_seen_at": "2027-01-01T07:28:27+00:00",
+      "media_url": "https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_Loaded_with_Vitriol.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_Loaded_with_Vitriol.mp3",
+      "page_url": "https://ccmixter.org/files/JeffSpeed68/52942",
+      "page_url_normalized": "https://ccmixter.org/files/JeffSpeed68/52942",
+      "policy_version": 3,
+      "queries": [
+        "tags:jazz+female_vocals:sort=num_scores:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "3859ec221c956bd2636f57dfdbf4f4f72b02ee1d29eea8a10c27e27a55f732fb",
+      "source": "ccmixter",
+      "source_id": "52942",
+      "status": "candidate",
+      "title": "Loaded with Vitriol",
+      "title_creator_key": "loaded with vitriol|stefan kartenberg"
     },
     "ccmixter:53775": {
       "creator": "Mr_Yesterday",
@@ -1858,6 +2368,25 @@
       "title": "Probably Shouldn't",
       "title_creator_key": "probably shouldn t|stefan kartenberg"
     },
+    "ccmixter:55540": {
+      "creator": "Zutsuri",
+      "first_seen_at": "2027-01-01T07:30:04+00:00",
+      "last_seen_at": "2027-01-01T07:30:06+00:00",
+      "media_url": "https://ccmixter.org/content/Zutsuri/Zutsuri_-_Altar.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Zutsuri/Zutsuri_-_Altar.mp3",
+      "page_url": "https://ccmixter.org/files/Zutsuri/55540",
+      "page_url_normalized": "https://ccmixter.org/files/Zutsuri/55540",
+      "policy_version": 3,
+      "queries": [
+        "tags:electronic+female_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Explicit source metadata identifies a cappella/isolated-stem content: acappella",
+      "source": "ccmixter",
+      "source_id": "55540",
+      "status": "rejected",
+      "title": "Altar",
+      "title_creator_key": "altar|zutsuri"
+    },
     "ccmixter:55586": {
       "creator": "raja_ffm",
       "first_seen_at": "2027-01-01T03:27:25+00:00",
@@ -1896,6 +2425,26 @@
       "status": "rejected",
       "title": "Grass Is Greener",
       "title_creator_key": "grass is greener|andrew wainwright"
+    },
+    "ccmixter:56037": {
+      "creator": "Eikonos",
+      "first_seen_at": "2027-01-01T07:29:51+00:00",
+      "last_seen_at": "2027-01-01T07:30:04+00:00",
+      "media_url": "https://ccmixter.org/content/Eikonos/Eikonos_-_Ophelia_s_Song_by_Musetta_-_Eikonos_sleepytime_Remix.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/Eikonos/Eikonos_-_Ophelia_s_Song_by_Musetta_-_Eikonos_sleepytime_Remix.mp3",
+      "page_url": "https://ccmixter.org/files/Eikonos/56037",
+      "page_url_normalized": "https://ccmixter.org/files/Eikonos/56037",
+      "policy_version": 3,
+      "queries": [
+        "tags:hip_hop+female_vocals:sort=num_scores:offset=90"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "6bffb1d6271c6373eca7ccffaa1b24979e93e1817ada61fbec677fc87f628375",
+      "source": "ccmixter",
+      "source_id": "56037",
+      "status": "candidate",
+      "title": "\"Ophelia's Song\" by Musetta - Eikonos sleepytime Remix",
+      "title_creator_key": "ophelia s song by musetta eikonos sleepytime remix|eikonos"
     },
     "ccmixter:56141": {
       "creator": "Donnie Ozone",
@@ -1936,6 +2485,26 @@
       "title": "Unbury Your Heart",
       "title_creator_key": "unbury your heart|stefan kartenberg"
     },
+    "ccmixter:56468": {
+      "creator": "Stefan Kartenberg",
+      "first_seen_at": "2027-01-01T07:31:00+00:00",
+      "last_seen_at": "2027-01-01T07:31:06+00:00",
+      "media_url": "https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_Chances.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/JeffSpeed68/JeffSpeed68_-_Chances.mp3",
+      "page_url": "https://ccmixter.org/files/JeffSpeed68/56468",
+      "page_url_normalized": "https://ccmixter.org/files/JeffSpeed68/56468",
+      "policy_version": 3,
+      "queries": [
+        "tags:jazz+male_vocals:sort=num_scores:offset=30"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "65caac03060521dfad855313a07ad462dc37bcbe7cdd799e58332b9153e62096",
+      "source": "ccmixter",
+      "source_id": "56468",
+      "status": "candidate",
+      "title": "Chances",
+      "title_creator_key": "chances|stefan kartenberg"
+    },
     "ccmixter:56546": {
       "creator": "Dan_Mantau",
       "first_seen_at": "2027-01-01T03:42:19+00:00",
@@ -1955,6 +2524,26 @@
       "status": "candidate",
       "title": "Primitive People",
       "title_creator_key": "primitive people|dan_mantau"
+    },
+    "ccmixter:57378": {
+      "creator": "Siobhan Dakay",
+      "first_seen_at": "2027-01-01T07:30:32+00:00",
+      "last_seen_at": "2027-01-01T07:30:41+00:00",
+      "media_url": "https://ccmixter.org/content/SiobhanD/SiobhanD_-_Unbury_Your_Heart_1.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/SiobhanD/SiobhanD_-_Unbury_Your_Heart_1.mp3",
+      "page_url": "https://ccmixter.org/files/SiobhanD/57378",
+      "page_url_normalized": "https://ccmixter.org/files/SiobhanD/57378",
+      "policy_version": 3,
+      "queries": [
+        "tags:reggae+female_vocals:sort=num_scores:offset=0"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "0e42c0c61f39c3b520c150d3bf4a8d6263c93afa7203fe91175c96366972b6d5",
+      "source": "ccmixter",
+      "source_id": "57378",
+      "status": "candidate",
+      "title": "Unbury Your Heart",
+      "title_creator_key": "unbury your heart|siobhan dakay"
     },
     "ccmixter:57562": {
       "creator": "Stefan Kartenberg",
@@ -2211,6 +2800,26 @@
       "status": "candidate",
       "title": "Where the Moon Shines Bright",
       "title_creator_key": "where the moon shines bright|kara square"
+    },
+    "ccmixter:6226": {
+      "creator": "shockshadow",
+      "first_seen_at": "2027-01-01T07:27:50+00:00",
+      "last_seen_at": "2027-01-01T07:27:58+00:00",
+      "media_url": "https://ccmixter.org/content/shockshadow/shockshadow_-_Just_Another_Day.mp3",
+      "media_url_normalized": "https://ccmixter.org/content/shockshadow/shockshadow_-_Just_Another_Day.mp3",
+      "page_url": "https://ccmixter.org/files/shockshadow/6226",
+      "page_url_normalized": "https://ccmixter.org/files/shockshadow/6226",
+      "policy_version": 3,
+      "queries": [
+        "tags:electronic+male_vocals:sort=num_scores:offset=60"
+      ],
+      "reason": "Downloaded and quarantined for owner listening review",
+      "sha256": "742795782d4aadfc5b4aba02c076a47cbe1f5c65e02acca302aa0c776668ac2d",
+      "source": "ccmixter",
+      "source_id": "6226",
+      "status": "candidate",
+      "title": "Just Another Day",
+      "title_creator_key": "just another day|shockshadow"
     },
     "ccmixter:62725": {
       "creator": "Down With Ben",
@@ -2835,6 +3444,37 @@
       "status": "candidate",
       "title": "Anvil Chorus (pt1 & 2)"
     },
+    "internet_archive:JV-23280-1945-QmYF76w63VG1YuWSaix58PQTL88RnkZBKqDUPrAETwHyzq.mp3": {
+      "first_seen_at": "2027-01-01T07:21:25+00:00",
+      "last_seen_at": "2027-01-01T07:21:27+00:00",
+      "policy_version": 2,
+      "queries": [
+        "route=39:page=1"
+      ],
+      "reason": "Item processed; individual files have their own candidate/duplicate/retry records",
+      "source": "internet_archive",
+      "source_id": "JV-23280-1945-QmYF76w63VG1YuWSaix58PQTL88RnkZBKqDUPrAETwHyzq.mp3",
+      "status": "seen"
+    },
+    "internet_archive:JV-23280-1945-QmYF76w63VG1YuWSaix58PQTL88RnkZBKqDUPrAETwHyzq.mp3::DL512110.mp3": {
+      "creator": "Creator not listed",
+      "first_seen_at": "2027-01-01T07:21:27+00:00",
+      "last_seen_at": "2027-01-01T07:21:27+00:00",
+      "media_url": "https://archive.org/download/JV-23280-1945-QmYF76w63VG1YuWSaix58PQTL88RnkZBKqDUPrAETwHyzq.mp3/DL512110.mp3",
+      "media_url_normalized": "https://archive.org/download/JV-23280-1945-QmYF76w63VG1YuWSaix58PQTL88RnkZBKqDUPrAETwHyzq.mp3/DL512110.mp3",
+      "page_url": "https://archive.org/details/JV-23280-1945-QmYF76w63VG1YuWSaix58PQTL88RnkZBKqDUPrAETwHyzq.mp3",
+      "page_url_normalized": "https://archive.org/details/JV-23280-1945-QmYF76w63VG1YuWSaix58PQTL88RnkZBKqDUPrAETwHyzq.mp3",
+      "policy_version": 2,
+      "queries": [
+        "route=39:page=1"
+      ],
+      "reason": "Downloaded and quarantined; owner listening and rights review required",
+      "sha256": "9e9dd81054e1b098fe6072f0edc8aff04fc529ed50831f189a289c5550fdc719",
+      "source": "internet_archive",
+      "source_id": "JV-23280-1945-QmYF76w63VG1YuWSaix58PQTL88RnkZBKqDUPrAETwHyzq.mp3::DL512110.mp3",
+      "status": "candidate",
+      "title": "1. The Glow-Worm 2. Anvil Chor"
+    },
     "internet_archive:JV-33210-1953-QmbtyhUjVtv2NxQFrnLAyV5a2VgjMNGdLRaN3A4mbUwXzh.mp3": {
       "first_seen_at": "2027-01-01T05:29:40+00:00",
       "last_seen_at": "2027-01-01T05:29:42+00:00",
@@ -2865,6 +3505,37 @@
       "source_id": "JV-33210-1953-QmbtyhUjVtv2NxQFrnLAyV5a2VgjMNGdLRaN3A4mbUwXzh.mp3::TS485734.mp3",
       "status": "candidate",
       "title": "A Little Duet For Zoot And Che"
+    },
+    "internet_archive:JV-33211-1953-QmYkWRSXAjFJ7DHVbtYreG55LpZzMR7qPeiqbmrfkkdE2w.mp3": {
+      "first_seen_at": "2027-01-01T07:21:06+00:00",
+      "last_seen_at": "2027-01-01T07:21:08+00:00",
+      "policy_version": 2,
+      "queries": [
+        "route=27:page=1"
+      ],
+      "reason": "Item processed; individual files have their own candidate/duplicate/retry records",
+      "source": "internet_archive",
+      "source_id": "JV-33211-1953-QmYkWRSXAjFJ7DHVbtYreG55LpZzMR7qPeiqbmrfkkdE2w.mp3",
+      "status": "seen"
+    },
+    "internet_archive:JV-33211-1953-QmYkWRSXAjFJ7DHVbtYreG55LpZzMR7qPeiqbmrfkkdE2w.mp3::TS486051.mp3": {
+      "creator": "Creator not listed",
+      "first_seen_at": "2027-01-01T07:21:08+00:00",
+      "last_seen_at": "2027-01-01T07:21:08+00:00",
+      "media_url": "https://archive.org/download/JV-33211-1953-QmYkWRSXAjFJ7DHVbtYreG55LpZzMR7qPeiqbmrfkkdE2w.mp3/TS486051.mp3",
+      "media_url_normalized": "https://archive.org/download/JV-33211-1953-QmYkWRSXAjFJ7DHVbtYreG55LpZzMR7qPeiqbmrfkkdE2w.mp3/TS486051.mp3",
+      "page_url": "https://archive.org/details/JV-33211-1953-QmYkWRSXAjFJ7DHVbtYreG55LpZzMR7qPeiqbmrfkkdE2w.mp3",
+      "page_url_normalized": "https://archive.org/details/JV-33211-1953-QmYkWRSXAjFJ7DHVbtYreG55LpZzMR7qPeiqbmrfkkdE2w.mp3",
+      "policy_version": 2,
+      "queries": [
+        "route=27:page=1"
+      ],
+      "reason": "Downloaded and quarantined; owner listening and rights review required",
+      "sha256": "d879559a4cc31559c563d346439aa9071259c5c6887c2c42e35f31c5d9f09b39",
+      "source": "internet_archive",
+      "source_id": "JV-33211-1953-QmYkWRSXAjFJ7DHVbtYreG55LpZzMR7qPeiqbmrfkkdE2w.mp3::TS486051.mp3",
+      "status": "candidate",
+      "title": "A Little Duet (For Zoot And Ch"
     },
     "internet_archive:JV-36793-1957-QmUMrncviPGwbtB3F2tNECbKrbJxgR2tkd4jzXAkyRBnpQ.mp3": {
       "first_seen_at": "2027-01-01T03:34:49+00:00",
@@ -3608,6 +4279,98 @@
       "source_id": "kill-the-messenger-home-star-runner",
       "status": "rejected"
     },
+    "internet_archive:linhhuong-prior-art-lh27-spring-1003": {
+      "first_seen_at": "2027-01-01T07:21:01+00:00",
+      "last_seen_at": "2027-01-01T07:21:05+00:00",
+      "policy_version": 2,
+      "queries": [
+        "route=26:page=1"
+      ],
+      "reason": "Item processed; individual files have their own candidate/duplicate/retry records",
+      "source": "internet_archive",
+      "source_id": "linhhuong-prior-art-lh27-spring-1003",
+      "status": "seen"
+    },
+    "internet_archive:linhhuong-prior-art-lh27-spring-1003::LH27-SPRING-1003_Gio_Mua_Dong_Bac_Ve_Official_Master_320k.mp3": {
+      "creator": "Linh Hương Linux (Tâm hồn vô tri)",
+      "first_seen_at": "2027-01-01T07:21:03+00:00",
+      "last_seen_at": "2027-01-01T07:21:03+00:00",
+      "media_url": "https://archive.org/download/linhhuong-prior-art-lh27-spring-1003/LH27-SPRING-1003_Gio_Mua_Dong_Bac_Ve_Official_Master_320k.mp3",
+      "media_url_normalized": "https://archive.org/download/linhhuong-prior-art-lh27-spring-1003/LH27-SPRING-1003_Gio_Mua_Dong_Bac_Ve_Official_Master_320k.mp3",
+      "page_url": "https://archive.org/details/linhhuong-prior-art-lh27-spring-1003",
+      "page_url_normalized": "https://archive.org/details/linhhuong-prior-art-lh27-spring-1003",
+      "policy_version": 2,
+      "queries": [
+        "route=26:page=1"
+      ],
+      "reason": "Downloaded and quarantined; owner listening and rights review required",
+      "sha256": "0e4fad2fb95c1cbf35806b85e6a3bbc871df246a5fbe02d1202efa259b306aae",
+      "source": "internet_archive",
+      "source_id": "linhhuong-prior-art-lh27-spring-1003::LH27-SPRING-1003_Gio_Mua_Dong_Bac_Ve_Official_Master_320k.mp3",
+      "status": "candidate",
+      "title": "LH27-SPRING-1003_Gio_Mua_Dong_Bac_Ve_Official_Master_320k",
+      "title_creator_key": "lh27 spring 1003_gio_mua_dong_bac_ve_official_master_320k|linh hương linux tâm hồn vô tri"
+    },
+    "internet_archive:linhhuong-prior-art-lh27-spring-1003::LH27-SPRING-1003_Gio_Mua_Dong_Bac_Ve_Official_Master_48k.mp3": {
+      "creator": "Linh Hương Linux (Tâm hồn vô tri)",
+      "first_seen_at": "2027-01-01T07:21:03+00:00",
+      "last_seen_at": "2027-01-01T07:21:03+00:00",
+      "media_url": "https://archive.org/download/linhhuong-prior-art-lh27-spring-1003/LH27-SPRING-1003_Gio_Mua_Dong_Bac_Ve_Official_Master_48k.mp3",
+      "media_url_normalized": "https://archive.org/download/linhhuong-prior-art-lh27-spring-1003/LH27-SPRING-1003_Gio_Mua_Dong_Bac_Ve_Official_Master_48k.mp3",
+      "page_url": "https://archive.org/details/linhhuong-prior-art-lh27-spring-1003",
+      "page_url_normalized": "https://archive.org/details/linhhuong-prior-art-lh27-spring-1003",
+      "policy_version": 2,
+      "queries": [
+        "route=26:page=1"
+      ],
+      "reason": "Downloaded and quarantined; owner listening and rights review required",
+      "sha256": "fc7e69ca309835a7c250bcdabe8fcc7b04db5c033122eef1d1351ad14e9c0792",
+      "source": "internet_archive",
+      "source_id": "linhhuong-prior-art-lh27-spring-1003::LH27-SPRING-1003_Gio_Mua_Dong_Bac_Ve_Official_Master_48k.mp3",
+      "status": "candidate",
+      "title": "LH27-SPRING-1003_Gio_Mua_Dong_Bac_Ve_Official_Master_48k",
+      "title_creator_key": "lh27 spring 1003_gio_mua_dong_bac_ve_official_master_48k|linh hương linux tâm hồn vô tri"
+    },
+    "internet_archive:linhhuong-prior-art-lh27-spring-1003::LH27-SPRING-1003_MultiTrack.mp3": {
+      "creator": "Linh Hương Linux (Tâm hồn vô tri)",
+      "first_seen_at": "2027-01-01T07:21:05+00:00",
+      "last_seen_at": "2027-01-01T07:21:05+00:00",
+      "media_url": "https://archive.org/download/linhhuong-prior-art-lh27-spring-1003/LH27-SPRING-1003_MultiTrack.mp3",
+      "media_url_normalized": "https://archive.org/download/linhhuong-prior-art-lh27-spring-1003/LH27-SPRING-1003_MultiTrack.mp3",
+      "page_url": "https://archive.org/details/linhhuong-prior-art-lh27-spring-1003",
+      "page_url_normalized": "https://archive.org/details/linhhuong-prior-art-lh27-spring-1003",
+      "policy_version": 2,
+      "queries": [
+        "route=26:page=1"
+      ],
+      "reason": "Downloaded and quarantined; owner listening and rights review required",
+      "sha256": "fd5c02103da0a26e232ad8ebcdbc99c3915f59a711ca5cf13128108c7acda238",
+      "source": "internet_archive",
+      "source_id": "linhhuong-prior-art-lh27-spring-1003::LH27-SPRING-1003_MultiTrack.mp3",
+      "status": "candidate",
+      "title": "LH27-SPRING-1003_MultiTrack",
+      "title_creator_key": "lh27 spring 1003_multitrack|linh hương linux tâm hồn vô tri"
+    },
+    "internet_archive:linhhuong-prior-art-lh27-spring-1003::LH27-SPRING-1003_Score_Guide_96bpm.mp3": {
+      "creator": "Linh Hương Linux (Tâm hồn vô tri)",
+      "first_seen_at": "2027-01-01T07:21:04+00:00",
+      "last_seen_at": "2027-01-01T07:21:04+00:00",
+      "media_url": "https://archive.org/download/linhhuong-prior-art-lh27-spring-1003/LH27-SPRING-1003_Score_Guide_96bpm.mp3",
+      "media_url_normalized": "https://archive.org/download/linhhuong-prior-art-lh27-spring-1003/LH27-SPRING-1003_Score_Guide_96bpm.mp3",
+      "page_url": "https://archive.org/details/linhhuong-prior-art-lh27-spring-1003",
+      "page_url_normalized": "https://archive.org/details/linhhuong-prior-art-lh27-spring-1003",
+      "policy_version": 2,
+      "queries": [
+        "route=26:page=1"
+      ],
+      "reason": "Downloaded and quarantined; owner listening and rights review required",
+      "sha256": "f459ad391ec68e8b694de7be8b62fc235a14625ebe9597bdb0fc6ad285885b05",
+      "source": "internet_archive",
+      "source_id": "linhhuong-prior-art-lh27-spring-1003::LH27-SPRING-1003_Score_Guide_96bpm.mp3",
+      "status": "candidate",
+      "title": "LH27-SPRING-1003_Score_Guide_96bpm",
+      "title_creator_key": "lh27 spring 1003_score_guide_96bpm|linh hương linux tâm hồn vô tri"
+    },
     "internet_archive:love-is-best-volume-1-pride-center-of-new-jersey-1994": {
       "first_seen_at": "2027-01-01T05:30:04+00:00",
       "last_seen_at": "2027-01-01T05:30:05+00:00",
@@ -3731,6 +4494,118 @@
       "status": "candidate",
       "title": "PMM-Vivaldi-Winter-MASTER_V1",
       "title_creator_key": "pmm vivaldi winter master_v1|lud and schlatts musical emporium"
+    },
+    "internet_archive:made-out-of-babies-the-ruiner_1": {
+      "first_seen_at": "2027-01-01T07:20:40+00:00",
+      "last_seen_at": "2027-01-01T07:20:51+00:00",
+      "policy_version": 2,
+      "queries": [
+        "route=17:page=1"
+      ],
+      "reason": "Item processed; individual files have their own candidate/duplicate/retry records",
+      "source": "internet_archive",
+      "source_id": "made-out-of-babies-the-ruiner_1",
+      "status": "seen"
+    },
+    "internet_archive:made-out-of-babies-the-ruiner_1::01-made_out_of_babies-cooker.mp3": {
+      "creator": "Made Out of Babies",
+      "first_seen_at": "2027-01-01T07:20:49+00:00",
+      "last_seen_at": "2027-01-01T07:20:49+00:00",
+      "media_url": "https://archive.org/download/made-out-of-babies-the-ruiner_1/01-made_out_of_babies-cooker.mp3",
+      "media_url_normalized": "https://archive.org/download/made-out-of-babies-the-ruiner_1/01-made_out_of_babies-cooker.mp3",
+      "page_url": "https://archive.org/details/made-out-of-babies-the-ruiner_1",
+      "page_url_normalized": "https://archive.org/details/made-out-of-babies-the-ruiner_1",
+      "policy_version": 2,
+      "queries": [
+        "route=17:page=1"
+      ],
+      "reason": "Downloaded and quarantined; owner listening and rights review required",
+      "sha256": "6fd93d90273da1b97f52c0ede82abfb265523c2ee9536daab558567662c0be6f",
+      "source": "internet_archive",
+      "source_id": "made-out-of-babies-the-ruiner_1::01-made_out_of_babies-cooker.mp3",
+      "status": "candidate",
+      "title": "Cooker",
+      "title_creator_key": "cooker|made out of babies"
+    },
+    "internet_archive:made-out-of-babies-the-ruiner_1::03-made_out_of_babies-invisible_ink.mp3": {
+      "creator": "Made Out of Babies",
+      "first_seen_at": "2027-01-01T07:20:51+00:00",
+      "last_seen_at": "2027-01-01T07:20:51+00:00",
+      "media_url": "https://archive.org/download/made-out-of-babies-the-ruiner_1/03-made_out_of_babies-invisible_ink.mp3",
+      "media_url_normalized": "https://archive.org/download/made-out-of-babies-the-ruiner_1/03-made_out_of_babies-invisible_ink.mp3",
+      "page_url": "https://archive.org/details/made-out-of-babies-the-ruiner_1",
+      "page_url_normalized": "https://archive.org/details/made-out-of-babies-the-ruiner_1",
+      "policy_version": 2,
+      "queries": [
+        "route=17:page=1"
+      ],
+      "reason": "Downloaded and quarantined; owner listening and rights review required",
+      "sha256": "aa42326135d0cff6fb4c1c75fe7b4505e9136fb381184b93cb2956c947541aa7",
+      "source": "internet_archive",
+      "source_id": "made-out-of-babies-the-ruiner_1::03-made_out_of_babies-invisible_ink.mp3",
+      "status": "candidate",
+      "title": "Invisible Ink",
+      "title_creator_key": "invisible ink|made out of babies"
+    },
+    "internet_archive:made-out-of-babies-the-ruiner_1::04-made_out_of_babies-the_major.mp3": {
+      "creator": "Made Out of Babies",
+      "first_seen_at": "2027-01-01T07:20:50+00:00",
+      "last_seen_at": "2027-01-01T07:20:50+00:00",
+      "media_url": "https://archive.org/download/made-out-of-babies-the-ruiner_1/04-made_out_of_babies-the_major.mp3",
+      "media_url_normalized": "https://archive.org/download/made-out-of-babies-the-ruiner_1/04-made_out_of_babies-the_major.mp3",
+      "page_url": "https://archive.org/details/made-out-of-babies-the-ruiner_1",
+      "page_url_normalized": "https://archive.org/details/made-out-of-babies-the-ruiner_1",
+      "policy_version": 2,
+      "queries": [
+        "route=17:page=1"
+      ],
+      "reason": "Downloaded and quarantined; owner listening and rights review required",
+      "sha256": "4038d37c5abfcf029345e5f74a0a86bb86b06ae2a76909a870d8efe8d56ac7e7",
+      "source": "internet_archive",
+      "source_id": "made-out-of-babies-the-ruiner_1::04-made_out_of_babies-the_major.mp3",
+      "status": "candidate",
+      "title": "The Major",
+      "title_creator_key": "the major|made out of babies"
+    },
+    "internet_archive:made-out-of-babies-the-ruiner_1::07-made_out_of_babies-stranger.mp3": {
+      "creator": "Made Out of Babies",
+      "first_seen_at": "2027-01-01T07:20:47+00:00",
+      "last_seen_at": "2027-01-01T07:20:47+00:00",
+      "media_url": "https://archive.org/download/made-out-of-babies-the-ruiner_1/07-made_out_of_babies-stranger.mp3",
+      "media_url_normalized": "https://archive.org/download/made-out-of-babies-the-ruiner_1/07-made_out_of_babies-stranger.mp3",
+      "page_url": "https://archive.org/details/made-out-of-babies-the-ruiner_1",
+      "page_url_normalized": "https://archive.org/details/made-out-of-babies-the-ruiner_1",
+      "policy_version": 2,
+      "queries": [
+        "route=17:page=1"
+      ],
+      "reason": "Downloaded and quarantined; owner listening and rights review required",
+      "sha256": "ba9a875f171e81c519e7e4e2b2b7d25a921f9b7dcf6b0b78455112553e5cbbba",
+      "source": "internet_archive",
+      "source_id": "made-out-of-babies-the-ruiner_1::07-made_out_of_babies-stranger.mp3",
+      "status": "candidate",
+      "title": "Stranger",
+      "title_creator_key": "stranger|made out of babies"
+    },
+    "internet_archive:made-out-of-babies-the-ruiner_1::09-made_out_of_babies-how_to_get_bigger.mp3": {
+      "creator": "Made Out of Babies",
+      "first_seen_at": "2027-01-01T07:20:48+00:00",
+      "last_seen_at": "2027-01-01T07:20:48+00:00",
+      "media_url": "https://archive.org/download/made-out-of-babies-the-ruiner_1/09-made_out_of_babies-how_to_get_bigger.mp3",
+      "media_url_normalized": "https://archive.org/download/made-out-of-babies-the-ruiner_1/09-made_out_of_babies-how_to_get_bigger.mp3",
+      "page_url": "https://archive.org/details/made-out-of-babies-the-ruiner_1",
+      "page_url_normalized": "https://archive.org/details/made-out-of-babies-the-ruiner_1",
+      "policy_version": 2,
+      "queries": [
+        "route=17:page=1"
+      ],
+      "reason": "Downloaded and quarantined; owner listening and rights review required",
+      "sha256": "c917d9b5c6599df2db712e4031deb62982071b02699f8350200f8f3dd7458abb",
+      "source": "internet_archive",
+      "source_id": "made-out-of-babies-the-ruiner_1::09-made_out_of_babies-how_to_get_bigger.mp3",
+      "status": "candidate",
+      "title": "How to Get Bigger",
+      "title_creator_key": "how to get bigger|made out of babies"
     },
     "internet_archive:midnight-choir.-2025.09.27.t-15": {
       "first_seen_at": "2027-01-01T03:35:21+00:00",
@@ -4168,6 +5043,18 @@
       "title": "06InAynRandsDoghouse",
       "title_creator_key": "06inaynrandsdoghouse|erec stebbins"
     },
+    "internet_archive:omaha-central-high-school-a-cappella-choir-spring-concert-1971-vinyl": {
+      "first_seen_at": "2027-01-01T07:21:37+00:00",
+      "last_seen_at": "2027-01-01T07:21:38+00:00",
+      "policy_version": 2,
+      "queries": [
+        "route=46:page=1"
+      ],
+      "reason": "No complete supported audio track in the duration and size limits",
+      "source": "internet_archive",
+      "source_id": "omaha-central-high-school-a-cappella-choir-spring-concert-1971-vinyl",
+      "status": "rejected"
+    },
     "internet_archive:pandacd-4459-sorgesang": {
       "first_seen_at": "2027-01-01T03:20:15+00:00",
       "last_seen_at": "2027-01-01T03:20:28+00:00",
@@ -4401,6 +5288,38 @@
       "status": "candidate",
       "title": "Silver Romance (Argentium v Sterling) - 01b - Romantic Alt-Pop Duet × Chamber Sheen",
       "title_creator_key": "silver romance argentium v sterling 01b romantic alt pop duet chamber sheen|ai songs"
+    },
+    "internet_archive:sodium-night-01b": {
+      "first_seen_at": "2027-01-01T07:21:17+00:00",
+      "last_seen_at": "2027-01-01T07:21:21+00:00",
+      "policy_version": 2,
+      "queries": [
+        "route=34:page=1"
+      ],
+      "reason": "Item processed; individual files have their own candidate/duplicate/retry records",
+      "source": "internet_archive",
+      "source_id": "sodium-night-01b",
+      "status": "seen"
+    },
+    "internet_archive:sodium-night-01b::Sodium Night - 01b.mp3": {
+      "creator": "AI Songs",
+      "first_seen_at": "2027-01-01T07:21:21+00:00",
+      "last_seen_at": "2027-01-01T07:21:21+00:00",
+      "media_url": "https://archive.org/download/sodium-night-01b/Sodium%20Night%20-%2001b.mp3",
+      "media_url_normalized": "https://archive.org/download/sodium-night-01b/Sodium%20Night%20-%2001b.mp3",
+      "page_url": "https://archive.org/details/sodium-night-01b",
+      "page_url_normalized": "https://archive.org/details/sodium-night-01b",
+      "policy_version": 2,
+      "queries": [
+        "route=34:page=1"
+      ],
+      "reason": "Downloaded and quarantined; owner listening and rights review required",
+      "sha256": "d546b870c4bc95ea7eb85ffc85747f7e87cf93820a81cc0d018395802b00f10d",
+      "source": "internet_archive",
+      "source_id": "sodium-night-01b::Sodium Night - 01b.mp3",
+      "status": "candidate",
+      "title": "Sodium Night - 01b",
+      "title_creator_key": "sodium night 01b|ai songs"
     },
     "internet_archive:tamil_song_playlist_202401": {
       "first_seen_at": "2027-01-01T02:57:50+00:00",
@@ -4759,6 +5678,38 @@
       "status": "candidate",
       "title": "j.-s.-bach-toccata-and-fugue-in-d-minor_train-00302-of-00972-86",
       "title_creator_key": "j s bach toccata and fugue in d minor_train 00302 of 00972 86|kevin macleod"
+    },
+    "internet_archive:wafer-ghost-01b-cleanroom-idm-x-glitch-choir-thriller": {
+      "first_seen_at": "2027-01-01T07:21:38+00:00",
+      "last_seen_at": "2027-01-01T07:21:41+00:00",
+      "policy_version": 2,
+      "queries": [
+        "route=46:page=1"
+      ],
+      "reason": "Item processed; individual files have their own candidate/duplicate/retry records",
+      "source": "internet_archive",
+      "source_id": "wafer-ghost-01b-cleanroom-idm-x-glitch-choir-thriller",
+      "status": "seen"
+    },
+    "internet_archive:wafer-ghost-01b-cleanroom-idm-x-glitch-choir-thriller::Wafer Ghost - 01b - Cleanroom IDM × glitch-choir thriller.mp3": {
+      "creator": "AI Songs",
+      "first_seen_at": "2027-01-01T07:21:41+00:00",
+      "last_seen_at": "2027-01-01T07:21:41+00:00",
+      "media_url": "https://archive.org/download/wafer-ghost-01b-cleanroom-idm-x-glitch-choir-thriller/Wafer%20Ghost%20-%2001b%20-%20Cleanroom%20IDM%20%C3%97%20glitch-choir%20thriller.mp3",
+      "media_url_normalized": "https://archive.org/download/wafer-ghost-01b-cleanroom-idm-x-glitch-choir-thriller/Wafer%20Ghost%20-%2001b%20-%20Cleanroom%20IDM%20%C3%97%20glitch-choir%20thriller.mp3",
+      "page_url": "https://archive.org/details/wafer-ghost-01b-cleanroom-idm-x-glitch-choir-thriller",
+      "page_url_normalized": "https://archive.org/details/wafer-ghost-01b-cleanroom-idm-x-glitch-choir-thriller",
+      "policy_version": 2,
+      "queries": [
+        "route=46:page=1"
+      ],
+      "reason": "Downloaded and quarantined; owner listening and rights review required",
+      "sha256": "ddc28731f2b6e3c30da16b9f8c62ee44cd67079516ff2d1889a8beb9b0cd2a3b",
+      "source": "internet_archive",
+      "source_id": "wafer-ghost-01b-cleanroom-idm-x-glitch-choir-thriller::Wafer Ghost - 01b - Cleanroom IDM × glitch-choir thriller.mp3",
+      "status": "candidate",
+      "title": "Wafer Ghost - 01b - Cleanroom IDM × glitch-choir thriller",
+      "title_creator_key": "wafer ghost 01b cleanroom idm glitch choir thriller|ai songs"
     },
     "internet_archive:where-he-leads-me-i-will-follow": {
       "first_seen_at": "2027-01-01T05:30:29+00:00",
