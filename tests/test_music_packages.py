@@ -54,6 +54,7 @@ class MusicPackageTests(unittest.TestCase):
         self.assertEqual(parse_package_id("pop__male"), ("pop", "male"))
         self.assertIsNone(parse_package_id("auto"))
         self.assertIn("Pop", package_label("pop__male"))
+        self.assertIn("Unclassified", package_label("unknown"))
         with self.assertRaises(ValueError):
             parse_package_id("pop__unknown")
 
