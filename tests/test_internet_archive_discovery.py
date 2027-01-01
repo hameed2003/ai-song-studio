@@ -27,6 +27,19 @@ class InternetArchiveDiscoveryTests(unittest.TestCase):
         self.assertTrue(all("genre" in route and "vocal_profile" in route for route in SEARCH_ROUTES))
         self.assertFalse(any(route.get("classification_confirmed", False) for route in SEARCH_ROUTES))
 
+    def test_preferred_styles_appear_first_and_gospel_is_not_searched(self):
+        self.assertEqual(
+            [(r["genre"], r["vocal_profile"]) for r in SEARCH_ROUTES[:4]],
+            [
+                ("romantic", "male"),
+                ("romantic", "female"),
+                ("country_western", "male"),
+                ("country_western", "female"),
+            ],
+        )
+        self.assertFalse(any("gospel" in query or "spiritual" in query for query in SEARCHES))
+        self.assertTrue(any('title:"love song"' in query for query in SEARCHES))
+
     def test_cc_by_and_public_domain_licenses_are_allowed(self):
         allowed = [
             "https://creativecommons.org/licenses/by/2.0/",
@@ -96,6 +109,12 @@ class InternetArchiveDiscoveryTests(unittest.TestCase):
         ))
         self.assertFalse(has_blocked_archive_metadata(
             "Rich", "Hans Atom feat. Adisa McKenzie", ["song", "soul"]
+        ))
+        self.assertTrue(has_blocked_archive_metadata(
+            "Byrd 4-Part Mass - Sanctus", "Ensemble Morales", ["choral music"]
+        ))
+        self.assertTrue(has_blocked_archive_metadata(
+            "Old Hymn", "Unknown", ["guitar", "female vocals"]
         ))
 
     def test_manifest_is_atomically_persisted_for_later_sources(self):
