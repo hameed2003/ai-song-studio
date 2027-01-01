@@ -148,6 +148,7 @@ def _validate_one(root: Path, record: dict, probe) -> Track:
     if has_religious_metadata(
         record.get("title"), record.get("lyrics"), record.get("description"),
         record.get("album"), record.get("genre"), record.get("genres"),
+        record.get("music_genre"), record.get("vocal_profile"),
         record.get("discovery_tags"), record.get("source_page_tags"),
         record.get("source_category"), record.get("discovery_category"),
         record.get("categories"), record.get("archive_item_title"),
