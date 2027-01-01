@@ -390,10 +390,12 @@ def validate_approval(name: str, item: dict) -> None:
         and page_url.path.startswith("/details/")
     )
     valid_uncommon_ear_page = (
-        direct_url.scheme == "https"
+        str(item.get("discovery_source", "")).strip().casefold() == "uncommon ear"
+        and direct_url.scheme == "https"
         and page_url.scheme == "https"
         and bool(page_url.hostname)
         and direct_url.hostname == page_url.hostname
+        and is_public_source_host(page_url.hostname)
     )
     if not (valid_wikimedia_download or valid_ccmixter_download or valid_jamendo_download or valid_archive_download or valid_uncommon_ear_download):
         raise UnsupportedSource("Direct audio URL is not an approved source URL")
