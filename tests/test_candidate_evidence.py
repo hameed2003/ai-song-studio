@@ -57,6 +57,20 @@ class CandidateEvidenceTests(unittest.TestCase):
         })
         self.assertEqual(result["vocal_metadata_level"], "low")
 
+    def test_uncommon_ear_vocal_and_instrument_tags_receive_high_priority(self):
+        result = evaluate_candidate_metadata({
+            "discovery_source": "Uncommon Ear",
+            "discovery_query": "english vocals",
+            "discovery_tags": {
+                "instrument": ["vocals", "guitar", "drums"],
+                "genre": ["folk"],
+            },
+        })
+        self.assertEqual(result["vocal_metadata_level"], "high")
+        self.assertTrue(any("Uncommon Ear accompaniment tag: guitar" in s for s in result["signals"]))
+        self.assertEqual(result["language_evidence"]["level"], "medium")
+        self.assertTrue(result["human_listening_required"])
+
     def test_unknown_source_stays_reviewable_without_automated_verdict(self):
         result = evaluate_candidate_metadata({"discovery_source": "Openverse"})
         self.assertEqual(result["vocal_metadata_level"], "low")
