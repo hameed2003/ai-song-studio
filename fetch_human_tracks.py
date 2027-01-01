@@ -525,6 +525,7 @@ def fetch_approved() -> list[dict]:
             "approved": True,
             "human_reviewed": item.get("human_reviewed") is True,
             "english_vocals_confirmed": item.get("english_vocals_confirmed") is True,
+            "non_religious_content_confirmed": item.get("non_religious_content_confirmed") is True,
             "source_curated_song_category": item.get("source_curated_song_category") is True,
             "source_category": item.get("source_category", ""),
             "source_category_url": item.get("source_category_url", ""),
