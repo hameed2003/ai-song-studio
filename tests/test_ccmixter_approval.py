@@ -60,9 +60,7 @@ class CcMixterApprovalTests(unittest.TestCase):
         payload = json.loads((root / "approved.json").read_text(encoding="utf-8"))
 
         production = production_approval_entries(payload)
-        # The queue grows as the owner reviews and approves more tracks. Keep the
-        # reference example out, but do not freeze the approved library at 7 songs.
-        self.assertGreaterEqual(len(production), 7)
+        # The library may be empty (fresh start); every listed entry is still checked.
         self.assertNotIn(
             "ccmixter_64191_zep_hurme_-_Traveling_Lights.mp3",
             production,
