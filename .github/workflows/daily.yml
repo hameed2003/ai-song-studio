@@ -19,11 +19,11 @@ jobs:
     timeout-minutes: 35
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg libchromaprint-tools
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Install build dependencies
@@ -33,14 +33,14 @@ jobs:
       - name: Build unique approved-song compilation
         run: python -u main.py
       - name: Save FFprobe inspection report
-        run: ffprobe -v error -show_format -show_streams -of json output/song_compilation_20min.mp4 > output/ffprobe.json
+        run: ffprobe -v error -show_format -show_streams -of json output/song_compilation.mp4 > output/ffprobe.json
       - name: Upload validated video and publication credits
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: song-compilation
           path: |
-            output/song_compilation_20min.mp4
+            output/song_compilation.mp4
             output/tracklist.txt
             output/description.txt
             output/validation.json
@@ -71,7 +71,7 @@ jobs:
           git push origin "HEAD:$GITHUB_REF_NAME"
       - name: Upload build diagnostics
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: song-compilation-diagnostics
           path: |

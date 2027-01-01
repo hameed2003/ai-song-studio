@@ -253,7 +253,7 @@ def closest_fit(tracks: list[dict[str, Any]], target_seconds: int) -> list[dict[
 def render_video(tracks: list[dict[str, Any]], target_seconds: int, exact: bool = False) -> Path:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     # Keep the previous validated MP4 untouched until a new render passes QA.
-    output = OUT_DIR / "song_compilation_20min.pending.mp4"
+    output = OUT_DIR / "song_compilation.pending.mp4"
     output.unlink(missing_ok=True)
 
     normalized = normalize_tracks(tracks)
@@ -435,7 +435,7 @@ def main(argv: list[str] | None = None) -> int:
         shutil.copyfile(ASSET_DIR / "compilation_cover.png", OUT_DIR / "compilation_cover.png")
 
         # Promote only after all video and metadata preparation succeeds.
-        final_video = OUT_DIR / "song_compilation_20min.mp4"
+        final_video = OUT_DIR / "song_compilation.mp4"
         os.replace(video, final_video)
         video = final_video
         validation["file"] = str(video.relative_to(ROOT))
@@ -458,7 +458,7 @@ def main(argv: list[str] | None = None) -> int:
     finally:
         shutil.rmtree(TEMP_DIR, ignore_errors=True)
         (OUT_DIR / "concat.txt").unlink(missing_ok=True)
-        (OUT_DIR / "song_compilation_20min.pending.mp4").unlink(missing_ok=True)
+        (OUT_DIR / "song_compilation.pending.mp4").unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

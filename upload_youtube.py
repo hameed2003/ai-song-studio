@@ -38,7 +38,7 @@ def metadata(out: Path) -> dict:
 
 
 def upload(out: Path, env: dict, opener=urllib.request.urlopen) -> str:
-    video = out / "song_compilation_20min.mp4"
+    video = out / "song_compilation.mp4"
     body = json.dumps(metadata(out)).encode("utf-8")
     size = video.stat().st_size
     form = urllib.parse.urlencode({

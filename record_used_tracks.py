@@ -44,7 +44,7 @@ def record_after_upload(root: Path, run_id: str = "") -> int:
     validation = _read_json(output / "validation.json")
     if validation.get("technical_validation") != "passed":
         raise RuntimeError("The MP4 has not passed technical validation")
-    video = output / "song_compilation_20min.mp4"
+    video = output / "song_compilation.mp4"
     if not video.is_file() or video.stat().st_size <= 0:
         raise RuntimeError("The validated MP4 is missing or empty")
 

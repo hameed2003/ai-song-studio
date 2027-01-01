@@ -13,7 +13,7 @@ class RecordUsedTracksTests(unittest.TestCase):
         self.root = Path(temp.name)
         self.output = self.root / "output"
         self.output.mkdir()
-        (self.output / "song_compilation_20min.mp4").write_bytes(b"validated video")
+        (self.output / "song_compilation.mp4").write_bytes(b"validated video")
 
     def write_json(self, name, payload):
         (self.output / name).write_text(json.dumps(payload), encoding="utf-8")

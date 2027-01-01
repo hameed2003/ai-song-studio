@@ -22,7 +22,7 @@ class UploadTests(unittest.TestCase):
         self.out = Path(folder.name)
         (self.out / "title.txt").write_text("Mix\n", encoding="utf-8")
         (self.out / "description.txt").write_text("Credits <here>\n", encoding="utf-8")
-        (self.out / "song_compilation_20min.mp4").write_bytes(b"video")
+        (self.out / "song_compilation.mp4").write_bytes(b"video")
 
     def test_uploads_as_private(self):
         requests = []

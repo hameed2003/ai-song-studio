@@ -20,13 +20,13 @@ jobs:
     timeout-minutes: 55
     steps:
       - name: Checkout canonical main branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -39,9 +39,10 @@ jobs:
           set -euo pipefail
           rm -rf /tmp/restored-candidates
           mkdir -p /tmp/restored-candidates songs/candidates
-          RUN_ID="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch "$GITHUB_REF_NAME" --status completed --limit 20 --json databaseId,conclusion --jq '[.[] | select(.conclusion == "success")][0].databaseId // empty')"
+          RESET_AFTER="$(cat .discovery-reset-after 2>/dev/null || printf '%s' '1970-01-01T00:00:00Z')"
+          RUN_ID="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch "$GITHUB_REF_NAME" --status completed --limit 20 --json databaseId,conclusion,createdAt | jq -r --arg reset_after "$RESET_AFTER" '[.[] | select(.conclusion == "success" and .createdAt > $reset_after)][0].databaseId // empty')"
           if [ -z "$RUN_ID" ]; then
-            echo "No successful discovery run with candidate artifacts exists on main."
+            echo "No successful discovery run after the clean-start timestamp has candidate artifacts on main."
             exit 1
           fi
           echo "Restoring candidate bundle from latest successful discovery run: $RUN_ID"
@@ -113,7 +114,7 @@ jobs:
 
       - name: Upload rescored candidate review package
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: audiobox-rescore-review
           # Do not duplicate candidate audio in another long-lived artifact.

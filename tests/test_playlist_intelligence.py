@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from playlist_intelligence import build_playlist_report
+from playlist_intelligence import DEFAULT_TARGET_SECONDS, build_playlist_report
 
 
 class PlaylistIntelligenceTests(unittest.TestCase):
@@ -50,6 +50,9 @@ class PlaylistIntelligenceTests(unittest.TestCase):
     def fake_probe(self, path):
         relative = path.relative_to(self.root).as_posix()
         return {"duration_seconds": self.durations[relative]}
+
+    def test_default_target_is_15_minutes(self):
+        self.assertEqual(DEFAULT_TARGET_SECONDS, 900)
 
     def test_valid_distinct_tracks_make_ready_playlist(self):
         tracks = [

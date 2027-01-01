@@ -19,10 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Install preview dependencies
@@ -34,9 +34,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          RUN_ID="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch main --limit 20 --json databaseId,status --jq '.[] | select(.status == "completed") | .databaseId' | head -n1)"
+          RESET_AFTER="$(cat .discovery-reset-after 2>/dev/null || printf '%s' '1970-01-01T00:00:00Z')"
+          RUN_ID="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch main --limit 20 --json databaseId,conclusion,createdAt | jq -r --arg reset_after "$RESET_AFTER" '.[] | select(.conclusion == "success" and .createdAt > $reset_after) | .databaseId' | head -n1)"
           if [ -z "$RUN_ID" ]; then
-            echo "No completed discovery run is available."
+            echo "No successful discovery run exists after the clean-start timestamp. Run Free Music Discovery first."
             exit 1
           fi
           mkdir -p songs/candidates output /tmp/compact-review
@@ -67,7 +68,7 @@ jobs:
         run: python -u build_candidate_preview.py
       - name: Upload the newly rendered MP4 and verification files
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: NEW-song-compilation-preview
           path: |
@@ -80,7 +81,7 @@ jobs:
           retention-days: 7
       - name: Preserve downloaded source audio for safe retries
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: NEW-preview-audio-cache
           path: output/new_preview_work/
@@ -88,7 +89,7 @@ jobs:
           retention-days: 7
       - name: Upload diagnostics if preview cannot be completed
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: NEW-preview-diagnostics
           path: |

@@ -64,7 +64,7 @@ class MediaPipelineTests(unittest.TestCase):
             assets = root / "assets"
             temp_audio = output / "normalized_audio"
             output.mkdir(parents=True)
-            previous = output / "song_compilation_20min.mp4"
+            previous = output / "song_compilation.mp4"
             previous.write_bytes(b"PREVIOUS-VALIDATED-MP4")
             track = {
                 "id": "synthetic-test-tone",
@@ -84,11 +84,14 @@ class MediaPipelineTests(unittest.TestCase):
                 patch.object(main, "TEMP_DIR", temp_audio),
             ):
                 pending = main.render_video([track], target_seconds=3)
-                self.assertEqual(pending.name, "song_compilation_20min.pending.mp4")
+                self.assertEqual(pending.name, "song_compilation.pending.mp4")
                 self.assertTrue(pending.is_file())
                 self.assertEqual(previous.read_bytes(), b"PREVIOUS-VALIDATED-MP4")
                 main.validate_video(pending, minimum_seconds=3)
                 self.assertEqual(previous.read_bytes(), b"PREVIOUS-VALIDATED-MP4")
+
+    def test_default_target_is_15_minutes(self):
+        self.assertEqual(main.DEFAULT_TARGET_SECONDS, 900)
 
     def test_timestamp_format(self):
         self.assertEqual(main.format_timestamp(0), "00:00:00")

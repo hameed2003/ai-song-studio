@@ -23,7 +23,7 @@ jobs:
     steps:
       - name: Checkout canonical main branch
         id: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.ref }}
           fetch-depth: 1
@@ -33,12 +33,12 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - name: Cache AudioBox packages and model weights
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/pip
@@ -66,19 +66,20 @@ jobs:
           set -euo pipefail
           REQUIRED=false
           COMPACT_RESTORED=false
+          RESET_AFTER="$(cat .discovery-reset-after 2>/dev/null || printf '%s' '1970-01-01T00:00:00Z')"
           if [ -f .history-recovery-request ]; then
             RUN_ID="$(head -n1 .history-recovery-request | tr -d '[:space:]')"
             REQUIRED=true
             echo "Recovering explicit previous run: $RUN_ID"
           else
             RUN_ID=""
-            for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch "$BRANCH_NAME" --limit 20 --json databaseId,status --jq ".[] | select(.databaseId != $CURRENT_RUN_ID and .status == \"completed\") | .databaseId"); do
+            for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch "$BRANCH_NAME" --limit 20 --json databaseId,status,createdAt | jq -r --arg current "$CURRENT_RUN_ID" --arg reset_after "$RESET_AFTER" '.[] | select((.databaseId | tostring) != $current and .status == "completed" and .createdAt > $reset_after) | .databaseId'); do
               count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select(.name == "open-music-discovery-candidates" and (.expired | not))] | length')"
               if [ "$count" != "0" ]; then RUN_ID="$id"; break; fi
             done
             if [ -z "$RUN_ID" ]; then
               echo "No audio quarantine artifact found; trying the latest compact review bundle."
-              for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch "$BRANCH_NAME" --limit 20 --json databaseId,status --jq ".[] | select(.databaseId != $CURRENT_RUN_ID and .status == \"completed\") | .databaseId"); do
+              for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow one-song-discovery.yml --branch "$BRANCH_NAME" --limit 20 --json databaseId,status,createdAt | jq -r --arg current "$CURRENT_RUN_ID" --arg reset_after "$RESET_AFTER" '.[] | select((.databaseId | tostring) != $current and .status == "completed" and .createdAt > $reset_after) | .databaseId'); do
                 count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select(.name == "compact-music-review" and (.expired | not))] | length')"
                 if [ "$count" != "0" ]; then RUN_ID="$id"; break; fi
               done
@@ -144,7 +145,7 @@ jobs:
           python reconcile_history.py
 
       - name: Run independent discovery sources with failure isolation
-        timeout-minutes: 55
+        timeout-minutes: 60
         env:
           OPENVERSE_MAX_PAGES_PER_QUERY: "12"
           CCMIXTER_SEARCH_PAGES_PER_ROUTE: "4"
@@ -191,7 +192,7 @@ jobs:
 
       - name: Upload accumulated quarantined music candidates for review
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: open-music-discovery-candidates
           # Candidate audio is not archived: the review page streams source audio.
@@ -250,7 +251,7 @@ jobs:
 
       - name: Upload discovery history backup
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: discovery-history-backup
           path: discovery_history.json
@@ -260,7 +261,7 @@ jobs:
       # Small review bundle: scores and review page without the large audio quarantine.
       - name: Upload compact scored review bundle
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: compact-music-review
           path: |

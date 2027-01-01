@@ -20,7 +20,7 @@ from urllib.parse import urlparse
 import used_tracks
 
 SUPPORTED_AUDIO_EXTENSIONS = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".oga", ".flac"}
-DEFAULT_TARGET_SECONDS = 20 * 60 + 1
+DEFAULT_TARGET_SECONDS = 15 * 60
 
 
 @dataclass
@@ -334,7 +334,7 @@ def build_playlist_report(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Preflight an approved 20+ minute music playlist.")
+    parser = argparse.ArgumentParser(description="Preflight an approved 15+ minute music playlist.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent)
     parser.add_argument("--manifest", type=Path, default=None)
     parser.add_argument("--target-seconds", type=int, default=DEFAULT_TARGET_SECONDS)

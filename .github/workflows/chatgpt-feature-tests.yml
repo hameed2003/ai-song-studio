@@ -20,11 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg libchromaprint-tools
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Install Python dependencies
@@ -41,4 +41,4 @@ jobs:
             echo "An empty approval manifest must never pass preflight."
             exit 1
           fi
-          test ! -f output/song_compilation_20min.mp4
+          test ! -f output/song_compilation.mp4
