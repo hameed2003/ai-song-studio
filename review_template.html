@@ -42,6 +42,11 @@ function importable(item) {
     const d = new URL(item.direct_url), p = new URL(item.page_url);
     if (d.protocol !== "https:" || p.protocol !== "https:") return false;
     const jamendo = h => h === "jamendo.com" || h.endsWith(".jamendo.com");
+    const internetArchive =
+      (d.hostname === "archive.org" || d.hostname.endsWith(".archive.org")) &&
+      d.pathname.startsWith("/download/") &&
+      (p.hostname === "archive.org" || p.hostname.endsWith(".archive.org")) &&
+      p.pathname.startsWith("/details/");
     const uncommonEar =
       String(item.discovery_source || "").toLowerCase() === "uncommon ear" &&
       d.hostname === p.hostname &&
@@ -52,11 +57,11 @@ function importable(item) {
     return (d.hostname === "upload.wikimedia.org" ||
             (d.hostname === "ccmixter.org" && d.pathname.startsWith("/content/")) ||
             (jamendo(d.hostname) && d.pathname.startsWith("/download/track/")) ||
-            uncommonEar) &&
+            internetArchive || uncommonEar) &&
            (p.hostname === "commons.wikimedia.org" ||
             (p.hostname === "ccmixter.org" && p.pathname.startsWith("/files/")) ||
             (p.hostname === "www.jamendo.com" && p.pathname.startsWith("/track/")) ||
-            uncommonEar);
+            internetArchive || uncommonEar);
   } catch (error) { return false; }
 }
 
