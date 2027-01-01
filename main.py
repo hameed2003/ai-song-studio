@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 import used_tracks
 import visuals
 from playlist_intelligence import build_playlist_report
+from music_packages import package_label
 
 ROOT = Path(__file__).resolve().parent
 OUT_DIR = ROOT / "output"
@@ -81,9 +82,11 @@ def make_cover(tracks: list[dict[str, Any]], duration_seconds: float) -> Path:
         title_font = subtitle_font = detail_font = ImageFont.load_default()
 
     draw.text((135, 170), "AI SONG STUDIO", font=title_font, fill=(245, 249, 255))
+    package_id = str(tracks[0].get("package_id", "unknown")) if tracks else "unknown"
+    subtitle = package_label(package_id).upper()
     draw.text(
         (145, 310),
-        "VOCAL SONGS  •  INSTRUMENTAL BACKING  •  MIXED ARTISTS",
+        subtitle,
         font=subtitle_font,
         fill=(160, 205, 235),
     )
@@ -323,7 +326,12 @@ def render_scenes(tracks: list[dict[str, Any]], total_seconds: float) -> list[Pa
 
 
 def write_tracklist(tracks: list[dict[str, Any]]) -> None:
-    lines = ["AI SONG STUDIO — TRACKLIST", ""]
+    package_id = str(tracks[0].get("package_id", "unknown")) if tracks else "unknown"
+    lines = [
+        "AI SONG STUDIO — TRACKLIST",
+        "PACKAGE: " + package_label(package_id),
+        "",
+    ]
     cursor = 0.0
     for index, track in enumerate(tracks, start=1):
         duration = float(track["duration_seconds"])
@@ -336,8 +344,11 @@ def write_tracklist(tracks: list[dict[str, Any]]) -> None:
 
 
 def write_description(tracks: list[dict[str, Any]], validation: dict[str, Any]) -> None:
+    package_id = str(tracks[0].get("package_id", "unknown")) if tracks else "unknown"
     lines = [
         "Enjoy this AI Song Studio compilation.",
+        f"Music package: {package_label(package_id)} ({package_id}).",
+        "All tracks in this video belong to this single owner-reviewed genre/vocal package.",
         "",
         "Track credits and licenses:",
     ]
@@ -373,6 +384,8 @@ def write_description(tracks: list[dict[str, Any]], validation: dict[str, Any]) 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build a reviewed music compilation.")
     parser.add_argument("--target-seconds", type=int, default=DEFAULT_TARGET_SECONDS)
+    parser.add_argument("--package", default="auto",
+                        help="One package ID (genre__vocal_profile), or auto to select one complete package.")
     parser.add_argument("--preflight-only", action="store_true")
     parser.add_argument("--record-used", metavar="LABEL",
                         help="After a successful build, mark its songs as used.")
@@ -385,11 +398,12 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--target-seconds must be greater than zero")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    report = build_playlist_report(ROOT, target_seconds=args.target_seconds)
+    report = build_playlist_report(ROOT, target_seconds=args.target_seconds, package=args.package)
     report_data = {
         "status": report.status,
         "target_seconds": report.target_seconds,
         "selected_duration_seconds": report.selected_duration_seconds,
+        "selected_package_id": (report.selected[0].get("package_id") if report.selected else ""),
         "selected": report.selected,
         "rejected": report.rejected,
         "notes": report.notes,
@@ -416,7 +430,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         exact = args.exact_seconds is not None
         if exact:
-            available = build_playlist_report(ROOT, target_seconds=10**9).selected
+            available = build_playlist_report(ROOT, target_seconds=10**9, package=args.package).selected
             tracks = closest_fit(available, args.exact_seconds)
         video = render_video(tracks, args.target_seconds, exact)
         normalized_for_credits = []
