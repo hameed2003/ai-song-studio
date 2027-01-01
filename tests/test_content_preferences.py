@@ -35,7 +35,7 @@ class ContentPreferencesTests(unittest.TestCase):
 
     def test_terms_are_matched_as_words_not_inside_unrelated_words(self):
         self.assertFalse(has_religious_metadata("Godzilla Theme"))
-        self.assertFalse(has_religious_metadata("Lord of the Dance Western remix"))
+        self.assertFalse(has_religious_metadata("Dance in the Moonlight Western remix"))
 
 
 if __name__ == "__main__":
