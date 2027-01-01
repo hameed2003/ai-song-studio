@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
+from music_packages import package_label
 
 PALETTES = [
     ((10, 16, 40), (45, 90, 170), "0x65c7f7"),
@@ -62,7 +63,7 @@ def scene(track: dict[str, Any], index: int, total: int, path: Path) -> str:
     return wave
 
 
-def thumbnail(minutes: int, count: int, path: Path) -> None:
+def thumbnail(minutes: int, count: int, path: Path, package_id: str = "unknown") -> None:
     top, accent, _ = PALETTES[0]
     image = gradient(1280, 720, top, accent)
     draw = ImageDraw.Draw(image)
@@ -71,17 +72,19 @@ def thumbnail(minutes: int, count: int, path: Path) -> None:
         x = 60 + bar * 49
         draw.rounded_rectangle((x, 660 - height, x + 26, 660), radius=10, fill=(101, 199, 247))
     draw.text((60, 60), f"{minutes} MINUTES", font=font(130, True), fill=(255, 255, 255))
-    draw.text((66, 215), "VOCAL SONGS MIX", font=font(74, True), fill=(255, 214, 102))
+    label = package_label(package_id)
+    draw.text((66, 215), label.upper(), font=font(56, True), fill=(255, 214, 102))
     draw.text((68, 320), f"{count} independent artists", font=font(40), fill=(230, 238, 255))
     image.save(path, quality=92)
 
 
 def publish_files(out: Path, tracks: list[dict[str, Any]], seconds: float) -> None:
     minutes = int(seconds // 60)
-    thumbnail(minutes, len(tracks), out / "thumbnail.jpg")
+    package_id = str(tracks[0].get("package_id", "unknown")) if tracks else "unknown"
+    thumbnail(minutes, len(tracks), out / "thumbnail.jpg", package_id)
     names = ", ".join(str(t.get("title", "")) for t in tracks[:2])
     (out / "title.txt").write_text(
-        f"{minutes} Minute Vocal Music Mix | {names} & more"[:100] + "\n", encoding="utf-8")
+        f"{minutes} Minute {package_label(package_id)} Mix | {names} & more"[:100] + "\n", encoding="utf-8")
     (out / "publish_checklist.md").write_text(
         "# Before publishing\n\n"
         "- [ ] Watch and listen to the whole video\n"
