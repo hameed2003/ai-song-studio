@@ -165,16 +165,19 @@ class DiscoveryHistoryTests(unittest.TestCase):
     def test_source_processing_record_is_excluded_during_own_post_download_check(self):
         for source in ("internet_archive", "jamendo", "uncommon_ear"):
             with self.subTest(source=source):
+                # Give each adapter an isolated ledger; otherwise a prior
+                # source's identical URL should correctly count as a real duplicate.
+                history = DiscoveryHistory(self.root / f"{source}.json")
                 source_id = "test-item-123"
-                media_url = "https://media.example/song.mp3?token=old"
-                self.history.remember(
+                media_url = f"https://media.example/{source}.mp3?token=old"
+                history.remember(
                     source, source_id, title="Song", creator="Artist",
-                    page_url="https://source.example/song", media_url=media_url,
+                    page_url=f"https://source.example/{source}", media_url=media_url,
                     status="processing", policy_version=3,
                 )
-                self.assertIsNone(self.history.find_match(
+                self.assertIsNone(history.find_match(
                     source, source_id, sha256="a" * 64,
-                    media_url="https://media.example/song.mp3?token=refreshed",
+                    media_url=f"https://media.example/{source}.mp3?token=refreshed",
                     policy_version=3,
                 ))
 
