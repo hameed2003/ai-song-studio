@@ -15,6 +15,16 @@ from fetch_uncommon_ear import (
 
 
 class UncommonEarDiscoveryTests(unittest.TestCase):
+    def test_requested_styles_are_searched_first_and_gospel_is_absent(self):
+        queries = [query.lower() for query, _ in SEARCH_ROUTES]
+        self.assertEqual(queries[:4], [
+            "romantic love song male vocals",
+            "romantic love song female vocals",
+            "country western cowboy male vocals",
+            "country western cowboy female vocals",
+        ])
+        self.assertFalse(any("gospel" in query or "spiritual" in query for query in queries))
+
     def make_track(self, **overrides):
         item = {
             "id": "fp-123",
