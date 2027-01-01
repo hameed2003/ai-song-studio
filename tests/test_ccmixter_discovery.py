@@ -179,8 +179,10 @@ class CcMixterDiscoveryTests(unittest.TestCase):
         )
 
     def test_recent_english_routes_are_separate_and_prioritized(self):
-        self.assertIn(("search", "english vocals"), RECENT_SEARCH_QUERIES)
-        self.assertIn(("tags", "english_vocals"), RECENT_SEARCH_QUERIES)
+        recent_terms = [term.lower() for kind, term in RECENT_SEARCH_QUERIES if kind == "search"]
+        self.assertTrue(any("english male pop vocals" in term for term in recent_terms))
+        self.assertTrue(any("english female jazz vocals" in term for term in recent_terms))
+        self.assertEqual(len(recent_terms), 48)
 
     @patch("fetch_ccmixter.request_json")
     def test_recent_search_uses_date_order_and_one_year_cutoff(self, request_json):
