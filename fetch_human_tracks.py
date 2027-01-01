@@ -196,9 +196,7 @@ def allowed_download_redirect(source_url: str, redirected_url: str) -> bool:
     # credited source page share the same public hostname. Keep redirects there.
     return bool(
         source_host == target_host
-        and source_host
-        and not source_host.endswith((".local", ".internal", ".localhost"))
-        and source_host not in {"localhost"}
+        and is_public_source_host(source_host)
     )
 
 
