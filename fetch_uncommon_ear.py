@@ -20,6 +20,7 @@ from urllib.parse import urlparse
 
 from candidate_evidence import evaluate_candidate_metadata
 from discovery_history import DiscoveryHistory
+from music_packages import search_routes as music_package_search_routes
 from fetch_human_tracks import (
     allowed_license,
     download,
@@ -34,9 +35,10 @@ HISTORY_PATH = ROOT / "discovery_history.json"
 API = "https://api.uncommonear.com/v1/search"
 USER_AGENT = "AI-Song-Studio/2.0 (https://github.com/hameed2003/ai-song-studio)"
 POLICY_VERSION = 1
-MAX_NEW_CANDIDATES = 12
+MAX_NEW_CANDIDATES = 24
 MAX_TRACK_CHECKS = 80
-MAX_PAGES_PER_QUERY = 2
+MAX_PAGES_PER_QUERY = 1
+MAX_CANDIDATES_PER_QUERY = 1
 MAX_BYTES = 50 * 1024 * 1024
 MIN_SECONDS = 60
 MAX_SECONDS = 900
@@ -44,11 +46,9 @@ RUN_BUDGET_SECONDS = 5 * 60
 REQUEST_TIMEOUT = 20
 DOWNLOAD_TIMEOUT = 75
 ALLOWED_LICENSE_IDS = {"cc0", "cc-by-3.0", "cc-by-4.0"}
-SEARCH_ROUTES = (
-    ("vocals", "good"),
-    ("singer songwriter", "ok"),
-    ("english vocals", "ok"),
-)
+PACKAGE_SEARCH_ROUTES = music_package_search_routes()
+SEARCH_ROUTES = tuple((route["query"], "good") for route in PACKAGE_SEARCH_ROUTES)
+ROUTE_HINTS = {route["query"]: route for route in PACKAGE_SEARCH_ROUTES}
 MIN_REQUEST_INTERVAL = 1.5
 _LAST_REQUEST_AT = 0.0
 
@@ -269,12 +269,15 @@ def main() -> int:
     )
 
     for query, quality in SEARCH_ROUTES:
+        added_for_query = 0
         if added >= MAX_NEW_CANDIDATES or checks >= MAX_TRACK_CHECKS or time.monotonic() >= deadline:
             break
         try:
             tracks = query_routes(api_key, query, quality, deadline)
             for track in tracks:
-                if added >= MAX_NEW_CANDIDATES or checks >= MAX_TRACK_CHECKS or time.monotonic() >= deadline:
+                if (added >= MAX_NEW_CANDIDATES or checks >= MAX_TRACK_CHECKS
+                        or added_for_query >= MAX_CANDIDATES_PER_QUERY
+                        or time.monotonic() >= deadline):
                     break
                 identifier = clean(track.get("id"))
                 if not identifier or identifier in seen_this_run:
@@ -386,6 +389,10 @@ def main() -> int:
                         "attributed_creator": artist,
                         "discovery_source": "Uncommon Ear",
                         "discovery_query": query,
+                        "discovery_lane_hint": {
+                            **ROUTE_HINTS.get(query, {}),
+                            "classification_confirmed": False,
+                        },
                         "discovery_tags": candidate_tags(track),
                         "page_url": page_url,
                         "catalog_page_url": catalog_url,
@@ -427,6 +434,7 @@ def main() -> int:
                     )
                     history.save()
                     added += 1
+                    added_for_query += 1
                     counts["added"] += 1
                     print(
                         f"Quarantined Uncommon Ear {added}/{MAX_NEW_CANDIDATES}: "
