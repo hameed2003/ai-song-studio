@@ -13,6 +13,7 @@ from urllib.parse import urlparse
 
 from PIL import Image, ImageDraw, ImageFont
 from fetch_human_tracks import allowed_license
+from content_preferences import has_religious_metadata
 
 ROOT = Path(__file__).resolve().parent
 CANDIDATES = ROOT / "songs" / "candidates" / "candidate_manifest.json"
@@ -200,6 +201,14 @@ def main():
         except (TypeError, ValueError):
             continue
         identity = norm(title) + "|" + norm(artist)
+        if has_religious_metadata(
+            title, item.get("lyrics"), item.get("description"),
+            item.get("album"), item.get("genre"), item.get("genres"),
+            item.get("discovery_tags"), item.get("source_page_tags"),
+            item.get("source_category"), item.get("discovery_category"),
+            item.get("categories"), item.get("archive_item_title"),
+        ):
+            continue
         if (
             not title or not artist or not direct_url
             or seconds < 60 or score < MIN_QUALITY_SCORE
