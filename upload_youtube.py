@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+from datetime import datetime, timezone
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -17,6 +18,7 @@ UPLOAD_URL = ("https://www.googleapis.com/upload/youtube/v3/videos"
               "?uploadType=resumable&part=snippet,status")
 CREDENTIALS = ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN")
 OUT = Path(__file__).resolve().parent / "output"
+UPLOAD_RECEIPT = OUT / "youtube_upload.json"
 
 
 def metadata(out: Path) -> dict:
@@ -66,13 +68,25 @@ def upload(out: Path, env: dict, opener=urllib.request.urlopen) -> str:
 
 
 def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    # A receipt from an older run must never authorize recording this run's tracks.
+    UPLOAD_RECEIPT.unlink(missing_ok=True)
     if not all(os.environ.get(name) for name in CREDENTIALS):
-        print("YouTube credentials are not configured; upload skipped.")
+        print("YouTube credentials are not configured; upload skipped and no tracks will be marked used.")
         return 0
+
     video_id = upload(OUT, dict(os.environ))
+    receipt = {
+        "status": "uploaded",
+        "video_id": video_id,
+        "run_id": os.environ.get("GITHUB_RUN_ID", ""),
+        "uploaded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+    temporary = UPLOAD_RECEIPT.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(UPLOAD_RECEIPT)
     print(f"Uploaded as PRIVATE: https://studio.youtube.com/video/{video_id}/edit")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
