@@ -72,8 +72,8 @@ def thumbnail(minutes: int, count: int, path: Path, package_id: str = "unknown")
         x = 60 + bar * 49
         draw.rounded_rectangle((x, 660 - height, x + 26, 660), radius=10, fill=(101, 199, 247))
     draw.text((60, 60), f"{minutes} MINUTES", font=font(130, True), fill=(255, 255, 255))
-    label = package_label(package_id)
-    draw.text((66, 215), label.upper(), font=font(56, True), fill=(255, 214, 102))
+    label, label_font = fitted(draw, package_label(package_id).upper(), 1140, 56, True)
+    draw.text((66, 215), label, font=label_font, fill=(255, 214, 102))
     draw.text((68, 320), f"{count} independent artists", font=font(40), fill=(230, 238, 255))
     image.save(path, quality=92)
 
