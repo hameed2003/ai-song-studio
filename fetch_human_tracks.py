@@ -83,6 +83,19 @@ def supported_audio_mime(mime: str, suffix: str) -> bool:
     )
 
 
+def is_public_source_host(host: str | None) -> bool:
+    """Reject localhost, private/link-local IP literals and local-only hostnames."""
+    value = str(host or "").strip().lower().rstrip(".")
+    if not value or value in {"localhost", "localhost.localdomain"}:
+        return False
+    if value.endswith((".local", ".internal", ".localhost")):
+        return False
+    try:
+        return ipaddress.ip_address(value).is_global
+    except ValueError:
+        return "." in value
+
+
 def allowed_license(short_name: str, license_url: str) -> bool:
     short = plain(short_name).lower()
     url = plain(license_url).lower()
@@ -205,8 +218,7 @@ def download(url: str, target: Path, referer: str | None = None) -> None:
         referer_host
         and parsed.hostname
         and parsed.hostname.lower() == referer_host
-        and referer_host not in {"localhost"}
-        and not referer_host.endswith((".local", ".internal", ".localhost"))
+        and is_public_source_host(referer_host)
     )
     if not (known_source or same_host_source):
         raise ValueError("Audio download URL host is not an approved source or same-host original")
@@ -339,8 +351,7 @@ def validate_approval(name: str, item: dict) -> None:
         direct_url.scheme == "https"
         and bool(direct_url.hostname)
         and direct_url.hostname == page_url.hostname
-        and page_url.hostname not in {"localhost"}
-        and not (page_url.hostname or "").endswith((".local", ".internal", ".localhost"))
+        and is_public_source_host(page_url.hostname)
     )
     valid_wikimedia_page = (
         page_url.scheme == "https"
