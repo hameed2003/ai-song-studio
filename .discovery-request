@@ -15,3 +15,5 @@ All results remain quarantined. Metadata, API flags, and automated scores are re
 At the end, rebuild the review page, source health report, audit report, discovery history backup, and 900-second unused-approved-capacity report. Report candidate counts by discovery lane where available, but do not infer or confirm the actual genre or voice until human review.
 
 After discovery, create local 25-second listening previews for the top 40 quarantined candidates and include them in the compact review artifact. Keep full original audio and approval state unchanged. Preview generation failures must not stop discovery or falsely approve a candidate.
+
+Run a fresh discovery cycle using the merged search and preview fixes from PR #7. Include per-source metrics and candidate_preview_report.json. Preserve all existing candidate records, prior approvals, music files, and review decisions.
