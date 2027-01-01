@@ -1,1 +1,3 @@
 Build a brand-new 15+ minute MP4 from the highest-scoring, unplayed fresh music candidates. Do not reuse tracks from any earlier video. Defer license review for this private preview only. Keep the used-track ledger and approval records unchanged. Validate all audio/video streams and decode the complete MP4 before delivery.
+
+Retry build: exclude ccMixter direct download hosts returning HTTP 403; use quality-ranked unplayed Wikimedia audio files with unique hashes; retain the 900-second no-repeat and full MP4 decode checks.
