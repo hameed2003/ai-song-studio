@@ -178,6 +178,9 @@ def main():
             continue
         title = str(item.get("title") or row.get("title") or "").strip()
         artist = str(item.get("artist") or row.get("artist") or "").strip()
+        attributed_creator = str(item.get("attributed_creator") or "").strip()
+        if artist.casefold() in {"performer not verified", "artist not listed", ""} and attributed_creator:
+            artist = attributed_creator
         page_url = str(item.get("page_url") or "").strip()
         direct_url = str(item.get("direct_url") or "").strip()
         expected = str(item.get("sha256") or "").strip().lower()
@@ -205,27 +208,25 @@ def main():
 
     candidates.sort(key=lambda x: (-x["rank_score_100"], -x["duration_seconds"], x["file"]))
     selected = []
-    artists = set()
+    downloaded_hashes = set()
     total = 0.0
     errors = []
     for item in candidates[:MAX_TRACKS_TO_TRY]:
         if total >= TARGET_SECONDS:
             break
-        artist_key = norm(item["artist"])
-        if artist_key in artists:
-            continue
         target = WORK / item["file"]
         try:
             download(item["direct_url"], target, item["sha256"])
             actual_duration = duration(target)
             if not 60 <= actual_duration <= 900:
                 raise ValueError(f"Downloaded track duration is outside 60-900s: {actual_duration:.1f}")
-            if any(x["sha256"] == sha256(target) for x in selected):
+            file_hash = sha256(target)
+            if file_hash in downloaded_hashes:
                 raise ValueError("Duplicate audio file")
-            item = {**item, "local_path": target, "sha256": sha256(target),
+            item = {**item, "local_path": target, "sha256": file_hash,
                     "actual_duration_seconds": actual_duration}
             selected.append(item)
-            artists.add(artist_key)
+            downloaded_hashes.add(file_hash)
             total += actual_duration
             print(f"Selected {item['title']} — {item['artist']} | {actual_duration:.1f}s | score {item['rank_score_100']:.1f}", flush=True)
         except Exception as exc:
