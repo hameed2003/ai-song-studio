@@ -48,6 +48,22 @@ class MusicPackageTests(unittest.TestCase):
             set(GENRES),
         )
 
+    def test_requested_styles_are_first_in_solo_search_priority(self):
+        routes = search_routes()
+        self.assertEqual(
+            [(route["genre"], route["vocal_profile"]) for route in routes[:4]],
+            [
+                ("romantic", "male"),
+                ("romantic", "female"),
+                ("country_western", "male"),
+                ("country_western", "female"),
+            ],
+        )
+        self.assertNotIn("gospel", GENRES)
+        romantic = next(route for route in routes if route["package_id"] == "romantic__male")
+        self.assertIn("love song", romantic["query"].lower())
+        self.assertIn("romantic-ballad", romantic["keyword_expansion"])
+
     def test_country_western_query_includes_cowboy_and_related_terms(self):
         country = next(route for route in search_routes()
                        if route["package_id"] == "country_western__male")
