@@ -65,6 +65,10 @@ def source_record_key(item: dict, filename: str) -> str | None:
         source_id = path.rsplit("/", 1)[-1]
         return f"ccmixter:{source_id}" if source_id.isdigit() else None
     if source == "internet_archive":
+        identifier = str(item.get("archive_identifier") or "").strip()
+        archive_file = str(item.get("archive_file") or "").strip()
+        if identifier and archive_file:
+            return f"internet_archive:{identifier}::{archive_file}"
         parts = [part for part in path.split("/") if part]
         if len(parts) >= 2 and parts[0] == "details":
             return f"internet_archive:{parts[1]}"
@@ -210,7 +214,6 @@ def main() -> None:
         "--disable-source",
         action="append",
         default=[],
-        required=True,
     )
     args = parser.parse_args()
     report = prune_directory(args.directory, set(args.disable_source), args.review_template, args.history)
