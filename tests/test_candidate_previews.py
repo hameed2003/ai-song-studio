@@ -42,6 +42,33 @@ class CandidatePreviewTests(unittest.TestCase):
             "https://ia800.us.archive.org/0/items/item/song.mp3",
         ))
 
+    def test_religious_candidates_are_excluded_before_preview_download(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            manifest_path = root / "candidate_manifest.json"
+            preview_dir = root / "previews"
+            common = {
+                "discovery_source": "ccMixter",
+                "approval_status": "UNREVIEWED - DO NOT PUBLISH",
+                "direct_url": "https://ccmixter.org/content/artist/song.mp3",
+                "page_url": "https://ccmixter.org/files/artist/12345",
+                "metadata_evidence": {"vocal_metadata_level": "high"},
+            }
+            manifest_path.write_text(json.dumps({
+                "secular.mp3": {**common, "title": "Cowboy's Last Ride"},
+                "religious.mp3": {**common, "title": "Byrd 4-Part Mass - Sanctus"},
+            }), encoding="utf-8")
+
+            with patch("candidate_previews.make_preview") as make_preview:
+                report = build_previews(manifest_path, preview_dir, limit=2)
+
+            self.assertEqual(report["candidate_count"], 1)
+            self.assertEqual(report["created"], 1)
+            make_preview.assert_called_once()
+            saved = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertNotIn("preview_status", saved["religious.mp3"])
+            self.assertEqual(saved["secular.mp3"]["preview_status"], "ready")
+
     def test_preview_builder_passes_page_referer_and_reports_provider_counts(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

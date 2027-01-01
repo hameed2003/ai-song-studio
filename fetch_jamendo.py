@@ -25,6 +25,7 @@ from audio_screening import screen_audio
 from discovery_history import DiscoveryHistory
 from license_labels import canonical_license_name, normalize_license_url
 from music_packages import search_routes as music_package_search_routes
+from content_preferences import religious_metadata_matches
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -279,6 +280,23 @@ def main() -> None:
                 artist = clean(track.get("artist_name")) or "Artist not listed"
                 page_url = clean(track.get("shareurl"))
                 direct_url = clean(track.get("audiodownload"))
+                musicinfo = track.get("musicinfo") if isinstance(track.get("musicinfo"), dict) else {}
+                religious_terms = religious_metadata_matches(
+                    title, artist, track.get("album_name"), musicinfo,
+                    track.get("lyrics"), track.get("description"),
+                )
+                if religious_terms:
+                    counts["rejected_metadata"] = counts.get("rejected_metadata", 0) + 1
+                    history.remember(
+                        "jamendo", track_id, title=title, creator=artist,
+                        page_url=page_url, media_url=direct_url,
+                        query=f"{term}:offset={offset}",
+                        status="rejected",
+                        reason="Clearly religious metadata excluded: " + ", ".join(religious_terms),
+                        policy_version=POLICY_VERSION,
+                    )
+                    history.save()
+                    continue
                 duration = 0.0
                 try:
                     duration = float(track.get("duration") or 0)
@@ -374,7 +392,6 @@ def main() -> None:
                     if not license_name:
                         raise ValueError("Jamendo licence URL did not normalize to a supported CC BY label")
 
-                    musicinfo = track.get("musicinfo") if isinstance(track.get("musicinfo"), dict) else {}
                     manifest[target.name] = {
                         "title": title,
                         "artist": artist,

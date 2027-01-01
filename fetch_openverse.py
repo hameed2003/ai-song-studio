@@ -23,6 +23,7 @@ from discovery_history import DiscoveryHistory
 from license_labels import canonical_license_name, normalize_license_url
 from candidate_evidence import evaluate_candidate_metadata
 from music_packages import GENRES, VOCAL_PROFILES, search_routes as music_package_search_routes
+from content_preferences import religious_metadata_matches
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -58,7 +59,9 @@ def openverse_query_for_route(route: dict) -> str:
         "choir": "choir vocals",
     }
     voice = profile_terms[route["vocal_profile"]]
-    genre = GENRES[route["genre"]]["ccmixter_tag"].replace("_", " ")
+    genre = {"romantic": "romantic", "country_western": "country western"}.get(
+        route["genre"], GENRES[route["genre"]]["ccmixter_tag"].replace("_", " ")
+    )
     return " ".join((voice, genre))
 
 
@@ -550,6 +553,20 @@ def main() -> None:
                     continue
 
                 tags = tag_names(item.get("tags"))
+                religious_terms = religious_metadata_matches(
+                    title, creator, tags, item.get("genres"),
+                    item.get("description"), item.get("attribution"),
+                )
+                if religious_terms:
+                    history.remember(
+                        "openverse", identifier, title=title, creator=creator,
+                        page_url=landing_url, media_url=direct_url, query=query_label,
+                        status="rejected",
+                        reason="Clearly religious metadata excluded: " + ", ".join(religious_terms),
+                        policy_version=DISCOVERY_POLICY_VERSION,
+                    )
+                    history.save()
+                    continue
                 has_vocal, has_instrument = has_vocal_and_instrument_tags(tags)
                 if not has_vocal:
                     history.remember(

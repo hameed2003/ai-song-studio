@@ -40,7 +40,7 @@ Jamendo's API terms state that API access is free for non-commercial uses; comme
 
 ## Isolated music packages (genre + vocal profile)
 
-Discovery now creates separate search lanes for 12 genre families — Pop, Jazz, Country/Western/Cowboy, Rock, Blues, Soul/R&B, Folk/Acoustic, Hip-Hop/Rap, Electronic/Dance, Reggae, Latin, and Gospel — crossed with four vocal profiles: male lead, female lead, mixed duet, and choir/group. This creates 48 independent discovery routes. Queries include English-language, singer/vocal, genre, and vocal-profile terms; ccMixter also searches paired tags such as `pop+male_vocals` and `jazz+female_vocals`.
+Discovery creates separate search lanes for 12 music styles — Romantic/Love Songs, Country/Western/Cowboy, Pop, Jazz, Rock, Blues, Soul/R&B, Folk/Acoustic, Hip-Hop/Rap, Electronic/Dance, Reggae, and Latin — crossed with four vocal profiles: male lead, female lead, mixed duet, and choir/group. Romantic and Western/Cowboy searches are prioritized first for male and female leads. Gospel/Spiritual and clearly religious music are excluded from searches, candidate previews, owner approval, and production. Metadata flags are hard exclusions, while every other candidate still needs a human listening confirmation that it has no clearly religious words or theme.
 
 Search-lane labels are hints only. The review page requires a human reviewer to listen to the full recording and explicitly select its genre and vocal profile. A result found by a "male pop" query is not automatically classified as male or Pop. Mixed duets and choirs are their own packages and are not merged into solo male/female packages.
 

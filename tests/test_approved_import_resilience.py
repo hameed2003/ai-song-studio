@@ -23,6 +23,7 @@ class ApprovedImportResilienceTests(unittest.TestCase):
             "compilation_redistribution_allowed": True,
             "content_type": "vocal_with_instrumental",
             "english_vocals_confirmed": True,
+            "non_religious_content_confirmed": True,
             "music_genre": "pop",
             "vocal_profile": "male",
             "package_id": "pop__male",
@@ -66,6 +67,7 @@ class ApprovedImportResilienceTests(unittest.TestCase):
             self.assertEqual(len(imported), 1)
             self.assertEqual(imported[0]["title"], "Valid Song")
             self.assertTrue(imported[0]["english_vocals_confirmed"])
+            self.assertTrue(imported[0]["non_religious_content_confirmed"])
             self.assertTrue((human_dir / "valid.mp3").is_file())
             self.assertFalse((human_dir / "invalid.mp3").exists())
             saved = json.loads(output_path.read_text(encoding="utf-8"))

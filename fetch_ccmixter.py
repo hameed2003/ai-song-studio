@@ -23,6 +23,7 @@ from urllib.parse import urlparse
 from discovery_history import DiscoveryHistory
 from candidate_evidence import evaluate_candidate_metadata
 from music_packages import search_routes as music_package_search_routes
+from content_preferences import religious_metadata_matches
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -578,6 +579,22 @@ def main() -> None:
             # use the API metadata path above.
             page_tags = fetch_page_tags(page_url)
             tags = " ".join(filter(None, [api_tags, " ".join(page_tags)]))
+            religious_terms = religious_metadata_matches(
+                title, api_tags, page_tags, info.get("description"),
+                info.get("genre"), info.get("album"), row.get("title"),
+            )
+            if religious_terms:
+                history.remember(
+                    "ccmixter", upload_id, title=title, creator=artist,
+                    page_url=page_url, media_url=direct_url, query=term,
+                    status="rejected",
+                    reason="Clearly religious metadata excluded: " + ", ".join(religious_terms),
+                    policy_version=DISCOVERY_POLICY_VERSION,
+                )
+                history.save()
+                print(f"Skipped ccMixter upload {upload_id}: religious metadata {religious_terms}.", flush=True)
+                continue
+
             explicit_reason = explicit_non_song_reason(title, api_tags, page_tags, filename)
             if explicit_reason:
                 history.remember(

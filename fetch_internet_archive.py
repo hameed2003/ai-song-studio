@@ -20,6 +20,7 @@ from urllib.parse import urlparse
 from discovery_history import DiscoveryHistory
 from license_labels import canonical_license_name, normalize_license_url
 from music_packages import GENRES, VOCAL_PROFILES, search_routes as music_package_search_routes
+from content_preferences import has_religious_metadata
 
 ROOT = Path(__file__).resolve().parent
 DEST = ROOT / "songs" / "candidates"
@@ -109,6 +110,8 @@ def has_blocked_archive_metadata(*values) -> bool:
     text = " ".join(clean(value) for value in values if value is not None).casefold()
     if not text:
         return False
+    if has_religious_metadata(*values):
+        return True
     if any(term in ARCHIVE_BLOCKED_CREATORS for term in (clean(v).casefold() for v in values if v is not None)):
         return True
     for term in ARCHIVE_BLOCKED_TERMS:

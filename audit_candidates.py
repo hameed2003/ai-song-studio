@@ -85,7 +85,8 @@ def audit(root: Path, directory: Path) -> dict:
                  "package_classification_confirmed_by_owner": True,
                  # Explicitly synthetic: this tests whether the source could be imported
                  # after a hypothetical full owner review. It does not approve the candidate.
-                 "english_vocals_confirmed": True}
+                 "english_vocals_confirmed": True,
+                 "non_religious_content_confirmed": True}
         try:
             validate_approval(name, trial)
         except ValueError:

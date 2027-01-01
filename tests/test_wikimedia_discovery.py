@@ -23,10 +23,10 @@ class WikimediaDiscoveryTests(unittest.TestCase):
             "Audio files of female vocalists",
             "Audio files of folk music",
             "Audio files of traditional music",
-            "Audio files of choral music",
         }
         self.assertTrue(required.issubset(set(CATEGORIES)))
         self.assertNotIn("Audio files of a cappella music", CATEGORIES)
+        self.assertNotIn("Audio files of choral music", CATEGORIES)
         self.assertNotIn("Audio files of singing synthesizers", CATEGORIES)
 
     def test_english_song_category_is_searched_first(self):
@@ -87,6 +87,7 @@ class WikimediaDiscoveryTests(unittest.TestCase):
             "compilation_redistribution_allowed": True,
             "content_type": "vocal_with_instrumental",
             "english_vocals_confirmed": True,
+            "non_religious_content_confirmed": True,
             "music_genre": "pop",
             "vocal_profile": "male",
             "package_id": "pop__male",
@@ -116,6 +117,7 @@ class WikimediaDiscoveryTests(unittest.TestCase):
             "compilation_redistribution_allowed": True,
             "content_type": "vocal_with_instrumental",
             "english_vocals_confirmed": True,
+            "non_religious_content_confirmed": True,
             "music_genre": "pop",
             "vocal_profile": "male",
             "package_id": "pop__male",
@@ -157,6 +159,7 @@ class WikimediaDiscoveryTests(unittest.TestCase):
             "compilation_redistribution_allowed": True,
             "content_type": "vocal_with_instrumental",
             "english_vocals_confirmed": True,
+            "non_religious_content_confirmed": True,
             "music_genre": "pop",
             "vocal_profile": "male",
             "package_id": "pop__male",
@@ -200,6 +203,17 @@ class WikimediaDiscoveryTests(unittest.TestCase):
             "http://ccmixter.org/content/u/song.mp3",
             "https://ccmixter.org/content/u/song.mp3",
         ))
+
+    def test_religious_metadata_and_missing_confirmation_are_rejected(self):
+        religious = self.valid_jamendo_approval()
+        religious["title"] = "Byrd 4-Part Mass - Sanctus"
+        with self.assertRaisesRegex(ValueError, "religious"):
+            validate_approval("jamendo_song.mp3", religious)
+
+        unconfirmed = self.valid_jamendo_approval()
+        unconfirmed.pop("non_religious_content_confirmed")
+        with self.assertRaisesRegex(ValueError, "Non-religious"):
+            validate_approval("jamendo_song.mp3", unconfirmed)
 
     def test_owner_approved_jamendo_track_uses_strict_official_urls(self):
         validate_approval("jamendo_song.mp3", self.valid_jamendo_approval())

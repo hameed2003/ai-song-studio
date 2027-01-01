@@ -18,6 +18,7 @@ class CcMixterApprovalTests(unittest.TestCase):
             "compilation_redistribution_allowed": True,
             "content_type": "vocal_with_instrumental",
             "english_vocals_confirmed": True,
+            "non_religious_content_confirmed": True,
             "music_genre": "pop",
             "vocal_profile": "male",
             "package_id": "pop__male",
@@ -53,6 +54,17 @@ class CcMixterApprovalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "English lyrics/vocals"):
             validate_approval("traveling_lights.mp3", record)
 
+    def test_religious_title_and_missing_secular_confirmation_are_rejected(self):
+        religious = self.approved_record()
+        religious["title"] = "Byrd 4-Part Mass - Sanctus"
+        with self.assertRaisesRegex(ValueError, "religious"):
+            validate_approval("religious.mp3", religious)
+
+        unconfirmed = self.approved_record()
+        unconfirmed.pop("non_religious_content_confirmed")
+        with self.assertRaisesRegex(ValueError, "Non-religious"):
+            validate_approval("unconfirmed.mp3", unconfirmed)
+
     def test_cc_by_2_5_is_accepted_for_commercial_use_entries(self):
         record = self.approved_record()
         record["license"] = "CC BY 2.5"
@@ -74,10 +86,13 @@ class CcMixterApprovalTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertTrue(item.get("user_confirmed_content_type"))
                 self.assertEqual(item.get("content_type"), "vocal_with_instrumental")
-                if item.get("english_vocals_confirmed") is True:
+                if item.get("english_vocals_confirmed") is True and item.get("non_religious_content_confirmed") is True:
                     validate_approval(name, item)
-                else:
+                elif item.get("english_vocals_confirmed") is not True:
                     with self.assertRaisesRegex(ValueError, "English lyrics/vocals"):
+                        validate_approval(name, item)
+                else:
+                    with self.assertRaisesRegex(ValueError, "Non-religious content"):
                         validate_approval(name, item)
                 digest = item.get("sha256")
                 if digest:

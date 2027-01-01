@@ -21,6 +21,7 @@ from urllib.parse import urlparse
 from candidate_evidence import evaluate_candidate_metadata
 from discovery_history import DiscoveryHistory
 from music_packages import search_routes as music_package_search_routes
+from content_preferences import religious_metadata_matches
 from fetch_human_tracks import (
     allowed_license,
     download,
@@ -56,7 +57,7 @@ PROFILE_QUERY_TERMS = {
 GENRE_QUERY_TERMS = {
     "pop": "pop",
     "jazz": "jazz",
-    "country_western": "country",
+    "country_western": "cowboy",
     "rock": "rock",
     "blues": "blues",
     "soul_rnb": "soul",
@@ -65,7 +66,7 @@ GENRE_QUERY_TERMS = {
     "electronic_dance": "electronic",
     "reggae": "reggae",
     "latin": "latin",
-    "gospel": "gospel",
+    "romantic": "romantic",
 }
 # Only valid, catalog-documented Uncommon Ear genre facet IDs are used.
 UNCOMMON_GENRE_FILTERS = {
@@ -340,6 +341,19 @@ def main() -> int:
                 seen_this_run.add(identifier)
                 title = clean(track.get("title")) or identifier
                 artist = clean(track.get("artist")) or "Performer not listed"
+                religious_terms = religious_metadata_matches(
+                    title, candidate_tags(track), track.get("description"),
+                    track.get("genre"), track.get("album"), track.get("tags"),
+                )
+                if religious_terms:
+                    history.remember(
+                        "uncommon_ear", identifier, title=title, creator=artist,
+                        status="rejected",
+                        reason="Clearly religious metadata excluded: " + ", ".join(religious_terms),
+                        policy_version=POLICY_VERSION,
+                    )
+                    history.save()
+                    continue
                 page_url = clean(track.get("source_page"))
                 catalog_url = clean(track.get("page_url"))
                 preview_url = clean(track.get("preview_url"))

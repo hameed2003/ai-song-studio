@@ -19,6 +19,7 @@ from urllib.parse import urlparse
 
 import used_tracks
 from music_packages import package_id_for, parse_package_id, package_label
+from content_preferences import has_religious_metadata
 
 SUPPORTED_AUDIO_EXTENSIONS = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".oga", ".flac"}
 DEFAULT_TARGET_SECONDS = 15 * 60
@@ -36,6 +37,7 @@ class Track:
     license_url: str
     content_type: str
     english_vocals_confirmed: bool
+    non_religious_content_confirmed: bool
     music_genre: str
     vocal_profile: str
     package_id: str
@@ -141,6 +143,17 @@ def _validate_one(root: Path, record: dict, probe) -> Track:
         raise ValueError("Track has not been manually reviewed")
     if record.get("english_vocals_confirmed") is not True:
         raise ValueError("English lyrics/vocals were not explicitly confirmed by listening")
+    if record.get("non_religious_content_confirmed") is not True:
+        raise ValueError("Non-religious content was not explicitly confirmed by listening")
+    if has_religious_metadata(
+        record.get("title"), record.get("lyrics"), record.get("description"),
+        record.get("album"), record.get("genre"), record.get("genres"),
+        record.get("music_genre"), record.get("vocal_profile"),
+        record.get("discovery_tags"), record.get("source_page_tags"),
+        record.get("source_category"), record.get("discovery_category"),
+        record.get("categories"), record.get("archive_item_title"),
+    ):
+        raise ValueError("Clearly religious title/tag/category metadata is excluded")
     if record.get("rights_verified") is not True:
         raise ValueError("Recording/composition rights are not marked verified")
     if record.get("rights_reviewed") is not True:
@@ -195,6 +208,7 @@ def _validate_one(root: Path, record: dict, probe) -> Track:
         license_url=license_url,
         content_type=content_type,
         english_vocals_confirmed=True,
+        non_religious_content_confirmed=True,
         music_genre=music_genre,
         vocal_profile=vocal_profile,
         package_id=package_id,
