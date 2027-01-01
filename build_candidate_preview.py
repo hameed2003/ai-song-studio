@@ -22,7 +22,7 @@ WORK = OUT / "new_preview_work"
 TARGET_SECONDS = 900
 MAX_BYTES = 80 * 1024 * 1024
 MAX_TRACKS_TO_TRY = 30
-WIDTH, HEIGHT, FPS = 1920, 1080, 25
+WIDTH, HEIGHT, FPS = 1920, 1080, 1
 
 def run(args: list[str], capture: bool = False):
     return subprocess.run(args, check=True, text=True, capture_output=capture)
